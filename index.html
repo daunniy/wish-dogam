@@ -1256,6 +1256,39 @@ h1,#title{color:var(--ink,#1c2038)!important;letter-spacing:-.03em}
 .ti img,.kd .dt img,.gslot img{mix-blend-mode:multiply}
 
 @media (max-width:800px){.cdl{display:flex!important;overflow-x:auto;gap:10px;max-height:none!important;scrollbar-width:none;padding-bottom:2px}.cdl::-webkit-scrollbar{display:none}.cdl .cdt{flex:none;width:104px}}
+
+/* ───── 정돈 3 ───── */
+/* 화살표 버튼: 아이콘 정가운데 */
+.rsar,.farr,.calnav button,.karr,.hnav button{display:grid!important;place-items:center!important;padding:0!important;line-height:0!important;font-size:0!important}
+.rsar svg,.farr svg,.calnav button svg,.karr svg{display:block}
+.calnav button svg{width:14px;height:14px}
+/* 맨 위 헤더 오른쪽 버튼 */
+.tb-btns.intop{margin-left:auto}
+.tb-btns.intop > .iconbtn,.tb-btns.intop .tbmore > .iconbtn{width:38px!important;height:38px!important}
+@media (min-width:900px){.toolbar{grid-template-columns:1fr!important;grid-template-areas:"title"!important}}
+/* 뽑기: 가운데 정렬, 큰 원, 글씨는 원 밑 */
+.hgacha{padding:26px 20px 28px!important}
+.hgacha .gm{flex-direction:column!important;align-items:center!important;text-align:center!important;gap:14px!important}
+.gtt{margin:0;font-size:21px!important;letter-spacing:-.03em}
+.hgacha .gwin{width:280px!important;height:280px!important}
+.hgacha .gslot{width:216px!important;height:216px!important}
+.hgacha .gq{font-size:88px!important}
+.hgacha .gtx{display:flex;flex-direction:column;align-items:center;max-width:560px}
+.hgacha .gtx p{margin:2px 0 14px!important;font-size:15.5px!important}
+.hgacha .gbtns{justify-content:center}
+@media (max-width:700px){.hgacha .gwin{width:230px!important;height:230px!important}.hgacha .gslot{width:178px!important;height:178px!important}}
+/* 최애 신상: 원 더 크게, 이름은 한 줄 가로로 */
+.favrow{padding:18px calc(50% - 80px) 64px!important;gap:16px!important}
+.fb{width:150px!important;position:relative}
+.fb .ti{border-width:4px!important}
+.fb.mid{transform:scale(1.22)!important}
+.fb .cn{position:absolute;left:50%;top:calc(100% + 10px);transform:translateX(-50%) scale(.82);width:max-content;max-width:min(440px,80vw);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block!important;-webkit-line-clamp:unset!important;font-size:14px!important;font-weight:700!important;margin:0!important}
+.fb small{position:absolute;left:50%;top:calc(100% + 30px);transform:translateX(-50%) scale(.82);white-space:nowrap}
+@media (max-width:700px){.fb{width:120px!important}.favrow{padding:14px calc(50% - 60px) 60px!important}}
+
+.favrow{padding-bottom:80px!important}@media (max-width:700px){.favrow{padding-bottom:74px!important}}
+
+@media (max-width:700px){.fb .cn{max-width:250px!important}}
 </style>
 </head>
 <body>
@@ -1313,7 +1346,7 @@ h1,#title{color:var(--ink,#1c2038)!important;letter-spacing:-.03em}
       <button type="button" class="saved" data-s="pass"><span class="k">방어로 아낀 돈</span><span class="v" id="sSaved">0원</span><span class="s" id="sSavedSub"></span></button>
     </section>
 
-    <div class="kindbar"><button type="button" class="karr l" aria-label="앞 분류" hidden>‹</button><div class="kinds" id="kindRow" role="group" aria-label="분류"></div><button type="button" class="karr r" aria-label="다음 분류" hidden>›</button></div>
+    <div class="kindbar"><button type="button" class="karr l" aria-label="앞 분류" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button><div class="kinds" id="kindRow" role="group" aria-label="분류"></div><button type="button" class="karr r" aria-label="다음 분류" hidden><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></div>
     <div class="friends" id="charSeg"></div>
     <div class="srow2"><label class="searchbar psearch"><svg class="i sm"><use href="#i-search"/></svg><input id="q" type="search" placeholder="굿즈 검색 (예: 인어섬, 마법, 가챠)" aria-label="굿즈 검색"></label>
     <div class="ownseg" id="ownSeg" role="group" aria-label="토벌·위시로 보기"></div></div>
@@ -1859,14 +1892,14 @@ function calHTML(){const today=daysAgo(0);const by=calData();
     const cls=["kd",a.length?"has":"",ds===today?"td":"",ds>today?"fu":"",ds===HCAL.sel?"sel":"",(new Date(Date.UTC(y,m-1,d)).getUTCDay()%6===0)?"we":""].join(" ");
     cells+=`<button type="button" class="${cls}" data-day="${ds}" ${a.length?"":"disabled"}><span class="kdn">${d}</span>${a.length?`<span class="dt">${imgHtml(a[0])}</span><span class="dc">${all.length}</span>${w?`<span class="dw">${ic("heart")}</span>`:""}`:""}</button>`}
   const sel=by.get(HCAL.sel)||[];const su=uniqLine(sel,40);const fut=HCAL.sel>today;
-  return `<section class="hsec hcal2" id="hcal"><div class="hh"><h3>발매 캘린더</h3><span>날짜를 누르면 그날 나온 굿즈</span><span class="calnav"><button type="button" data-cm="-1" aria-label="지난달">‹</button><b>${y}년 ${m}월</b><button type="button" data-cm="1" aria-label="다음달">›</button></span></div>
+  return `<section class="hsec hcal2" id="hcal"><div class="hh"><h3>발매 캘린더</h3><span>날짜를 누르면 그날 나온 굿즈</span><span class="calnav"><button type="button" data-cm="-1" aria-label="지난달"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button><b>${y}년 ${m}월</b><button type="button" data-cm="1" aria-label="다음달"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></span></div>
   <div class="cal2"><div class="calg2"><div class="cwk">${"일월화수목금토".split("").map((x,k)=>`<span class="${k%6===0?"we":""}">${x}</span>`).join("")}</div><div class="cgrid">${cells}</div>
     <div class="clg"><span><i class="lg p"></i>발매됨</span><span><i class="lg f"></i>발매 예정</span><span><i class="lg h">${ic("heart")}</i>내가 담은 굿즈</span><span class="cms">이번 달 ${mTotal}개</span></div></div>
   <div class="cday">${sel.length?`<div class="cdh"><b>${+HCAL.sel.slice(5,7)}월 ${+HCAL.sel.slice(8,10)}일 (${wk(HCAL.sel)})</b><span class="${fut?"fu":""}">${fut?"발매 예정":"발매"} · ${sel.length}개</span></div>
     <div class="cdl">${su.map(i=>tile(i,"cdt",`<span class="cn">${esc(i.name)}</span>`)).join("")}</div>`:`<div class="cdempty">이 달에는 날짜가 정해진 발매가 없어요</div>`}</div></div></section>`}
 function swapCal(){const el=document.getElementById("hcal");if(el)el.outerHTML=calHTML()}
 /* 오늘의 굿즈 뽑기 */
-function gachaHTML(){return `<section class="hsec hgacha"><div class="gm"><div class="gwin"><div class="gslot" id="gslot"><span class="gq">?</span></div></div><div class="gtx"><h3>오늘의 굿즈 뽑기</h3><p id="gmsg">버튼을 누르면 내 취향에서 하나를 골라 줘요. 마음에 들면 바로 위시에!</p><div class="gbtns"><button type="button" class="gbtn" id="gbtn">뽑기!</button><span id="gact"></span></div></div></div></section>`}
+function gachaHTML(){return `<section class="hsec hgacha"><div class="gm"><h3 class="gtt">오늘의 굿즈 뽑기</h3><div class="gwin"><div class="gslot" id="gslot"><span class="gq">?</span></div></div><div class="gtx"><p id="gmsg">버튼을 누르면 내 취향에서 하나를 골라 줘요. 마음에 들면 바로 위시에!</p><div class="gbtns"><button type="button" class="gbtn" id="gbtn">뽑기!</button><span id="gact"></span></div></div></div></section>`}
 function runGacha(){const pool=(recProfile().n>=2?recPicks(80):state.items.filter(i=>i.status==="cand"&&!soldOut(i))).filter(i=>i.img||i.spr);if(!pool.length)return;
   const slot=$("gslot"),btn=$("gbtn");btn.disabled=true;slot.classList.add("spin");$("gact").innerHTML="";$("gmsg").textContent="두근두근…";
   const pick=pool[Math.floor(Math.random()*pool.length)];let k=0,delay=60;
@@ -1891,7 +1924,7 @@ function renderHome(){clearInterval(HERO_T);const all=state.items;const today=da
   h+=calHTML();
   h+=gachaHTML();
   if(fav&&favNew.length)h+=`<section class="hsec hfav" style="--cc:${CH_COLOR[fav]||"var(--pink)"}"><div class="hh">${AV[fav]?`<img class="fav" src="${AV[fav]}" alt="">`:""}<h3>최애 ${esc(fav)} 신상</h3><button type="button" class="hmore" data-hmore="fav">더 보기 ›</button></div>
-    <div class="fwrap"><button type="button" class="farr l" data-hs="fav" data-dir="-1" aria-label="앞으로">‹</button><div class="favrow" data-row="fav">${uniqLine(favNew,20).map(x=>tile(x,"fb",`<span class="cn">${esc(x.name.replace(/^치이카와\s*/,""))}</span><small>${md(relD(x))}</small>`)).join("")}</div><button type="button" class="farr r" data-hs="fav" data-dir="1" aria-label="다음">›</button></div></section>`;
+    <div class="fwrap"><button type="button" class="farr l" data-hs="fav" data-dir="-1" aria-label="앞으로"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button><div class="favrow" data-row="fav">${uniqLine(favNew,20).map(x=>tile(x,"fb",`<span class="cn">${esc(x.name.replace(/^치이카와\s*/,""))}</span><small>${md(relD(x))}</small>`)).join("")}</div><button type="button" class="farr r" data-hs="fav" data-dir="1" aria-label="다음"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></div></section>`;
   if(recAll.length){const n=6,pages=Math.max(1,Math.floor(recAll.length/n)),off=(REC_OFF%pages)*n;const rec=recAll.slice(off,off+n);
     h+=`<section class="hsec hrec"><div class="hh"><h3>${ic("spark")}내 취향 추천</h3><span>위시·토벌 ${P.n}개를 보고 골랐어요</span><button type="button" class="hshuf" data-shuf="1">↻ 다른 추천</button><button type="button" class="hmore" data-hmore="rec">더 보기 ›</button></div>
     <div class="rgrid">${rec.map((x,k)=>tile(x,"rt",`<span class="rwhy">${esc(recWhy(x))}</span><span class="cn">${esc(x.name)}</span>`).replace('class="rt recc"',`class="rt recc" style="--d:${k*60}ms"`)).join("")}</div></section>`}
@@ -2141,7 +2174,7 @@ function restockHTML(){
       body=seg+days.map(d=>{const c=rsCards(a.filter(x=>rsDay(x.at)===d),byId);return `<h4 class="rsdh">${rsLabel(d)} <small>${c.length}개</small></h4><div class="rsgrid">${c.join("")}</div>`}).join("");
     }else{
       body=seg+`<div class="rsdays">${days.map(d=>`<button type="button" data-rs="day" data-v="${d}" aria-pressed="${d===day}">${src==="kr"&&d===days[0]?"최근 재입고":rsLabel(d)}</button>`).join("")}</div>
-      <div class="rswrap"><button type="button" class="rsar l" data-rs="prev" aria-label="이전">‹</button><div class="rsrow" id="rsRow">${cards.join("")}</div><button type="button" class="rsar r" data-rs="next" aria-label="다음">›</button></div>`;
+      <div class="rswrap"><button type="button" class="rsar l" data-rs="prev" aria-label="이전"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button><div class="rsrow" id="rsRow">${cards.join("")}</div><button type="button" class="rsar r" data-rs="next" aria-label="다음"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></div>`;
     }
   }
   return `<section class="rs"><div class="rsh"><button type="button" class="rst" data-rs="tog" aria-expanded="${RS.open}"><span class="rsdot"></span>재입고 소식${wishHit?`<span class="rsw">위시 상품 재입고!</span>`:""}</button>${RS.open?`<button type="button" class="rsall" data-rs="all">${RS.all?"접기":"전체 보기"}</button>`:""}</div>${body}</section>`;
@@ -2645,6 +2678,9 @@ rateText();render();
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
 
 
+/* PC: 위쪽 버튼은 맨 위 헤더 오른쪽으로 */
+(()=>{const bar=document.querySelector(".tb-btns"),side=document.querySelector(".side"),home=document.querySelector(".toolbar"),mq=matchMedia("(min-width:900px)");
+  const place=()=>{if(mq.matches){if(bar.parentNode!==side){side.appendChild(bar);bar.classList.add("intop")}}else if(bar.parentNode!==home){home.prepend(bar);bar.classList.remove("intop")}};place();mq.addEventListener("change",place)})();
 /* ⋯ 메뉴 */
 (()=>{const b=$("moreBtn"),P=$("morePop");const set=o=>{P.hidden=!o;b.setAttribute("aria-expanded",o)};
   b.addEventListener("click",e=>{e.stopPropagation();set(P.hidden)});
