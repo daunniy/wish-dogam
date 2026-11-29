@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-title" content="치이카와 도감">
 <title>치이카와 위시 도감</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <script src="config.js"></script>
 <script src="data/bundle.js"></script>
@@ -1333,6 +1333,61 @@ h1,#title{color:var(--ink,#1c2038)!important;letter-spacing:-.03em}
 .bw{display:flex;flex-direction:column;justify-content:center}
 .bw b{font-size:19px!important;line-height:1.1}
 @media (max-width:700px){.mbrand .bw b{font-size:16px!important}.mbrand{top:8px!important}}
+
+/* ───── 홈: yaha 참고 (큰 검색 · 캐릭터 타일 · 순위 · 신상품 목록) ───── */
+body.home-mode .tb-title h1,body.home-mode #subtitle{display:none!important}
+.yhero{padding:18px 4px 6px}
+.yhero h2{margin:0 0 16px;font-size:34px;font-weight:900;letter-spacing:-.04em;color:var(--ink)}
+.ysearch{display:flex;align-items:center;gap:10px;height:58px;padding:0 6px 0 18px;border-radius:16px;background:#fff;border:1.5px solid #dfe2ea;box-shadow:0 6px 18px -12px rgba(28,32,56,.25);transition:border-color .15s,box-shadow .15s}
+.ysearch:focus-within{border-color:var(--pink);box-shadow:0 0 0 4px var(--pink2)}
+.ysearch svg.i{width:20px;height:20px;color:#9aa0ad;flex:none}
+.ysearch input{flex:1;min-width:0;border:0;outline:0;background:none;font:inherit;font-size:16px;color:var(--ink)}
+.ysearch button{flex:none;height:44px;padding:0 22px;border:0;border-radius:12px;background:var(--pink);color:#fff;font:inherit;font-weight:800;font-size:15px;cursor:pointer}
+.yhh{display:flex;align-items:baseline;gap:8px;margin-bottom:12px}.yhh h3{margin:0;font-size:19px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}.yhh span{font-size:12.5px;color:#9aa0ad}
+.yhh .hmore,.yhh .ynav{margin-left:auto}
+.ychars{padding:0 2px}
+.ycgrid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+.ycg{border:1px solid var(--edge,#e3e6ee);background:#fff;border-radius:16px;padding:14px 4px 12px;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;font:inherit;color:var(--ink);transition:transform .18s cubic-bezier(.2,.8,.2,1.4),box-shadow .18s,border-color .18s}
+.ycg:hover{transform:translateY(-3px);border-color:var(--cc);box-shadow:0 10px 20px -12px var(--cc)}
+.ycav{width:46px;height:46px;border-radius:50%;overflow:hidden;background:color-mix(in srgb,var(--cc) 18%,#fff);box-shadow:0 0 0 2px #fff,0 0 0 3.5px color-mix(in srgb,var(--cc) 55%,#fff)}.ycav img{width:100%;height:100%;object-fit:cover}
+.ycg b{font-size:13.5px;font-weight:700}.ycg small{font-size:11px;color:#9aa0ad;font-variant-numeric:tabular-nums}.ycg small em{font-style:normal;color:var(--tint);font-weight:800}
+@media (max-width:900px){.ycgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+/* 순위 */
+.yrl{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:28px;grid-auto-flow:column;grid-template-rows:repeat(5,auto)}
+.yr,.yn{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid #eef0f4;cursor:pointer;border-radius:10px;transition:background .15s}
+.yr:hover,.yn:hover{background:#f7f8fb}
+.yrn{width:26px;flex:none;text-align:center;font-size:19px;font-weight:900;color:#b9bdc8;font-variant-numeric:tabular-nums}
+.yr.top .yrn{color:var(--pink)}
+.yrt{width:56px;height:56px;flex:none;border-radius:12px;background:#fff;border:1px solid #eceef3;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.yrt img{max-width:90%;max-height:90%;object-fit:contain;mix-blend-mode:multiply}.yrt .spr{width:90%!important;height:90%!important;position:static!important}
+.yrb{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.yrb b{font-size:14.5px;font-weight:700;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yrb small{font-size:12px;color:#8d93a0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yrp{flex:none;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums}
+.yrp .hq{position:static;opacity:1!important;width:30px;height:30px;box-shadow:none;border:1px solid #eceef3}
+/* 신상품 목록 */
+.ynav{display:inline-flex;align-items:center;gap:8px}.ynav b{font-size:13px;color:#6b7080;min-width:44px;text-align:center;font-variant-numeric:tabular-nums}
+.ynav button{width:32px;height:32px;border-radius:10px;border:1px solid var(--edge,#e3e6ee);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.ynav button:disabled{opacity:.35;cursor:default}
+.ynl{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
+.ynl.pgin{animation:hin .35s ease}
+.ytag{align-self:flex-start;font-size:11px;font-weight:800;color:var(--tint);background:var(--pink2);padding:2px 8px;border-radius:6px}
+.ytag.so{color:#6b7080;background:#eef0f4}
+.ynf{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-size:12.5px;color:#9aa0ad}
+@media (max-width:700px){.yhero h2{font-size:25px}.ysearch{height:52px}.ysearch button{padding:0 16px}
+  .yrl{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none}.ynl{grid-template-columns:1fr}.yrb b{font-size:14px}.yrt{width:52px;height:52px}}
+/* 닉네임 */
+.unick{display:flex;align-items:center;gap:10px;margin:12px 0 4px;width:100%}
+.unick span{font-size:13px;font-weight:700;color:#6b7080;flex:none}
+.unick input{flex:1;min-width:0;height:40px;border-radius:12px;border:1.5px solid #dfe2ea;padding:0 12px;font:inherit;font-size:15px;color:var(--ink);background:#fff;outline:0}
+.unick input:focus{border-color:var(--pink);box-shadow:0 0 0 3px var(--pink2)}
+/* 로고 아이콘만 */
+.brand .logo,.mbrand .logo{width:42px!important;height:42px!important}
+@media (max-width:700px){.mbrand .logo{width:36px!important;height:36px!important}}
+
+#rsSlot .rs{margin:0}
+
+.uprof .unick{max-width:300px;margin:12px auto 2px}
 </style>
 </head>
 <body>
@@ -1360,7 +1415,7 @@ h1,#title{color:var(--ink,#1c2038)!important;letter-spacing:-.03em}
 <div class="app">
   <aside class="side" aria-label="사이드바">
     <div class="lights" aria-hidden="true"><span></span><span></span><span></span></div>
-    <div class="brand"><span class="logo"><svg class="lg2" viewBox="0 0 40 40"><use href="#i-logo"/></svg></span><span class="bw"><b><em>치이카와</em> 위시 도감</b></span></div>
+    <div class="brand" aria-label="치이카와 위시 도감" title="치이카와 위시 도감"><span class="logo"><svg class="lg2" viewBox="0 0 40 40"><use href="#i-logo"/></svg></span></div>
     <div class="sgroup"><span class="slab">보관함</span><div id="sideTabs"></div></div>
     <div class="sgroup"><span class="slab">종류</span><div id="sideCats"></div></div>
     <div class="sfoot" id="sideFoot"></div>
@@ -1379,7 +1434,7 @@ h1,#title{color:var(--ink,#1c2038)!important;letter-spacing:-.03em}
             <button class="mi" id="addBtn" type="button" role="menuitem"><svg class="i"><use href="#i-plus"/></svg><span>굿즈 직접 추가</span></button>
           </div></div>
       </div>
-      <div class="tb-title"><div class="mbrand"><span class="logo"><svg class="lg2" viewBox="0 0 40 40"><use href="#i-logo"/></svg></span><span class="bw"><b><em>치이카와</em> 위시 도감</b></span></div><h1 id="title">전체</h1><p class="subtitle" id="subtitle"></p></div>
+      <div class="tb-title"><div class="mbrand"><span class="logo"><svg class="lg2" viewBox="0 0 40 40"><use href="#i-logo"/></svg></span></div><h1 id="title">전체</h1><p class="subtitle" id="subtitle"></p></div>
     </div>
 
     <div id="rsTop"></div>
@@ -1515,6 +1570,10 @@ function persist(){
 function toastSafe(m){try{toast(m)}catch(e){}}
 /* ---------- 프로필 (사진 · 최애 캐릭터) : 계정에 같이 저장 ---------- */
 const prof=()=>(store&&store.profile)||{};
+const nickDef=()=>{try{const m=session&&session.user&&session.user.user_metadata;if(m&&(m.nickname||m.name||m.full_name))return m.nickname||m.name||m.full_name}catch(e){}return "토벌대원"};
+const nick=()=>(prof().nick||"").trim()||nickDef();window.dogamNick=nick;
+document.addEventListener("change",e=>{if(e.target&&e.target.id==="uNick"){setProfile({nick:e.target.value.trim().slice(0,12)});try{toast("닉네임을 바꿨어요")}catch(_){}if(window.state&&(state.status==="home"||state.status==="me"))render()}});
+document.addEventListener("keydown",e=>{if(e.target&&e.target.id==="uNick"&&e.key==="Enter")e.target.blur()});
 function setProfile(p){if(!store)return;store.profile={...prof(),...p,_t:Date.now()};dirty=true;persist();schedulePush();applyProfile()}
 const SKCH={chiikawa:"치이카와",hachiware:"하치와레",usagi:"우사기",momonga:"모몽가",kurimanju:"쿠리만쥬",shisa:"시사",rakko:"랏코"};
 function avatarSrc(){const p=prof();if(p.pic)return p.pic;const m=session&&session.user&&session.user.user_metadata;if(m&&(m.avatar_url||m.picture))return m.avatar_url||m.picture;const ch=SKCH[p.fav||document.documentElement.dataset.skin]||"치이카와";return (typeof AV!=="undefined"&&AV[ch])||""}
@@ -1650,7 +1709,7 @@ const $u=id=>document.getElementById(id);
 function profUi(){const src=avatarSrc(),p=prof();
   return `<div class="uprof"><button type="button" class="uav big upic" id="uPicBtn" aria-label="프로필 사진 바꾸기">${src?`<img src="${esc(src)}" alt="">`:ic("user")}<span class="ucam" aria-hidden="true">${ic("plus","i sm")}</span></button>
     <input type="file" id="uPic" accept="image/*" hidden>
-    <div class="upicacts"><button type="button" class="ulink" id="uPicPick">사진 바꾸기</button>${p.pic?`<button type="button" class="ulink" id="uPicReset">기본으로</button>`:""}</div></div>`}
+    <label class="unick"><span>닉네임</span><input id="uNick" type="text" maxlength="12" placeholder="${esc(nickDef())}" value="${esc(p.nick||"")}" autocomplete="off"></label><div class="upicacts"><button type="button" class="ulink" id="uPicPick">사진 바꾸기</button>${p.pic?`<button type="button" class="ulink" id="uPicReset">기본으로</button>`:""}</div></div>`}
 function favUi(){if(typeof SKINS==="undefined")return "";const cur=prof().fav||document.documentElement.dataset.skin;
   return `<div class="ufav"><b>최애 캐릭터</b><p>고른 친구 색과 무늬로 도감이 꾸며져요</p><div class="ufavs">${Object.entries(SKINS).map(([id,[n,c]])=>`<button type="button" class="ufv" data-fav="${id}" aria-pressed="${id===cur}" style="--sw:${c}"><span>${typeof AV!=="undefined"&&AV[n]?`<img src="${AV[n]}" alt="">`:""}</span>${esc(n)}</button>`).join("")}</div></div>`}
 function userUi(){
@@ -1919,7 +1978,7 @@ function uniqLine(a,n){const seen=new Set();return a.filter(i=>{const k=lineKeyK
 const hcard=(i,sub)=>`<div class="rsc recc hc" data-rid="${esc(i.id)}" role="button" tabindex="0"><div class="rsi">${imgHtml(i)}${i.status==="wish"?`<span class="hst w">${ic("heart")}</span>`:i.status==="bought"?`<span class="hst b">${ic("spear")}</span>`:""}</div><b>${esc(i.name)}</b>${sub?`<span class="rwhy">${esc(sub)}</span>`:""}</div>`;
 const hsec=(t,sub,a,more,fn)=>a.length?`<section class="hsec"><div class="hh"><h3>${t}</h3>${sub?`<span>${sub}</span>`:""}${more?`<button type="button" class="hmore" data-hmore="${more}">더 보기 ›</button>`:""}</div><div class="rsrow">${a.map(fn).join("")}</div></section>`:"";
 const md=d=>{const [,m,dd]=d.split(".");return `${+m}.${+dd}`};
-let REC_OFF=0,HCAL=null,HERO_T=null;
+let REC_OFF=0,HCAL=null,HERO_T=null,NEWPG=0;
 const wk=d=>"일월화수목금토"[new Date(d.replace(/\./g,"-")+"T00:00:00+09:00").getDay()];
 const dayOf=i=>{const m=String(i.released||"").match(/^(\d{4})\.(\d{1,2})\.(\d{1,2})/);return m?`${m[1]}.${m[2].padStart(2,"0")}.${m[3].padStart(2,"0")}`:""};   // 날짜까지 있는 것만
 const hq=i=>(i.status==="cand"||i.status==="wish")?`<button type="button" class="hq${i.status==="wish"?" on":""}" data-hid="${esc(i.id)}" aria-label="${i.status==="wish"?"위시에서 빼기":"위시에 담기"}">${ic("heart")}</button>`:"";
@@ -1961,12 +2020,18 @@ function renderHome(){clearInterval(HERO_T);const all=state.items;const today=da
   const W=byStatus("wish"),B=byStatus("bought"),S=byStatus("pass");
   let h=`<div class="home">`;
 
-  const fr=uniqLine(fresh,14);
-  if(fr.length){const heroes=fr.slice(0,5),rest=fr.slice(5,13);
-    h+=`<section class="hsec hnew"><div class="hh"><h3>새로 나온 굿즈</h3><span>최근 45일</span><button type="button" class="hmore" data-hmore="new">더 보기 ›</button></div>
-    <div class="nwrap"><div class="hhero" id="hero">${heroes.map((x,k)=>`<div class="hslide${k?"":" on"}">${tile(x,"nhero",`<div class="nhc"><span class="ntag">NEW · ${md(relD(x))}</span><b>${esc(x.name)}</b>${x.price?`<span>${fmt(krw(x))}원${soldOut(x)?" · 품절":""}</span>`:""}</div>`)}</div>`).join("")}
-      <div class="hdots">${heroes.map((_,k)=>`<button type="button" data-hero="${k}" class="${k?"":"on"}" aria-label="${k+1}번째"><i></i></button>`).join("")}</div></div>
-    <div class="ngrid">${rest.map(x=>tile(x,"nt",`<span class="cn">${esc(x.name)}</span>`)).join("")}</div></div></section>`}
+  h+=`<section class="yhero"><h2>${esc(window.dogamNick?window.dogamNick():"나")}의 치이카와 도감</h2><form class="ysearch" id="ySearch" role="search"><svg class="i"><use href="#i-search"/></svg><input id="yq" type="search" placeholder="굿즈·시리즈·캐릭터 검색 (예: 인어섬, 마법, 가챠)" aria-label="굿즈 검색" autocomplete="off"><button type="submit">검색</button></form></section>`;
+  const CHS=["치이카와","하치와레","우사기","모몽가","쿠리만쥬","시사","랏코","후루혼야"];
+  h+=`<section class="ychars"><div class="yhh"><h3>캐릭터 도감</h3><button type="button" class="hmore" data-hmore="all">전체 도감 보기 ›</button></div><div class="ycgrid">${CHS.map(c=>{const n=all.filter(i=>hasChar(i,c)).length,b=all.filter(i=>hasChar(i,c)&&i.status==="bought").length;return `<button type="button" class="ycg" data-ych="${esc(c)}" style="--cc:${CH_COLOR[c]||"#ccc"}"><span class="ycav">${AV[c]?`<img src="${AV[c]}" alt="">`:""}</span><b>${esc(c)}</b><small>${b?`<em>${b}</em> / `:""}${fmt(n)}</small></button>`}).join("")}</div></section>`;
+  const rk=uniqLine(all.filter(i=>i.id.startsWith("jp-")&&(i.popRank||9999)<9999).sort((a,b)=>(a.popRank-b.popRank)||relD(b).localeCompare(relD(a))),10);
+  h+=`<div id="rsSlot">${state.loaded?restockHTML():""}</div>`;
+  if(rk.length)h+=`<section class="hsec yrank"><div class="yhh"><h3>이번 주 순위</h3><span>일치마 인기 순위 기준</span><button type="button" class="hmore" data-hmore="pop">더 보기 ›</button></div>
+    <ol class="yrl">${rk.map((x,k)=>`<li class="yr recc${k<3?" top":""}" data-rid="${esc(x.id)}" role="button" tabindex="0"><span class="yrn">${k+1}</span><span class="yrt">${imgHtml(x)}</span><span class="yrb"><b>${esc(x.name)}</b><small>${esc(seriesOf(x)||kindOf(x))}</small></span><span class="yrp">${x.price?fmt(krw(x))+"원":""}${hq(x)}</span></li>`).join("")}</ol></section>`;
+  const fr=uniqLine(fresh,40);
+  if(fr.length){const per=6,pages=Math.ceil(fr.length/per);NEWPG=Math.min(NEWPG,pages-1);const pg=fr.slice(NEWPG*per,NEWPG*per+per);
+    h+=`<section class="hsec ynew"><div class="yhh"><h3>신상품</h3><span>최근 45일 · ${fr.length}종</span><span class="ynav"><button type="button" data-npg="-1" aria-label="이전" ${NEWPG?"":"disabled"}><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button><b>${NEWPG+1} / ${pages}</b><button type="button" data-npg="1" aria-label="다음" ${NEWPG<pages-1?"":"disabled"}><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></span></div>
+    <div class="ynl">${pg.map(x=>`<div class="yn recc" data-rid="${esc(x.id)}" role="button" tabindex="0"><span class="yrt">${imgHtml(x)}</span><span class="yrb"><span class="ytag${soldOut(x)?" so":""}">${soldOut(x)?"품절":"신상품"}</span><b>${esc(x.name)}</b><small>${md(relD(x))} 발매</small></span><span class="yrp">${x.price?(x.currency==="JPY"?fmt(x.price)+"엔":fmt(krw(x))+"원"):""}</span></div>`).join("")}</div>
+    <div class="ynf"><span>매일 자동으로 새로 고쳐져요</span><button type="button" class="hmore" data-hmore="new">신상품 전체 보기 ›</button></div></section>`}
   h+=calHTML();
   h+=gachaHTML();
 
@@ -1976,6 +2041,7 @@ function renderHome(){clearInterval(HERO_T);const all=state.items;const today=da
   else h+=`<section class="hsec hempty"><div class="hh"><h3>내 취향 추천</h3></div><p>위시나 토벌을 2개 이상 담으면, 좋아하는 캐릭터·시리즈를 보고 굿즈를 골라 드려요.</p><button type="button" class="hmore" data-hmore="all">도감 보러 가기 ›</button></section>`;
   requestAnimationFrame(homeFx);
   return h+`</div>`}
+document.addEventListener("submit",e=>{if(e.target.id!=="ySearch")return;e.preventDefault();const v=$("yq").value.trim();["cat","color","char","shop","series"].forEach(x=>state[x]="all");state.q=v;const q=$("q");if(q)q.value=v;setStatus("all");window.scrollTo(0,0)});
 /* 홈 움직임: 숫자 올라가기, 섹션 나타나기, 대표 신상 넘기기 */
 let HIO=null;
 function homeFx(){const L=$("list");if(!L||!L.querySelector(".home"))return;const red=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1996,6 +2062,8 @@ async function toggleWishQuick(id,btn){const it=state.items.find(x=>x.id===id);i
 document.addEventListener("click",e=>{
   const q=e.target.closest(".hq[data-hid]");if(q){e.stopPropagation();e.preventDefault();toggleWishQuick(q.dataset.hid,q);return}
   const sh=e.target.closest("[data-shuf]");if(sh){REC_OFF++;const g=document.querySelector(".hrec .rgrid");if(g){g.classList.add("flip");setTimeout(()=>{const t=document.createElement("div");t.innerHTML=renderHome();const ng=t.querySelector(".hrec .rgrid");if(ng){g.replaceWith(ng);requestAnimationFrame(()=>ng.classList.add("flipin"))}},220)}return}
+  const np=e.target.closest("[data-npg]");if(np){NEWPG=Math.max(0,NEWPG+(+np.dataset.npg));const t=document.createElement("div");t.innerHTML=renderHome();const o=document.querySelector(".ynew"),n=t.querySelector(".ynew");if(o&&n){o.replaceWith(n);n.classList.add("in");n.querySelector(".ynl").classList.add("pgin")}return}
+  const yc=e.target.closest("[data-ych]");if(yc){["cat","color","shop","series"].forEach(x=>state[x]="all");state.q="";const q=$("q");if(q)q.value="";state.char=yc.dataset.ych;state.sort="rel_new";setStatus("all");return}
   const cm=e.target.closest("[data-cm]");if(cm){let {y,m}=HCAL;m+=+cm.dataset.cm;if(m<1){m=12;y--}if(m>12){m=1;y++}HCAL={y,m,sel:null};swapCal();return}
   const cd=e.target.closest("[data-day]");if(cd){HCAL.sel=cd.dataset.day;swapCal();return}
   const hd=e.target.closest("[data-hero]");if(hd){const h=$("hero");if(h&&h._go)h._go(+hd.dataset.hero);return}
@@ -2005,7 +2073,7 @@ document.addEventListener("click",e=>{
   const st=e.target.closest(".hstat [data-s]");if(st){setStatus(st.dataset.s)}},true);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-hmore]");if(!b)return;const k=b.dataset.hmore;
   ["cat","color","char","shop","series"].forEach(x=>state[x]="all");state.q="";const q=$("q");if(q)q.value="";state.own="all";
-  if(k==="rec")state.sort="rec";else state.sort="rel_new";
+  if(k==="rec")state.sort="rec";else if(k==="pop")state.sort="pop";else state.sort="rel_new";
   if(k==="fav"){const fav=favChar();if(fav)state.char=fav}
   setStatus("all")});
 let VISC=null;const GK=new WeakMap();
@@ -2025,7 +2093,7 @@ function renderTop(){
    W.hidden=!one;W.classList.toggle("one",!!one);
    $("shareBtn").hidden=!(state.loaded&&(state.status==="wish"||state.status==="bought"));
    W.querySelectorAll(":scope > button").forEach(x=>x.hidden=!x.classList.contains(one));
-   const rh=state.loaded&&state.status==="home"?restockHTML():"",rt=$("rsTop");if(rt._h!==rh){rt.innerHTML=rh;rt._h=rh}}
+   const rh="",rt=$("rsTop");if(rt._h!==rh){rt.innerHTML=rh;rt._h=rh}}
   const mkw=i=>{const m=(typeof MKT!=="undefined"&&MKT)?MKT[i.id]:null;return m&&m.p&&!m.chk&&(m.n||0)>=3&&!i.priceEst?m.p*(RATES.JPY||9.4):krw(i)};
   const msum=a=>a.reduce((s,i)=>s+mkw(i),0);
   const mline=(a,lab)=>{if(!a.length)return "";const o=sum(a),m=msum(a),d=o?Math.round((m-o)/o*100):0;return `<span class="mkl">${lab} <b>${fmt(Math.round(m))}원</b>${d?`<i class="${d>0?"up":"dn"}">${d>0?"+":""}${d}%</i>`:""}</span>`};
@@ -2230,7 +2298,7 @@ const rsClick=e=>{const b=e.target.closest("[data-rs]");if(!b)return;e.stopImmed
   if(k==="tog"){RS.open=!RS.open;try{localStorage.setItem("wishdogam-rs",RS.open?"1":"0")}catch(_){}}
   else if(k==="all")RS.all=!RS.all;
   else if(k==="src"){RS.src=b.dataset.v;RS.day=null}
-  else RS.day=b.dataset.v;render()};
+  else RS.day=b.dataset.v;const sl=document.getElementById("rsSlot");if(state.status==="home"&&sl){sl.innerHTML=restockHTML();return}render()};
 $("list").addEventListener("click",rsClick,true);
 $("rsTop").addEventListener("click",rsClick,true);
 /* 웹 테마: 이 기기에 기억 */
