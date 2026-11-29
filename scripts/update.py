@@ -847,6 +847,31 @@ def update_feed():
         if kuji: feed["kuji"]=kuji
         print("일번쿠지",len(kuji))
     except Exception as e: print("일번쿠지 실패",e)
+    # 경품·가챠 제조사 공식 사이트 (워드프레스 RSS): 파레드 · 키탄클럽
+    try:
+        old={x["u"]:x for x in feed.get("maker",[])};out=[]
+        srcs=[("파레드","https://www.parade-inc.net/?s=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F&post_type=products&feed=rss2"),
+              ("키탄클럽","https://kitan.jp/products_category/%e3%81%a1%e3%81%84%e3%81%8b%e3%82%8f/feed/")]
+        cut=datetime.date.today()-datetime.timedelta(days=60)
+        for name,url in srcs:
+            try: x=get_html(url)
+            except Exception as e: print(name,"실패",e);continue
+            for e in re.findall(r"<item>(.*?)</item>",x,re.S)[:20]:
+                t=html.unescape(re.search(r"<title>(.*?)</title>",e,re.S).group(1)).strip();u=re.search(r"<link>(.*?)</link>",e).group(1).strip()
+                if "ちいかわ" not in t and "ナガノ" not in t: continue
+                dt=datetime.datetime.strptime(re.search(r"<pubDate>(.*?)</pubDate>",e).group(1)[5:16],"%d %b %Y").date()
+                if dt<cut: continue
+                kind="경품" if name=="파레드" and re.search(r"/products/p\d",u) else "가챠"
+                img=(old.get(u) or {}).get("img","")
+                if not img:
+                    try:
+                        h=get_html(u,tries=1);m=re.search(r'property="og:image" content="([^"]+)"|content="([^"]+)" property="og:image"',h)
+                        img=(m.group(1) or m.group(2)) if m else ""
+                    except Exception: pass
+                out.append({"t":t,"u":u,"d":dt.isoformat(),"img":img,"src":name,"kind":kind})
+        if out: feed["maker"]=out
+        print("제조사 신상",len(out))
+    except Exception as e: print("제조사 신상 실패",e)
     feed["at"]=TODAY;save("feed.json",feed)
 
 def main():
