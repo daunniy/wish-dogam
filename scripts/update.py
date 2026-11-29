@@ -838,10 +838,10 @@ def update_feed():
         if kuji: feed["kuji"]=kuji
         print("일번쿠지",len(kuji))
     except Exception as e: print("일번쿠지 실패",e)
-    # 경품·가챠 제조사 공식 사이트 (워드프레스 RSS): 파레드 · 키탄클럽
+    # 경품·가챠 제조사 공식 사이트 (워드프레스 RSS): 퍼레이드 · 키탄클럽
     try:
         old={x["u"]:x for x in feed.get("maker",[])};out=[]
-        srcs=[("파레드","https://www.parade-inc.net/?s=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F&post_type=products&feed=rss2"),
+        srcs=[("퍼레이드","https://www.parade-inc.net/?s=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F&post_type=products&feed=rss2"),
               ("키탄클럽","https://kitan.jp/products_category/%e3%81%a1%e3%81%84%e3%81%8b%e3%82%8f/feed/"),
               ("마리모크래프트","https://marimocraft.co.jp/?s=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F&feed=rss2"),
               ("선스타 문구","https://www.sun-star-st.jp/?s=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F&feed=rss2"),
@@ -856,7 +856,7 @@ def update_feed():
                 if "ちいかわ" not in t and "ナガノ" not in t: continue
                 dt=datetime.datetime.strptime(re.search(r"<pubDate>(.*?)</pubDate>",e).group(1)[5:16],"%d %b %Y").date()
                 if dt<cut: continue
-                kind="경품" if name=="파레드" and re.search(r"/products/p\d",u) else "가챠" if name in ("파레드","키탄클럽") else "굿즈·소식"
+                kind="경품" if name=="퍼레이드" and re.search(r"/products/p\d",u) else "가챠" if name in ("퍼레이드","키탄클럽") else "굿즈·소식"
                 img=(old.get(u) or {}).get("img","")
                 if not img:
                     try:
