@@ -819,19 +819,10 @@ def bundle():
     print("bundle.js 작성",os.path.getsize(D("bundle.js"))//1024,"KB")
 
 
-# ---------- 소식 피드: 공식 애니 유튜브 최신 영상 · 일번쿠지 공식 사이트 ----------
-YT_CH="UCaav6TMBEhxjnH7AH0zk2gA"   # ちいかわアニメ 공식 유튜브
+# ---------- 소식 피드: 일번쿠지 · 경품/가챠/굿즈 제조사 공식 사이트 ----------
 def update_feed():
     feed=load("feed.json",{"yt":[],"kuji":[]})
-    try:
-        x=get_html(f"https://www.youtube.com/feeds/videos.xml?channel_id={YT_CH}")
-        yt=[]
-        for e in re.findall(r"<entry>(.*?)</entry>",x,re.S):
-            vid=re.search(r"<yt:videoId>(.*?)</yt:videoId>",e);t=re.search(r"<title>(.*?)</title>",e);d=re.search(r"<published>(.*?)</published>",e)
-            if vid and t and d and "#shorts" not in t.group(1).lower(): yt.append({"id":vid.group(1),"t":html.unescape(t.group(1)),"d":d.group(1)[:10],"short":"#shorts" in t.group(1)})
-        feed["yt"]=yt[:15]
-        print("애니 유튜브",len(yt))
-    except Exception as e: print("유튜브 실패",e)
+    feed.pop("yt",None)   # 애니 유튜브는 공식 채널이 아니라서 뺌
     try:
         kuji=[];miss=0;n=0
         while miss<3 and n<40:
