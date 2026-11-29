@@ -1741,6 +1741,63 @@ body.me-mode #qSug{display:none!important}
 .evbk li{grid-template-columns:minmax(0,1fr) auto auto!important;gap:6px!important}
 .evbk li span{font-size:11.5px!important;color:#4a4f5c!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 .evbk li em{font-size:10.5px!important;padding:2px 6px!important;white-space:nowrap}
+
+/* ───── 새 배경: 테마색 물방울 무늬 (모눈 대신) ───── */
+html:root[data-skin] body,html:root body{background-image:none!important}
+body::before{background-color:var(--bg,#fdf8f9)!important;
+  background-image:radial-gradient(circle,color-mix(in srgb,var(--pink,#ff5c8a) 13%,transparent) 2.2px,transparent 2.8px),radial-gradient(circle,color-mix(in srgb,var(--pink,#ff5c8a) 8%,transparent) 1.6px,transparent 2.2px),linear-gradient(180deg,color-mix(in srgb,var(--pink,#ff5c8a) 7%,transparent),transparent 360px)!important;
+  background-size:44px 44px,44px 44px,100% 100%!important;background-position:0 0,22px 22px,0 0!important}
+.hello{display:none}
+/* ───── PC 상단: 인사말 · 가운데 로고 · 동그란 버튼 / 아래 줄 탭 ───── */
+@media (min-width:900px){
+  .side{display:grid!important;grid-template-columns:1fr auto 1fr;grid-template-areas:"hello brand btns" "tabs tabs tabs";align-items:center;
+    height:auto!important;row-gap:0;column-gap:20px;top:-74px!important;padding-top:0!important;padding-bottom:0!important}
+  .side > .brand{grid-area:brand;height:74px;display:flex;align-items:center;gap:10px}
+  .side > .brand .logo svg{width:40px;height:40px}
+  .side .bt{display:flex;flex-direction:column;line-height:1.05}
+  .side .bt small{font-size:11.5px;font-weight:800;color:var(--pink);letter-spacing:.12em}
+  .side .bt b{font-size:21px;font-weight:900;color:var(--ink,#1c2038);letter-spacing:-.03em}
+  .side > .sgroup:has(#sideTabs){grid-area:tabs;justify-self:center;height:54px;align-items:center;border-top:1px dashed color-mix(in srgb,var(--pink) 25%,#eee);width:100%;justify-content:center}
+  .side .tb-btns.intop{grid-area:btns;justify-self:end;margin:0!important;gap:10px!important}
+  .tb-btns.intop > .iconbtn,.tb-btns.intop .tbmore > .iconbtn{width:52px!important;height:52px!important;border-radius:50%!important;border:0!important;
+    background:var(--pink)!important;color:#fff!important;flex-direction:column;gap:1px;box-shadow:0 4px 0 color-mix(in srgb,var(--pink) 60%,#000 10%);transition:transform .15s}
+  .tb-btns.intop > .iconbtn:hover,.tb-btns.intop .tbmore > .iconbtn:hover{transform:translateY(-2px)}
+  .tb-btns.intop .iconbtn svg.i{width:20px!important;height:20px!important;color:#fff;fill:none}
+  .tb-btns.intop #moreBtn svg.i{fill:#fff}
+  .tb-btns.intop .iconbtn::after{font-size:9.5px;font-weight:800;line-height:1;color:#fff}
+  .tb-btns.intop #cartBtn::after{content:"Cart"}.tb-btns.intop #userBtn::after{content:"My"}.tb-btns.intop #moreBtn::after{content:"Menu"}
+  .tb-btns.intop #userBtn img{width:24px!important;height:24px!important;border-radius:50%;border:2px solid #fff;object-fit:cover}
+  .hello{grid-area:hello;justify-self:start;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 18px 0 6px;min-width:230px;
+    border:2px solid var(--pink);border-radius:12px;background:#fff;font-size:13.5px;font-weight:600;color:#4a4f5c;cursor:pointer}
+  .hello b{color:var(--pink);font-weight:800}
+  .hav{width:30px;height:30px;border-radius:50%;overflow:hidden;background:color-mix(in srgb,var(--pink) 15%,#fff);flex:none}.hav img{width:100%;height:100%;object-fit:cover}
+  .srow2{top:54px!important}
+}
+
+/* ───── 일정 탭 간소화 ───── */
+.evup2{background:#fff;border:1.5px solid color-mix(in srgb,var(--pink) 22%,#fff);border-radius:20px;padding:14px 16px 6px;margin-bottom:14px}
+.evup2 h3{margin:0 0 6px;font-size:15px;font-weight:800}
+.evup2 ul{list-style:none;margin:0;padding:0}
+.evup2 li a{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 0;border-top:1px dashed #eceef3;text-decoration:none;color:inherit}
+.evup2 li:first-child a{border-top:0}
+.eud{display:flex;flex-direction:column;align-items:center;justify-content:center;height:50px;border-radius:12px;background:color-mix(in srgb,var(--pink) 10%,#fff);color:var(--pink)}
+.eud b{font-size:16px;font-weight:900;line-height:1.1}.eud small{font-size:10.5px;font-weight:700;color:#8a8f9c;white-space:nowrap}
+.eut{display:flex;flex-direction:column;min-width:0}.eut b{font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.eut small{font-size:12px;color:#8a8f9c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evup2 em{font-style:normal;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:8px;background:#eef0f4;color:#5d6270;white-space:nowrap}.evup2 em.hot{background:var(--pink);color:#fff}
+.evc .evimg{height:150px!important;aspect-ratio:auto!important}
+.evc .evbody{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.evc .evbody .evh{margin:0!important}
+.evc h4{margin:0!important;font-size:15.5px!important;line-height:1.35}
+.evc .evp{margin:0!important;font-size:12.5px!important;color:#7d8291!important;line-height:1.45}
+.evgo{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;padding:10px 12px;border-radius:12px;background:var(--ink,#1c2038);color:#fff;text-decoration:none}
+.evgo span{font-size:13.5px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evgo b{display:inline-flex;align-items:center;gap:3px;font-size:12.5px;font-weight:800;background:#fff;color:var(--ink,#1c2038);padding:5px 10px;border-radius:8px;white-space:nowrap}.evgo svg.i{width:11px;height:11px}
+.evmore{margin-top:2px}
+.evmore summary{list-style:none;cursor:pointer;font-size:12.5px;font-weight:700;color:#7d8291;padding:4px 2px;display:flex;align-items:center;gap:4px}
+.evmore summary::-webkit-details-marker{display:none}
+.evmore summary::after{content:"›";margin-left:auto;font-size:15px;transition:transform .15s}.evmore[open] summary::after{transform:rotate(90deg)}
+.evmore .evbk{margin-top:4px!important}.evmore .evn{margin-top:6px!important}
 </style>
 </head>
 <body>
@@ -1770,7 +1827,8 @@ body.me-mode #qSug{display:none!important}
 <div class="app">
   <aside class="side" aria-label="사이드바">
     <div class="lights" aria-hidden="true"><span></span><span></span><span></span></div>
-    <div class="brand" aria-label="치이카와 위시 도감" title="치이카와 위시 도감"><span class="logo"><svg class="lg2" viewBox="0 0 40 40"><use href="#i-logo"/></svg></span></div>
+    <button type="button" class="hello" id="hello" aria-label="내 계정"><span class="hav" id="helloAv"></span><span class="ht">안녕하세요! <b id="helloNick">토벌대원</b>님</span></button>
+    <div class="brand" aria-label="치이카와 위시 도감" title="치이카와 위시 도감"><span class="logo"><svg class="lg2" viewBox="0 0 40 40"><use href="#i-logo"/></svg></span><span class="bt"><small>치이카와</small><b>위시 도감</b></span></div>
     <div class="sgroup"><span class="slab">보관함</span><div id="sideTabs"></div></div>
     <div class="sgroup"><span class="slab">종류</span><div id="sideCats"></div></div>
     <div class="sfoot" id="sideFoot"></div>
@@ -1935,7 +1993,9 @@ document.addEventListener("keydown",e=>{if(e.target&&e.target.id==="uNick"&&e.ke
 function setProfile(p){if(!store)return;store.profile={...prof(),...p,_t:Date.now()};dirty=true;persist();schedulePush();applyProfile()}
 const SKCH={chiikawa:"치이카와",hachiware:"하치와레",usagi:"우사기",momonga:"모몽가",kurimanju:"쿠리만쥬",shisa:"시사",rakko:"랏코"};
 function avatarSrc(){const p=prof();if(p.pic)return p.pic;const m=session&&session.user&&session.user.user_metadata;if(m&&(m.avatar_url||m.picture))return m.avatar_url||m.picture;const ch=SKCH[p.fav||document.documentElement.dataset.skin]||"치이카와";return (typeof AV!=="undefined"&&AV[ch])||""}
-function applyProfile(){const p=prof();
+function renderHello(){const n=document.getElementById("helloNick"),a=document.getElementById("helloAv");if(n)n.textContent=nick();if(a){const src=avatarSrc();a.innerHTML=src?`<img src="${esc(src)}" alt="">`:""}}
+document.addEventListener("click",e=>{if(e.target.closest("#hello")){const b=document.getElementById("userBtn");if(b)b.click()}});
+function applyProfile(){try{renderHello()}catch(e){}const p=prof();
   if(p.fav&&typeof setSkin==="function"&&document.documentElement.dataset.skin!==p.fav)setSkin(p.fav);
   const b=document.getElementById("userBtn");if(b){const src=(p.pic||(session&&session.user&&session.user.user_metadata&&session.user.user_metadata.avatar_url))||"";const fb=(typeof AV!=="undefined"&&AV[(typeof HSK!=="undefined"&&HSK[p.fav||document.documentElement.dataset.skin])||""])||"";b.innerHTML=src?`<img class="ubimg" src="${esc(src)}" alt="" onerror="${fb?`this.onerror=null;this.src='${fb}'`:"this.remove()"}">`:`<svg class="i"><use href="#i-user"/></svg>`}
   if(document.getElementById("uOverlay")&&!document.getElementById("uOverlay").hidden)userUi()}
@@ -2735,17 +2795,16 @@ function renderEvents(){
   const ups=E.items.flatMap(e=>(e.bk||[]).map(b=>({e,b}))).filter(x=>D(x.b.at)>new Date(now-36e5*12)).sort((a,b)=>a.b.at.localeCompare(b.b.at)).slice(0,3);
   const flag={kr:"",jp:"",tw:""};const RN={kr:"한국",jp:"일본",tw:"대만"};
   const when=x=>{const dd=dday(x);return dd==="오늘"?"오늘":dd==="D-1"?"내일":dd};
-  const upH=ups.length?`<section class="evup"><div class="evuh"><h3>⏰ 예약 오픈 일정</h3><span>놓치지 않게 미리 알람 맞춰요</span></div><div class="evul">${ups.map(({e,b})=>{const d=D(b.at);return `<a class="evu" href="${esc(e.vl||e.link||"#")}" target="_blank" rel="noopener"><span class="evcal"><small>${d.getMonth()+1}월</small><b>${d.getDate()}</b><em>${"일월화수목금토"[d.getDay()]}요일</em></span><span class="evut"><span class="evbadge">${when(b.at)||"진행 중"}${hm(b.at)?` · ${hm(b.at).trim()}`:""}</span><span class="evrg r-${e.r}">${RN[e.r]}</span><b>${esc(e.title)}</b><small>${esc(b.l)}</small>${e.via?`<span class="evvia">${ic("go","i sm")}<em>예약처</em>${esc(e.via)}</span>`:""}</span></a>`}).join("")}</div></section>`:"";
+  const upH=ups.length?`<section class="evup2"><h3>⏰ 다가오는 예약 오픈</h3><ul>${ups.map(({e,b})=>{const d=D(b.at);const w=when(b.at)||"진행 중";return `<li><a href="${esc(e.vl||e.link||"#")}" target="_blank" rel="noopener"><span class="eud"><b>${d.getMonth()+1}.${d.getDate()}</b><small>${"일월화수목금토"[d.getDay()]}${hm(b.at)}</small></span><span class="eut"><b>${esc(e.title)}</b><small>${esc(b.l)}${e.via?` · ${esc(e.via)}`:""}</small></span><em class="${w==="오늘"||w==="내일"?"hot":""}">${w}</em></a></li>`}).join("")}</ul></section>`:"";
   const tag={on:["진행 중","on"],soon:["예정","soon"]};
   const cards=list.map(e=>{const s=st(e);const one=e.s===e.e;
     const sel=["kr","jp","tw"].indexOf(e.r);const ph=e.img?`<div class="evimg"><img src="${esc(e.img)}" alt="" loading="lazy" style="object-position:${e.pos||"50% 40%"}"></div>`:`<div class="evimg ph p${sel}">${["치이카와","하치와레","우사기"].map(n=>AV[n]?`<img src="${AV[n]}" alt="">`:"").join("")}</div>`;
-    return `<article class="evc ${s}">${ph}<div class="evh"><span class="evt ${s}">${tag[s][0]}</span><span class="evk">${esc(e.t)}</span>${s==="soon"?`<span class="evdd">${dday(e.s)}</span>`:`<span class="evdd">~${md(e.e)}</span>`}</div>
-      <h4>${esc(e.title)}</h4><p class="evp">${esc(e.place)}</p>
-      <div class="evdate">${one?md(e.s):`${md(e.s)} ~ ${md(e.e)}`}</div>
-      ${(e.bk||[]).length?`<ul class="evbk">${e.bk.map(b=>{const past=D(b.at)<now;return `<li class="${past?"past":""}"><span title="${esc(b.l)}">${esc(b.l)}</span><b>${md(b.at)}${hm(b.at)}</b>${past?`<em>오픈함</em>`:`<em class="dd">${dday(b.at)}</em>`}</li>`}).join("")}</ul>`:""}
-      ${(e.via||e.vl||e.link)?`<div class="evwhere"><span>${(e.bk||[]).length?"예약처":"입장 방법"}</span><b>${esc(e.via||"")}</b>${(e.vl||e.link)?`<a href="${esc(e.vl||e.link)}" target="_blank" rel="noopener">${e.vl?((e.bk||[]).length?"예약하러 가기":"바로 가기"):"자세히 보기"} ${ic("go","i sm")}</a>`:""}</div>`:""}
-      ${e.note?`<p class="evn">${esc(e.note)}</p>`:""}
-      </article>`}).join("");
+    const bk=e.bk||[],nx=bk.find(x=>D(x.at)>=now),href=e.vl||e.link;
+    const more=(bk.length||e.note)?`<details class="evmore"><summary>${bk.length?`예약 일정 ${bk.length}개`:"안내"}${nx?` · 다음 ${md(nx.at)}${hm(nx.at)}`:""}</summary>${bk.length?`<ul class="evbk">${bk.map(x=>{const past=D(x.at)<now;return `<li class="${past?"past":""}"><span title="${esc(x.l)}">${esc(x.l)}</span><b>${md(x.at)}${hm(x.at)}</b>${past?`<em>오픈함</em>`:`<em class="dd">${dday(x.at)}</em>`}</li>`}).join("")}</ul>`:""}${e.note?`<p class="evn">${esc(e.note)}</p>`:""}</details>`:"";
+    return `<article class="evc ${s}">${ph}<div class="evbody"><div class="evh"><span class="evt ${s}">${tag[s][0]}</span><span class="evk">${esc(e.t)}</span><span class="evdd">${s==="soon"?dday(e.s):""}</span></div>
+      <h4>${esc(e.title)}</h4><p class="evp">${one?md(e.s):`${md(e.s)} ~ ${md(e.e)}`} · ${esc(e.place)}</p>
+      ${href?`<a class="evgo" href="${esc(href)}" target="_blank" rel="noopener"><span>${esc(e.via||"공식 안내")}</span><b>${e.vl?(bk.length?"예약하기":"바로 가기"):"자세히 보기"} ${ic("go","i sm")}</b></a>`:""}
+      ${more}</div></article>`}).join("");
   return `<div class="evw">${upH}
     <div class="evtabs">${R.map(([k,l])=>`<button type="button" data-evr="${k}" aria-pressed="${EVR===k}">${l}<span>${cnt(k)}</span></button>`).join("")}</div>
     <div class="evgrid">${cards||`<p class="evnone">지금 찾은 일정이 없어요</p>`}</div>
