@@ -717,6 +717,12 @@ KIND_SHOP={"한국 한정":"한국 한정","대원샵":"한국 한정","대원�
     "미니소 (중국)":"중국 한정","미니소":"중국 한정","대만 한정":"대만 한정","홍콩 한정":"홍콩 한정","경품(프라이즈)":"경품","이치방쿠지·쿠지":"경품",
     "가챠":"가챠","반다이 식완":"가챠","특전":"특전","특전(비매품)":"특전","영화관 입장 특전":"특전"}
 KIND_CAT={"인형·마스코트":"마스코트","누이·인형":"누이","키링·뱃지":"키링","생활·잡화":"생활","의류·가방":"의류"}
+PRE_JA=re.compile(r"【[^】]*(予約|発送|同時購入|配送|キャンペーン|数量限定|受注|入荷|お届け|販売期間)[^】]*】")
+PRE_KO=re.compile(r"\s*[\(\[（][^\)\]）]*(발송|배송|동시 구매|예약|캠페인|취소 불가|수량 한정|입고|판매 기간|구매 불가|지정 불가)[^\)\]）]*[\)\]）]")
+def clean_pre(t):
+    t=PRE_JA.sub("",t);t=PRE_KO.sub("",t)
+    t=re.sub(r"^\s*(예약\s*판매|予約販売)\s*[:：]?\s*","",t)
+    return re.sub(r"\s{2,}"," ",t).strip()
 def kind_of(i,tt):
     t=tt.get(i["id"])
     if t in KIND_TOB: return KIND_TOB[t]
@@ -748,6 +754,9 @@ def bundle():
     HIDE={h for h in load("hidden.json",[]) if not h.startswith(("tbx-","tm-"))}   # 숨긴 상품(예약판매 복제본·캐릭터별로 나눈 원래 상품 등)은 화면 데이터에서 빼기
     c["items"]=[i for i in c["items"] if i["id"] not in HIDE];ex=[i for i in ex if i["id"] not in HIDE]
     tt=load("tobtype.json",{})
+    for i in c["items"]+ex:   # 예약판매·발송 안내 문구 지우기 (【予約】…【…発送予定…】, (…순차 발송 예정…) 등)
+        for k in ("name","nameJa"):
+            if i.get(k): i[k]=clean_pre(i[k])
     for i in c["items"]+ex:
         i["kind"]=kind_of(i,tt)
         i["series"]=official_series(i)   # 시리즈는 치이카와샵 공식 시리즈만

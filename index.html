@@ -432,7 +432,7 @@ body.me-mode .friends,body.me-mode .fbar,body.me-mode .viewbar,body.me-mode #rat
 .karr{position:absolute;top:2px;width:38px;height:38px;border-radius:50%;border:1px solid #e6e3e5;background:#fff;color:#55525c;font-size:20px;line-height:1;cursor:pointer;z-index:2;box-shadow:0 2px 8px rgba(0,0,0,.06)}
 .karr.l{left:-4px}.karr.r{right:-4px}
 @media (hover:none),(max-width:700px){.karr{display:none!important}.kindbar::after{display:none}.kinds{margin:0 -16px;padding:2px 16px}.kchip{height:36px;padding:0 13px}}
-.kindbar:has(.karr.r:not([hidden]))::after{content:"";position:absolute;right:0;top:0;bottom:0;width:70px;background:linear-gradient(90deg,transparent,var(--bg,#fdf8f9) 70%);pointer-events:none;z-index:1}
+.kindbar:has(.karr.r:not([hidden]))::after{display:none!important;content:"";position:absolute;right:0;top:0;bottom:0;width:70px;background:linear-gradient(90deg,transparent,var(--bg,#fdf8f9) 70%);pointer-events:none;z-index:1}
 .fbar{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
 .fbar::-webkit-scrollbar{display:none}
 .fchip{flex:none;height:34px;padding:0 10px 0 14px;border-radius:17px;background:var(--card);box-shadow:var(--shadow);font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:4px;color:var(--label)}
@@ -1289,6 +1289,50 @@ h1,#title{color:var(--ink,#1c2038)!important;letter-spacing:-.03em}
 .favrow{padding-bottom:80px!important}@media (max-width:700px){.favrow{padding-bottom:74px!important}}
 
 @media (max-width:700px){.fb .cn{max-width:250px!important}}
+
+/* ───── 정돈 4 ───── */
+/* 로고: 동글동글 분홍 글씨 + 흰 테두리 */
+.brand{display:flex;align-items:center}@media (max-width:899px){.mbrand{display:flex;align-items:center}}@media (min-width:900px){.mbrand{display:none!important}}
+.wm{display:inline-flex;align-items:baseline;gap:6px;font-family:"Jua","Noto Sans KR",sans-serif;font-weight:400;line-height:1;white-space:nowrap;user-select:none}
+.wm .w1,.wm .w2{font-size:27px;letter-spacing:-.01em;-webkit-text-stroke:6px #fff;paint-order:stroke fill;text-shadow:0 3px 0 color-mix(in srgb,var(--pink) 28%,#fff),0 4px 10px color-mix(in srgb,var(--pink) 25%,transparent)}
+.wm .w1{color:var(--pink);display:inline-block;transform:rotate(-3deg)}
+.wm .w2{color:color-mix(in srgb,var(--pink) 55%,#6b4a57)}
+.wm .wh{width:16px;height:16px;fill:var(--pink);align-self:flex-start;margin-left:-2px;transform:rotate(14deg);filter:drop-shadow(0 0 0 #fff) drop-shadow(0 1px 0 #fff)}
+.brand:hover .w1{transform:rotate(-6deg) translateY(-1px);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+@media (max-width:700px){.mbrand{top:6px!important}.wm .w1,.wm .w2{font-size:22px;-webkit-text-stroke:5px #fff}.wm .wh{width:13px;height:13px}}
+/* PC 검색창: 화면 폭 띠에 깔끔하게 붙기 */
+@media (min-width:701px){
+  .srow2{margin:0 0 12px!important;padding:10px 0!important;border-radius:0!important;background:var(--bg,#f4f5f9)!important;box-shadow:none!important}
+  .srow2::before{content:"";position:absolute;inset:0 -100vmax;background:var(--bg,#f4f5f9);z-index:-1}
+  .srow2.stuck::after{content:"";position:absolute;left:-100vmax;right:-100vmax;bottom:0;height:1px;background:var(--edge,#e3e6ee)}
+  .srow2 .searchbar{height:46px;border-radius:14px!important;border:1.5px solid #dfe2ea!important;box-shadow:none!important}
+}
+/* 사진 안 잘리게: 칸 가운데에 통째로 */
+.ti{display:flex!important;align-items:center;justify-content:center}
+.ti > img,.ti > .spr{width:auto!important;height:auto!important;max-width:88%!important;max-height:88%!important;object-fit:contain!important;position:static!important;inset:auto!important;margin:auto}
+.nhero .ti > img{max-width:86%!important;max-height:86%!important}
+.kd .dt{display:flex!important;align-items:center;justify-content:center;overflow:hidden}
+.kd .dt > img,.kd .dt > .spr{width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;position:static!important;inset:auto!important}
+/* 분류 칩 화살표가 글자를 가리지 않게 */
+.kindbar:has(.karr.l:not([hidden])) .kinds{margin-left:46px}
+.kindbar:has(.karr.r:not([hidden])) .kinds{margin-right:46px}
+.karr{top:2px}.karr.l{left:0!important}.karr.r{right:0!important}
+.kindbar:has(.karr.l:not([hidden]))::before{display:none;content:"";position:absolute;left:0;top:0;bottom:0;width:70px;background:linear-gradient(270deg,transparent,var(--bg,#f4f5f9) 55%);pointer-events:none;z-index:1}
+
+.ti > .spr{width:88%!important;height:88%!important;max-width:none!important;max-height:none!important}.kd .dt > .spr,.gslot > .spr{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important}
+
+/* 장바구니 숫자: 버튼 오른쪽 위에 작고 반듯하게 */
+.tb-btns .iconbtn .dot{top:-4px!important;right:-4px!important;left:auto!important;bottom:auto!important;min-width:18px!important;height:18px!important;padding:0 5px!important;border-radius:9px!important;background:var(--pink)!important;color:#fff!important;font-size:10.5px!important;font-weight:800!important;line-height:14px!important;border:2px solid #fff!important;box-sizing:border-box;text-align:center;transform:none!important}
+.tb-btns > .iconbtn{overflow:visible!important}
+#userBtn:has(.ubimg){overflow:hidden!important}
+
+.kinds{scroll-snap-type:x proximity;scroll-padding:0 4px}.kchip{scroll-snap-align:start}
+
+/* 로고: 책 아이콘 + 글자 (영어 줄 없이) */
+.brand,.mbrand{gap:9px}
+.bw{display:flex;flex-direction:column;justify-content:center}
+.bw b{font-size:19px!important;line-height:1.1}
+@media (max-width:700px){.mbrand .bw b{font-size:16px!important}.mbrand{top:8px!important}}
 </style>
 </head>
 <body>
@@ -1316,7 +1360,7 @@ h1,#title{color:var(--ink,#1c2038)!important;letter-spacing:-.03em}
 <div class="app">
   <aside class="side" aria-label="사이드바">
     <div class="lights" aria-hidden="true"><span></span><span></span><span></span></div>
-    <div class="brand"><span class="logo"><svg class="lg2" viewBox="0 0 40 40"><use href="#i-logo"/></svg></span><span class="bw"><small>CHIIKAWA · WISH DEX</small><b><em>치이카와</em> 위시 도감</b></span></div>
+    <div class="brand"><span class="logo"><svg class="lg2" viewBox="0 0 40 40"><use href="#i-logo"/></svg></span><span class="bw"><b><em>치이카와</em> 위시 도감</b></span></div>
     <div class="sgroup"><span class="slab">보관함</span><div id="sideTabs"></div></div>
     <div class="sgroup"><span class="slab">종류</span><div id="sideCats"></div></div>
     <div class="sfoot" id="sideFoot"></div>
@@ -1335,7 +1379,7 @@ h1,#title{color:var(--ink,#1c2038)!important;letter-spacing:-.03em}
             <button class="mi" id="addBtn" type="button" role="menuitem"><svg class="i"><use href="#i-plus"/></svg><span>굿즈 직접 추가</span></button>
           </div></div>
       </div>
-      <div class="tb-title"><div class="mbrand"><span class="logo"><svg class="lg2" viewBox="0 0 40 40"><use href="#i-logo"/></svg></span><span class="bw"><small>CHIIKAWA · WISH DEX</small><b><em>치이카와</em> 위시 도감</b></span></div><h1 id="title">전체</h1><p class="subtitle" id="subtitle"></p></div>
+      <div class="tb-title"><div class="mbrand"><span class="logo"><svg class="lg2" viewBox="0 0 40 40"><use href="#i-logo"/></svg></span><span class="bw"><b><em>치이카와</em> 위시 도감</b></span></div><h1 id="title">전체</h1><p class="subtitle" id="subtitle"></p></div>
     </div>
 
     <div id="rsTop"></div>
@@ -1476,7 +1520,7 @@ const SKCH={chiikawa:"치이카와",hachiware:"하치와레",usagi:"우사기",m
 function avatarSrc(){const p=prof();if(p.pic)return p.pic;const m=session&&session.user&&session.user.user_metadata;if(m&&(m.avatar_url||m.picture))return m.avatar_url||m.picture;const ch=SKCH[p.fav||document.documentElement.dataset.skin]||"치이카와";return (typeof AV!=="undefined"&&AV[ch])||""}
 function applyProfile(){const p=prof();
   if(p.fav&&typeof setSkin==="function"&&document.documentElement.dataset.skin!==p.fav)setSkin(p.fav);
-  const b=document.getElementById("userBtn");if(b){const src=(p.pic||(session&&session.user&&session.user.user_metadata&&session.user.user_metadata.avatar_url))||"";b.innerHTML=src?`<img class="ubimg" src="${esc(src)}" alt="">`:`<svg class="i"><use href="#i-user"/></svg>`}
+  const b=document.getElementById("userBtn");if(b){const src=(p.pic||(session&&session.user&&session.user.user_metadata&&session.user.user_metadata.avatar_url))||"";const fb=(typeof AV!=="undefined"&&AV[(typeof HSK!=="undefined"&&HSK[p.fav||document.documentElement.dataset.skin])||""])||"";b.innerHTML=src?`<img class="ubimg" src="${esc(src)}" alt="" onerror="${fb?`this.onerror=null;this.src='${fb}'`:"this.remove()"}">`:`<svg class="i"><use href="#i-user"/></svg>`}
   if(document.getElementById("uOverlay")&&!document.getElementById("uOverlay").hidden)userUi()}
 window.DOGAM_PROFILE={get:prof,set:setProfile};
 async function picToData(f){const url=URL.createObjectURL(f);try{const img=await new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=url});
@@ -1758,6 +1802,8 @@ document.addEventListener("click",e=>{const b=e.target.closest(".pmode [data-vie
 const SHOPN={"일본 공식몰":"일치마 (일본 공식)","나가노 마켓":"나가노마켓","치이카와 포켓 스토어":"치이카와 포켓","이치방쿠지·쿠지":"쿠지 (이치방쿠지 등)","티몰 공식몰":"중치마 (중국 공식 · 티몰)","미니소":"미니소 (중국)","대원샵":"대원미디어 (한국 공식)","대원미디어 (네이버)":"대원미디어 (한국 공식)","특전":"특전·비매품","특전(비매품)":"특전·비매품","영화관 입장 특전":"특전·비매품","경품(프라이즈)":"경품 (프라이즈)","모구모구 혼포 (오타루 베이비 카스테라점)":"모구모구 혼포","홍콩 한정":"홍콩·대만 한정","대만 한정":"홍콩·대만 한정","기타 콜라보·이벤트":"콜라보·기타","산리오 콜라보 (기타)":"콜라보·기타","기타 (공식몰 외)":"콜라보·기타","지역 한정":"콜라보·기타"};
 const SHOP_GROUPS=[["일본",["일치마 (일본 공식)","치이카와 포켓","나가노마켓","모구모구 혼포","돈키호테","9090"]],["뽑기·경품·특전",["가챠","쿠지 (이치방쿠지 등)","경품 (프라이즈)","반다이 식완","특전·비매품"]],["한국",["대원미디어 (한국 공식)","한국 한정"]],["중국·대만·홍콩",["중치마 (중국 공식 · 티몰)","미니소 (중국)","중국 한정","홍콩·대만 한정"]],["그 밖에",["콜라보·기타","지난 굿즈"]]];
 const normDate=r=>{const m=String(r||"").match(/(\d{4})[.\-/년 ]*(\d{1,2})?/);return m?m[1]+"."+String(m[2]||"01").padStart(2,"0"):""};
+/* KREAM은 인형·마스코트·피규어류 위주라 그 밖의 굿즈(문구·생활·특전·중국 한정 등)엔 버튼을 안 보여 줌 */
+const kreamOk=it=>["마스코트","누이","피규어","키링","경품","가챠","한국 한정","지역 한정"].includes(kindOf(it));
 const DESC=["kind","name","nameJa","img","spr","price","currency","noPrice","priceEst","estKind","series","released","category","character","chars","shop","link","linkLabel","available","upcoming","popRank"];
 let CATMAP=null,HID=null,EXMAP=null;
 /* extra.json 상품은 처음 한 번만 내 기록에 복사되기 때문에, 화면을 열 때마다 최신 정보(일본어 이름·사진·가격 등)로 다시 맞춤 */
@@ -1923,8 +1969,7 @@ function renderHome(){clearInterval(HERO_T);const all=state.items;const today=da
     <div class="ngrid">${rest.map(x=>tile(x,"nt",`<span class="cn">${esc(x.name)}</span>`)).join("")}</div></div></section>`}
   h+=calHTML();
   h+=gachaHTML();
-  if(fav&&favNew.length)h+=`<section class="hsec hfav" style="--cc:${CH_COLOR[fav]||"var(--pink)"}"><div class="hh">${AV[fav]?`<img class="fav" src="${AV[fav]}" alt="">`:""}<h3>최애 ${esc(fav)} 신상</h3><button type="button" class="hmore" data-hmore="fav">더 보기 ›</button></div>
-    <div class="fwrap"><button type="button" class="farr l" data-hs="fav" data-dir="-1" aria-label="앞으로"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button><div class="favrow" data-row="fav">${uniqLine(favNew,20).map(x=>tile(x,"fb",`<span class="cn">${esc(x.name.replace(/^치이카와\s*/,""))}</span><small>${md(relD(x))}</small>`)).join("")}</div><button type="button" class="farr r" data-hs="fav" data-dir="1" aria-label="다음"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></div></section>`;
+
   if(recAll.length){const n=6,pages=Math.max(1,Math.floor(recAll.length/n)),off=(REC_OFF%pages)*n;const rec=recAll.slice(off,off+n);
     h+=`<section class="hsec hrec"><div class="hh"><h3>${ic("spark")}내 취향 추천</h3><span>위시·토벌 ${P.n}개를 보고 골랐어요</span><button type="button" class="hshuf" data-shuf="1">↻ 다른 추천</button><button type="button" class="hmore" data-hmore="rec">더 보기 ›</button></div>
     <div class="rgrid">${rec.map((x,k)=>tile(x,"rt",`<span class="rwhy">${esc(recWhy(x))}</span><span class="cn">${esc(x.name)}</span>`).replace('class="rt recc"',`class="rt recc" style="--d:${k*60}ms"`)).join("")}</div></section>`}
@@ -2015,7 +2060,7 @@ function renderFilters(){applyAccent();
   {const os=$("ownSeg");os.hidden=state.status!=="all";
    os.innerHTML=[["all","전체"],["bought","토벌 완료"],["not","아직 없음"],["wish","위시"]].map(([v,l])=>`<button type="button" data-own="${v}" aria-pressed="${state.own===v}">${l}</button>`).join("")}
   $("kindRow").innerHTML=cats.map(v=>`<button type="button" class="kchip" data-v="${esc(v)}" aria-pressed="${state.cat===v}">${v==="all"?"전체":esc(v)}<span class="n">${cc(v)}</span></button>`).join("");
-  requestAnimationFrame(()=>{kindArrows();const r=$("kindRow"),on=r.querySelector('[aria-pressed="true"]');if(on&&(on.offsetLeft<r.scrollLeft||on.offsetLeft+on.offsetWidth>r.scrollLeft+r.clientWidth)){r.style.scrollBehavior="auto";r.scrollLeft=on.offsetLeft-r.clientWidth/2+on.offsetWidth/2;r.style.scrollBehavior=""}});
+  requestAnimationFrame(()=>{kindArrows();const r=$("kindRow"),on=r.querySelector('[aria-pressed="true"]');if(on&&on===r.firstElementChild){r.style.scrollBehavior="auto";r.scrollLeft=0;r.style.scrollBehavior="";kindArrows()}else if(on&&(on.offsetLeft<r.scrollLeft||on.offsetLeft+on.offsetWidth>r.scrollLeft+r.clientWidth)){r.style.scrollBehavior="auto";r.scrollLeft=on.offsetLeft-r.clientWidth/2+on.offsetWidth/2;r.style.scrollBehavior=""}});
   $("catPills").innerHTML=cats.map(v=>`<button type="button" class="pill" data-v="${esc(v)}" aria-pressed="${state.cat===v}">${v==="all"?"전체":esc(v)}<span class="n">${cc(v)}</span></button>`).join("");
   $("sideCats").innerHTML=cats.map(v=>`<button type="button" class="sitem" data-v="${esc(v)}" aria-current="${state.cat===v}">${v==="all"?ic("grid"):`<span class="bullet">·</span>`}${v==="all"?"전체":esc(v)}<span class="n">${cc(v)}</span></button>`).join("");
   const co=cnt("color",(i,v)=>(i.colors||[]).includes(v));
@@ -2050,7 +2095,7 @@ const soldTag=i=>i.available===false&&i.status==="cand"?(i.upcoming?` · <span c
 const ownBtn=i=>readOnly||i.status==="pass"?"":`<button type="button" class="ob" data-act="own" aria-pressed="${i.status==="bought"}" aria-label="${i.status==="bought"?"토벌 취소":"토벌 완료로 표시"}">${ic("spear")}</button>`;
 const passBtn=i=>readOnly?"":i.status==="pass"?`<button type="button" class="hb pb" data-act="undo" aria-pressed="true" aria-label="방어 취소" title="방어 취소">${ic("shield")}</button>`:(i.status==="wish"&&state.status==="wish")?`<button type="button" class="hb pb" data-act="pass" aria-pressed="false" aria-label="방어" title="방어">${ic("shield")}</button>`:"";
 const mkLinks=i=>{const lh=i.link&&safeUrl(i.link);const jq=mqOf(i);
-  const a=lh?`<a class="ab go" href="${esc(lh)}" target="_blank" rel="noopener">${esc(i.linkLabel||((i.shop0||i.shop)==="일본 공식몰"?"일치마":(i.shop0||i.shop)==="나가노 마켓"?"나가노마켓":"공식홈"))}</a>`:"";
+  const a=lh?`<a class="ab go" href="${esc(lh)}" target="_blank" rel="noopener">공식</a>`:"";
   const sh=!!lh&&!!jq,bj=`<a class="ab go mk" href="https://m.bunjang.co.kr/search/products?q=${encodeURIComponent(bunjangQ(i))}" target="_blank" rel="noopener">${sh?"번장":"번개장터"}</a>`;const m=jq?`<a class="ab go mk" href="https://jp.mercari.com/search?keyword=${encodeURIComponent(jq)}" target="_blank" rel="noopener">${sh?"메루":"메루카리"}</a>`+bj:bj;
   const c=readOnly||i.status==="bought"||i.status==="pass"?"":`<button type="button" class="ab cb2" data-act="cart" aria-pressed="${!!i.cart}" aria-label="${i.cart?"장바구니에서 빼기":"장바구니에 담기"}" title="${i.cart?"장바구니에서 빼기":"장바구니에 담기"}">${ic("cart","i sm")}</button>`;
   return a+m+c};
@@ -2602,7 +2647,7 @@ function openForm(it){
   $("fLinks").innerHTML=(it?.nameJa?`<p class="ja">${esc(it.nameJa)}</p>`:"")+(lh?`<a href="${esc(lh)}" target="_blank" rel="noopener">판매 페이지 열기</a>`:"");
   const jq=it?mqOf(it):"";
   const mm=it&&mkt(it);
-  $("fMkt").innerHTML=(mm?`<div class="mbox"><b>메루카리 시세 ¥${fmt(mm.p)}</b><span>약 ${fmt(mm.p*RATES.JPY)}원 · ${mm.r?"최근 팔린 "+mm.r.length+"개 "+mm.r.map(p=>"¥"+fmt(p)).join(" · "):`보통 ¥${fmt(mm.lo)}~¥${fmt(mm.hi)}`}</span>${mm.last?`<span class="mlast">마지막 판매 <b>¥${fmt(mm.last[0])}</b> · ${esc(mm.last[1])}</span>`:""}${mm.old?`<span class="mold">오래된 시세 · 최근 ${mm.days||30}일 동안 ${mm.recent||0}건만 팔려서 예전 판매까지 포함했어요</span>`:""}<small>${mm.r?(mm.src==="kuji"?"같은 쿠지·같은 상·같은 캐릭터 중 가장 최근 팔린 "+mm.r.length+"개 (추정)":(mm.v===3&&!mm.old?"최근 "+(mm.days||30)+"일 안에 팔린 것 중 ":"")+"가장 최근 팔린 "+mm.r.length+"개의 중간값"):"최근 판매완료 "+mm.n+"건 기준"} · ${esc(mm.at)}</small>${mm.m?`<details class="mev"><summary>계산에 쓴 메루카리 매물 보기</summary>${mm.m.map(x=>`<a href="https://jp.mercari.com/item/${encodeURIComponent(x[0])}" target="_blank" rel="noopener">¥${fmt(x[2])}${x[3]?` · ${esc(x[3])}`:""} · ${esc(x[1])}</a>`).join("")}</details>`:""}</div>`:"")+(it?((jq?`<a class="mb" href="https://jp.mercari.com/search?keyword=${encodeURIComponent(jq)}" target="_blank" rel="noopener">메루카리에서 찾기${ic("go","i sm")}</a>`:"")+`<a class="mb" href="https://m.bunjang.co.kr/search/products?q=${encodeURIComponent(bunjangQ(it))}" target="_blank" rel="noopener">번개장터에서 찾기${ic("go","i sm")}</a><a class="mb" href="https://kream.co.kr/search?keyword=${encodeURIComponent(bunjangQ(it))}&tab=products" target="_blank" rel="noopener">KREAM에서 찾기${ic("go","i sm")}</a>`):"");
+  $("fMkt").innerHTML=(mm?`<div class="mbox"><b>메루카리 시세 ¥${fmt(mm.p)}</b><span>약 ${fmt(mm.p*RATES.JPY)}원 · ${mm.r?"최근 팔린 "+mm.r.length+"개 "+mm.r.map(p=>"¥"+fmt(p)).join(" · "):`보통 ¥${fmt(mm.lo)}~¥${fmt(mm.hi)}`}</span>${mm.last?`<span class="mlast">마지막 판매 <b>¥${fmt(mm.last[0])}</b> · ${esc(mm.last[1])}</span>`:""}${mm.old?`<span class="mold">오래된 시세 · 최근 ${mm.days||30}일 동안 ${mm.recent||0}건만 팔려서 예전 판매까지 포함했어요</span>`:""}<small>${mm.r?(mm.src==="kuji"?"같은 쿠지·같은 상·같은 캐릭터 중 가장 최근 팔린 "+mm.r.length+"개 (추정)":(mm.v===3&&!mm.old?"최근 "+(mm.days||30)+"일 안에 팔린 것 중 ":"")+"가장 최근 팔린 "+mm.r.length+"개의 중간값"):"최근 판매완료 "+mm.n+"건 기준"} · ${esc(mm.at)}</small>${mm.m?`<details class="mev"><summary>계산에 쓴 메루카리 매물 보기</summary>${mm.m.map(x=>`<a href="https://jp.mercari.com/item/${encodeURIComponent(x[0])}" target="_blank" rel="noopener">¥${fmt(x[2])}${x[3]?` · ${esc(x[3])}`:""} · ${esc(x[1])}</a>`).join("")}</details>`:""}</div>`:"")+(it?((jq?`<a class="mb" href="https://jp.mercari.com/search?keyword=${encodeURIComponent(jq)}" target="_blank" rel="noopener">메루카리에서 찾기${ic("go","i sm")}</a>`:"")+`<a class="mb" href="https://m.bunjang.co.kr/search/products?q=${encodeURIComponent(bunjangQ(it))}" target="_blank" rel="noopener">번개장터에서 찾기${ic("go","i sm")}</a>${kreamOk(it)?`<a class="mb" href="https://kream.co.kr/search?keyword=${encodeURIComponent(bunjangQ(it))}&tab=products" target="_blank" rel="noopener">KREAM에서 찾기${ic("go","i sm")}</a>`:""}`):"");
   renderLineup(it);
   $("fLinks").style.flexDirection="column";$("fLinks").style.alignItems="center";$("fLinks").style.gap="14px";
   $("photoGroup").hidden=!assets||readOnly;
