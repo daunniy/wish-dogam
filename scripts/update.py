@@ -548,6 +548,9 @@ def mkt_job(it):
 
 def update_market(catalog,added,extra,market,limit):
     items=[dict(i) for i in catalog["items"]+added+extra]
+    _FY=load("fix_yaha.json",{})   # 야하에서 가져온 일본어 이름도 검색어로
+    for i in items:
+        if _FY.get(i["id"],{}).get("nameJa"): i["nameJa"]=_FY[i["id"]]["nameJa"]
     try: auto_series(items)   # 쿠지 시리즈 이름이 필요해서 (복사본에만 적용)
     except Exception as e: print("자동 시리즈 실패",e)
     alive={i["id"] for i in items if mk_plan(i)}
@@ -779,6 +782,12 @@ def bundle():
     for i in c["items"]+ex:   # 직접 확인한 한국 상품 정보로 고치기
         f=_FK.get(i["id"])
         if f:i.update(f)
+    _FY=load("fix_yaha.json",{})   # 야하(yaha.kr) 발매가·일본어 이름·개별 사진, 메루카리 사진→토벌수첩 사진, 경품은 정가 없음
+    for i in c["items"]+ex:
+        f=_FY.get(i["id"])
+        if f:
+            i.update(f)
+            if f.get("priceEst") is False:i.pop("estKind",None)
     HIDE|=set(load("hide_kr.json",[]))   # 한국 상품 중복(같은 상품이 대원·네이버·토벌수첩에 따로 있던 것)
     c["items"]=[i for i in c["items"] if i["id"] not in HIDE];ex=[i for i in ex if i["id"] not in HIDE]
     import sys as _s;_s.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__))))
