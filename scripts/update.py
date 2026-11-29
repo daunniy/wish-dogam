@@ -348,6 +348,7 @@ def update_shops(catalog,extra,added):
         except Exception as e:
             print("상품 목록 실패",base,e);continue
         print(base,len(ps),"개 상품")
+        hs={q["handle"] for q in ps}
         for p in ps:
             iid=prefix+p["handle"]
             avail=any(x.get("available") for x in p.get("variants",[]))
@@ -357,7 +358,8 @@ def update_shops(catalog,extra,added):
                 "price":int(float(((p.get("variants") or [{}])[0]).get("price") or 0)),"link":f"{base}/products/{p['handle']}"}
             if iid in have or (shop,_nj(p["title"])) in have_names: continue
             if only_chiikawa and not any(ja in p["title"] for ja,_ in CH): continue
-            if is_set_or_group(p["title"]): continue   # 세트·랜덤·단체 상품은 넣지 않음 (캐릭터별 단품만)
+            if prefix!="jp-" and is_set_or_group(p["title"]): continue   # 다른 몰은 세트·랜덤·단체 상품 빼고, 일치마는 전부
+            if re.search(r"-0\d$",p["handle"]) and p["handle"][:-3] in hs: continue   # 예약판매 복제본(-01)은 일반 상품이 있으면 넣지 않음
             if not avail and not all_items: continue   # 나가노마켓은 판매중인 것만, 치이카와샵은 전 상품
             if not p.get("images"): continue
             new.append((p,shop,prefix,base))
@@ -691,6 +693,25 @@ def auto_series(items):
             for x in v: x["series"]=b
 
 BUNDLE_DROP={"mq","nameSrc","addedAt","jaSrc"}
+# ---------- 도감 분류 (토벌수첩처럼: 마스코트·누이·경품·가챠·피규어·지역 한정·나라별 한정…) ----------
+KIND_TOB={"mascot":"마스코트","plush":"누이","prize":"경품","gacha":"가챠","figure":"피규어","regional":"지역 한정","plate":"지역 플레이트",
+    "kr":"한국 한정","cn":"중국 한정","tw":"대만 한정","hk":"홍콩 한정"}
+KIND_SHOP={"한국 한정":"한국 한정","대원샵":"한국 한정","대원미디어 (네이버)":"한국 한정","중국 한정":"중국 한정","티몰 공식몰":"중국 한정",
+    "미니소 (중국)":"중국 한정","미니소":"중국 한정","대만 한정":"대만 한정","홍콩 한정":"홍콩 한정","경품(프라이즈)":"경품","이치방쿠지·쿠지":"경품",
+    "가챠":"가챠","반다이 식완":"가챠","특전":"특전","특전(비매품)":"특전","영화관 입장 특전":"특전"}
+KIND_CAT={"인형·마스코트":"마스코트","누이·인형":"누이","키링·뱃지":"키링","생활·잡화":"생활","의류·가방":"의류"}
+def kind_of(i,tt):
+    t=tt.get(i["id"])
+    if t in KIND_TOB: return KIND_TOB[t]
+    k=KIND_SHOP.get(i.get("shop") or "")
+    if k: return k
+    s=(i.get("name") or "")+" "+(i.get("nameJa") or "")
+    if re.search(r"지역 플레이트|ご当地.*プレート",s): return "지역 플레이트"
+    if re.search(r"지역 한정|ご当地",s): return "지역 한정"
+    if re.search(r"プライズ|경품",s): return "경품"
+    c=KIND_CAT.get(i.get("category"),i.get("category") or "기타")
+    return c if c in ("마스코트","누이","피규어","키링","문구","생활","의류") else "기타"
+
 def bundle():
     catalog=load("catalog.json",{"items":[]});added=load("added.json",[])
     c=dict(catalog);c["items"]=catalog["items"]+added
@@ -707,6 +728,8 @@ def bundle():
         try: P=mk_plan(i)
         except Exception: P=None
         if P and P["src"] in ("collab","kuji"): i["mkq"]=P["kw"]
+    tt=load("tobtype.json",{})
+    for i in c["items"]+ex: i["kind"]=kind_of(i,tt)
     data={"catalog":c,"market":load("market.json",{}),"extra":ex,"restock":load("restock.json",{"items":[]}),"hidden":[h for h in load("hidden.json",[]) if not h.startswith(("tbx-","tm-"))],"dup":load("dup.json",{}),"updated":load("sync.json",{}).get("lastRun","")}
     with open(D("bundle.js.tmp"),"w",encoding="utf-8") as f: f.write("window.DOGAM_DATA="+json.dumps(data,ensure_ascii=False,separators=(",",":"))+";\n")
     os.replace(D("bundle.js.tmp"),D("bundle.js"))
