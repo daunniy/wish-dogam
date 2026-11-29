@@ -1627,6 +1627,66 @@ body.me-mode:not(.home-mode) .kindbar{display:none!important}
 .evl{margin-top:auto;padding-top:8px;align-self:flex-start;font-size:13px;font-weight:800;color:var(--pink);text-decoration:none;display:inline-flex;align-items:center;gap:3px}.evl svg.i{width:12px;height:12px}
 .evnone,.evfoot{margin:0;font-size:13px;color:#9aa0ad;text-align:center;padding:8px}
 @media (max-width:899px){.tab{font-size:12.5px!important;gap:3px!important}.tab svg.i{width:16px!important;height:16px!important}}
+.evgrid{min-height:420px;align-content:start}
+
+/* ───── 진열장 v3: 사진 비율 그대로 · 굿즈 밑에 선반 색 · 테마색 ───── */
+.shelf{--sbg:#f6f6f9;--sline:#dcdbe4;background:var(--sbg)!important;transition:background .3s}
+.shelf.theme{--sbg:color-mix(in srgb,var(--pink) 14%,#fff);--sline:color-mix(in srgb,var(--pink) 45%,#fff)}
+.shelf.wood{--sbg:#f6ece1;--sline:#c9a27c}
+.shelf.night{--sbg:#262a40;--sline:#4a5070}
+.shelf.white{--sbg:#f6f6f9;--sline:#dcdbe4}
+.shelf.night .shelfmore,.shelf.night ~ .shelfmore{color:#fff}
+.shelf .slot::after{background:var(--sline)!important;z-index:0}
+.shelf .slot .art{z-index:1;inset:6% 6% 3%!important}
+.shelf .slot .art img,.shelf .slot .art .spr{width:auto!important;height:auto!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;mix-blend-mode:normal!important;border-radius:10px;background:#fff;box-shadow:0 6px 12px -8px rgba(30,20,50,.45);filter:none!important;padding:0!important}
+.seg2{flex-wrap:wrap}
+
+/* 수집 성향: 테마색 한 가지 톤 + 그라데이션 */
+.shelf.white,.shelf.theme,.shelf.wood,.shelf.night{background:var(--sbg)!important;background-image:none!important}
+.shelf.night .emptyshelf p,.shelf.night.emptyshelf p{color:#c9cbe0}
+.ms2{background:linear-gradient(180deg,color-mix(in srgb,var(--pink) 7%,#fff),#fff 160px)!important}
+.ms2 .mstype b{background:linear-gradient(90deg,var(--pink),color-mix(in srgb,var(--pink) 55%,#8f73ff));-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.msbox{background:#fff!important;border:1px solid color-mix(in srgb,var(--pink) 12%,#eef0f4);box-shadow:0 10px 24px -20px color-mix(in srgb,var(--pink) 70%,#000)}
+.msdonut svg{filter:drop-shadow(0 6px 10px color-mix(in srgb,var(--pink) 30%,transparent))}
+.mdc{box-shadow:0 0 0 4px #fff,0 4px 12px rgba(0,0,0,.08)!important}
+.mslg em{border-radius:50%!important}
+.mslg li:first-child span,.mslg li:first-child b{color:var(--pink)}
+.mbt i{background:linear-gradient(180deg,color-mix(in srgb,var(--pink) 45%,#fff),color-mix(in srgb,var(--pink) 25%,#fff))!important}
+.mbt i.top{background:linear-gradient(180deg,color-mix(in srgb,var(--pink) 80%,#fff),var(--pink))!important;box-shadow:0 8px 16px -8px var(--pink)}
+.mbv{color:#8a8f9c}.msb:first-child .mbv{color:var(--pink)}
+.msgb{height:12px!important;background:color-mix(in srgb,var(--pink) 8%,#f1f2f6)!important}
+.msg .msgb i{background:linear-gradient(90deg,color-mix(in srgb,var(--pink) 35%,#fff),var(--pink));box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.msg.g2 .msgb i{background:linear-gradient(90deg,color-mix(in srgb,var(--pink) 25%,#fff),color-mix(in srgb,var(--pink) 75%,#8f73ff))}
+.msg.g3 .msgb i{background:linear-gradient(90deg,color-mix(in srgb,var(--pink) 20%,#fff),color-mix(in srgb,var(--pink) 60%,#ffb36b))}
+.msgt b{color:var(--pink)!important}
+.msstrip{height:34px!important;border-radius:999px!important;gap:0!important;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.msstrip i{position:relative;box-shadow:none!important}
+.msstrip i::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.45),rgba(255,255,255,0) 55%,rgba(0,0,0,.06))}
+.msstrip i[title="화이트"]{background:#fbfbfd!important}
+
+/* ───── 일정 v2: 사진 + 예약 오픈 크게 ───── */
+.evup{padding:20px!important;background:linear-gradient(135deg,color-mix(in srgb,var(--pink) 16%,#fff),#fff 70%)!important}
+.evuh{display:flex;align-items:baseline;gap:10px;margin-bottom:12px}.evuh h3{margin:0!important;font-size:18px!important;font-weight:900}.evuh span{font-size:12.5px;color:#9aa0ad}
+.evul{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.evu{border:0!important;background:#fff;border-radius:18px;padding:12px!important;box-shadow:0 8px 20px -16px color-mix(in srgb,var(--pink) 80%,#000);gap:12px!important;align-items:center}
+.evui{width:64px;height:64px;flex:none;border-radius:14px;overflow:hidden;background:#f3f4f8}.evui img{width:100%;height:100%;object-fit:cover}
+.evcal{flex:none;width:58px;border-radius:14px;overflow:hidden;text-align:center;background:#fff;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--pink) 35%,#fff);display:flex;flex-direction:column}
+.evcal small{background:var(--pink);color:#fff;font-size:11px;font-weight:800;padding:3px 0}.evcal b{font-size:24px;font-weight:900;line-height:1.1;padding-top:3px;color:var(--ink)}.evcal em{font-style:normal;font-size:11px;color:#8a8f9c;padding-bottom:4px;font-weight:700}
+.evbadge{align-self:flex-start;font-size:12px;font-weight:900;color:#fff;background:var(--pink);padding:3px 9px;border-radius:8px;margin-bottom:3px}
+.evd{display:none}
+.evc{padding:0!important;overflow:hidden}
+.evc > *:not(.evimg){margin-left:18px;margin-right:18px}
+.evc > .evh{margin-top:14px}.evc > .evl{margin-bottom:16px}
+.evimg{height:170px;background:#f3f4f8;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.evimg img{width:100%;height:100%;object-fit:cover}
+.evimg.ph{gap:10px;background:linear-gradient(135deg,color-mix(in srgb,var(--pink) 22%,#fff),color-mix(in srgb,var(--pink) 6%,#fff))}
+.evimg.ph.p1{background:linear-gradient(135deg,#ffe3e3,#fff6ec)}.evimg.ph.p2{background:linear-gradient(135deg,#e3f0ff,#f3f0ff)}
+.evimg.ph img{width:64px;height:64px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 4px #fff,0 6px 14px -6px rgba(0,0,0,.25)}
+.evbk{background:color-mix(in srgb,var(--pink) 6%,#fff)!important;border:1px solid color-mix(in srgb,var(--pink) 18%,#fff)}
+.evbk li{font-size:13.5px!important;padding:2px 0}.evbk li b{font-size:14px}
+.evimg img{position:static!important;inset:auto!important;object-fit:contain!important;max-width:none}
+.evimg{background:color-mix(in srgb,var(--pink) 10%,#fff)}
+.evimg.ph img{flex:none}
 </style>
 </head>
 <body>
@@ -2027,7 +2087,8 @@ const TABS=[["home","홈","home"],["all","도감","grid"],["events","일정","ca
 const NAVT=[["home","홈","home"],["all","도감","grid"],["events","일정","cal"],["mine","내 굿즈","heart"],["me","프로필","user"]];
 const MINE=["wish","bought","pass"];let MINE_LAST="wish";
 const navOn=k=>k==="mine"?MINE.includes(state.status):state.status===k;
-const SORTS=[["rec","내 취향 추천순"],["pop","인기순 (플미 높은순)"],["rel_new","출시 최신순"],["rel_old","출시 오래된순"],["price","가격 높은순"],["cheap","가격 낮은순"],["new","최근 담은순"]];
+const volOf=i=>{const m=(typeof MKT!=="undefined"&&MKT[i.id])||null;return m&&!m.chk&&!(typeof mktOdd==="function"&&mktOdd(i))?(m.recent||0):0};
+const SORTS=[["rec","내 취향 추천순"],["pop","인기순 (메루카리 거래량)"],["prem","플미 높은순"],["rel_new","출시 최신순"],["rel_old","출시 오래된순"],["price","가격 높은순"],["cheap","가격 낮은순"],["new","최근 담은순"]];
 const VIEWS=[["card","card","grid","카드"],["dex","dex","dex","도감"],["list","list","list","리스트"]];
 const RATES={KRW:1,JPY:9.4,CNY:190};
 const $=id=>document.getElementById(id);
@@ -2333,7 +2394,7 @@ function visible(){if(VISC&&INR)return VISC;
   const rel=(i,d)=>(!i.released||i.released>TODAY_S)?(d?"0000":"9999"):i.released;
   const gk=i=>{let g=GK.get(i);if(g===undefined){let n=(i.name||"").replace(/[（(][^（()）]*[）)]\s*$/,"").replace(/[（(][^（()）]*[）)]\s*$/,"");CHN.forEach(c=>{n=n.split(c).join("")});g=n.replace(/[\s·・]/g,"")||"~";GK.set(i,g)}return g};const co=i=>{const k=CHARS.indexOf(i.character);return k<0?99:k};
   const tb=(x,y)=>rel(y,1).localeCompare(rel(x,1))||gk(x).localeCompare(gk(y))||(co(x)-co(y))||String(x.id).localeCompare(String(y.id));
-  a.sort((x,y)=>s==="rec"?(recScore(y)-recScore(x))||tb(x,y):s==="rel_new"?rel(y,1).localeCompare(rel(x,1))||tb(x,y):s==="rel_old"?rel(x,0).localeCompare(rel(y,0))||tb(x,y):s==="pop"?(premOf(y)-premOf(x))||(rankOf(x)-rankOf(y))||tb(x,y):s==="price"?(krw(y)-krw(x))||tb(x,y):s==="cheap"?(krw(x)-krw(y))||tb(x,y):((nk(y)-nk(x)))||tb(x,y));
+  a.sort((x,y)=>s==="rec"?(recScore(y)-recScore(x))||tb(x,y):s==="rel_new"?rel(y,1).localeCompare(rel(x,1))||tb(x,y):s==="rel_old"?rel(x,0).localeCompare(rel(y,0))||tb(x,y):s==="pop"?(volOf(y)-volOf(x))||(premOf(y)-premOf(x))||tb(x,y):s==="prem"?(premOf(y)-premOf(x))||(volOf(y)-volOf(x))||tb(x,y):s==="price"?(krw(y)-krw(x))||tb(x,y):s==="cheap"?(krw(x)-krw(y))||tb(x,y):((nk(y)-nk(x)))||tb(x,y));
   if(INR)VISC=a;return a;
 }
 
@@ -2601,10 +2662,12 @@ function renderEvents(){
   // 다가오는 예약 오픈 (모든 지역)
   const ups=E.items.flatMap(e=>(e.bk||[]).map(b=>({e,b}))).filter(x=>D(x.b.at)>new Date(now-36e5*12)).sort((a,b)=>a.b.at.localeCompare(b.b.at)).slice(0,3);
   const flag={kr:"🇰🇷",jp:"🇯🇵",tw:"🇹🇼"};
-  const upH=ups.length?`<section class="evup"><h3>곧 열리는 예약</h3>${ups.map(({e,b})=>`<a class="evu" href="${esc(e.link||"#")}" target="_blank" rel="noopener"><span class="evd">${dday(b.at)||"진행 중"}</span><span class="evut"><b>${flag[e.r]} ${esc(e.title)}</b><small>${esc(b.l)} · ${md(b.at)}${hm(b.at)}</small></span>${ic("go","i sm")}</a>`).join("")}</section>`:"";
+  const when=x=>{const dd=dday(x);return dd==="오늘"?"오늘":dd==="D-1"?"내일":dd};
+  const upH=ups.length?`<section class="evup"><div class="evuh"><h3>⏰ 예약 오픈 일정</h3><span>놓치지 않게 미리 알람 맞춰요</span></div><div class="evul">${ups.map(({e,b})=>{const d=D(b.at);return `<a class="evu" href="${esc(e.link||"#")}" target="_blank" rel="noopener">${e.img?`<span class="evui"><img src="${esc(e.img)}" alt="" loading="lazy"></span>`:""}<span class="evcal"><small>${d.getMonth()+1}월</small><b>${d.getDate()}</b><em>${"일월화수목금토"[d.getDay()]}요일</em></span><span class="evut"><span class="evbadge">${when(b.at)||"진행 중"}${hm(b.at)?` · ${hm(b.at).trim()}`:""}</span><b>${flag[e.r]} ${esc(e.title)}</b><small>${esc(b.l)}</small></span></a>`}).join("")}</div></section>`:"";
   const tag={on:["진행 중","on"],soon:["예정","soon"]};
   const cards=list.map(e=>{const s=st(e);const one=e.s===e.e;
-    return `<article class="evc ${s}"><div class="evh"><span class="evt ${s}">${tag[s][0]}</span><span class="evk">${esc(e.t)}</span>${s==="soon"?`<span class="evdd">${dday(e.s)}</span>`:`<span class="evdd">~${md(e.e)}</span>`}</div>
+    const sel=["kr","jp","tw"].indexOf(e.r);const ph=e.img?`<div class="evimg"><img src="${esc(e.img)}" alt="" loading="lazy"></div>`:`<div class="evimg ph p${sel}">${["치이카와","하치와레","우사기"].map(n=>AV[n]?`<img src="${AV[n]}" alt="">`:"").join("")}</div>`;
+    return `<article class="evc ${s}">${ph}<div class="evh"><span class="evt ${s}">${tag[s][0]}</span><span class="evk">${esc(e.t)}</span>${s==="soon"?`<span class="evdd">${dday(e.s)}</span>`:`<span class="evdd">~${md(e.e)}</span>`}</div>
       <h4>${esc(e.title)}</h4><p class="evp">${esc(e.place)}</p>
       <div class="evdate">${one?md(e.s):`${md(e.s)} ~ ${md(e.e)}`}</div>
       ${(e.bk||[]).length?`<ul class="evbk">${e.bk.map(b=>{const past=D(b.at)<now;return `<li class="${past?"past":""}"><span>${esc(b.l)}</span><b>${md(b.at)}${hm(b.at)}</b>${past?`<em>오픈함</em>`:`<em class="dd">${dday(b.at)}</em>`}</li>`}).join("")}</ul>`:""}
@@ -2615,11 +2678,12 @@ function renderEvents(){
     <div class="evgrid">${cards||`<p class="evnone">지금 찾은 일정이 없어요</p>`}</div>
     <p class="evfoot">${E.updated.replace(/-/g,".")} 기준으로 정리한 일정이에요 · 방문 전 공식 공지를 꼭 확인해요</p></div>`;
 }
-document.addEventListener("click",e=>{const b=e.target.closest("[data-evr]");if(!b)return;EVR=b.dataset.evr;render()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-evr]");if(!b)return;EVR=b.dataset.evr;const y=scrollY;const o=document.querySelector(".evw");if(!o){render();return}const t=document.createElement("div");t.innerHTML=renderEvents();const n=t.firstElementChild;const og=o.querySelector(".evgrid");if(og)og.style.minHeight=og.offsetHeight+"px";o.querySelector(".evtabs").replaceWith(n.querySelector(".evtabs"));og.replaceWith(n.querySelector(".evgrid"));window.scrollTo(0,y)});   // 국가 바꿔도 화면이 움직이지 않게 목록만 바꿈
 /* ───── 내 도감: 토벌 레벨 · 진열장 · 월간 토벌 일지 · 수집 성향 ───── */
 const ME={y:new Date().getFullYear(),m:new Date().getMonth(),day:null,edit:false,shelfAll:false};
 const SHELF_MAX=12;   // 진열장에 처음 보이는 개수 (더보기 누르면 전부)
-let shelfBg="white";try{shelfBg=localStorage.getItem("wishdogam-shelfbg")||"white"}catch(e){}
+let shelfBg="white";try{shelfBg=localStorage.getItem("wishdogam-shelfbg")||"white"}catch(e){}if(shelfBg==="pink")shelfBg="theme";
+const SHELF_BGS=[["white","화이트"],["theme","테마색"],["wood","우드"],["night","밤하늘"]];
 const LV=[0,50,150,300,500,800,1200,1700,2300,3000,4000];
 const LV_NAME=["새싹 토벌가","풀뽑기 견습생","풀뽑기 검정 5급","꼬마 토벌가","토벌 검정 3급","씩씩한 토벌가","토벌 검정 1급","베테랑 토벌가","토벌 마스터","전설의 토벌가"];
 const dayKey=t=>{const d=new Date(t);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
@@ -2669,7 +2733,7 @@ function meShelf(){
   const body=a.length?`<div class="shelf ${shelfBg} ${ME.edit?"edit":""}" id="shelf">${vis.map(i=>`<div class="slot" data-sid="${esc(i.id)}"${ME.edit?"":` data-id="${esc(i.id)}" role="button" tabindex="0"`} aria-label="${esc(i.name)}"><div class="art">${imgHtml(i)}</div></div>`).join("")}</div>${more}`
     :`<div class="shelf ${shelfBg} emptyshelf"><p>토벌 완료한 굿즈가 여기 진열돼요</p></div>`;
   return `<section class="mecard"><div class="mehead"><h3>나만의 굿즈 진열장</h3><span class="n">${a.length}개</span></div>
-  <div class="shelfbar"><div class="seg2"><button type="button" data-me="bg" data-v="white" aria-pressed="${shelfBg==="white"}">화이트</button><button type="button" data-me="bg" data-v="pink" aria-pressed="${shelfBg==="pink"}">핑크</button></div>
+  <div class="shelfbar"><div class="seg2">${SHELF_BGS.map(([v,l])=>`<button type="button" data-me="bg" data-v="${v}" aria-pressed="${shelfBg===v}">${l}</button>`).join("")}</div>
   <div class="sbtns">${a.length>1&&!readOnly?`<button type="button" class="mbtn ${ME.edit?"on":""}" data-me="edit">${ME.edit?"정렬 완료":"순서 바꾸기"}</button>`:""}${a.length?`<button type="button" class="mbtn" data-me="save">이미지로 저장</button>`:""}</div></div>
   ${ME.edit?`<p class="xphint">굿즈를 끌어서 원하는 자리에 놓아요</p>`:""}${body}</section>`;
 }
@@ -2704,12 +2768,12 @@ function meStyle(){
   const fav=tc[0]?tc[0][0]:null;
   const PAL=["#ff7aa0","#4a90f0","#f5b400","#8f73ff","#cf8448","#ff8a2e","#5f7590","#e0607a"];
   const seg=tcAll.slice(0,5);const etc=n-seg.reduce((s,x)=>s+x[1],0);if(etc>0)seg.push(["그 밖에",etc]);
-  const colOf=(c,k)=>c==="그 밖에"?"#d9dbe3":(CH_COLOR[c]||PAL[k%PAL.length]);
+  const TONE=[100,72,52,36,24];const colOf=(c,k)=>c==="그 밖에"?"#e4e6ec":`color-mix(in srgb,var(--pink) ${TONE[k]||20}%,#fff)`;
   // 도넛 (여러 조각)
   const R=52,C=2*Math.PI*R;let off=0;
-  const arcs=seg.map(([c,k],j)=>{const len=k/n*C;const gap=seg.length>1?2:0;const el=`<circle class="arc" cx="70" cy="70" r="${R}" fill="none" stroke="${colOf(c,j)}" stroke-width="18" stroke-dasharray="${Math.max(len-gap,0.1).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 70 70)" style="--d:${j*.08}s"/>`;off+=len;return el}).join("");
+  const arcs=seg.map(([c,k],j)=>{const len=k/n*C;const gap=seg.length>1?2:0;const el=`<circle class="arc" cx="70" cy="70" r="${R}" fill="none" style="stroke:${colOf(c,j)}" stroke-width="18" stroke-dasharray="${Math.max(len-gap,0.1).toFixed(2)} ${C.toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}" transform="rotate(-90 70 70)" style="--d:${j*.08}s"/>`;off+=len;return el}).join("");
   const center=fav&&AV[fav]?`<img src="${AV[fav]}" alt="">`:`<b>${n}</b>`;
-  const donut=`<div class="msdonut"><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="${R}" fill="none" stroke="#f1f2f6" stroke-width="18"/>${arcs}</svg><div class="mdc">${center}</div></div>`;
+  const donut=`<div class="msdonut"><svg viewBox="0 0 140 140"><defs><linearGradient id="msgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><circle cx="70" cy="70" r="${R}" fill="none" stroke="#f1f2f6" stroke-width="18"/>${arcs}<circle cx="70" cy="70" r="${R}" fill="none" stroke="url(#msgl)" stroke-width="18" pointer-events="none"/></svg><div class="mdc">${center}</div></div>`;
   const legend=`<ul class="mslg">${seg.map(([c,k],j)=>`<li><em style="background:${colOf(c,j)}"></em><span>${esc(c)}</span><b>${pc(k)}%</b><small>${k}개</small></li>`).join("")}</ul>`;
   // 종류 막대
   const tk5=tk.slice(0,5),mx=tk5[0]?tk5[0][1]:1;
@@ -2718,7 +2782,7 @@ function meStyle(){
   const cc={};a.forEach(i=>(i.colors||[]).forEach(c=>cc[c]=(cc[c]||0)+1));const ct=Object.entries(cc).sort((x,y)=>y[1]-x[1]).slice(0,6);const cs=ct.reduce((s,x)=>s+x[1],0)||1;
   const CH=Object.fromEntries(COLORS);
   const colors=ct.length?`<div class="mscol"><div class="msstrip">${ct.map(([c,k])=>`<i style="flex:${k};background:${CH[c]||"#ddd"}" title="${esc(c)}"></i>`).join("")}</div><div class="mscl">${ct.map(([c,k])=>`<span><em style="background:${CH[c]||"#ddd"}"></em>${esc(c)} ${Math.round(k/cs*100)}%</span>`).join("")}</div></div>`:"";
-  const gauge=(v,l,c)=>`<div class="msg"><div class="msgt"><span>${l}</span><b style="color:${c}">${v}%</b></div><div class="msgb"><i style="width:${v}%;background:${c}"></i></div></div>`;
+  const gauge=(v,l,c)=>`<div class="msg g${c}"><div class="msgt"><span>${l}</span><b>${v}%</b></div><div class="msgb"><i style="width:${v}%"></i></div></div>`;
   return `<section class="mecard ms2"><div class="mehead"><h3>나의 수집 성향</h3><span class="n">${basis} ${n}개 기준</span></div>
   <div class="mstype"><span>나는</span><b>${esc(type)}</b></div>
   <div class="msgrid">
@@ -2726,7 +2790,7 @@ function meStyle(){
     <div class="msbox"><h4>많이 모은 종류</h4>${bars}</div>
   </div>
   <div class="msgrid">
-    <div class="msbox"><h4>취향 지수</h4>${gauge(pink,"핑크 굿즈","#ff7aa0")}${gauge(masP,"말랑파 (마스코트·누이)","#8f73ff")}${gauge(fav?pc(tc[0][1]):0,(fav||"최애")+" 집중도","#4a90f0")}</div>
+    <div class="msbox"><h4>취향 지수</h4>${gauge(pink,"핑크 굿즈",1)}${gauge(masP,"말랑파 (마스코트·누이)",2)}${gauge(fav?pc(tc[0][1]):0,(fav||"최애")+" 집중도",3)}</div>
     <div class="msbox"><h4>좋아하는 색</h4>${colors||`<p class="msno">색 정보가 있는 굿즈가 아직 없어요</p>`}</div>
   </div></section>`;
 }
@@ -2739,17 +2803,17 @@ async function shelfImage(){
   const a=shelfItems();const C=a.length<=4?a.length:4,R=Math.ceil(a.length/C),S=220,G=18,P=36,H0=110,SH=26;
   const W=P*2+C*S+(C-1)*G,H=H0+R*(S+SH+G)+60;
   const cv=document.createElement("canvas");cv.width=W;cv.height=H;const x=cv.getContext("2d");
-  const pink=shelfBg==="pink";
-  x.fillStyle=pink?"#fbe9ef":"#ffffff";x.fillRect(0,0,W,H);
+  const pink=shelfBg!=="white";const shEl=$("shelf");const cs=shEl?getComputedStyle(shEl):null;
+  const BG=(cs&&cs.getPropertyValue("--sbg").trim())||"#ffffff",LN=(cs&&cs.getPropertyValue("--sline").trim())||"#e5ded9";
+  x.fillStyle=BG;x.fillRect(0,0,W,H);
   x.fillStyle=pink?"#c95f80":"#3a3a3c";x.font="bold 34px 'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif";x.textAlign="center";
   x.fillText("나만의 굿즈 진열장",W/2,58);x.font="20px 'Pretendard','Apple SD Gothic Neo','Malgun Gothic',sans-serif";x.fillStyle=pink?"#d88aa2":"#8e8e93";
   x.fillText(`토벌 완료 ${a.length}개 · Lv.${levelOf().lv} ${levelOf().name}`,W/2,90);
   const ims=await Promise.all(a.map(i=>loadImg(proxied(imgOf(i)))));
   for(let k=0;k<a.length;k++){const c=k%C,r=Math.floor(k/C),X=P+c*(S+G),Y=H0+r*(S+SH+G);
-    x.fillStyle=pink?"#ffffff":"#f7f3f5";roundRect(x,X,Y,S,S,22);x.fill();
     const im=ims[k];if(im){const sc=Math.min((S-24)/im.width,(S-24)/im.height);const w=im.width*sc,h=im.height*sc;x.drawImage(im,X+(S-w)/2,Y+(S-h)/2,w,h)}
     else{x.fillStyle="#d1d1d6";x.font="bold 60px sans-serif";x.fillText((a[k].character||"?").slice(0,1),X+S/2,Y+S/2+20)}
-    if(c===C-1||k===a.length-1){x.fillStyle=pink?"#f0b9ca":"#e5ded9";roundRect(x,P-10,Y+S+6,W-P*2+20,12,6);x.fill()}}
+    if(c===C-1||k===a.length-1){x.fillStyle=LN;roundRect(x,P-10,Y+S+6,W-P*2+20,12,6);x.fill()}}
   x.fillStyle=pink?"#d88aa2":"#aeaeb2";x.font="16px sans-serif";x.fillText("치이카와 위시 도감",W/2,H-24);
   cv.toBlob(bl=>{if(!bl){toast("이미지를 만들지 못했어요");return}const u=URL.createObjectURL(bl);const l=document.createElement("a");l.href=u;l.download="굿즈진열장.png";document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast("진열장 이미지를 저장했어요","spark")},"image/png");
 }
@@ -2836,7 +2900,7 @@ $("list").addEventListener("click",async e=>{
   if(ME.edit&&e.target.closest(".slot")){e.stopImmediatePropagation();return}
   const b=e.target.closest("[data-me]");if(!b)return;e.stopImmediatePropagation();
   const k=b.dataset.me,v=b.dataset.v;
-  if(k==="bg"){shelfBg=v;try{localStorage.setItem("wishdogam-shelfbg",v)}catch(_){}const sh=$("shelf")||document.querySelector(".shelf");if(sh){sh.classList.remove("white","pink");sh.classList.add(v)}document.querySelectorAll('[data-me="bg"]').forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===v));return}
+  if(k==="bg"){shelfBg=v;try{localStorage.setItem("wishdogam-shelfbg",v)}catch(_){}const sh=$("shelf")||document.querySelector(".shelf");if(sh){sh.classList.remove("white","pink","theme","wood","night");sh.classList.add(v)}document.querySelectorAll('[data-me="bg"]').forEach(x=>x.setAttribute("aria-pressed",x.dataset.v===v));return}
   else if(k==="edit"){if(ME.edit)await saveShelf();ME.edit=!ME.edit;render()}
   else if(k==="more"){ME.shelfAll=!ME.shelfAll;render();if(!ME.shelfAll){const sh=$("shelf");if(sh)sh.scrollIntoView({block:"nearest"})}}
   else if(k==="save"){toast("이미지 만드는 중…");try{await shelfImage()}catch(err){toast("이미지를 만들지 못했어요")}}

@@ -754,6 +754,9 @@ def bundle():
     HIDE={h for h in load("hidden.json",[]) if not h.startswith(("tbx-","tm-"))}   # 숨긴 상품(예약판매 복제본·캐릭터별로 나눈 원래 상품 등)은 화면 데이터에서 빼기
     c["items"]=[i for i in c["items"] if i["id"] not in HIDE];ex=[i for i in ex if i["id"] not in HIDE]
     _FK=load("fix_kr.json",{})
+    _IF=load("imgfix.json",{})   # 공식몰 첫 사진에 '予約' 띠가 붙어 있던 상품은 띠 없는 사진으로
+    for i in c["items"]+ex:
+        if i["id"] in _IF:i["img"]=_IF[i["id"]]
     for i in c["items"]+ex:   # 직접 확인한 한국 상품 정보로 고치기
         f=_FK.get(i["id"])
         if f:i.update(f)
