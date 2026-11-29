@@ -1406,6 +1406,16 @@ body.home-mode .tb-title h1,body.home-mode #subtitle{display:none!important}
 .yrp:not(:has(.hq))::after{content:"";width:32px;flex:none}
 .yrn{width:28px!important;font-size:20px!important}
 @media (max-width:700px){.yrt{width:64px!important;height:64px!important}.yrb b{font-size:14px!important}}
+
+/* 상세: 상태·라인업 먼저, 시세는 접어 두기 */
+#statusGroup{margin-top:4px}
+.mfold summary{list-style:none;display:flex;align-items:baseline;gap:8px;cursor:pointer}
+.mfold summary::-webkit-details-marker{display:none}
+.mfold summary b{font-size:16px!important}
+.mfold summary em{font-style:normal;font-size:13px;color:#8d93a0}
+.mfold summary::after{content:"자세히 ›";margin-left:auto;font-size:12.5px;color:#9aa0ad}
+.mfold[open] summary::after{content:"접기"}
+.mfold:not([open]){padding-bottom:12px!important}
 </style>
 </head>
 <body>
@@ -1484,10 +1494,10 @@ body.home-mode .tb-title h1,body.home-mode #subtitle{display:none!important}
     <div class="sbody">
       <div class="hero" id="fHero"><span class="mono">사진 없음</span></div>
       <div class="links" id="fLinks"></div>
-      <div class="mkt" id="fMkt"></div>
+      <div class="group" id="statusGroup"><span class="glab">상태</span><div class="seg" id="fStatus"></div></div>
       <div class="lineup" id="fLineup" hidden></div>
       <div class="lineup serrel" id="fSeries" hidden></div>
-      <div class="group" id="statusGroup"><span class="glab">상태</span><div class="seg" id="fStatus"></div></div>
+      <div class="mkt" id="fMkt"></div>
       <div class="group" id="dealGroup" hidden><span class="glab">내 거래 기록</span><div class="list"><label class="row" id="paidRow"><span>실제 산 가격</span><input id="fPaid" type="number" min="0" step="1" inputmode="numeric" placeholder="원 · 배송·대행비 포함"></label><label class="row" id="soldRow"><span>판 가격</span><input id="fSold" type="number" min="0" step="1" inputmode="numeric" placeholder="원 · 팔았으면 적어요"></label></div></div>
       <div class="group">
         <div class="list">
@@ -2735,7 +2745,7 @@ function openForm(it){
   $("fLinks").innerHTML=(it?.nameJa?`<p class="ja">${esc(it.nameJa)}</p>`:"")+(lh?`<a href="${esc(lh)}" target="_blank" rel="noopener">판매 페이지 열기</a>`:"");
   const jq=it?mqOf(it):"";
   const mm=it&&mkt(it);
-  $("fMkt").innerHTML=(mm?`<div class="mbox"><b>메루카리 시세 ¥${fmt(mm.p)}</b><span>약 ${fmt(mm.p*RATES.JPY)}원 · ${mm.r?"최근 팔린 "+mm.r.length+"개 "+mm.r.map(p=>"¥"+fmt(p)).join(" · "):`보통 ¥${fmt(mm.lo)}~¥${fmt(mm.hi)}`}</span>${mm.last?`<span class="mlast">마지막 판매 <b>¥${fmt(mm.last[0])}</b> · ${esc(mm.last[1])}</span>`:""}${mm.old?`<span class="mold">오래된 시세 · 최근 ${mm.days||30}일 동안 ${mm.recent||0}건만 팔려서 예전 판매까지 포함했어요</span>`:""}<small>${mm.r?(mm.src==="kuji"?"같은 쿠지·같은 상·같은 캐릭터 중 가장 최근 팔린 "+mm.r.length+"개 (추정)":(mm.v===3&&!mm.old?"최근 "+(mm.days||30)+"일 안에 팔린 것 중 ":"")+"가장 최근 팔린 "+mm.r.length+"개의 중간값"):"최근 판매완료 "+mm.n+"건 기준"} · ${esc(mm.at)}</small>${mm.m?`<details class="mev"><summary>계산에 쓴 메루카리 매물 보기</summary>${mm.m.map(x=>`<a href="https://jp.mercari.com/item/${encodeURIComponent(x[0])}" target="_blank" rel="noopener">¥${fmt(x[2])}${x[3]?` · ${esc(x[3])}`:""} · ${esc(x[1])}</a>`).join("")}</details>`:""}</div>`:"")+(it?((jq?`<a class="mb" href="https://jp.mercari.com/search?keyword=${encodeURIComponent(jq)}" target="_blank" rel="noopener">메루카리에서 찾기${ic("go","i sm")}</a>`:"")+`<a class="mb" href="https://m.bunjang.co.kr/search/products?q=${encodeURIComponent(bunjangQ(it))}" target="_blank" rel="noopener">번개장터에서 찾기${ic("go","i sm")}</a>${kreamOk(it)?`<a class="mb" href="https://kream.co.kr/search?keyword=${encodeURIComponent(bunjangQ(it))}&tab=products" target="_blank" rel="noopener">KREAM에서 찾기${ic("go","i sm")}</a>`:""}`):"");
+  $("fMkt").innerHTML=(mm?`<details class="mbox mfold"><summary><b>메루카리 시세 ¥${fmt(mm.p)}</b><em>약 ${fmt(mm.p*RATES.JPY)}원</em></summary><span>약 ${fmt(mm.p*RATES.JPY)}원 · ${mm.r?"최근 팔린 "+mm.r.length+"개 "+mm.r.map(p=>"¥"+fmt(p)).join(" · "):`보통 ¥${fmt(mm.lo)}~¥${fmt(mm.hi)}`}</span>${mm.last?`<span class="mlast">마지막 판매 <b>¥${fmt(mm.last[0])}</b> · ${esc(mm.last[1])}</span>`:""}${mm.old?`<span class="mold">오래된 시세 · 최근 ${mm.days||30}일 동안 ${mm.recent||0}건만 팔려서 예전 판매까지 포함했어요</span>`:""}<small>${mm.r?(mm.src==="kuji"?"같은 쿠지·같은 상·같은 캐릭터 중 가장 최근 팔린 "+mm.r.length+"개 (추정)":(mm.v===3&&!mm.old?"최근 "+(mm.days||30)+"일 안에 팔린 것 중 ":"")+"가장 최근 팔린 "+mm.r.length+"개의 중간값"):"최근 판매완료 "+mm.n+"건 기준"} · ${esc(mm.at)}</small>${mm.m?`<details class="mev"><summary>계산에 쓴 메루카리 매물 보기</summary>${mm.m.map(x=>`<a href="https://jp.mercari.com/item/${encodeURIComponent(x[0])}" target="_blank" rel="noopener">¥${fmt(x[2])}${x[3]?` · ${esc(x[3])}`:""} · ${esc(x[1])}</a>`).join("")}</details>`:""}</details>`:"")+(it?((jq?`<a class="mb" href="https://jp.mercari.com/search?keyword=${encodeURIComponent(jq)}" target="_blank" rel="noopener">메루카리에서 찾기${ic("go","i sm")}</a>`:"")+`<a class="mb" href="https://m.bunjang.co.kr/search/products?q=${encodeURIComponent(bunjangQ(it))}" target="_blank" rel="noopener">번개장터에서 찾기${ic("go","i sm")}</a>${kreamOk(it)?`<a class="mb" href="https://kream.co.kr/search?keyword=${encodeURIComponent(bunjangQ(it))}&tab=products" target="_blank" rel="noopener">KREAM에서 찾기${ic("go","i sm")}</a>`:""}`):"");
   renderLineup(it);
   $("fLinks").style.flexDirection="column";$("fLinks").style.alignItems="center";$("fLinks").style.gap="14px";
   $("photoGroup").hidden=!assets||readOnly;
