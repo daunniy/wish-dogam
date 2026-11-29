@@ -753,6 +753,20 @@ def bundle():
         if P and P["src"] in ("collab","kuji"): i["mkq"]=P["kw"]
     HIDE={h for h in load("hidden.json",[]) if not h.startswith(("tbx-","tm-"))}   # 숨긴 상품(예약판매 복제본·캐릭터별로 나눈 원래 상품 등)은 화면 데이터에서 빼기
     c["items"]=[i for i in c["items"] if i["id"] not in HIDE];ex=[i for i in ex if i["id"] not in HIDE]
+    # 토벌수첩에서 캐릭터별로 나뉜 상품 중 '가격 모름'이지만 같은 달·같은 가격의 공식 세트가 있으면 그 정가를 씀
+    _JP={}
+    for i in c["items"]+ex:
+        if i["id"].startswith("jp-") and i.get("price") and i.get("released"):_JP.setdefault(i["released"][:7],[]).append(i)
+    _CH={"치이카와","하치와레","우사기","모몽가","쿠리만쥬","랏코","시사","카니"}
+    for i in c["items"]+ex:
+        if not (i.get("noPrice") and i.get("price")):continue
+        core=i["name"].split(" · ")[-1]
+        toks=[t for t in re.sub(r"\(.*?\)","",core).split() if len(t)>=2 and t not in _CH]
+        for j in _JP.get((i.get("released") or "")[:7],[]):
+            if j.get("price")==i.get("price") and toks and all(t in j["name"] for t in toks):
+                i["noPrice"]=False;i["priceEst"]=False;i.pop("estKind",None)
+                if not i.get("link"):i["link"]=j.get("link","")
+                break
     _FK=load("fix_kr.json",{})
     _IF=load("imgfix.json",{})   # 공식몰 첫 사진에 '予約' 띠가 붙어 있던 상품은 띠 없는 사진으로
     for i in c["items"]+ex:

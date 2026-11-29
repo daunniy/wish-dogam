@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <script src="config.js"></script>
-<script src="data/events.js"></script>
+<script src="data/events.js?v=2"></script>
 <script src="data/bundle.js"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1692,6 +1692,37 @@ body.me-mode:not(.home-mode) .kindbar{display:none!important}
 body.me-mode .charbar{display:none!important}
 @media (min-width:900px){body.home-mode .main > .toolbar{display:none!important}}
 .grid .card.own .ph,.grid .card .ph{box-shadow:none!important}
+
+/* 내 취향 시리즈 */
+.sergrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:900px){.sergrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.serc{display:flex;flex-direction:column;gap:6px;text-align:left;padding:12px;border-radius:18px;border:1px solid var(--edge,#e3e6ee);background:#fff;cursor:pointer;font:inherit;transition:transform .15s,box-shadow .15s}
+.serc:hover{transform:translateY(-2px);box-shadow:0 10px 22px -16px color-mix(in srgb,var(--pink) 80%,#000)}
+.serimgs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:4px}
+.serimgs span{aspect-ratio:1;border-radius:10px;background:#f6f7fa;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+.serimgs img{max-width:88%;max-height:88%;object-fit:contain;mix-blend-mode:multiply;position:static!important}
+.serc b{font-size:14.5px;font-weight:800;color:var(--ink);line-height:1.3}
+.serc small{font-size:12px;color:#8a8f9c}
+.serbar{height:6px;border-radius:999px;background:color-mix(in srgb,var(--pink) 10%,#eef0f4);overflow:hidden;margin-top:2px}.serbar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,color-mix(in srgb,var(--pink) 40%,#fff),var(--pink))}
+/* 검색 연관 칩은 도감·내 굿즈에서만 */
+body.me-mode #qSug{display:none!important}
+/* 예약 오픈 일정 가독성 */
+.evul{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))!important;gap:12px!important}
+.evu{padding:14px 16px!important;align-items:center!important}
+.evut{gap:4px!important}
+.evut b{white-space:normal!important;font-size:16px!important;line-height:1.35;overflow:visible!important}
+.evut small{font-size:13px!important;line-height:1.4;color:#6b7080!important}
+.evbadge{font-size:13.5px!important;padding:4px 10px!important;border-radius:9px!important}
+.evcal{width:64px!important}.evcal b{font-size:28px!important}
+.evrg{align-self:flex-start;font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;background:#eef0f4;color:#5d6270}
+.evrg.r-kr{background:#e8f1ff;color:#2f6fd6}.evrg.r-jp{background:#ffe9ec;color:#d9344f}.evrg.r-tw{background:#e9f8ef;color:#1f9a57}
+.evut{display:flex;flex-direction:column}
+@media (max-width:520px){.evul{grid-template-columns:1fr!important}.evui{display:none}}
+.unit{display:inline-block;margin-left:6px;font-size:11px;font-weight:800;color:var(--pink);background:color-mix(in srgb,var(--pink) 12%,#fff);padding:2px 7px;border-radius:7px;vertical-align:middle;white-space:nowrap}
+.dprice .unit{font-size:12px;align-self:center}
+.srow2::before,.srow2::after{display:none!important;content:none!important}
+.evul{grid-template-columns:repeat(auto-fill,minmax(380px,1fr))!important}
+.evut b{font-size:16.5px!important}
 </style>
 </head>
 <body>
@@ -2218,7 +2249,9 @@ const premTag=i=>{const r=premOf(i);return r>=1.1?`<span class="prem" title="메
 const mktHtml=i=>{const m=mkt(i);if(!m)return `<span class="mrow nomk"></span>`;return `<span class="mrow"><span class="mp${m.old?" old":""}" title="${m.r?(m.old?"최근 30일 판매가 적어서 예전 판매까지 포함한 시세":"메루카리 최근 30일 판매 기준"):"메루카리 판매완료 "+m.n+"건 기준"} (${m.at})">시세 ${fmt(m.p*RATES.JPY)}원<small>¥${fmt(m.p)}</small></span></span>`};
 const priceHtml=i=>{if(i.noPrice)return `<span class="np">가격 정보 없음</span>`;if(i.priceEst){const k=i.estKind,sym=i.currency==="CNY"?`${(+i.price||0).toLocaleString("ko-KR",{maximumFractionDigits:2})}위안`:i.currency==="KRW"?`${fmt(i.price)}원`:`¥${fmt(i.price)}`;const lab=k==="sib"?"시리즈 정가":k==="avg"?"추정":"시세",tt=k==="sib"?"이 상품 정가를 못 찾아서 같은 시리즈 다른 캐릭터의 정가로 넣었어요":k==="avg"?"정가·시세를 못 찾아서 같은 곳에서 파는 같은 종류 상품의 보통 가격으로 추정했어요":"정가를 못 찾아서 메루카리 실거래 시세(중간값)로 표시했어요";return `<b class="won">${fmt(krw(i))}<em>원</em></b><span class="est" title="${tt}">${lab} ${sym}</span>`}if(i.currency==="KRW"||!i.currency)return `<b class="won">${fmt(i.price||0)}<em>원</em></b>`;
   const o=i.currency==="CNY"?`${(+i.price||0).toLocaleString("ko-KR",{maximumFractionDigits:2})}위안`:`¥${fmt(i.price||0)}`;
-  return `<b class="won">${fmt(krw(i))}<em>원</em></b><span class="orig">${o}</span>`};
+  return `<b class="won">${fmt(krw(i))}<em>원</em></b><span class="orig">${o}</span>${isBlind(i)?`<span class="unit">랜덤 1개</span>`:""}`};
+/* '(전 10종)'처럼 랜덤으로 1개씩 파는 상품은 1개 가격이라고 표시 (박스·세트 상품은 제외) */
+function isBlind(i){const n=(i.name||"")+" "+(i.nameJa||"");return /(전|총)\s*\d+\s*종|全\s*\d+\s*種/.test(n)&&!/BOX|박스|ボックス|세트|セット|\d+\s*(개입|個入|체 세트)|컴플리트|コンプ|단품/.test(n)}
 const byStatus=st=>st==="all"?state.items:state.items.filter(i=>i.status===st);
 
 const HAY=new WeakMap(),QN={raw:null,v:""};
@@ -2283,6 +2316,19 @@ function recStrip(){const a=recPicks(18);if(!a.length)return "";
 document.addEventListener("click",e=>{const a=e.target.closest("[data-rec]");if(a){state.sort="rec";state.status="all";saveUi();render();return}
   if(e.target.closest(".hq"))return;const c=e.target.closest(".recc[data-rid]");if(!c)return;e.stopPropagation();const it=state.items.find(x=>x.id===c.dataset.rid);if(it)openForm(it)},true);
 
+
+
+/* 내 취향 시리즈 추천: 좋아한 굿즈와 겹치는 공식 시리즈 중 아직 덜 모은 것 */
+function serRecHTML(){const P=recProfile();if(P.n<2)return "";
+  const S={};state.items.forEach(i=>{const se=seriesOf(i);if(!se)return;const o=S[se]||(S[se]={n:0,mine:0,cand:[],sc:0,rel:""});o.n++;if(i.status==="wish"||i.status==="bought")o.mine++;else if(i.status==="cand"){o.cand.push(i);o.sc+=recScore(i)}const r=normDate(i.released);if(r>o.rel)o.rel=r});
+  const a=Object.entries(S).filter(([k,o])=>o.cand.length>=3).map(([k,o])=>{const avg=o.sc/o.cand.length;return [k,o,avg*2+(P.ser[k]||0)*3+Math.min(o.mine,5)*.3+(o.rel>=new Date(Date.now()-120*864e5).toISOString().slice(0,7).replace("-",".")?.8:0)]})
+    .sort((x,y)=>y[2]-x[2]).slice(0,4);
+  if(!a.length)return "";
+  const why=(k,o)=>o.mine?`이미 ${o.mine}개 담았어요`:(P.ser[k]||0)>0?"좋아하는 시리즈":"좋아하는 캐릭터가 많아요";
+  return `<section class="hsec hser"><div class="hh"><h3>${ic("grid")}내 취향 시리즈</h3><span>좋아한 굿즈랑 잘 맞는 시리즈</span></div>
+    <div class="sergrid">${a.map(([k,o])=>{const top=o.cand.slice().sort((x,y)=>recScore(y)-recScore(x)).slice(0,3);
+      return `<button type="button" class="serc" data-sergo="${esc(k)}"><span class="serimgs">${top.map(i=>`<span>${imgHtml(i)}</span>`).join("")}</span><b>${esc(k)}</b><small>${why(k,o)} · 안 담은 ${o.cand.length}종</small><span class="serbar"><i style="width:${Math.round(o.mine/o.n*100)}%"></i></span></button>`}).join("")}</div></section>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-sergo]");if(!b)return;["cat","color","char","shop"].forEach(x=>state[x]="all");state.q="";const q=$("q");if(q)q.value="";state.series=b.dataset.sergo;state.own="all";setStatus("all")});
 /* ───── 홈: 재입고 · 곧 나와요 · 새로 나온 굿즈 · 최애 신상 · 내 취향 추천 ───── */
 const HSK={chiikawa:"치이카와",hachiware:"하치와레",usagi:"우사기",momonga:"모몽가",kurimanju:"쿠리만쥬",shisa:"시사",rakko:"랏코"};
 const favChar=()=>{let f="";try{f=(store&&store.profile&&store.profile.fav)||""}catch(e){}return HSK[f||document.documentElement.dataset.skin]||""};
@@ -2349,12 +2395,13 @@ function renderHome(){clearInterval(HERO_T);const all=state.items;const today=da
     <div class="ynl">${pg.map(x=>`<div class="yn recc" data-rid="${esc(x.id)}" role="button" tabindex="0"><span class="yrt">${imgHtml(x)}</span><span class="yrb"><span class="ytag${soldOut(x)?" so":""}">${soldOut(x)?"품절":"신상품"}</span><b>${esc(x.name)}</b><small>${md(relD(x))} 발매</small></span><span class="yrp ynp">${x.price?(x.currency==="JPY"?`<b>¥${fmt(x.price)}</b><small>약 ${fmt(krw(x))}원</small>`:x.currency==="CNY"?`<b>CN¥${fmt(x.price)}</b><small>약 ${fmt(krw(x))}원</small>`:`<b>${fmt(krw(x))}원</b>`):""}</span></div>`).join("")}</div>
     <div class="ynf"><span>매일 자동으로 새로 고쳐져요</span><button type="button" class="hmore" data-hmore="new">신상품 전체 보기 ›</button></div></section>`}
   h+=`</div>`;
-  h+=calHTML();
-
   if(recAll.length){const n=6,pages=Math.max(1,Math.floor(recAll.length/n)),off=(REC_OFF%pages)*n;const rec=recAll.slice(off,off+n);
     h+=`<section class="hsec hrec"><div class="hh"><h3>${ic("spark")}내 취향 추천</h3><span>위시·토벌 ${P.n}개를 보고 골랐어요</span><button type="button" class="hshuf" data-shuf="1">↻ 다른 추천</button><button type="button" class="hmore" data-hmore="rec">더 보기 ›</button></div>
     <div class="rgrid">${rec.map((x,k)=>tile(x,"rt",`<span class="rwhy">${esc(recWhy(x))}</span><span class="cn">${esc(x.name)}</span>`).replace('class="rt recc"',`class="rt recc" style="--d:${k*60}ms"`)).join("")}</div></section>`}
   else h+=`<section class="hsec hempty"><div class="hh"><h3>내 취향 추천</h3></div><p>위시나 토벌을 2개 이상 담으면, 좋아하는 캐릭터·시리즈를 보고 굿즈를 골라 드려요.</p><button type="button" class="hmore" data-hmore="all">도감 보러 가기 ›</button></section>`;
+  h+=serRecHTML();
+  h+=calHTML();
+
   requestAnimationFrame(homeFx);
   return h+`</div>`}
 document.addEventListener("submit",e=>{if(e.target.id!=="ySearch")return;e.preventDefault();const v=$("yq").value.trim();["cat","color","char","shop","series"].forEach(x=>state[x]="all");state.q=v;const q=$("q");if(q)q.value=v;setStatus("all");window.scrollTo(0,0)});
@@ -2666,9 +2713,9 @@ function renderEvents(){
   const list=E.items.filter(e=>e.r===EVR&&st(e)!=="end").sort((a,b)=>{const o={on:0,soon:1};return o[st(a)]-o[st(b)]||a.s.localeCompare(b.s)});
   // 다가오는 예약 오픈 (모든 지역)
   const ups=E.items.flatMap(e=>(e.bk||[]).map(b=>({e,b}))).filter(x=>D(x.b.at)>new Date(now-36e5*12)).sort((a,b)=>a.b.at.localeCompare(b.b.at)).slice(0,3);
-  const flag={kr:"🇰🇷",jp:"🇯🇵",tw:"🇹🇼"};
+  const flag={kr:"",jp:"",tw:""};const RN={kr:"한국",jp:"일본",tw:"대만"};
   const when=x=>{const dd=dday(x);return dd==="오늘"?"오늘":dd==="D-1"?"내일":dd};
-  const upH=ups.length?`<section class="evup"><div class="evuh"><h3>⏰ 예약 오픈 일정</h3><span>놓치지 않게 미리 알람 맞춰요</span></div><div class="evul">${ups.map(({e,b})=>{const d=D(b.at);return `<a class="evu" href="${esc(e.link||"#")}" target="_blank" rel="noopener">${e.img?`<span class="evui"><img src="${esc(e.img)}" alt="" loading="lazy"></span>`:""}<span class="evcal"><small>${d.getMonth()+1}월</small><b>${d.getDate()}</b><em>${"일월화수목금토"[d.getDay()]}요일</em></span><span class="evut"><span class="evbadge">${when(b.at)||"진행 중"}${hm(b.at)?` · ${hm(b.at).trim()}`:""}</span><b>${flag[e.r]} ${esc(e.title)}</b><small>${esc(b.l)}</small></span></a>`}).join("")}</div></section>`:"";
+  const upH=ups.length?`<section class="evup"><div class="evuh"><h3>⏰ 예약 오픈 일정</h3><span>놓치지 않게 미리 알람 맞춰요</span></div><div class="evul">${ups.map(({e,b})=>{const d=D(b.at);return `<a class="evu" href="${esc(e.link||"#")}" target="_blank" rel="noopener"><span class="evcal"><small>${d.getMonth()+1}월</small><b>${d.getDate()}</b><em>${"일월화수목금토"[d.getDay()]}요일</em></span><span class="evut"><span class="evbadge">${when(b.at)||"진행 중"}${hm(b.at)?` · ${hm(b.at).trim()}`:""}</span><span class="evrg r-${e.r}">${RN[e.r]}</span><b>${esc(e.title)}</b><small>${esc(b.l)} · ${esc(e.place)}</small></span></a>`}).join("")}</div></section>`:"";
   const tag={on:["진행 중","on"],soon:["예정","soon"]};
   const cards=list.map(e=>{const s=st(e);const one=e.s===e.e;
     const sel=["kr","jp","tw"].indexOf(e.r);const ph=e.img?`<div class="evimg"><img src="${esc(e.img)}" alt="" loading="lazy"></div>`:`<div class="evimg ph p${sel}">${["치이카와","하치와레","우사기"].map(n=>AV[n]?`<img src="${AV[n]}" alt="">`:"").join("")}</div>`;
@@ -2679,7 +2726,7 @@ function renderEvents(){
       ${e.note?`<p class="evn">${esc(e.note)}</p>`:""}
       ${e.link?`<a class="evl" href="${esc(e.link)}" target="_blank" rel="noopener">자세히 보기 ${ic("go","i sm")}</a>`:""}</article>`}).join("");
   return `<div class="evw">${upH}
-    <div class="evtabs">${R.map(([k,l])=>`<button type="button" data-evr="${k}" aria-pressed="${EVR===k}">${flag[k]} ${l}<span>${cnt(k)}</span></button>`).join("")}</div>
+    <div class="evtabs">${R.map(([k,l])=>`<button type="button" data-evr="${k}" aria-pressed="${EVR===k}">${l}<span>${cnt(k)}</span></button>`).join("")}</div>
     <div class="evgrid">${cards||`<p class="evnone">지금 찾은 일정이 없어요</p>`}</div>
     <p class="evfoot">${E.updated.replace(/-/g,".")} 기준으로 정리한 일정이에요 · 방문 전 공식 공지를 꼭 확인해요</p></div>`;
 }
@@ -3090,7 +3137,7 @@ function openForm(it){
   renderLineup(it);
   {const H=$("fHead");if(!it){H.innerHTML="";}else{const rel=normDate(it.released||"");const so=soldOut(it);
     const meta=[...new Set([it.character&&it.character!=="모두 함께"?it.character:"",kindOf(it),rel?rel.replace(/^(\d{4})\.(\d{2})(?:\.(\d{2}))?$/,(m,y,mo,d)=>`${y}.${+mo}${d?"."+(+d):""}`)+" 발매":"",(it.shop0||it.shop||"")===kindOf(it)?"":(it.shop0||it.shop||"")])].filter(Boolean);
-    H.innerHTML=`<h3 class="dn2">${esc(it.name)}</h3>${it.nameJa?`<p class="dja">${esc(it.nameJa)}</p>`:""}<div class="dmeta">${meta.map(x=>`<span>${esc(x)}</span>`).join("")}${so?`<span class="so">품절</span>`:""}</div>${it.price?`<div class="dprice"><b>${fmt(krw(it))}원</b>${it.currency&&it.currency!=="KRW"&&!/한국|대원/.test(it.shop||"")?`<small>${it.currency==="JPY"?"¥":"CN¥"}${fmt(it.price)}</small>`:""}</div>`:""}`}}
+    H.innerHTML=`<h3 class="dn2">${esc(it.name)}</h3>${it.nameJa?`<p class="dja">${esc(it.nameJa)}</p>`:""}<div class="dmeta">${meta.map(x=>`<span>${esc(x)}</span>`).join("")}${so?`<span class="so">품절</span>`:""}</div>${it.price?`<div class="dprice"><b>${fmt(krw(it))}원</b>${isBlind(it)?`<span class="unit">랜덤 1개 가격</span>`:""}${it.currency&&it.currency!=="KRW"&&!/한국|대원/.test(it.shop||"")?`<small>${it.currency==="JPY"?"¥":"CN¥"}${fmt(it.price)}</small>`:""}</div>`:""}`}}
   {const L=$("fLinks");L.removeAttribute("style");const lh2=it?.link&&safeUrl(it.link);L.innerHTML=(lh2?`<a class="dbtn main" href="${esc(lh2)}" target="_blank" rel="noopener">공식 판매 페이지 ${ic("go","i sm")}</a>`:"");
     $("fMkt").querySelectorAll("a.mb").forEach(a=>{a.className="dbtn";a.innerHTML=a.textContent.replace("에서 찾기","").trim()+ic("go","i sm");L.appendChild(a)})}
   $("fEdit").open=!it;
