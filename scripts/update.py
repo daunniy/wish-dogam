@@ -728,6 +728,8 @@ def bundle():
         try: P=mk_plan(i)
         except Exception: P=None
         if P and P["src"] in ("collab","kuji"): i["mkq"]=P["kw"]
+    HIDE={h for h in load("hidden.json",[]) if not h.startswith(("tbx-","tm-"))}   # 숨긴 상품(예약판매 복제본·캐릭터별로 나눈 원래 상품 등)은 화면 데이터에서 빼기
+    c["items"]=[i for i in c["items"] if i["id"] not in HIDE];ex=[i for i in ex if i["id"] not in HIDE]
     tt=load("tobtype.json",{})
     for i in c["items"]+ex: i["kind"]=kind_of(i,tt)
     data={"catalog":c,"market":load("market.json",{}),"extra":ex,"restock":load("restock.json",{"items":[]}),"hidden":[h for h in load("hidden.json",[]) if not h.startswith(("tbx-","tm-"))],"dup":load("dup.json",{}),"updated":load("sync.json",{}).get("lastRun","")}
