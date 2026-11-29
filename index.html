@@ -1798,6 +1798,28 @@ body::before{background-color:var(--bg,#fdf8f9)!important;
 .evmore summary::-webkit-details-marker{display:none}
 .evmore summary::after{content:"›";margin-left:auto;font-size:15px;transition:transform .15s}.evmore[open] summary::after{transform:rotate(90deg)}
 .evmore .evbk{margin-top:4px!important}.evmore .evn{margin-top:6px!important}
+
+/* ───── 일정 카드 = 버튼 · 상세 창 ───── */
+.evc[data-ev]{cursor:pointer;transition:transform .15s,box-shadow .15s}.evc[data-ev]:hover{transform:translateY(-3px);box-shadow:0 10px 22px -12px rgba(60,30,50,.35)}
+.evc > .evphoto{position:relative;margin:0!important}.evc > .evbody{margin:0!important}
+.evbadges{position:absolute;top:10px;right:10px;display:flex;flex-direction:column;align-items:flex-end;gap:5px}
+.evbadge2{display:flex;flex-direction:column;align-items:center;line-height:1.1;padding:6px 10px;border-radius:12px;font-size:14px;font-weight:900;color:#fff;box-shadow:0 3px 10px rgba(0,0,0,.15)}
+.evbadge2 small{font-size:10px;font-weight:700;opacity:.9}
+.evbadge2.on{background:#2fb36b}.evbadge2.bk{background:var(--pink)}.evbadge2.soon{background:#4f7cff}
+.evc .evp{display:flex;flex-direction:column;gap:2px}
+.evc .evp span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.evmodal{position:fixed;inset:0;z-index:60;background:rgba(20,22,35,.45);display:flex;align-items:center;justify-content:center;padding:20px}
+.evmodal[hidden]{display:none}
+body.evlock{overflow:hidden}
+.evsheet{position:relative;width:min(460px,100%);max-height:88vh;overflow:auto;background:#fff;border-radius:22px;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.evx{position:absolute;top:10px;right:10px;z-index:2;width:34px;height:34px;border-radius:50%;border:0;background:rgba(255,255,255,.92);font-size:15px;font-weight:800;cursor:pointer;color:#333}
+.evmimg{height:200px;overflow:hidden}.evmimg img{width:100%;height:100%;object-fit:cover}
+.evmb{padding:16px 18px 18px}
+.evmb h3{margin:6px 0 10px;font-size:18px;font-weight:900;line-height:1.35}
+.evmb dl{display:grid;grid-template-columns:52px 1fr;gap:6px 10px;margin:0 0 12px;font-size:13.5px}.evmb dt{color:#9aa0ad;font-weight:700}.evmb dd{margin:0;font-weight:600;color:#2c3040}
+.evmb h5{margin:14px 0 6px;font-size:13px;font-weight:800;color:#5d6270}
+.evmb .evn{font-size:13px!important;line-height:1.6}
+.evmb .evgo{margin-top:16px}
 </style>
 </head>
 <body>
@@ -2799,17 +2821,32 @@ function renderEvents(){
   const tag={on:["진행 중","on"],soon:["예정","soon"]};
   const cards=list.map(e=>{const s=st(e);const one=e.s===e.e;
     const sel=["kr","jp","tw"].indexOf(e.r);const ph=e.img?`<div class="evimg"><img src="${esc(e.img)}" alt="" loading="lazy" style="object-position:${e.pos||"50% 40%"}"></div>`:`<div class="evimg ph p${sel}">${["치이카와","하치와레","우사기"].map(n=>AV[n]?`<img src="${AV[n]}" alt="">`:"").join("")}</div>`;
-    const bk=e.bk||[],nx=bk.find(x=>D(x.at)>=now),href=e.vl||e.link;
-    const more=(bk.length||e.note)?`<details class="evmore"><summary>${bk.length?`예약 일정 ${bk.length}개`:"안내"}${nx?` · 다음 ${md(nx.at)}${hm(nx.at)}`:""}</summary>${bk.length?`<ul class="evbk">${bk.map(x=>{const past=D(x.at)<now;return `<li class="${past?"past":""}"><span title="${esc(x.l)}">${esc(x.l)}</span><b>${md(x.at)}${hm(x.at)}</b>${past?`<em>오픈함</em>`:`<em class="dd">${dday(x.at)}</em>`}</li>`}).join("")}</ul>`:""}${e.note?`<p class="evn">${esc(e.note)}</p>`:""}</details>`:"";
-    return `<article class="evc ${s}">${ph}<div class="evbody"><div class="evh"><span class="evt ${s}">${tag[s][0]}</span><span class="evk">${esc(e.t)}</span><span class="evdd">${s==="soon"?dday(e.s):""}</span></div>
-      <h4>${esc(e.title)}</h4><p class="evp">${one?md(e.s):`${md(e.s)} ~ ${md(e.e)}`} · ${esc(e.place)}</p>
-      ${href?`<a class="evgo" href="${esc(href)}" target="_blank" rel="noopener"><span>${esc(e.via||"공식 안내")}</span><b>${e.vl?(bk.length?"예약하기":"바로 가기"):"자세히 보기"} ${ic("go","i sm")}</b></a>`:""}
-      ${more}</div></article>`}).join("");
+    const bk=e.bk||[],nx=bk.find(x=>D(x.at)>=now),idx=E.items.indexOf(e);
+    const nxt=nx?(when(nx.at)==="오늘"||when(nx.at)==="내일"?when(nx.at)+hm(nx.at):dday(nx.at)):"";
+    const badge=`<span class="evbadges">${s==="on"?`<span class="evbadge2 on">진행 중</span>`:""}${nx?`<span class="evbadge2 bk"><small>예약 오픈</small>${nxt}</span>`:s!=="on"?`<span class="evbadge2 soon"><small>시작까지</small>${dday(e.s)}</span>`:""}</span>`;
+    return `<article class="evc ${s}" data-ev="${idx}" role="button" tabindex="0" aria-label="${esc(e.title)} 자세히 보기"><div class="evphoto">${ph}${badge}</div><div class="evbody"><div class="evh"><span class="evk">${esc(e.t)}</span>${s==="on"?`<span class="evdd">~${md(e.e)}</span>`:""}</div>
+      <h4>${esc(e.title)}</h4><p class="evp"><span>📅 ${one?md(e.s):`${md(e.s)} ~ ${md(e.e)}`}</span><span>📍 ${esc(e.place)}</span></p></div></article>`}).join("");
   return `<div class="evw">${upH}
     <div class="evtabs">${R.map(([k,l])=>`<button type="button" data-evr="${k}" aria-pressed="${EVR===k}">${l}<span>${cnt(k)}</span></button>`).join("")}</div>
     <div class="evgrid">${cards||`<p class="evnone">지금 찾은 일정이 없어요</p>`}</div>
     <p class="evfoot">${E.updated.replace(/-/g,".")} 기준으로 정리한 일정이에요 · 방문 전 공식 공지를 꼭 확인해요</p></div>`;
 }
+function openEv(k){const E=(window.DOGAM_EVENTS||{items:[]}),e=E.items[k];if(!e)return;const now=new Date();
+  const D=x=>new Date(x+(x.length===10?"T00:00":""));const md=x=>{const d=D(x);return `${d.getMonth()+1}.${d.getDate()}(${"일월화수목금토"[d.getDay()]})`};const hm=x=>x.length>10?` ${x.slice(11,16)}`:"";
+  const dday=x=>{const a=D(x);a.setHours(0,0,0,0);const b=new Date(now);b.setHours(0,0,0,0);const n=Math.round((a-b)/864e5);return n===0?"오늘":n>0?`D-${n}`:""};
+  const bk=e.bk||[],href=e.vl||e.link,one=e.s===e.e;
+  let o=document.getElementById("evModal");if(!o){o=document.createElement("div");o.id="evModal";o.className="evmodal";document.body.appendChild(o);
+    o.addEventListener("click",x=>{if(x.target===o||x.target.closest(".evx")){o.hidden=true;document.body.classList.remove("evlock")}})}
+  o.innerHTML=`<div class="evsheet" role="dialog" aria-modal="true" aria-label="${esc(e.title)}"><button type="button" class="evx" aria-label="닫기">✕</button>
+    ${e.img?`<div class="evmimg"><img src="${esc(e.img)}" alt="" style="object-position:${e.pos||"50% 40%"}"></div>`:""}
+    <div class="evmb"><span class="evk">${esc(e.t)}</span><h3>${esc(e.title)}</h3>
+    <dl><dt>기간</dt><dd>${one?md(e.s):`${md(e.s)} ~ ${md(e.e)}`}</dd><dt>장소</dt><dd>${esc(e.place)}</dd>${e.via?`<dt>${bk.length?"예약처":"입장"}</dt><dd>${esc(e.via)}</dd>`:""}</dl>
+    ${bk.length?`<h5>예약 일정</h5><ul class="evbk">${bk.map(x=>{const past=D(x.at)<now;return `<li class="${past?"past":""}"><span>${esc(x.l)}</span><b>${md(x.at)}${hm(x.at)}</b>${past?`<em>오픈함</em>`:`<em class="dd">${dday(x.at)}</em>`}</li>`}).join("")}</ul>`:""}
+    ${e.note?`<h5>안내</h5><p class="evn">${esc(e.note)}</p>`:""}
+    ${href?`<a class="evgo" href="${esc(href)}" target="_blank" rel="noopener"><span>${esc(e.via||"공식 안내")}</span><b>${e.vl?(bk.length?"예약하러 가기":"바로 가기"):"자세히 보기"} ${ic("go","i sm")}</b></a>`:""}</div></div>`;
+  o.hidden=false;document.body.classList.add("evlock")}
+document.addEventListener("click",e=>{const c=e.target.closest(".evc[data-ev]");if(c)openEv(+c.dataset.ev)});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".evc[data-ev]")){e.preventDefault();openEv(+e.target.dataset.ev)}if(e.key==="Escape"){const o=document.getElementById("evModal");if(o&&!o.hidden){o.hidden=true;document.body.classList.remove("evlock")}}});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-evr]");if(!b)return;EVR=b.dataset.evr;const y=scrollY;const o=document.querySelector(".evw");if(!o){render();return}const t=document.createElement("div");t.innerHTML=renderEvents();const n=t.firstElementChild;const og=o.querySelector(".evgrid");if(og)og.style.minHeight=og.offsetHeight+"px";o.querySelector(".evtabs").replaceWith(n.querySelector(".evtabs"));og.replaceWith(n.querySelector(".evgrid"));window.scrollTo(0,y)});   // 국가 바꿔도 화면이 움직이지 않게 목록만 바꿈
 /* ───── 내 도감: 토벌 레벨 · 진열장 · 월간 토벌 일지 · 수집 성향 ───── */
 const ME={y:new Date().getFullYear(),m:new Date().getMonth(),day:null,edit:false,shelfAll:false};
