@@ -15,8 +15,8 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <script src="config.js"></script>
 <script src="data/events.js?v=5"></script>
-<script src="data/news.js?v=5"></script>
-<script src="data/social.js?v=2"></script>
+<script src="data/news.js?v=6"></script>
+<script src="data/social.js?v=3"></script>
 <script src="data/bundle.js"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -3011,7 +3011,7 @@ function renderNews(){
     if(e.mk){const m=e.mk;return `<a class="nwi" href="${esc(m.u)}" target="_blank" rel="noopener">${pic(m.img,"sq")}<div class="nwh"><span class="nwc">${lab[e.c]}</span><span class="nwd">${dstr(e.d,true)} 공개</span></div><h4>${esc(m.t)}</h4><small class="nws">${esc(m.src)} 공식 사이트 ${ic("go","i sm")}</small></a>`}
     if(e.gp){const g=e.gp;return `<a class="nwi" href="${esc(g.u)}" target="_blank" rel="noopener">${pic(g.img,"sq")}<div class="nwh"><span class="nwc">가챠</span>${when(e.d,e.full)}</div><h4>${esc(g.t)}${g.n>1?` <em class="nwn">${g.n}종</em>`:""}</h4><small class="nws">반다이 가샤폰 공식 사이트 ${ic("go","i sm")}</small></a>`}
     if(e.kuji){const k=e.kuji;return `<a class="nwi" href="${esc(k.u)}" target="_blank" rel="noopener">${pic(k.img,"wide")}<div class="nwh"><span class="nwc">쿠지</span>${when(e.d,e.full)}</div><h4>${esc(k.t)}</h4><small class="nws">一番くじ 공식 사이트 ${ic("go","i sm")}</small></a>`}
-    const x=e.nw;return `<a class="nwi" href="${esc(x.link)}" target="_blank" rel="noopener"><div class="nwh"><span class="nwc">${lab[e.c]||""}</span>${x.when?when(e.d,true,x.w||"시작"):`<span class="nwd">${dstr(e.d,true)} 발표</span>`}</div><h4>${esc(x.title)}</h4><p>${esc(x.sum)}</p><small class="nws">${esc(x.src)} ${ic("go","i sm")}</small></a>`};
+    const x=e.nw;return `<a class="nwi" href="${esc(x.link)}" target="_blank" rel="noopener">${x.img?pic(x.img,"wide"):""}<div class="nwh"><span class="nwc">${lab[e.c]||""}</span>${x.when?when(e.d,true,x.w||"시작"):`<span class="nwd">${dstr(e.d,true)} 발표</span>`}</div><h4>${esc(x.title)}</h4><p>${esc(x.sum)}</p><small class="nws">${esc(x.src)} ${ic("go","i sm")}</small></a>`};
   const groups=NWDIR.k==="x"?(N.accounts||[]).map(g=>({g:g.g,list:g.list.map(([n,hh,note])=>({n,u:"https://x.com/"+hh,sub:"@"+hh,note}))})):NWSITES.map(g=>({g:g.g,list:g.list.map(([n,u,note,au])=>({n,u,sub:note.replace(" · 자동 소식",""),au}))}));
   const gi=Math.min(NWDIR.g,groups.length-1),cur=groups[gi]||{list:[]};
   const FAV=[["굿즈 공식","https://x.com/chiikawa_kouhou","X"],["치이카와 마켓","https://x.com/chiikawa_market","X"],["한국 공식","https://x.com/ChiikawaKr","X"],["치이카와샵 용산","https://x.com/chiikawashop_kr","X"],["나가노 작가","https://x.com/ngntrtr","X"],["치이카와 쿠지","https://online-kuji.chiikawamarket.jp/","사이트"],["일번쿠지","https://1kuji.com/","사이트"],["반다이 가샤폰","https://gashapon.jp/","사이트"],["퍼레이드","https://www.parade-inc.net/","사이트"],["치이카와 인포","https://chiikawa-info.jp/","사이트"]];
