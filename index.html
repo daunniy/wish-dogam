@@ -1857,6 +1857,21 @@ body.evlock{overflow:hidden}
   .toolbar #cartBtn::after{content:"Cart"}.toolbar #userBtn::after{content:"My"}.toolbar #moreBtn::after{content:"Menu"}
   .toolbar #userBtn img{width:20px!important;height:20px!important;border-radius:50%;border:1.5px solid #fff;object-fit:cover}
 }
+
+/* ───── 로고 이미지 · 일정 카드 버튼 · 상세 창 여백 ───── */
+.side > .brand .blogo{height:54px;width:auto;display:block}
+.evc .evgo.sm{margin-top:8px;padding:9px 12px}
+.evc .evbody{padding:14px 16px 16px!important}
+.evsheet{width:min(500px,100%)!important;border-radius:24px!important}
+.evmimg{height:220px!important}
+.evmb{padding:22px 26px 26px!important}
+.evmb h3{margin:10px 0 16px!important;font-size:19px!important}
+.evmb dl{gap:10px 14px!important;margin:0 0 18px!important;font-size:14px!important;padding:14px 16px;background:#f7f8fa;border-radius:14px}
+.evmb h5{margin:20px 0 10px!important}
+.evmb .evbk{padding:12px 14px!important;gap:10px!important}
+.evmb .evn{margin:0!important;line-height:1.7!important}
+.evmb .evgo{margin-top:22px!important;padding:13px 16px!important}
+@media (max-width:520px){.evmb{padding:18px 18px 22px!important}.evmimg{height:180px!important}}
 </style>
 </head>
 <body>
@@ -1887,7 +1902,7 @@ body.evlock{overflow:hidden}
   <aside class="side" aria-label="사이드바">
     <div class="lights" aria-hidden="true"><span></span><span></span><span></span></div>
     <button type="button" class="hello" id="hello" aria-label="내 계정"><span class="hav" id="helloAv"></span><span class="ht">안녕하세요! <b id="helloNick">토벌대원</b>님</span></button>
-    <div class="brand" aria-label="치이카와 위시 도감" title="치이카와 위시 도감"><span class="logo"><svg class="lg2" viewBox="0 0 40 40"><use href="#i-logo"/></svg></span><span class="bt"><small>치이카와</small><b>위시 도감</b></span></div>
+    <div class="brand" aria-label="치이카와 위시 도감" title="치이카와 위시 도감"><img class="blogo" src="img/logo.png" alt="위시도감" width="619" height="150"></div>
     <div class="sgroup"><span class="slab">보관함</span><div id="sideTabs"></div></div>
     <div class="sgroup"><span class="slab">종류</span><div id="sideCats"></div></div>
     <div class="sfoot" id="sideFoot"></div>
@@ -2862,7 +2877,7 @@ function renderEvents(){
     const nxt=nx?(when(nx.at)==="오늘"||when(nx.at)==="내일"?when(nx.at)+hm(nx.at):dday(nx.at)):"";
     const badge=`<span class="evbadges">${s==="on"?`<span class="evbadge2 on">진행 중</span>`:""}${nx?`<span class="evbadge2 bk"><small>예약 오픈</small>${nxt}</span>`:s!=="on"?`<span class="evbadge2 soon"><small>시작까지</small>${dday(e.s)}</span>`:""}</span>`;
     return `<article class="evc ${s}" data-ev="${idx}" role="button" tabindex="0" aria-label="${esc(e.title)} 자세히 보기"><div class="evphoto">${ph}${badge}</div><div class="evbody"><div class="evh"><span class="evk">${esc(e.t)}</span>${s==="on"?`<span class="evdd">~${md(e.e)}</span>`:""}</div>
-      <h4>${esc(e.title)}</h4><p class="evp"><span>📅 ${one?md(e.s):`${md(e.s)} ~ ${md(e.e)}`}</span><span>📍 ${esc(e.place)}</span></p></div></article>`}).join("");
+      <h4>${esc(e.title)}</h4><p class="evp"><span>📅 ${one?md(e.s):`${md(e.s)} ~ ${md(e.e)}`}</span><span>📍 ${esc(e.place)}</span></p>${(e.vl||e.link)?`<a class="evgo sm" href="${esc(e.vl||e.link)}" target="_blank" rel="noopener"><span>${esc(e.via||"공식 안내")}</span><b>${e.vl?(bk.length?"예약하기":"바로 가기"):"자세히 보기"} ${ic("go","i sm")}</b></a>`:""}</div></article>`}).join("");
   return `<div class="evw">${upH}
     <div class="evtabs">${R.map(([k,l])=>`<button type="button" data-evr="${k}" aria-pressed="${EVR===k}">${l}<span>${cnt(k)}</span></button>`).join("")}</div>
     <div class="evgrid">${cards||`<p class="evnone">지금 찾은 일정이 없어요</p>`}</div>
@@ -2882,7 +2897,7 @@ function openEv(k){const E=(window.DOGAM_EVENTS||{items:[]}),e=E.items[k];if(!e)
     ${e.note?`<h5>안내</h5><p class="evn">${esc(e.note)}</p>`:""}
     ${href?`<a class="evgo" href="${esc(href)}" target="_blank" rel="noopener"><span>${esc(e.via||"공식 안내")}</span><b>${e.vl?(bk.length?"예약하러 가기":"바로 가기"):"자세히 보기"} ${ic("go","i sm")}</b></a>`:""}</div></div>`;
   o.hidden=false;document.body.classList.add("evlock")}
-document.addEventListener("click",e=>{const c=e.target.closest(".evc[data-ev]");if(c)openEv(+c.dataset.ev)});
+document.addEventListener("click",e=>{if(e.target.closest(".evc a"))return;const c=e.target.closest(".evc[data-ev]");if(c)openEv(+c.dataset.ev)});
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".evc[data-ev]")){e.preventDefault();openEv(+e.target.dataset.ev)}if(e.key==="Escape"){const o=document.getElementById("evModal");if(o&&!o.hidden){o.hidden=true;document.body.classList.remove("evlock")}}});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-evr]");if(!b)return;EVR=b.dataset.evr;const y=scrollY;const o=document.querySelector(".evw");if(!o){render();return}const t=document.createElement("div");t.innerHTML=renderEvents();const n=t.firstElementChild;const og=o.querySelector(".evgrid");if(og)og.style.minHeight=og.offsetHeight+"px";o.querySelector(".evtabs").replaceWith(n.querySelector(".evtabs"));og.replaceWith(n.querySelector(".evgrid"));window.scrollTo(0,y)});   // 국가 바꿔도 화면이 움직이지 않게 목록만 바꿈
 /* ───── 내 도감: 토벌 레벨 · 진열장 · 월간 토벌 일지 · 수집 성향 ───── */
