@@ -1987,6 +1987,13 @@ i.auto{font-style:normal;font-size:10px;font-weight:800;color:#fff;background:va
   .tab{font-size:11px!important}
   .main{gap:14px!important}
 }
+
+/* 모바일: 위 동그란 버튼 글씨(Cart·My·Menu) 빼고 아이콘만, 인사말 칸 빼기 */
+@media (max-width:899px){
+  .toolbar .tb-btns .iconbtn::after,.tb-btns.intop .iconbtn::after{content:none!important;display:none!important}
+  .hello2{display:none!important}
+  .toolbar .tb-btns > .iconbtn,.toolbar .tb-btns .tbmore > .iconbtn{width:42px!important;height:42px!important}
+}
 </style>
 </head>
 <body>
