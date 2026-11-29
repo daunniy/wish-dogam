@@ -753,6 +753,19 @@ def bundle():
         if P and P["src"] in ("collab","kuji"): i["mkq"]=P["kw"]
     HIDE={h for h in load("hidden.json",[]) if not h.startswith(("tbx-","tm-"))}   # 숨긴 상품(예약판매 복제본·캐릭터별로 나눈 원래 상품 등)은 화면 데이터에서 빼기
     c["items"]=[i for i in c["items"] if i["id"] not in HIDE];ex=[i for i in ex if i["id"] not in HIDE]
+    _FK=load("fix_kr.json",{})
+    for i in c["items"]+ex:   # 직접 확인한 한국 상품 정보로 고치기
+        f=_FK.get(i["id"])
+        if f:i.update(f)
+    HIDE|=set(load("hide_kr.json",[]))   # 한국 상품 중복(같은 상품이 대원·네이버·토벌수첩에 따로 있던 것)
+    c["items"]=[i for i in c["items"] if i["id"] not in HIDE];ex=[i for i in ex if i["id"] not in HIDE]
+    import sys as _s;_s.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__))))
+    from shop_rules import classify as _shop
+    _T={}
+    try:_T={x["id"]:x for x in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)),"tob_src.json")))}
+    except Exception:pass
+    for i in c["items"]+ex:   # '지난 굿즈'로 뭉쳐 있던 상품을 실제 판매처로 다시 나누기
+        if i.get("shop")=="지난 굿즈":i["shop"]=_shop(i,_T)
     for i in c["items"]+ex:   # 메모에서 사진 출처·자료 출처 문구 빼기
         if i.get("memo"):
             parts=[x.strip() for x in re.split(r"\s*·\s*",i["memo"]) if x.strip() and not re.search(r"사진|출처|이미지|토벌수첩|메루카리 (판매글|참고)",x)]
