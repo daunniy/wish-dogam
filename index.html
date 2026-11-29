@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <script src="config.js"></script>
-<script src="data/events.js?v=2"></script>
+<script src="data/events.js?v=3"></script>
 <script src="data/bundle.js"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1723,6 +1723,21 @@ body.me-mode #qSug{display:none!important}
 .srow2::before,.srow2::after{display:none!important;content:none!important}
 .evul{grid-template-columns:repeat(auto-fill,minmax(380px,1fr))!important}
 .evut b{font-size:16.5px!important}
+
+/* 일정 v3: 사진 꽉 차게 · 예약처 크게 */
+.evimg{height:200px!important}
+.evimg img{width:100%!important;height:100%!important;object-fit:cover!important}
+.evimg.ph img{width:64px!important;height:64px!important}
+.evvia{display:inline-flex;align-items:center;gap:6px;margin-top:6px;align-self:flex-start;font-size:13.5px;font-weight:800;color:var(--ink);background:color-mix(in srgb,var(--pink) 10%,#fff);border:1.5px solid color-mix(in srgb,var(--pink) 35%,#fff);padding:5px 10px;border-radius:10px}
+.evvia em{font-style:normal;font-size:11px;font-weight:800;color:#fff;background:var(--pink);padding:1px 6px;border-radius:6px}
+.evvia svg.i{display:none}
+.evwhere{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;margin-top:8px;padding:12px 14px;border-radius:14px;background:var(--ink);color:#fff}
+.evwhere span{font-size:11.5px;font-weight:800;color:rgba(255,255,255,.65)}
+.evwhere b{font-size:15px;font-weight:900}
+.evwhere a{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:800;color:var(--ink);background:#fff;padding:7px 12px;border-radius:10px;text-decoration:none;white-space:nowrap}
+.evwhere a svg.i{width:12px;height:12px}
+.evbk li{grid-template-columns:1fr auto auto!important}
+.evbk li span{font-size:13px!important;color:#4a4f5c!important}
 </style>
 </head>
 <body>
@@ -2717,14 +2732,15 @@ function renderEvents(){
   const ups=E.items.flatMap(e=>(e.bk||[]).map(b=>({e,b}))).filter(x=>D(x.b.at)>new Date(now-36e5*12)).sort((a,b)=>a.b.at.localeCompare(b.b.at)).slice(0,3);
   const flag={kr:"",jp:"",tw:""};const RN={kr:"한국",jp:"일본",tw:"대만"};
   const when=x=>{const dd=dday(x);return dd==="오늘"?"오늘":dd==="D-1"?"내일":dd};
-  const upH=ups.length?`<section class="evup"><div class="evuh"><h3>⏰ 예약 오픈 일정</h3><span>놓치지 않게 미리 알람 맞춰요</span></div><div class="evul">${ups.map(({e,b})=>{const d=D(b.at);return `<a class="evu" href="${esc(e.link||"#")}" target="_blank" rel="noopener"><span class="evcal"><small>${d.getMonth()+1}월</small><b>${d.getDate()}</b><em>${"일월화수목금토"[d.getDay()]}요일</em></span><span class="evut"><span class="evbadge">${when(b.at)||"진행 중"}${hm(b.at)?` · ${hm(b.at).trim()}`:""}</span><span class="evrg r-${e.r}">${RN[e.r]}</span><b>${esc(e.title)}</b><small>${esc(b.l)} · ${esc(e.place)}</small></span></a>`}).join("")}</div></section>`:"";
+  const upH=ups.length?`<section class="evup"><div class="evuh"><h3>⏰ 예약 오픈 일정</h3><span>놓치지 않게 미리 알람 맞춰요</span></div><div class="evul">${ups.map(({e,b})=>{const d=D(b.at);return `<a class="evu" href="${esc(e.vl||e.link||"#")}" target="_blank" rel="noopener"><span class="evcal"><small>${d.getMonth()+1}월</small><b>${d.getDate()}</b><em>${"일월화수목금토"[d.getDay()]}요일</em></span><span class="evut"><span class="evbadge">${when(b.at)||"진행 중"}${hm(b.at)?` · ${hm(b.at).trim()}`:""}</span><span class="evrg r-${e.r}">${RN[e.r]}</span><b>${esc(e.title)}</b><small>${esc(b.l)}</small>${e.via?`<span class="evvia">${ic("go","i sm")}<em>예약처</em>${esc(e.via)}</span>`:""}</span></a>`}).join("")}</div></section>`:"";
   const tag={on:["진행 중","on"],soon:["예정","soon"]};
   const cards=list.map(e=>{const s=st(e);const one=e.s===e.e;
-    const sel=["kr","jp","tw"].indexOf(e.r);const ph=e.img?`<div class="evimg"><img src="${esc(e.img)}" alt="" loading="lazy"></div>`:`<div class="evimg ph p${sel}">${["치이카와","하치와레","우사기"].map(n=>AV[n]?`<img src="${AV[n]}" alt="">`:"").join("")}</div>`;
+    const sel=["kr","jp","tw"].indexOf(e.r);const ph=e.img?`<div class="evimg"><img src="${esc(e.img)}" alt="" loading="lazy" style="object-position:${e.pos||"50% 40%"}"></div>`:`<div class="evimg ph p${sel}">${["치이카와","하치와레","우사기"].map(n=>AV[n]?`<img src="${AV[n]}" alt="">`:"").join("")}</div>`;
     return `<article class="evc ${s}">${ph}<div class="evh"><span class="evt ${s}">${tag[s][0]}</span><span class="evk">${esc(e.t)}</span>${s==="soon"?`<span class="evdd">${dday(e.s)}</span>`:`<span class="evdd">~${md(e.e)}</span>`}</div>
       <h4>${esc(e.title)}</h4><p class="evp">${esc(e.place)}</p>
       <div class="evdate">${one?md(e.s):`${md(e.s)} ~ ${md(e.e)}`}</div>
       ${(e.bk||[]).length?`<ul class="evbk">${e.bk.map(b=>{const past=D(b.at)<now;return `<li class="${past?"past":""}"><span>${esc(b.l)}</span><b>${md(b.at)}${hm(b.at)}</b>${past?`<em>오픈함</em>`:`<em class="dd">${dday(b.at)}</em>`}</li>`}).join("")}</ul>`:""}
+      ${e.via?`<div class="evwhere"><span>${(e.bk||[]).length?"예약처":"입장 방법"}</span><b>${esc(e.via)}</b>${e.vl?`<a href="${esc(e.vl)}" target="_blank" rel="noopener">${(e.bk||[]).length?"예약하러 가기":"바로 가기"} ${ic("go","i sm")}</a>`:""}</div>`:""}
       ${e.note?`<p class="evn">${esc(e.note)}</p>`:""}
       ${e.link?`<a class="evl" href="${esc(e.link)}" target="_blank" rel="noopener">자세히 보기 ${ic("go","i sm")}</a>`:""}</article>`}).join("");
   return `<div class="evw">${upH}
