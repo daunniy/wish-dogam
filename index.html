@@ -2511,7 +2511,9 @@ function renderFilters(){applyAccent();
    $("shopSeg").innerHTML=h}
   const se=cnt("series",(i,v)=>seriesOf(i)===v);
   const sc2={};state.items.forEach(i=>{const x=seriesOf(i);if(x)(sc2[x]=sc2[x]||[0,0]),sc2[x][0]++,i.status==="bought"&&sc2[x][1]++});
-  const srel={};state.items.forEach(i=>{const x=seriesOf(i);const r=normDate(i.released);if(x&&r&&(!srel[x]||r>srel[x]))srel[x]=r});
+  // 시리즈 날짜 = 굿즈가 가장 많이 나온 달 (예매권·추가 발매 때문에 앞뒤로 밀리지 않게)
+  const srel={};{const mc={};state.items.forEach(i=>{const x=seriesOf(i);const r=normDate(i.released);if(x&&r){const o=mc[x]||(mc[x]={});o[r]=(o[r]||0)+1}});
+    for(const x in mc){const ms=Object.keys(mc[x]).sort();const mm={};ms.forEach(m=>{const k=m.slice(0,7);mm[k]=(mm[k]||0)+mc[x][m]});srel[x]=Object.keys(mm).sort((a,b)=>mm[b]-mm[a]||a.localeCompare(b))[0]}}
   const sers=Object.keys(sc2).concat(state.series!=="all"&&!sc2[state.series]?[state.series]:[]).sort((x,y)=>(srel[y]||"").localeCompare(srel[x]||"")||(sc2[y]||[0])[0]-(sc2[x]||[0])[0]);
   let sh=`<button type="button" class="pill" data-v="all" aria-pressed="${state.series==="all"}">모든 시리즈</button>`,lastY=null;
   const small=sers.filter(x=>(sc2[x]||[0])[0]<8&&x!==state.series);const showS=SER_ALL||small.length<6;
