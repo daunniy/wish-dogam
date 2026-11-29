@@ -862,10 +862,10 @@ h1::after{display:none!important;content:none!important}
 :root[data-view="dex"] .rsp{display:none!important}
 .cdm{display:none}
 :root[data-view="dex"] .card .cp,:root[data-view="dex"] .card .mrow,:root[data-view="dex"] .card .ca,:root[data-view="dex"] .card .cm,:root[data-view="dex"] .card .cat,:root[data-view="dex"] .widget{display:none!important}
-:root[data-view="dex"] .card .cdm{display:block;font-size:12px;color:var(--label2);margin-top:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-:root[data-view="dex"] .card .cb{padding:9px 10px 10px;gap:4px;min-height:74px}
+:root[data-view="dex"] .card .cdm{display:none}
+:root[data-view="dex"] .card .cb{padding:9px 10px 11px;gap:0;min-height:0}
 :root[data-view="dex"] .card .cn{font-size:13.5px;line-height:1.35;-webkit-line-clamp:2;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
-@media (max-width:640px){.pmode button{padding:0 10px;font-size:12.5px}:root[data-view="dex"] .card .cn{font-size:12.5px}:root[data-view="dex"] .card .cb{padding:7px 8px 8px;min-height:64px}:root[data-view="dex"] .card .cdm{font-size:11px}}
+@media (max-width:640px){.pmode button{padding:0 10px;font-size:12.5px}:root[data-view="dex"] .card .cn{font-size:12.5px}:root[data-view="dex"] .card .cb{padding:7px 8px 9px}:root[data-view="dex"] .card .cdm{font-size:11px}}
 :root[data-view="dex"] .card .ob{width:32px;height:32px;right:6px;bottom:6px}
 :root[data-view="dex"] .card .hb{position:absolute;top:6px;right:6px;width:32px;height:32px;background:rgba(255,255,255,.9)}
 @media (hover:hover) and (pointer:fine){
@@ -873,6 +873,10 @@ h1::after{display:none!important;content:none!important}
   :root[data-view="dex"] .card:hover .hb,:root[data-view="dex"] .card:hover .ob,:root[data-view="dex"] .card:focus-within .hb,:root[data-view="dex"] .card:focus-within .ob{opacity:1;transform:none}
   :root[data-view="dex"] .card:hover{box-shadow:0 0 0 1.5px var(--pink),0 6px 16px rgba(0,0,0,.06)}
 }
+
+/* 배경: 무늬 대신 은은한 모눈종이 (도감 노트 느낌) */
+:root{--gridc:color-mix(in srgb,var(--pink,#f08fa8) 9%,transparent)}
+html:root[data-skin]:not([data-nopat]) body,body{background-image:linear-gradient(var(--gridc) 1px,transparent 1px),linear-gradient(90deg,var(--gridc) 1px,transparent 1px)!important;background-size:22px 22px!important;background-attachment:fixed}
 </style>
 </head>
 <body>
@@ -1322,10 +1326,14 @@ function renderLineup(it){const el=$("fLineup");renderSeriesRel(it);
   el.innerHTML=`<div class="lh"><b>같은 라인업</b><span>${a.length}종 중 ${b}종 토벌</span></div><div class="meter"><i style="width:${b/a.length*100}%"></i></div><div class="lgrid">${a.map(x=>`<button type="button" class="lc ${x.id===it.id?"cur":""} ${x.status==="bought"?"own":""}" data-lid="${esc(x.id)}" style="--cc:${CH_COLOR[x.character]||"#d1d1d6"}"><span class="lb"><span class="art">${imgHtml(x)}</span>${x.status==="bought"?`<span class="lo">${ic("spear","i sm")}</span>`:x.status==="wish"?`<span class="lo w">${ic("heart","i sm")}</span>`:""}</span><span class="ll">${x.id===it.id?"보는 중":esc(x.character||"")}</span></button>`).join("")}</div>`;
 }
 let SER_ALL=false;
+let updSubtitle=()=>{};
 let VIEW="dex";try{VIEW=localStorage.getItem("wishdogam-view")||"dex"}catch(_){}
 function setView(v){VIEW=v==="price"?"price":"dex";document.documentElement.dataset.view=VIEW;try{localStorage.setItem("wishdogam-view",VIEW)}catch(_){}document.querySelectorAll(".pmode [data-view]").forEach(b=>b.setAttribute("aria-selected",b.dataset.view===VIEW));}
 document.documentElement.dataset.view=VIEW;
-document.addEventListener("click",e=>{const b=e.target.closest(".pmode [data-view]");if(!b)return;setView(b.dataset.view);try{render()}catch(_){}});
+document.addEventListener("click",e=>{const b=e.target.closest(".pmode [data-view]");if(!b||b.dataset.view===VIEW)return;
+  const bar=b.closest(".viewbar")||b;const y0=bar.getBoundingClientRect().top;
+  setView(b.dataset.view);try{updSubtitle()}catch(_){}
+  const dy=bar.getBoundingClientRect().top-y0;if(Math.abs(dy)>1)window.scrollBy(0,dy)});
 const SHOPN={"일본 공식몰":"일치마 (일본 공식)","나가노 마켓":"나가노마켓","치이카와 포켓 스토어":"치이카와 포켓","이치방쿠지·쿠지":"쿠지 (이치방쿠지 등)","티몰 공식몰":"중치마 (중국 공식 · 티몰)","미니소":"미니소 (중국)","대원샵":"대원미디어 (한국 공식)","대원미디어 (네이버)":"대원미디어 (한국 공식)","특전":"특전·비매품","특전(비매품)":"특전·비매품","영화관 입장 특전":"특전·비매품","경품(프라이즈)":"경품 (프라이즈)","모구모구 혼포 (오타루 베이비 카스테라점)":"모구모구 혼포","홍콩 한정":"홍콩·대만 한정","대만 한정":"홍콩·대만 한정","기타 콜라보·이벤트":"콜라보·기타","산리오 콜라보 (기타)":"콜라보·기타","기타 (공식몰 외)":"콜라보·기타","지역 한정":"콜라보·기타"};
 const SHOP_GROUPS=[["일본",["일치마 (일본 공식)","치이카와 포켓","나가노마켓","모구모구 혼포","돈키호테","9090"]],["뽑기·경품·특전",["가챠","쿠지 (이치방쿠지 등)","경품 (프라이즈)","반다이 식완","특전·비매품"]],["한국",["대원미디어 (한국 공식)","한국 한정"]],["중국·대만·홍콩",["중치마 (중국 공식 · 티몰)","미니소 (중국)","중국 한정","홍콩·대만 한정"]],["그 밖에",["콜라보·기타","지난 굿즈"]]];
 const normDate=r=>{const m=String(r||"").match(/(\d{4})[.\-/년 ]*(\d{1,2})?/);return m?m[1]+"."+String(m[2]||"01").padStart(2,"0"):""};
@@ -1425,7 +1433,7 @@ function renderTop(){
   const t=TABS.find(x=>x[0]===state.status);
   const v=visible();
   $("title").textContent=t[1]+(state.cat!=="all"?` · ${state.cat}`:"");
-  $("subtitle").innerHTML=state.status==="me"?`토벌 레벨 · 진열장 · 토벌 일지 · 수집 성향`:VIEW==="dex"?`${v.length}개${state.status==="all"?` · 토벌 ${v.filter(i=>i.status==="bought").length}개`:""}`:`${v.length}개 · 합계 <b>${fmt(sum(v))}원</b>`;
+  updSubtitle=()=>{const v=visible();$("subtitle").innerHTML=state.status==="me"?`토벌 레벨 · 진열장 · 토벌 일지 · 수집 성향`:VIEW==="dex"?`${v.length}개${state.status==="all"?` · 토벌 ${v.filter(i=>i.status==="bought").length}개`:""}`:`${v.length}개 · 합계 <b>${fmt(sum(v))}원</b>`};updSubtitle();
   $("tabs").innerHTML=TABS.map(([k,l,icn])=>{const n=byStatus(k).length;
     return `<button type="button" class="tab" data-s="${k}" ${state.status===k?'aria-current="page"':""}>${ic(icn)}${l}${k==="wish"&&n?`<span class="badge">${n}</span>`:""}</button>`}).join("");
   $("sideTabs").innerHTML=TABS.map(([k,l,icn])=>`<button type="button" class="sitem" data-s="${k}" aria-current="${state.status===k}">${ic(icn)}${l}<span class="n">${k==="me"?"Lv."+levelOf().lv:byStatus(k).length}</span></button>`).join("");
