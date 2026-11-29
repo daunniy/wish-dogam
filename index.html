@@ -64,7 +64,7 @@ svg.i.sm{width:17px;height:17px}
 .tb-btns{grid-area:btns;display:flex;gap:4px}
 .tb-title{grid-area:title}
 .psearch{width:100%}
-body.me-mode .psearch{display:none}
+body.me-mode .psearch,body.me-mode .srow2{display:none}
 .iconbtn{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--tint);position:relative}
 .iconbtn:active{background:var(--fill)}
 .iconbtn .dot{position:absolute;top:5px;right:5px;min-width:15px;height:15px;border-radius:8px;background:var(--tint);color:#fff;font-size:10px;font-weight:700;display:grid;place-items:center;padding:0 3px}
@@ -412,6 +412,16 @@ body.me-mode .friends,body.me-mode .fbar,body.me-mode .viewbar,body.me-mode #rat
 .fr[aria-pressed="true"]{color:var(--label)}.fr[aria-pressed="true"] .nm{font-weight:700}
 .fr[aria-pressed="true"] .av{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--label)}
 .kindbar{position:relative;margin:0 0 12px}
+.card .mrow{flex-wrap:nowrap;min-height:22px;overflow:hidden;max-width:100%}
+.card .mrow .mp{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.srow2{display:flex;gap:10px;align-items:center;margin:4px 0 12px}
+.srow2 .searchbar{flex:1;min-width:0;margin:0!important}
+.ownseg{flex:none;display:inline-flex;gap:2px;padding:3px;border-radius:14px;background:#fff;border:1px solid #ece7ea}
+.ownseg[hidden]{display:none}
+.ownseg button{border:0;background:none;font:inherit;font-size:13.5px;font-weight:600;color:#7d7880;padding:8px 13px;border-radius:11px;cursor:pointer;white-space:nowrap;display:inline-flex;gap:5px;align-items:baseline}
+.ownseg button .n{font-size:11.5px;font-weight:500;color:#aaa5ad}
+.ownseg button[aria-pressed="true"]{background:#262636;color:#fff}.ownseg button[aria-pressed="true"] .n{color:#c9c7d2}
+@media (max-width:700px){.srow2{flex-direction:column;align-items:stretch}.ownseg{justify-content:space-between}.ownseg button{flex:1;justify-content:center;padding:8px 6px;font-size:13px}}
 .kinds{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 2px;scroll-behavior:smooth}
 .kinds::-webkit-scrollbar{display:none}
 .kchip{flex:none;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 15px;border-radius:999px;border:1px solid #e6e3e5;background:#fff;color:#2b2a33;font:inherit;font-size:14px;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
@@ -899,6 +909,33 @@ h1::after{display:none!important;content:none!important}
 /* 배경: 무늬 대신 은은한 모눈종이 (도감 노트 느낌) */
 :root{--gridc:color-mix(in srgb,var(--pink,#f08fa8) 9%,transparent)}
 html:root[data-skin]:not([data-nopat]) body,body{background-image:linear-gradient(var(--gridc) 1px,transparent 1px),linear-gradient(90deg,var(--gridc) 1px,transparent 1px)!important;background-size:22px 22px!important;background-attachment:fixed}
+
+/* ───── 정돈: 한 줄씩, 간격 통일, 검색창 따라오기 ───── */
+.kindbar{margin:6px 0 10px!important}
+.friends{flex-wrap:nowrap!important;overflow-x:auto!important;gap:6px!important;margin:0 0 6px!important;padding:2px 2px 4px!important}
+.srow2{position:sticky;top:0;z-index:15;margin:0 -12px 10px!important;padding:8px 12px!important;border-radius:0 0 18px 18px;
+  background:color-mix(in srgb,var(--bg,#fdf8f9) 82%,transparent);-webkit-backdrop-filter:blur(12px) saturate(1.3);backdrop-filter:blur(12px) saturate(1.3)}
+.srow2.stuck{box-shadow:0 8px 18px -12px rgba(80,40,55,.25)}
+@media (min-width:900px){.srow2{top:68px}}
+.viewbar{flex-wrap:wrap;gap:8px 10px!important;margin:0 0 14px}
+.viewbar .fbar{flex:1;min-width:0;order:0}
+.viewbar .fchip{height:34px}
+.rs{margin-bottom:12px}
+@media (max-width:700px){
+  .srow2{display:contents}
+  body:has(.tb-btns.float) .srow2 .psearch{margin-right:56px!important}
+  .vseg{width:96px!important}.sortwrap{flex:1 1 0;min-width:0!important;font-size:13px!important;justify-content:center}.sortwrap select{min-width:0;max-width:100%;text-overflow:ellipsis}.sortwrap svg{flex:none}.viewbar{gap:8px 6px!important}
+  .srow2 .psearch{position:sticky;top:0;z-index:15;margin:0 0 8px!important;box-shadow:0 6px 16px -10px rgba(80,40,55,.3)}
+  .ownseg{margin:0 0 10px}
+  .viewbar .fbar{order:-1;flex:0 0 100%}
+}
+
+.recs{background:#fff;border:1px solid #f0e6ea;border-radius:18px;padding:14px 14px 10px;margin:0 0 16px}
+.rech{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.rech b{display:inline-flex;align-items:center;gap:5px;font-size:15px;color:var(--label,#2b2a33)}.rech b svg.i{width:16px;height:16px;color:var(--pink)}
+.rech span{font-size:12.5px;color:#9a979f}
+.recall{margin-left:auto;border:0;background:var(--pink2,#fbe9ee);color:var(--tint,#d0698a);font:inherit;font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;cursor:pointer}
+.recc .rwhy{font-size:11.5px;color:var(--tint,#d0698a);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 </style>
 </head>
 <body>
@@ -952,11 +989,11 @@ html:root[data-skin]:not([data-nopat]) body,body{background-image:linear-gradien
     </section>
 
     <div class="kindbar"><button type="button" class="karr l" aria-label="앞 분류" hidden>‹</button><div class="kinds" id="kindRow" role="group" aria-label="분류"></div><button type="button" class="karr r" aria-label="다음 분류" hidden>›</button></div>
-    <label class="searchbar psearch"><svg class="i sm"><use href="#i-search"/></svg><input id="q" type="search" placeholder="굿즈 검색 (예: 인어섬, 마법, 가챠)" aria-label="굿즈 검색"></label>
-    <div class="qsug" id="qSug" hidden></div>
     <div class="friends" id="charSeg"></div>
-    <div class="fbar" id="fbar"></div>
-    <div class="viewbar"><div class="pmode" role="tablist" aria-label="가격 보기"><button type="button" role="tab" data-view="dex">도감</button><button type="button" role="tab" data-view="price">가격·시세</button></div><label class="sortwrap"><svg class="i sm"><use href="#i-sort"/></svg><select id="sortSel" aria-label="정렬"></select></label><div class="seg vseg" id="viewSeg" role="group" aria-label="보기 방식"></div></div>
+    <div class="srow2"><label class="searchbar psearch"><svg class="i sm"><use href="#i-search"/></svg><input id="q" type="search" placeholder="굿즈 검색 (예: 인어섬, 마법, 가챠)" aria-label="굿즈 검색"></label>
+    <div class="ownseg" id="ownSeg" role="group" aria-label="토벌·위시로 보기"></div></div>
+    <div class="qsug" id="qSug" hidden></div>
+    <div class="viewbar"><div class="pmode" role="tablist" aria-label="가격 보기"><button type="button" role="tab" data-view="dex">도감</button><button type="button" role="tab" data-view="price">가격·시세</button></div><div class="fbar" id="fbar"></div><label class="sortwrap"><svg class="i sm"><use href="#i-sort"/></svg><select id="sortSel" aria-label="정렬"></select></label><div class="seg vseg" id="viewSeg" role="group" aria-label="보기 방식"></div></div>
     <section id="list" aria-live="polite"></section>
     <p class="foot" id="rateNote"></p>
   </main>
@@ -1281,18 +1318,18 @@ const CATS=["마스코트","누이","피규어","키링","문구","생활","의�
 const CAT_ALIAS={"인형·마스코트":"마스코트","누이·인형":"누이","키링·뱃지":"키링","생활·잡화":"생활","의류·가방":"의류","식품·과자":"기타","가챠·쿠지":"기타","쿠지·랜덤":"기타"};
 const COLORS=[["핑크","#ff9ec0"],["레드","#ff3b30"],["오렌지","#ff9500"],["옐로","#ffcc00"],["그린","#34c759"],["블루","#5ac8fa"],["네이비","#1d3a8a"],["퍼플","#af52de"],["베이지·브라운","#c9a27c"],["화이트","#ffffff"],["블랙·그레이","#8e8e93"]];
 const TABS=[["all","전체","grid"],["wish","위시","heart"],["bought","토벌","spear"],["pass","방어","shield"],["me","내 도감","spark"]];
-const SORTS=[["pop","인기순 (플미 높은순)"],["rel_new","출시 최신순"],["rel_old","출시 오래된순"],["price","가격 높은순"],["cheap","가격 낮은순"],["new","최근 담은순"]];
+const SORTS=[["rec","내 취향 추천순"],["pop","인기순 (플미 높은순)"],["rel_new","출시 최신순"],["rel_old","출시 오래된순"],["price","가격 높은순"],["cheap","가격 낮은순"],["new","최근 담은순"]];
 const VIEWS=[["card","card","grid","카드"],["dex","dex","dex","도감"],["list","list","list","리스트"]];
 const RATES={KRW:1,JPY:9.4,CNY:190};
 const $=id=>document.getElementById(id);
 const ic=(n,c="i")=>`<svg class="${c}"><use href="#i-${n}"/></svg>`;
-const state={items:[],status:"all",cat:"all",color:"all",char:"all",shop:"all",series:"all",q:"",sort:"rel_new",view:"card",limit:120,loaded:false,error:""};
+const state={items:[],own:"all",status:"all",cat:"all",color:"all",char:"all",shop:"all",series:"all",q:"",sort:"rel_new",view:"card",limit:120,loaded:false,error:""};
 let db=null,assets=null,editing=null,pendingPhoto=null,clearPhoto=false,readOnly=false,formColors=[],formStatus="wish";
 
-try{const s=JSON.parse(localStorage.getItem("wishdogam-ui6")||"{}");for(const k of ["status","cat","color","char","sort","shop","series","view"])if(s[k])state[k]=s[k]}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("wishdogam-ui6")||"{}");for(const k of ["own","status","cat","color","char","sort","shop","series","view"])if(s[k])state[k]=s[k]}catch(e){}
 const KEEP=new Set(),FROZEN=new Map();
 const nk=i=>FROZEN.has(i.id)?FROZEN.get(i.id):(i.decidedAt||i.wishedAt||i.createdAt||0);
-function saveUi(){state.limit=120;KEEP.clear();FROZEN.clear();try{localStorage.setItem("wishdogam-ui6",JSON.stringify({status:state.status,cat:state.cat,color:state.color,char:state.char,sort:state.sort,shop:state.shop,series:state.series,view:state.view}))}catch(e){}}
+function saveUi(){state.limit=120;KEEP.clear();FROZEN.clear();try{localStorage.setItem("wishdogam-ui6",JSON.stringify({own:state.own,status:state.status,cat:state.cat,color:state.color,char:state.char,sort:state.sort,shop:state.shop,series:state.series,view:state.view}))}catch(e){}}
 if(!TABS.some(t=>t[0]===state.status))state.status="all";
 if(!SORTS.some(t=>t[0]===state.sort))state.sort="rel_new";
 const MAIN_CHARS=["치이카와","하치와레","우사기"];
@@ -1396,10 +1433,12 @@ const safeUrl=s=>{try{const u=new URL(s);return /^https?:$/.test(u.protocol)?u.h
 const shopTag=i=>(i.shop0||i.shop)==="대원샵"?"대원샵":"";
 let MKT={};
 const soldOut=i=>i.available===false&&!i.upcoming;
-const mkt=i=>soldOut(i)&&MKT[i.id]&&MKT[i.id].p&&!MKT[i.id].chk?MKT[i.id]:null;   // chk: 같은 라인업보다 너무 비싸서 확인이 필요한 값
-const premOf=i=>{const m=MKT[i.id];if(!m||!m.p||m.chk||!(m.n>=3)||i.currency!=="JPY"||!(+i.price>0))return 0;return m.p/i.price};
+/* 시세가 정가보다 말이 안 되게 높으면(다른 상품·묶음 판매가 섞인 것) 숨김: 싼 상품(¥1,000 이하)은 3배, 나머지는 10배까지 */
+const mktOdd=i=>{const m=MKT[i.id];if(!m||i.currency!=="JPY"||!(+i.price>0))return false;const r=m.p/i.price;return r>(+i.price<=1000?3:10)};
+const mkt=i=>soldOut(i)&&MKT[i.id]&&MKT[i.id].p&&!MKT[i.id].chk&&!mktOdd(i)?MKT[i.id]:null;   // chk: 같은 라인업보다 너무 비싸서 확인이 필요한 값
+const premOf=i=>{const m=MKT[i.id];if(!m||!m.p||m.chk||mktOdd(i)||!(m.n>=3)||i.currency!=="JPY"||!(+i.price>0))return 0;return m.p/i.price};
 const premTag=i=>{const r=premOf(i);return r>=1.1?`<span class="prem" title="메루카리 판매완료 시세 ¥${fmt(MKT[i.id].p)} (정가 대비)">플미 +${Math.round((r-1)*100)}%</span>`:""};
-const mktHtml=i=>{const m=mkt(i);if(!m)return premTag(i)?`<span class="mrow">${premTag(i)}</span>`:"";return `<span class="mrow"><span class="mp${m.old?" old":""}" title="${m.r?(m.old?"최근 30일 판매가 적어서 예전 판매까지 포함한 시세":"메루카리 최근 30일 판매 기준"):"메루카리 판매완료 "+m.n+"건 기준"} (${m.at})">메루카리 ${fmt(m.p*RATES.JPY)}원<small>¥${fmt(m.p)}${m.old?" · 오래된 시세":""}</small></span>${premTag(i)}</span>`};
+const mktHtml=i=>{const m=mkt(i);if(!m)return `<span class="mrow nomk"></span>`;return `<span class="mrow"><span class="mp${m.old?" old":""}" title="${m.r?(m.old?"최근 30일 판매가 적어서 예전 판매까지 포함한 시세":"메루카리 최근 30일 판매 기준"):"메루카리 판매완료 "+m.n+"건 기준"} (${m.at})">시세 ${fmt(m.p*RATES.JPY)}원<small>¥${fmt(m.p)}</small></span></span>`};
 const priceHtml=i=>{if(i.noPrice)return `<span class="np">가격 정보 없음</span>`;if(i.priceEst){const k=i.estKind,sym=i.currency==="CNY"?`${(+i.price||0).toLocaleString("ko-KR",{maximumFractionDigits:2})}위안`:i.currency==="KRW"?`${fmt(i.price)}원`:`¥${fmt(i.price)}`;const lab=k==="sib"?"시리즈 정가":k==="avg"?"추정":"시세",tt=k==="sib"?"이 상품 정가를 못 찾아서 같은 시리즈 다른 캐릭터의 정가로 넣었어요":k==="avg"?"정가·시세를 못 찾아서 같은 곳에서 파는 같은 종류 상품의 보통 가격으로 추정했어요":"정가를 못 찾아서 메루카리 실거래 시세(중간값)로 표시했어요";return `<b class="won">${fmt(krw(i))}<em>원</em></b><span class="est" title="${tt}">${lab} ${sym}</span>`}if(i.currency==="KRW"||!i.currency)return `<b class="won">${fmt(i.price||0)}<em>원</em></b>`;
   const o=i.currency==="CNY"?`${(+i.price||0).toLocaleString("ko-KR",{maximumFractionDigits:2})}위안`:`¥${fmt(i.price||0)}`;
   return `<b class="won">${fmt(krw(i))}<em>원</em></b><span class="orig">${o}</span>`};
@@ -1426,6 +1465,7 @@ const qnorm=t=>{t=t.toLowerCase().replace(/\s+/g,"");SYNS.forEach(([a,b])=>{t=t.
 const hayOf=i=>{let h=HAY.get(i);if(h===undefined||h.n!==i.name){h={n:i.name,v:(i.name+(i.nameJa||"")+(i.nameZh||"")+seriesOf(i)+catOf(i)+(i.memo||"")+(i.colors||[]).join("")+(i.character||"")+(i.shop||"")+(i.mkq||""))+" "};h.v=qnorm(h.v);HAY.set(i,h)}return h.v};
 function match(i,skip){
   if(state.status!=="all"&&i.status!==state.status&&!KEEP.has(i.id))return false;
+  if(skip!=="own"&&state.status==="all"&&state.own!=="all"&&!KEEP.has(i.id)){const st=i.status;if(state.own==="bought"?st!=="bought":state.own==="wish"?st!=="wish":st==="bought")return false}
   if(skip!=="shop"&&state.shop!=="all"&&(i.shop||"직접 추가")!==state.shop)return false;
   if(skip!=="series"&&state.series!=="all"&&seriesOf(i)!==state.series)return false;
   if(skip!=="cat"&&state.cat!=="all"&&kindOf(i)!==state.cat)return false;
@@ -1434,6 +1474,35 @@ function match(i,skip){
   if(state.q){if(QN.raw!==state.q){QN.raw=state.q;QN.v=state.q.trim().split(/\s+/).map(qnorm).filter(Boolean).map(qexp)}const hv=hayOf(i);if(!QN.v.every(alts=>alts.some(t=>hv.includes(t))))return false}
   return true;
 }
+
+/* ───── 취향 추천: 위시·토벌한 굿즈의 캐릭터·분류·시리즈·색을 보고 아직 안 담은 굿즈에 점수 ───── */
+let RECP=null;
+function recProfile(){const liked=state.items.filter(i=>i.status==="wish"||i.status==="bought");
+  const sig=liked.length+":"+liked.map(i=>i.id).slice(-30).join(",");if(RECP&&RECP.sig===sig)return RECP;
+  const P={sig,n:liked.length,ch:{},kind:{},ser:{},col:{},line:new Set()};const add=(o,k,w)=>{if(k)o[k]=(o[k]||0)+w};
+  liked.forEach(i=>{const w=i.status==="bought"?1.2:1;const cs=(i.chars&&i.chars.length?i.chars:[i.character]);cs.forEach(c=>add(P.ch,c,w/cs.length));
+    add(P.kind,kindOf(i),w);add(P.ser,seriesOf(i),w);(i.colors||[]).forEach(c=>add(P.col,c,w/2));const k=lineKeyKo(i);if(k)P.line.add(k)});
+  const norm=o=>{const m=Math.max(1,...Object.values(o));for(const k in o)o[k]/=m};[P.ch,P.kind,P.ser,P.col].forEach(norm);
+  RECP=P;RSC=new WeakMap();return P}
+let RSC=new WeakMap();
+function recScore(i){if(i.status!=="cand")return -1;const P=recProfile();if(!P.n)return 0;if(RSC.has(i))return RSC.get(i);
+  const cs=(i.chars&&i.chars.length?i.chars:[i.character]);let sc=Math.max(0,...cs.map(c=>P.ch[c]||0))*3+(P.kind[kindOf(i)]||0)*2+(P.ser[seriesOf(i)]||0)*2.2;
+  sc+=Math.min(1,(i.colors||[]).reduce((a,c)=>a+(P.col[c]||0),0))*.6;
+  if(P.line.has(lineKeyKo(i)))sc+=1.5;            // 위시한 라인업의 다른 캐릭터
+  if(!soldOut(i))sc+=.6;if(i.upcoming)sc+=.4;      // 지금 살 수 있는 것·곧 나오는 것 조금 더
+  const r=normDate(i.released);if(r&&r>=new Date(Date.now()-180*864e5).toISOString().slice(0,7).replace("-","."))sc+=.4;
+  RSC.set(i,sc);return sc}
+function recWhy(i){const P=recProfile();const cs=(i.chars&&i.chars.length?i.chars:[i.character]);
+  if(P.line.has(lineKeyKo(i)))return "위시한 라인업";const se=seriesOf(i);if(se&&(P.ser[se]||0)>=.5)return se;
+  const c=cs.find(c=>(P.ch[c]||0)>=.5);if(c)return c+" 좋아해서";const k=kindOf(i);if((P.kind[k]||0)>=.5)return k+" 취향";return "비슷한 취향"}
+function recPicks(n){const P=recProfile();if(P.n<2)return [];const seen=new Set();
+  return state.items.filter(i=>i.status==="cand").map(i=>[recScore(i),i]).sort((a,b)=>b[0]-a[0]).map(x=>x[1])
+    .filter(i=>{const k=lineKeyKo(i)||i.id;if(seen.has(k))return false;seen.add(k);return true}).slice(0,n)}
+function recStrip(){const a=recPicks(18);if(!a.length)return "";
+  return `<section class="recs"><div class="rech"><b>${ic("spark")}내 취향 추천</b><span>위시·토벌 ${recProfile().n}개를 보고 골랐어요</span><button type="button" class="recall" data-rec="all">추천순으로 전체 보기</button></div>
+  <div class="rsrow">${a.map(i=>`<div class="rsc recc" data-rid="${esc(i.id)}" role="button" tabindex="0"><div class="rsi">${imgHtml(i)}</div><b>${esc(i.name)}</b><span class="rwhy">${esc(recWhy(i))}</span></div>`).join("")}</div></section>`}
+document.addEventListener("click",e=>{const a=e.target.closest("[data-rec]");if(a){state.sort="rec";state.status="all";saveUi();render();return}
+  const c=e.target.closest(".recc[data-rid]");if(!c)return;e.stopPropagation();const it=state.items.find(x=>x.id===c.dataset.rid);if(it)openForm(it)},true);
 let VISC=null;const GK=new WeakMap();
 function visible(){if(VISC&&INR)return VISC;
   const a=state.items.filter(i=>match(i));const s=state.sort;
@@ -1441,7 +1510,7 @@ function visible(){if(VISC&&INR)return VISC;
   const rel=(i,d)=>(!i.released||i.released>TODAY_S)?(d?"0000":"9999"):i.released;
   const gk=i=>{let g=GK.get(i);if(g===undefined){let n=(i.name||"").replace(/[（(][^（()）]*[）)]\s*$/,"").replace(/[（(][^（()）]*[）)]\s*$/,"");CHN.forEach(c=>{n=n.split(c).join("")});g=n.replace(/[\s·・]/g,"")||"~";GK.set(i,g)}return g};const co=i=>{const k=CHARS.indexOf(i.character);return k<0?99:k};
   const tb=(x,y)=>rel(y,1).localeCompare(rel(x,1))||gk(x).localeCompare(gk(y))||(co(x)-co(y))||String(x.id).localeCompare(String(y.id));
-  a.sort((x,y)=>s==="rel_new"?rel(y,1).localeCompare(rel(x,1))||tb(x,y):s==="rel_old"?rel(x,0).localeCompare(rel(y,0))||tb(x,y):s==="pop"?(premOf(y)-premOf(x))||(rankOf(x)-rankOf(y))||tb(x,y):s==="price"?(krw(y)-krw(x))||tb(x,y):s==="cheap"?(krw(x)-krw(y))||tb(x,y):((nk(y)-nk(x)))||tb(x,y));
+  a.sort((x,y)=>s==="rec"?(recScore(y)-recScore(x))||tb(x,y):s==="rel_new"?rel(y,1).localeCompare(rel(x,1))||tb(x,y):s==="rel_old"?rel(x,0).localeCompare(rel(y,0))||tb(x,y):s==="pop"?(premOf(y)-premOf(x))||(rankOf(x)-rankOf(y))||tb(x,y):s==="price"?(krw(y)-krw(x))||tb(x,y):s==="cheap"?(krw(x)-krw(y))||tb(x,y):((nk(y)-nk(x)))||tb(x,y));
   if(INR)VISC=a;return a;
 }
 
@@ -1483,6 +1552,8 @@ function renderFilters(){applyAccent();
   const BASE={};const cnt=(key,fn)=>{const base=BASE[key]||(BASE[key]=state.items.filter(i=>match(i,key)));const memo=new Map();return v=>{if(v==="all")return base.length;if(!memo.has(v))memo.set(v,base.reduce((n,i)=>n+(fn(i,v)?1:0),0));return memo.get(v)}};
   const cc=cnt("cat",(i,v)=>kindOf(i)===v);
   const cats=["all"].concat(KINDS).filter(v=>v==="all"||cc(v)||state.cat===v);
+  {const os=$("ownSeg");os.hidden=state.status!=="all";
+   os.innerHTML=[["all","전체"],["bought","토벌 완료"],["not","아직 없음"],["wish","위시"]].map(([v,l])=>`<button type="button" data-own="${v}" aria-pressed="${state.own===v}">${l}</button>`).join("")}
   $("kindRow").innerHTML=cats.map(v=>`<button type="button" class="kchip" data-v="${esc(v)}" aria-pressed="${state.cat===v}">${v==="all"?"전체":esc(v)}<span class="n">${cc(v)}</span></button>`).join("");
   requestAnimationFrame(()=>{kindArrows();const r=$("kindRow"),on=r.querySelector('[aria-pressed="true"]');if(on&&(on.offsetLeft<r.scrollLeft||on.offsetLeft+on.offsetWidth>r.scrollLeft+r.clientWidth)){r.style.scrollBehavior="auto";r.scrollLeft=on.offsetLeft-r.clientWidth/2+on.offsetWidth/2;r.style.scrollBehavior=""}});
   $("catPills").innerHTML=cats.map(v=>`<button type="button" class="pill" data-v="${esc(v)}" aria-pressed="${state.cat===v}">${v==="all"?"전체":esc(v)}<span class="n">${cc(v)}</span></button>`).join("");
@@ -1507,7 +1578,7 @@ function renderFilters(){applyAccent();
   const sers=Object.keys(sc2).concat(state.series!=="all"&&!sc2[state.series]?[state.series]:[]).sort((x,y)=>(srel[y]||"").localeCompare(srel[x]||"")||(sc2[y]||[0])[0]-(sc2[x]||[0])[0]);
   let sh=`<button type="button" class="pill" data-v="all" aria-pressed="${state.series==="all"}">모든 시리즈</button>`,lastY=null;
   const small=sers.filter(x=>(sc2[x]||[0])[0]<8&&x!==state.series);const showS=SER_ALL||small.length<6;
-  sers.filter(x=>showS||!small.includes(x)).forEach(x=>{const y=(srel[x]||"").slice(0,4)||"날짜 모름";if(y!==lastY){sh+=`<div class="pgh">${y==="날짜 모름"?y:y+"년"}</div>`;lastY=y}const [t,b]=sc2[x]||[0,0];const m=(srel[x]||"").slice(5,7);sh+=`<button type="button" class="pill" data-v="${esc(x)}" aria-pressed="${state.series===x}" title="${t}종 중 ${b}종 토벌${srel[x]?" · 최근 발매 "+srel[x]:""}">${m?`<small class="pm">${+m}월</small>`:""}${esc(x)}<span class="n">${se(x)}</span>${b?`<span class="pc">${Math.round(b/t*100)||"<1"}%</span>`:""}</button>`});
+  sers.filter(x=>showS||!small.includes(x)).forEach(x=>{const y=(srel[x]||"").slice(0,7)||"날짜 모름";if(y!==lastY){sh+=`<div class="pgh">${y==="날짜 모름"?y:y.slice(0,4)+"년 "+(+y.slice(5,7))+"월"}</div>`;lastY=y}const [t,b]=sc2[x]||[0,0];const m=(srel[x]||"").slice(5,7);sh+=`<button type="button" class="pill" data-v="${esc(x)}" aria-pressed="${state.series===x}" title="${t}종 중 ${b}종 토벌${srel[x]?" · 최근 발매 "+srel[x]:""}">${esc(x)}<span class="n">${se(x)}</span>${b?`<span class="pc">${Math.round(b/t*100)||"<1"}%</span>`:""}</button>`});
   if(small.length>=6)sh+=`<button type="button" class="pill more" data-more="1">${SER_ALL?"작은 시리즈 접기":`작은 시리즈 ${small.length}개 더 보기`}</button>`;
   $("serSeg").innerHTML=sh;
   $("sortSel").value=state.sort;
@@ -1593,7 +1664,7 @@ function _render(){
   if(!state.loaded){L.innerHTML=`<div class="empty"><h3>${state.error?esc(state.error):"불러오는 중…"}</h3></div>`;return}
   const v=visible();
   if(!v.length){
-    const filtered=state.q||state.cat!=="all"||state.color!=="all"||state.char!=="all"||state.series!=="all"||state.shop!=="all";
+    const filtered=state.q||state.own!=="all"||state.cat!=="all"||state.color!=="all"||state.char!=="all"||state.series!=="all"||state.shop!=="all";
     const t=TABS.find(x=>x[0]===state.status);
     const msg=filtered?["검색 결과 없음","검색어나 필터를 바꿔 보세요."]
       :state.status==="wish"?["아직 위시가 없어요","전체에서 진짜 갖고 싶은 것만 하트를 눌러 담아요."]
@@ -1606,7 +1677,8 @@ function _render(){
     return}
   const own=a=>a.filter(i=>i.status==="bought").length;
   const box=a=>state.view==="dex"?`<div class="dexgrid">${a.map(dexCell).join("")}</div>`:state.view==="list"?`<div class="listv">${a.map(listRow).join("")}</div>`:`<div class="grid">${a.map((x,k)=>card(x,k)).join("")}</div>`;
-  const head=pgCard();
+  const noF=!state.q&&state.own==="all"&&state.cat==="all"&&state.color==="all"&&state.char==="all"&&state.series==="all"&&state.shop==="all";
+  const head=(state.status==="bought"?pgCard():"")+((state.status==="wish"||(state.status==="all"&&noF&&state.sort!=="rec"))?recStrip():"");
   dexNo=new Map(v.map((x,k)=>[x.id,k+1]));
   const shown=v.slice(0,state.limit);
   L.innerHTML=head+box(shown)+(v.length>shown.length?`<div id="moreSentinel" style="height:40px;align-self:stretch"></div>`:"");
@@ -1616,7 +1688,7 @@ function _render(){
 let MORE_IO=null;function armMore(){const el=document.getElementById("moreSentinel");if(!el)return;if(!MORE_IO&&"IntersectionObserver"in window)MORE_IO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){MORE_IO.disconnect();state.limit+=120;const y=window.scrollY;render();window.scrollTo(0,y)}},{rootMargin:"1200px 0px"});if(MORE_IO){MORE_IO.disconnect();MORE_IO.observe(el)}else{state.limit=1e9;}}
 /* ───── 재입고 소식 (치이카와샵 일본 · 대원미디어) ───── */
 let RESTOCK={items:[]};const RS={day:null,open:true,all:false,src:"jp"};
-try{RS.open=localStorage.getItem("wishdogam-rs")!=="0"}catch(e){}
+RS.open=false;try{RS.open=localStorage.getItem("wishdogam-rs")==="1"}catch(e){}
 const rsDay=at=>at.slice(0,10);
 const rsLabel=d=>{const t=new Date(Date.now()+9*36e5).toISOString().slice(0,10),y=new Date(Date.now()+9*36e5-864e5).toISOString().slice(0,10);
   const [,m,dd]=d.split("-");const w="일월화수목금토"[new Date(d+"T00:00:00+09:00").getDay()];return d===t?"오늘":d===y?"어제":`${+m}.${+dd} (${w})`};
@@ -1787,7 +1859,7 @@ function meStyle(){
   <h4 class="msh">친구별 비중</h4>${stack}
   <h4 class="msh">많이 모은 종류 TOP 3</h4><div class="rks">${rank}</div></section>`;
 }
-function renderMe(){return `<div class="me">${meLevel()}${meShelf()}${meDiary()}${meStyle()}</div>`}
+function renderMe(){return `<div class="me">${meLevel()}${recStrip()}${meShelf()}${meDiary()}${meStyle()}</div>`}
 
 /* 진열장 이미지 저장: 캔버스에 직접 그림 (외부 이미지는 CORS 되는 프록시로) */
 function loadImg(src){return new Promise(res=>{if(!src)return res(null);const im=new Image();im.crossOrigin="anonymous";im.onload=()=>res(im);im.onerror=()=>res(null);im.src=src})}
@@ -1933,6 +2005,8 @@ function kindArrows(){const r=$("kindRow");if(!r)return;const b=r.parentNode;b.q
 $("kindRow").addEventListener("scroll",kindArrows,{passive:true});window.addEventListener("resize",kindArrows);
 document.querySelector(".kindbar").addEventListener("click",e=>{const a=e.target.closest(".karr");if(a){const r=$("kindRow");r.scrollBy({left:(a.classList.contains("r")?1:-1)*r.clientWidth*.7});return}
   const b=e.target.closest(".kchip");if(!b)return;const v=b.dataset.v;state.cat=state.cat===v&&v!=="all"?"all":v;saveUi();render()});
+$("ownSeg").addEventListener("click",e=>{const b=e.target.closest("[data-own]");if(!b)return;state.own=b.dataset.own;saveUi();render()});
+{const r=document.querySelector(".srow2");const f=()=>{const t=parseFloat(getComputedStyle(r).top)||0;r.classList.toggle("stuck",r.getBoundingClientRect().top<=t+1&&window.scrollY>200)};window.addEventListener("scroll",f,{passive:true})}
 const pickCat=e=>{const b=e.target.closest("[data-v]");if(!b)return;state.cat=b.dataset.v;saveUi();render()};
 $("catPills").addEventListener("click",pickCat);$("sideCats").addEventListener("click",pickCat);
 let qt;$("q").addEventListener("input",e=>{clearTimeout(qt);qt=setTimeout(()=>{state.q=e.target.value.trim();state.limit=120;render();renderQSug()},150)});
