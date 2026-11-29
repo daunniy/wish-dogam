@@ -867,6 +867,31 @@ def update_feed():
         if out: feed["maker"]=out
         print("제조사 신상",len(out))
     except Exception as e: print("제조사 신상 실패",e)
+    # 나가노 마켓: 발매일별 컬렉션(/collections/YYYYMMDD)의 치이카와 상품 + 치이카와 관련 공지
+    try:
+        CHJ_RX=re.compile(r"ちいかわ|ハチワレ|うさぎ|モモンガ|くりまんじゅう|ラッコ|シーサー|古本屋|ポシェットの鎧さん")
+        home=get_html("https://nagano-market.jp/")
+        days=sorted(set(re.findall(r'href="/collections/(20\d{6})"',home)),reverse=True)
+        cut=(datetime.date.today()-datetime.timedelta(days=21)).strftime("%Y%m%d")
+        ng=[]
+        for dd in [x for x in days if x>=cut][:6]:
+            try: prods=get_json(f"https://nagano-market.jp/collections/{dd}/products.json?limit=250").get("products",[])
+            except Exception: continue
+            ch=[p for p in prods if CHJ_RX.search(p.get("title",""))]
+            if not ch: continue
+            ng.append({"d":f"{dd[:4]}-{dd[4:6]}-{dd[6:]}","u":f"https://nagano-market.jp/collections/{dd}","n":len(ch),"all":len(prods),
+                "t":[re.sub(r"^(ナガノマーケット|ナガノキャラクターズ|ナガノフレンズ)\s*","",p["title"]) for p in ch[:6]],
+                "img":[(p.get("images") or [{}])[0].get("src","") for p in ch[:4]]})
+        feed["nagano"]=ng
+        news=[]
+        x=get_html("https://nagano-market.jp/blogs/info.atom")
+        for e in re.findall(r"<entry>(.*?)</entry>",x,re.S)[:15]:
+            t=html.unescape(re.search(r"<title>(.*?)</title>",e,re.S).group(1)).strip();c=html.unescape((re.search(r"<content[^>]*>(.*?)</content>",e,re.S) or re.search(r"()",e)).group(1))
+            if not CHJ_RX.search(t+c): continue
+            news.append({"d":re.search(r"<published>(.*?)</published>",e).group(1)[:10],"t":t,"u":re.search(r'<link[^>]*href="([^"]+)"',e).group(1),"img":(re.findall(r'src="([^"]+)"',c) or [""])[0]})
+        feed["nagano_info"]=news
+        print("나가노 마켓 신상",len(ng),"공지",len(news))
+    except Exception as e: print("나가노 마켓 실패",e)
     feed["at"]=TODAY;save("feed.json",feed)
 
 def main():
