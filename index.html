@@ -17,6 +17,7 @@
 <script src="data/events.js?v=5"></script>
 <script src="data/news.js?v=8"></script>
 <script src="data/social.js?v=4"></script>
+<script src="data/split.js?v=1"></script>
 <script src="data/bundle.js"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2023,6 +2024,15 @@ i.auto{font-style:normal;font-size:10px;font-weight:800;color:#fff;background:va
   .side > .sgroup:has(#sideTabs){border-top:0!important;position:relative}
   .side > .sgroup:has(#sideTabs)::before{content:"";position:absolute;top:0;left:50%;width:100vw;transform:translateX(-50%);height:1px;background:var(--edge,#e6e8ef)}
 }
+
+.fsplit{margin:14px 0 4px;padding:14px;border-radius:16px;background:color-mix(in srgb,var(--pink) 8%,#fff);border:1.5px dashed color-mix(in srgb,var(--pink) 35%,#fff)}
+.fsplit > b{font-size:14px;font-weight:900}.fsplit > p{margin:4px 0 10px;font-size:12.5px;color:#6b7080;line-height:1.5}
+.fsl{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}
+.fsl button{border:2px solid transparent;background:#fff;border-radius:12px;padding:5px;cursor:pointer;display:flex;flex-direction:column;gap:3px;align-items:center}
+.fsl button span{width:100%;aspect-ratio:1;display:grid;place-items:center;overflow:hidden;position:relative}.fsl button span img{width:100%;height:100%;object-fit:contain}
+.fsl button small{font-size:10.5px;line-height:1.25;color:#4a4f5c;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fsl button[aria-pressed="true"]{border-color:var(--pink);background:color-mix(in srgb,var(--pink) 6%,#fff)}
+.fsgo{margin-top:10px;width:100%;height:42px;border:0;border-radius:12px;background:var(--pink);color:#fff;font-weight:800;font-size:14px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -2105,6 +2115,7 @@ i.auto{font-style:normal;font-size:10px;font-weight:800;color:#fff;background:va
     <div class="sbody">
       <div class="hero" id="fHero"><span class="mono">사진 없음</span></div>
       <div class="dhead" id="fHead"></div>
+      <div class="fsplit" id="fSplit" hidden></div>
       <div class="group" id="statusGroup"><span class="glab">상태</span><div class="seg" id="fStatus"></div></div>
       <div class="links" id="fLinks"></div>
       <div class="lineup" id="fLineup" hidden></div>
@@ -3526,6 +3537,7 @@ function openForm(it){
   formColors=(it?.colors||[]).slice();formStatus=it?it.status:"wish";
   $("statusGroup").hidden=!it;
   syncForm();
+  try{renderSplit(it)}catch(_){}
   $("fHero").innerHTML=(it&&imgHtml(it))||`<span class="mono">사진 없음</span>`;$("fPhotoClear").hidden=!(it&&imgOf(it))||!assets;
   const lh=it?.link&&safeUrl(it.link);
   $("fLinks").innerHTML=(it?.nameJa?`<p class="ja">${esc(it.nameJa)}</p>`:"")+(lh?`<a href="${esc(lh)}" target="_blank" rel="noopener">판매 페이지 열기</a>`:"");
@@ -3585,6 +3597,21 @@ $("form").addEventListener("submit",async e=>{
   }finally{save.disabled=false}
 });
 
+
+/* 세트로 저장된 내 기록 → 1종씩 나뉜 상품 중에서 가진 것 고르기 */
+function splitOf(it){if(!it||it.status==="cand"||!/(전|총)\s*\d+\s*종|全\s*\d+\s*種/.test((it.name||"")+(it.nameJa||"")))return null;
+  const ja=(it.nameJa||"").replace(/\s+/g,"");const S=(window.DOGAM_SPLIT||[]).find(s=>(s.id&&s.id===it.id)||(s.ja&&ja.includes(s.ja.replace(/\s+/g,""))));
+  if(!S)return null;const L=S.to.map(id=>state.items.find(x=>x.id===id)).filter(Boolean);return L.length?L:null}
+function renderSplit(it){const box=$("fSplit");const L=splitOf(it);if(!L||readOnly){box.hidden=true;box.innerHTML="";return}
+  const lab=it.status==="bought"?"토벌":it.status==="wish"?"위시":it.status==="pass"?"방어":"기록";
+  box.innerHTML=`<b>이 상품은 이제 1종씩 나뉘어 있어요</b><p>${lab}한 종류를 고르면 그 상품으로 옮겨 기록하고, 묶음 기록은 지워요. 여러 개 골라도 돼요.</p>
+    <div class="fsl">${L.map(x=>`<button type="button" data-split="${esc(x.id)}" aria-pressed="${x.status===it.status}"><span>${imgHtml(x)}</span><small>${esc(x.name)}</small></button>`).join("")}</div>
+    <button type="button" class="fsgo" data-splitgo>고른 종류로 옮기기</button>`;box.hidden=false}
+document.addEventListener("click",async e=>{const b=e.target.closest("[data-split]");if(b){b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")==="true"?"false":"true");return}
+  const g=e.target.closest("[data-splitgo]");if(!g||!editing)return;const ids=[...document.querySelectorAll('#fSplit [data-split][aria-pressed="true"]')].map(x=>x.dataset.split);
+  if(!ids.length){toast("옮길 종류를 골라 주세요");return}
+  g.disabled=true;try{const st=editing.status;for(const id of ids){const x=state.items.find(y=>y.id===id);if(x&&x.status!==st)await writeItem(x,{status:st,decidedAt:(st==="bought"||st==="pass")?(editing.decidedAt||Date.now()):null,...(editing.paid!=null&&ids.length===1?{paid:editing.paid}:{})})}
+    await writeItem(editing,{status:"hidden"});toast(`${ids.length}종으로 옮겼어요`);closeForm()}catch(err){toast("옮기지 못했어요. 다시 시도해 주세요")}finally{g.disabled=false}});
 /* 연결 */
 let RATE_DATE="";
 function rateText(){$("rateNote").textContent=`1엔 = ${RATES.JPY}원 · 1위안 = ${RATES.CNY}원`+(RATE_DATE?` · ${RATE_DATE} 환율`:"")+(window.__DOGAM_UPDATED?` · 굿즈 목록 ${window.__DOGAM_UPDATED} 업데이트`:"")}
