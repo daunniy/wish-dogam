@@ -813,10 +813,41 @@ def bundle():
     for i in c["items"]+ex:
         i["kind"]=kind_of(i,tt)
         i["series"]=official_series(i)   # 시리즈는 치이카와샵 공식 시리즈만
-    data={"catalog":c,"market":load("market.json",{}),"extra":ex,"restock":load("restock.json",{"items":[]}),"hidden":[h for h in load("hidden.json",[]) if not h.startswith(("tbx-","tm-"))],"dup":load("dup.json",{}),"updated":load("sync.json",{}).get("lastRun","")}
+    data={"catalog":c,"market":load("market.json",{}),"extra":ex,"restock":load("restock.json",{"items":[]}),"hidden":[h for h in load("hidden.json",[]) if not h.startswith(("tbx-","tm-"))],"dup":load("dup.json",{}),"updated":load("sync.json",{}).get("lastRun",""),"feed":load("feed.json",{})}
     with open(D("bundle.js.tmp"),"w",encoding="utf-8") as f: f.write("window.DOGAM_DATA="+json.dumps(data,ensure_ascii=False,separators=(",",":"))+";\n")
     os.replace(D("bundle.js.tmp"),D("bundle.js"))
     print("bundle.js 작성",os.path.getsize(D("bundle.js"))//1024,"KB")
+
+
+# ---------- 소식 피드: 공식 애니 유튜브 최신 영상 · 일번쿠지 공식 사이트 ----------
+YT_CH="UCaav6TMBEhxjnH7AH0zk2gA"   # ちいかわアニメ 공식 유튜브
+def update_feed():
+    feed=load("feed.json",{"yt":[],"kuji":[]})
+    try:
+        x=get_html(f"https://www.youtube.com/feeds/videos.xml?channel_id={YT_CH}")
+        yt=[]
+        for e in re.findall(r"<entry>(.*?)</entry>",x,re.S):
+            vid=re.search(r"<yt:videoId>(.*?)</yt:videoId>",e);t=re.search(r"<title>(.*?)</title>",e);d=re.search(r"<published>(.*?)</published>",e)
+            if vid and t and d: yt.append({"id":vid.group(1),"t":html.unescape(t.group(1)),"d":d.group(1)[:10],"short":"#shorts" in t.group(1)})
+        if yt: feed["yt"]=yt[:15]
+        print("애니 유튜브",len(yt))
+    except Exception as e: print("유튜브 실패",e)
+    try:
+        kuji=[];miss=0;n=0
+        while miss<3 and n<40:
+            n+=1;u=f"https://1kuji.com/products/chiikawa{'' if n==1 else n}"
+            try: h=get_html(u,tries=1)
+            except Exception: miss+=1;continue
+            ti=re.search(r"<title>(.*?)</title>",h);ti=html.unescape(ti.group(1)).split("｜")[0].strip() if ti else ""
+            if not ti or "Not found" in ti: miss+=1;continue
+            miss=0;t=html.unescape(re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",re.sub(r"<script.*?</script>","",h,flags=re.S))))
+            rel=re.search(r"([0-9]{4})年([0-9]{1,2})月(?:([0-9]{1,2})日)?(?:[^。 ]{0,6})?(?:発売|より順次|～)",t)
+            og=re.search(r'(https://assets\.1kuji\.com/uploads/product/[^"]+\.(?:webp|jpg|png))',h)
+            kuji.append({"t":ti,"u":u,"rel":(f"{rel.group(1)}.{int(rel.group(2)):02d}"+(f".{int(rel.group(3)):02d}" if rel.group(3) else "")) if rel else "","img":og.group(1) if og else ""})
+        if kuji: feed["kuji"]=kuji
+        print("일번쿠지",len(kuji))
+    except Exception as e: print("일번쿠지 실패",e)
+    feed["at"]=TODAY;save("feed.json",feed)
 
 def main():
     if "--bundle-only" in sys.argv: return bundle()
@@ -839,6 +870,8 @@ def main():
         save("market.json",market)
     try: update_restock(catalog["items"]+added+extra)
     except Exception as e: print("재입고 갱신 실패",e)
+    try: update_feed()
+    except Exception as e: print("소식 피드 실패",e)
     save("sync.json",{"lastRun":TODAY,"added":n})
     bundle()
 
