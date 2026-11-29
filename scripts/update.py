@@ -828,8 +828,8 @@ def update_feed():
         yt=[]
         for e in re.findall(r"<entry>(.*?)</entry>",x,re.S):
             vid=re.search(r"<yt:videoId>(.*?)</yt:videoId>",e);t=re.search(r"<title>(.*?)</title>",e);d=re.search(r"<published>(.*?)</published>",e)
-            if vid and t and d: yt.append({"id":vid.group(1),"t":html.unescape(t.group(1)),"d":d.group(1)[:10],"short":"#shorts" in t.group(1)})
-        if yt: feed["yt"]=yt[:15]
+            if vid and t and d and "#shorts" not in t.group(1).lower(): yt.append({"id":vid.group(1),"t":html.unescape(t.group(1)),"d":d.group(1)[:10],"short":"#shorts" in t.group(1)})
+        feed["yt"]=yt[:15]
         print("애니 유튜브",len(yt))
     except Exception as e: print("유튜브 실패",e)
     try:
@@ -851,17 +851,21 @@ def update_feed():
     try:
         old={x["u"]:x for x in feed.get("maker",[])};out=[]
         srcs=[("파레드","https://www.parade-inc.net/?s=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F&post_type=products&feed=rss2"),
-              ("키탄클럽","https://kitan.jp/products_category/%e3%81%a1%e3%81%84%e3%81%8b%e3%82%8f/feed/")]
+              ("키탄클럽","https://kitan.jp/products_category/%e3%81%a1%e3%81%84%e3%81%8b%e3%82%8f/feed/"),
+              ("마리모크래프트","https://marimocraft.co.jp/?s=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F&feed=rss2"),
+              ("선스타 문구","https://www.sun-star-st.jp/?s=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F&feed=rss2"),
+              ("키디랜드","https://www.kiddyland.co.jp/?s=%E3%81%A1%E3%81%84%E3%81%8B%E3%82%8F&feed=rss2")]
         cut=datetime.date.today()-datetime.timedelta(days=60)
         for name,url in srcs:
             try: x=get_html(url)
             except Exception as e: print(name,"실패",e);continue
             for e in re.findall(r"<item>(.*?)</item>",x,re.S)[:20]:
+                if "<title>" not in e: continue
                 t=html.unescape(re.search(r"<title>(.*?)</title>",e,re.S).group(1)).strip();u=re.search(r"<link>(.*?)</link>",e).group(1).strip()
                 if "ちいかわ" not in t and "ナガノ" not in t: continue
                 dt=datetime.datetime.strptime(re.search(r"<pubDate>(.*?)</pubDate>",e).group(1)[5:16],"%d %b %Y").date()
                 if dt<cut: continue
-                kind="경품" if name=="파레드" and re.search(r"/products/p\d",u) else "가챠"
+                kind="경품" if name=="파레드" and re.search(r"/products/p\d",u) else "가챠" if name in ("파레드","키탄클럽") else "굿즈·소식"
                 img=(old.get(u) or {}).get("img","")
                 if not img:
                     try:
