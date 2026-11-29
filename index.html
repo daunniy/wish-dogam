@@ -1491,13 +1491,15 @@ function match(i,skip){
 
 /* ───── 취향 추천: 위시·토벌한 굿즈의 캐릭터·분류·시리즈·색을 보고 아직 안 담은 굿즈에 점수 ───── */
 let RECP=null;
-function recProfile(){const liked=state.items.filter(i=>i.status==="wish"||i.status==="bought");
-  const sig=liked.length+":"+liked.map(i=>i.id).slice(-30).join(",");if(RECP&&RECP.sig===sig)return RECP;
+let REC_TICK=0;
+function recProfile(){if(RECP&&RECP.tick===REC_TICK)return RECP;   // 한 번 그릴 때 한 번만 계산 (상품마다 다시 세면 아주 느려짐)
+  const liked=state.items.filter(i=>i.status==="wish"||i.status==="bought");
+  const sig=liked.length+":"+liked.map(i=>i.id).join(",");if(RECP&&RECP.sig===sig){RECP.tick=REC_TICK;return RECP}
   const P={sig,n:liked.length,ch:{},kind:{},ser:{},col:{},line:new Set()};const add=(o,k,w)=>{if(k)o[k]=(o[k]||0)+w};
   liked.forEach(i=>{const w=i.status==="bought"?1.2:1;const cs=(i.chars&&i.chars.length?i.chars:[i.character]);cs.forEach(c=>add(P.ch,c,w/cs.length));
     add(P.kind,kindOf(i),w);add(P.ser,seriesOf(i),w);(i.colors||[]).forEach(c=>add(P.col,c,w/2));const k=lineKeyKo(i);if(k)P.line.add(k)});
   const norm=o=>{const m=Math.max(1,...Object.values(o));for(const k in o)o[k]/=m};[P.ch,P.kind,P.ser,P.col].forEach(norm);
-  RECP=P;RSC=new WeakMap();return P}
+  P.tick=REC_TICK;RECP=P;RSC=new WeakMap();return P}
 let RSC=new WeakMap();
 function recScore(i){if(i.status!=="cand")return -1;const P=recProfile();if(!P.n)return 0;if(RSC.has(i))return RSC.get(i);
   const cs=(i.chars&&i.chars.length?i.chars:[i.character]);let sc=Math.max(0,...cs.map(c=>P.ch[c]||0))*3+(P.kind[kindOf(i)]||0)*2+(P.ser[seriesOf(i)]||0)*2.2;
@@ -1697,7 +1699,7 @@ function reveal(){
   clearTimeout(revSafe);revSafe=setTimeout(()=>{document.querySelectorAll("#list .rv:not(.in)").forEach((el,i)=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){revIO.unobserve(el);revShow(el,i)}})},350);
 }
 addEventListener("scroll",()=>{clearTimeout(revSafe);revSafe=setTimeout(()=>{document.querySelectorAll("#list .rv:not(.in)").forEach((el,i)=>{const r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){revIO&&revIO.unobserve(el);revShow(el,i)}})},300)},{passive:true,capture:true});
-function render(){try{renderQSug()}catch(_){}document.querySelectorAll(".pmode [data-view]").forEach(b=>b.setAttribute("aria-selected",b.dataset.view===VIEW));const m=document.querySelector(".main"),a=m?m.scrollTop:0,b=window.scrollY;VISC=null;INR=true;try{_render()}finally{INR=false;VISC=null}renderCart();reveal();if(m)m.scrollTop=a;window.scrollTo(0,b)}
+function render(){REC_TICK++;try{renderQSug()}catch(_){}document.querySelectorAll(".pmode [data-view]").forEach(b=>b.setAttribute("aria-selected",b.dataset.view===VIEW));const m=document.querySelector(".main"),a=m?m.scrollTop:0,b=window.scrollY;VISC=null;INR=true;try{_render()}finally{INR=false;VISC=null}renderCart();reveal();if(m)m.scrollTop=a;window.scrollTo(0,b)}
 function _render(){
   renderTop();renderFilters();
   const L=$("list");
