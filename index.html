@@ -1966,6 +1966,18 @@ i.auto{font-style:normal;font-size:10px;font-weight:800;color:#fff;background:va
 .nwqp a b{font-size:13px;font-weight:800;white-space:nowrap}.nwqp a small{font-size:11px;color:#9aa0ad;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nwqp i.auto{align-self:center}
 @media (max-width:620px){.nwqp{display:grid;grid-template-columns:1fr 1fr}.nwqp a{flex-direction:column;gap:1px;padding:8px 10px;min-width:0}.nwqp a b{font-size:12.5px;white-space:normal}.nwqp a small{width:100%}}
+
+.nwq.slim{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 16px}
+.nwq.slim > b{font-size:14px;font-weight:900;white-space:nowrap}
+.nwqfav{flex:1;min-width:0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.nwqfav::-webkit-scrollbar{display:none}
+.nwqfav a{flex:none;display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 12px 0 8px;border-radius:16px;background:#f6f7f9;text-decoration:none;color:#3b3f4c;font-size:12.5px;font-weight:700;white-space:nowrap}
+.nwqfav a:hover{background:color-mix(in srgb,var(--pink) 12%,#fff)}
+.nwqfav a i{font-style:normal;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#fff;font-size:11px}
+.nwqall{flex:none;height:32px;padding:0 12px;border-radius:16px;border:0;background:var(--ink,#262a3b);color:#fff;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap}
+.nwqall span{opacity:.7;margin-left:3px;font-size:11px}
+.dirsheet{width:min(720px,100%)!important}
+.nwq.inpop{border:0;margin:0;padding:22px 22px 20px}.nwq.inpop .nwqh{padding-right:40px}
+@media (max-width:620px){.nwq.slim{flex-wrap:wrap}.nwq.slim .nwqfav{order:3;flex-basis:100%}.nwqall{margin-left:auto}}
 </style>
 </head>
 <body>
@@ -2993,9 +3005,11 @@ function renderNews(){
     const x=e.nw;return `<a class="nwi" href="${esc(x.link)}" target="_blank" rel="noopener"><div class="nwh"><span class="nwc">${lab[e.c]||""}</span>${x.when?when(e.d,true,x.w||"시작"):`<span class="nwd">${dstr(e.d,true)} 발표</span>`}</div><h4>${esc(x.title)}</h4><p>${esc(x.sum)}</p><small class="nws">${esc(x.src)} ${ic("go","i sm")}</small></a>`};
   const groups=NWDIR.k==="x"?(N.accounts||[]).map(g=>({g:g.g,list:g.list.map(([n,hh,note])=>({n,u:"https://x.com/"+hh,sub:"@"+hh,note}))})):NWSITES.map(g=>({g:g.g,list:g.list.map(([n,u,note,au])=>({n,u,sub:note.replace(" · 자동 소식",""),au}))}));
   const gi=Math.min(NWDIR.g,groups.length-1),cur=groups[gi]||{list:[]};
-  const dirH=`<section class="nwq"><div class="nwqh"><b>공식 바로가기</b><div class="nwqk">${[["x","X 계정"],["site","공식 사이트"]].map(([k,l])=>`<button type="button" data-nwk="${k}" aria-pressed="${NWDIR.k===k}">${l}</button>`).join("")}</div></div>
+  const FAV=[["굿즈 공식","https://x.com/chiikawa_kouhou","X"],["치이카와 마켓","https://x.com/chiikawa_market","X"],["한국 공식","https://x.com/ChiikawaKr","X"],["치이카와샵 용산","https://x.com/chiikawashop_kr","X"],["나가노 작가","https://x.com/ngntrtr","X"],["치이카와 쿠지","https://online-kuji.chiikawamarket.jp/","사이트"],["일번쿠지","https://1kuji.com/","사이트"],["반다이 가샤폰","https://gashapon.jp/","사이트"],["퍼레이드","https://www.parade-inc.net/","사이트"],["치이카와 인포","https://chiikawa-info.jp/","사이트"]];
+  const dirH=`<section class="nwq slim"><b>공식 바로가기</b><div class="nwqfav">${FAV.map(([n,u,t])=>`<a href="${esc(u)}" target="_blank" rel="noopener"><i>${t==="X"?"𝕏":"🔗"}</i>${esc(n)}</a>`).join("")}</div><button type="button" class="nwqall" data-nwall>전체 보기 <span>${(N.accounts||[]).reduce((a,g)=>a+g.list.length,0)+NWSITES.reduce((a,g)=>a+g.list.length,0)}</span></button></section>`;
+  window.__nwDirFull=()=>`<div class="nwq inpop"><div class="nwqh"><b>공식 바로가기</b><div class="nwqk">${[["x","X 계정"],["site","공식 사이트"]].map(([k,l])=>`<button type="button" data-nwk="${k}" aria-pressed="${NWDIR.k===k}">${l}</button>`).join("")}</div></div>
     <div class="nwqg">${groups.map((g,i)=>`<button type="button" data-nwg="${i}" aria-pressed="${i===gi}">${esc(g.g)}<span>${g.list.length}</span></button>`).join("")}</div>
-    <div class="nwqp">${cur.list.map(x=>`<a href="${esc(x.u)}" target="_blank" rel="noopener" title="${esc(x.note||x.sub)}"><b>${esc(x.n)}</b><small>${esc(x.sub)}</small>${x.au?`<i class="auto">자동</i>`:""}</a>`).join("")}</div></section>`;
+    <div class="nwqp">${cur.list.map(x=>`<a href="${esc(x.u)}" target="_blank" rel="noopener" title="${esc(x.note||x.sub)}"><b>${esc(x.n)}</b><small>${esc(x.sub)}</small>${x.au?`<i class="auto">자동</i>`:""}</a>`).join("")}</div></div>`;
   return `<div class="nww">
     ${dirH}
     <div class="nwtabs">${NWCAT.map(([k,l])=>`<button type="button" data-nwc="${k}" aria-pressed="${NWC===k}">${l}<span>${cnt(k)}</span></button>`).join("")}</div>
@@ -3003,7 +3017,11 @@ function renderNews(){
     <p class="evfoot">공식 사이트에 최근 일주일 안에 올라온 것과 발매 예정만 보여줘요 · 매일 자동 갱신${((window.DOGAM_DATA||{}).feed||{}).at?` (${(window.DOGAM_DATA||{}).feed.at})`:""}</p></div>`;
 }
 document.addEventListener("click",e=>{const b=e.target.closest("[data-nwc]");if(b){NWC=b.dataset.nwc;const y=scrollY;render();window.scrollTo(0,y);return}
-  const k=e.target.closest("[data-nwk]"),g=e.target.closest("[data-nwg]");if(k||g){if(k){NWDIR.k=k.dataset.nwk;NWDIR.g=0}else NWDIR.g=+g.dataset.nwg;const y=scrollY;render();window.scrollTo(0,y)}});
+  const k=e.target.closest("[data-nwk]"),g=e.target.closest("[data-nwg]");if(k||g){if(k){NWDIR.k=k.dataset.nwk;NWDIR.g=0}else NWDIR.g=+g.dataset.nwg;const y=scrollY;render();window.scrollTo(0,y);openDir();return}
+  if(e.target.closest("[data-nwall]")){openDir();return}
+  const o=document.getElementById("dirModal");if(o&&!o.hidden&&(e.target===o||e.target.closest(".dirx"))){o.hidden=true;document.body.classList.remove("evlock")}});
+function openDir(){let o=document.getElementById("dirModal");if(!o){o=document.createElement("div");o.id="dirModal";o.className="evmodal";document.body.appendChild(o)}
+  o.innerHTML=`<div class="evsheet dirsheet" role="dialog" aria-modal="true" aria-label="공식 바로가기"><button type="button" class="evx dirx" aria-label="닫기">✕</button>${window.__nwDirFull?window.__nwDirFull():""}</div>`;o.hidden=false;document.body.classList.add("evlock")}
 /* ───── 일정: 팝업·예약·발매 (한국/일본/대만·중국) ───── */
 let EVR="kr";
 function renderEvents(){
