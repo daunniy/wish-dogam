@@ -586,6 +586,23 @@ SERIES_COLL=[("chiikawaclinic","치이카와 클리닉"),("ana","치이카와×A
  ("magicalchiikawa","매지컬 치이카와"),("chiikawarestaurant","치이카와 레스토랑"),("suizokukan","치이카와 수족관"),("sanriocharacters","치이카와×산리오"),
  ("wakuwakuyuenchi","두근두근 유원지"),("chiikawahanten","치이카와 반점"),("chiikawaland","치이카와 랜드"),("chiikawamovie","인어섬의 비밀 (영화)"),
  ("chiikawapark","치이카와 파크"),("anime-chiikawa","애니 치이카와"),("tokyomiyage","치이카와 도쿄 기념품")]
+OFFICIAL_SER=[n for _,n in SERIES_COLL]
+# 공식몰 컬렉션에 안 걸린 상품(가챠·쿠지·지난 굿즈 등)도 이름으로 공식 시리즈에 넣기
+SER_RX=[(r"超まじかる|まじかる|マジカル|매지컬","매지컬 치이카와"),(r"てんし♡あくま|天使♡悪魔|천사\s*[♡&]\s*악마","천사♡악마"),(r"ちいかわクリニック|치이카와 ?클리닉","치이카와 클리닉"),
+ (r"ちいかわパーク|치이카와 ?파크","치이카와 파크"),(r"ちいかわレストラン|치이카와 ?레스토랑","치이카와 레스토랑"),(r"ちいかわベーカリー|치이카와 ?베이커리","치이카와 베이커리"),
+ (r"ラーメン豚|라멘 ?부타","치이카와 라멘 부타"),(r"Chiikawa ?Baby|치이카와 ?베이비","Chiikawa Baby"),(r"ちいかわらんど|치이카와 ?랜드","치이카와 랜드"),(r"ちいかわ水族館|치이카와 ?수족관","치이카와 수족관"),
+ (r"ちいかわ寿司|치이카와 ?스시","치이카와 스시"),(r"映画「?ちいかわ|映画ちいかわ|영화 ?치이카와|인어섬","인어섬의 비밀 (영화)"),(r"サンリオ|산리오","치이카와×산리오"),(r"ちいかわ飯店|치이카와 ?반점","치이카와 반점"),
+ (r"わくわく遊園地|두근두근 ?유원지","두근두근 유원지"),(r"東京ちいかわ|도쿄 치이카와","도쿄 치이카와"),(r"東京みやげ|도쿄 ?기념품","치이카와 도쿄 기념품"),(r"シーサー祭|シーサーのおみやげ|시사 ?축제|시사의 기념품","시사 축제 & 시사 기념품"),
+ (r"パラレルワールド|평행 ?세계","치이카와 평행 세계!?"),(r"(?<![A-Za-z])ANA(?![A-Za-z])","치이카와×ANA"),(r"すっぱいマン|슷파이만","치이카와×슷파이만"),(r"IKEBUKURO|이케부쿠로","Go!IKEBUKURO"),(r"HARAJUKU|하라주쿠","Go!HARAJUKU"),
+ (r"アニメ『ちいかわ』|애니(메이션)? ?치이카와","애니 치이카와")]
+def official_series(i):
+    s=i.get("series") or ""
+    if s in OFFICIAL_SER: return s
+    t=(i.get("nameJa") or "")+" "+(i.get("name") or "")+" "+s
+    for rx,n in SER_RX:
+        if re.search(rx,t): return n
+    return ""
+
 def update_series(lists):
     m={}
     for coll,name in SERIES_COLL:
@@ -731,7 +748,9 @@ def bundle():
     HIDE={h for h in load("hidden.json",[]) if not h.startswith(("tbx-","tm-"))}   # 숨긴 상품(예약판매 복제본·캐릭터별로 나눈 원래 상품 등)은 화면 데이터에서 빼기
     c["items"]=[i for i in c["items"] if i["id"] not in HIDE];ex=[i for i in ex if i["id"] not in HIDE]
     tt=load("tobtype.json",{})
-    for i in c["items"]+ex: i["kind"]=kind_of(i,tt)
+    for i in c["items"]+ex:
+        i["kind"]=kind_of(i,tt)
+        i["series"]=official_series(i)   # 시리즈는 치이카와샵 공식 시리즈만
     data={"catalog":c,"market":load("market.json",{}),"extra":ex,"restock":load("restock.json",{"items":[]}),"hidden":[h for h in load("hidden.json",[]) if not h.startswith(("tbx-","tm-"))],"dup":load("dup.json",{}),"updated":load("sync.json",{}).get("lastRun","")}
     with open(D("bundle.js.tmp"),"w",encoding="utf-8") as f: f.write("window.DOGAM_DATA="+json.dumps(data,ensure_ascii=False,separators=(",",":"))+";\n")
     os.replace(D("bundle.js.tmp"),D("bundle.js"))

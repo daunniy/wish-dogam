@@ -878,8 +878,18 @@ h1::after{display:none!important;content:none!important}
 :root[data-view="dex"] .card .cb{padding:9px 10px 11px;gap:0;min-height:0}
 :root[data-view="dex"] .card .cn{font-size:13.5px;line-height:1.35;-webkit-line-clamp:2;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden}
 @media (max-width:640px){.pmode button{padding:0 10px;font-size:12.5px}:root[data-view="dex"] .card .cn{font-size:12.5px}:root[data-view="dex"] .card .cb{padding:7px 8px 9px}:root[data-view="dex"] .card .cdm{font-size:11px}}
-:root[data-view="dex"] .card .ob{width:32px;height:32px;right:6px;bottom:6px}
-:root[data-view="dex"] .card .hb{position:absolute;top:6px;right:6px;width:32px;height:32px;background:rgba(255,255,255,.9)}
+
+/* 위시·토벌 버튼: 도감·가격 보기 모두 같은 모양 (동그란 흰 버튼, 같은 크기) */
+.card .hb:not(.pb),.card .ob{position:absolute;right:8px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,255,255,.94);border:1px solid rgba(0,0,0,.06);box-shadow:0 2px 8px rgba(60,30,40,.10);color:#b8a9ad;
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .15s,color .15s,box-shadow .15s,transform .15s,opacity .15s;z-index:1}
+.card .hb:not(.pb){top:8px}.card .ob{bottom:8px}
+.card .hb:not(.pb) svg.i,.card .ob svg.i{width:18px;height:18px;filter:none}
+.card .hb:not(.pb):hover,.card .ob:hover{color:var(--pink,#e3809d);box-shadow:0 3px 10px rgba(60,30,40,.16)}
+.card .hb:not(.pb)[aria-pressed="true"]{background:#fff;color:var(--pink,#e3809d);border-color:color-mix(in srgb,var(--pink,#e3809d) 35%,transparent)}
+.card .hb:not(.pb)[aria-pressed="true"] svg.i{fill:currentColor}
+.card .ob[aria-pressed="true"]{background:var(--pink,#e3809d);color:#fff;border-color:transparent;box-shadow:0 3px 10px color-mix(in srgb,var(--pink,#e3809d) 40%,transparent)}
+.card .hb.pb{top:50px;width:34px;height:34px;right:8px}
 @media (hover:hover) and (pointer:fine){
   :root[data-view="dex"] .card .hb:not([aria-pressed="true"]),:root[data-view="dex"] .card .ob:not([aria-pressed="true"]){opacity:0;transform:scale(.9);transition:opacity .15s,transform .15s}
   :root[data-view="dex"] .card:hover .hb,:root[data-view="dex"] .card:hover .ob,:root[data-view="dex"] .card:focus-within .hb,:root[data-view="dex"] .card:focus-within .ob{opacity:1;transform:none}
@@ -1293,9 +1303,12 @@ const rankOf=i=>{const sh=i.shop0||i.shop;let r=CAT.rank[i.id];if(!r)r=(sh==="�
 const imgOf=i=>{const p=String(i.photo||"");return /^(data:|https?:)/.test(p)?p:(i.img||"")};
 function imgHtml(i){const src=imgOf(i);if(src)return `<img src="${esc(src)}" alt="" loading="lazy" onerror="this.remove()">`;
   if(i.spr){const g=CAT.grid||10,k=i.spr[1],x=(k%g)*100/(g-1),y=Math.floor(k/g)*100/(g-1);return `<div class="spr" style="background-image:url(sp/m${+i.spr[0]}.jpg);background-position:${x}% ${y}%"></div>`}return ""}
-const SERIES=[[/超まじかる|まじかる|マジカル|매지컬/,"매지컬 치이카와"],[/てんし|あくま|堕天|천사♡악마|타락천사/,"천사♡악마"],[/クリニック|클리닉/,"치이카와 클리닉"],[/ちいかわぽけっと|치이카와 포켓/,"치이카와 포켓"],[/ちいかわパーク|치이카와 파크/,"치이카와 파크"],[/レストラン|레스토랑/,"치이카와 레스토랑"],[/ベーカリー|베이커리/,"치이카와 베이커리"],[/ラーメン豚|라멘 부타/,"치이카와 라멘 부타"],[/Chiikawa Baby/i,"Chiikawa Baby"],[/ちいかわらんど|치이카와 랜드/,"치이카와 랜드"],[/水族館|수족관/,"치이카와 수족관"],[/ちいかわ寿司|치이카와 스시/,"치이카와 스시"],[/映画ちいかわ|영화 치이카와/,"인어섬의 비밀 (영화)"],[/9090/,"치이카와×9090 갸루"],[/PUN。|PUN。/,"PUN。"],[/パジャマパーティ|파자마 파티/,"파자마 파티"],[/シーサーのおみやげやさん|시사의 기념품/,"시사의 기념품 가게"],[/クリスマス|크리스마스/,"크리스마스"],[/サンリオ|산리오/,"치이카와×산리오"],[/썸머/,"치이카와 썸머"],[/페어리/,"페어리"]];
+const OFFSER=["매지컬 치이카와","천사♡악마","치이카와 클리닉","치이카와 파크","치이카와 레스토랑","치이카와 베이커리","치이카와 라멘 부타","Chiikawa Baby","치이카와 랜드","치이카와 수족관","치이카와 스시","인어섬의 비밀 (영화)","치이카와×산리오","치이카와 반점","두근두근 유원지","도쿄 치이카와","치이카와 도쿄 기념품","시사 축제 & 시사 기념품","치이카와 평행 세계!?","치이카와×ANA","치이카와×슷파이만","Go!IKEBUKURO","Go!HARAJUKU","애니 치이카와"];
+if(state.series!=="all"&&!OFFSER.includes(state.series))state.series="all";
+/* 시리즈는 치이카와샵 공식 시리즈만 (업데이트가 이미 맞춰 둠 · 직접 추가한 상품은 이름으로) */
+const SERIES=[[/超まじかる|まじかる|マジカル|매지컬/,"매지컬 치이카와"],[/てんし♡あくま|천사\s*[♡&]\s*악마/,"천사♡악마"],[/クリニック|클리닉/,"치이카와 클리닉"],[/ちいかわパーク|치이카와 ?파크/,"치이카와 파크"],[/レストラン|레스토랑/,"치이카와 레스토랑"],[/ベーカリー|베이커리/,"치이카와 베이커리"],[/ラーメン豚|라멘 ?부타/,"치이카와 라멘 부타"],[/Chiikawa Baby/i,"Chiikawa Baby"],[/ちいかわらんど|치이카와 ?랜드/,"치이카와 랜드"],[/水族館|수족관/,"치이카와 수족관"],[/ちいかわ寿司|치이카와 ?스시/,"치이카와 스시"],[/映画ちいかわ|영화 치이카와|인어섬/,"인어섬의 비밀 (영화)"],[/サンリオ|산리오/,"치이카와×산리오"],[/ちいかわ飯店|치이카와 ?반점/,"치이카와 반점"],[/わくわく遊園地|두근두근 ?유원지/,"두근두근 유원지"]];
 const SER_CACHE=new WeakMap();
-const seriesOf=i=>{if(SER_CACHE.has(i))return SER_CACHE.get(i);if(i.series){SER_CACHE.set(i,i.series);return i.series}const t=(i.nameJa||"")+" "+(i.name||"");let r="";for(const [re,n] of SERIES)if(re.test(t)){r=n;break}if(!r&&typeof lineKeyKo==="function"){const k=lineKeyKo(i);if(k){if(!SERMAP||SERMAP.n!==state.items.length){SERMAP=new Map();SERMAP.n=state.items.length;state.items.forEach(x=>{if(x.series){const kk=lineKeyKo(x);if(kk&&!SERMAP.has(kk))SERMAP.set(kk,x.series)}})}r=SERMAP.get(k)||""}}SER_CACHE.set(i,r);return r};let SERMAP=null;
+const seriesOf=i=>{if(SER_CACHE.has(i))return SER_CACHE.get(i);if(i.series&&OFFSER.includes(i.series)){SER_CACHE.set(i,i.series);return i.series}const t=(i.nameJa||"")+" "+(i.name||"");let r="";for(const [re,n] of SERIES)if(re.test(t)){r=n;break}if(!r&&typeof lineKeyKo==="function"){const k=lineKeyKo(i);if(k){if(!SERMAP||SERMAP.n!==state.items.length){SERMAP=new Map();SERMAP.n=state.items.length;state.items.forEach(x=>{if(x.series&&OFFSER.includes(x.series)){const kk=lineKeyKo(x);if(kk&&!SERMAP.has(kk))SERMAP.set(kk,x.series)}})}r=SERMAP.get(k)||""}}SER_CACHE.set(i,r);return r};let SERMAP=null;
 const CH_COLOR={"치이카와":"#f4a7b9","하치와레":"#8bb8e8","우사기":"#f5cf5a","검은별":"#3a3a3c","모몽가":"#b9a3e3","쿠리만쥬":"#c9a27c","랏코":"#9aa5b1","시사":"#f39a4a","후루혼야":"#8e8e93"};
 const lineKey=i=>{const j=(i.nameJa||"").replace(/【[^】]*】/g,"").trim();if(!/[）)]\s*$/.test(j))return "";return (i.shop||"")+"|"+j.replace(/[（(][^（(）)]*[）)]\s*$/,"").trim()};
 const JCH={"치이카와":"ちいかわ","하치와레":"ハチワレ","우사기":"うさぎ","모몽가":"モモンガ","쿠리만쥬":"くりまんじゅう","랏코":"ラッコ","시사":"シーサー","후루혼야":"古本屋","카니":"カニ"},JCAT={"마스코트":"マスコット","누이":"ぬいぐるみ","인형":"ぬいぐるみ","피규어":"フィギュア","키링":"キーホルダー","문구":"文房具","의류":"Tシャツ"};
