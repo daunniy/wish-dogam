@@ -1643,6 +1643,7 @@ body.me-mode:not(.home-mode) .kindbar{display:none!important}
 
 /* 수집 성향: 테마색 한 가지 톤 + 그라데이션 */
 .shelf.white,.shelf.theme,.shelf.wood,.shelf.night{background:var(--sbg)!important;background-image:none!important}
+.shelf .slot .art .spr{position:relative!important;inset:auto!important;width:100%!important;height:auto!important;aspect-ratio:1/1;max-height:none!important;background-size:1000% 1000%!important}   /* 스프라이트 사진은 정사각형이어야 안 잘림 */
 .shelf.night .emptyshelf p,.shelf.night.emptyshelf p{color:#c9cbe0}
 .ms2{background:linear-gradient(180deg,color-mix(in srgb,var(--pink) 7%,#fff),#fff 160px)!important}
 .ms2 .mstype b{background:linear-gradient(90deg,var(--pink),color-mix(in srgb,var(--pink) 55%,#8f73ff));-webkit-background-clip:text;background-clip:text;color:transparent!important}
@@ -1683,7 +1684,7 @@ body.me-mode:not(.home-mode) .kindbar{display:none!important}
 .evimg.ph.p1{background:linear-gradient(135deg,#ffe3e3,#fff6ec)}.evimg.ph.p2{background:linear-gradient(135deg,#e3f0ff,#f3f0ff)}
 .evimg.ph img{width:64px;height:64px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 4px #fff,0 6px 14px -6px rgba(0,0,0,.25)}
 .evbk{background:color-mix(in srgb,var(--pink) 6%,#fff)!important;border:1px solid color-mix(in srgb,var(--pink) 18%,#fff)}
-.evbk li{font-size:13.5px!important;padding:2px 0}.evbk li b{font-size:14px}
+.evbk li{font-size:12px!important;padding:1px 0}.evbk li b{font-size:12.5px;white-space:nowrap}
 .evimg img{position:static!important;inset:auto!important;object-fit:contain!important;max-width:none}
 .evimg{background:color-mix(in srgb,var(--pink) 10%,#fff)}
 .evimg.ph img{flex:none}
@@ -1736,8 +1737,9 @@ body.me-mode #qSug{display:none!important}
 .evwhere b{font-size:15px;font-weight:900}
 .evwhere a{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:800;color:var(--ink);background:#fff;padding:7px 12px;border-radius:10px;text-decoration:none;white-space:nowrap}
 .evwhere a svg.i{width:12px;height:12px}
-.evbk li{grid-template-columns:1fr auto auto!important}
-.evbk li span{font-size:13px!important;color:#4a4f5c!important}
+.evbk li{grid-template-columns:minmax(0,1fr) auto auto!important;gap:6px!important}
+.evbk li span{font-size:11.5px!important;color:#4a4f5c!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.evbk li em{font-size:10.5px!important;padding:2px 6px!important;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -2739,10 +2741,10 @@ function renderEvents(){
     return `<article class="evc ${s}">${ph}<div class="evh"><span class="evt ${s}">${tag[s][0]}</span><span class="evk">${esc(e.t)}</span>${s==="soon"?`<span class="evdd">${dday(e.s)}</span>`:`<span class="evdd">~${md(e.e)}</span>`}</div>
       <h4>${esc(e.title)}</h4><p class="evp">${esc(e.place)}</p>
       <div class="evdate">${one?md(e.s):`${md(e.s)} ~ ${md(e.e)}`}</div>
-      ${(e.bk||[]).length?`<ul class="evbk">${e.bk.map(b=>{const past=D(b.at)<now;return `<li class="${past?"past":""}"><span>${esc(b.l)}</span><b>${md(b.at)}${hm(b.at)}</b>${past?`<em>오픈함</em>`:`<em class="dd">${dday(b.at)}</em>`}</li>`}).join("")}</ul>`:""}
-      ${e.via?`<div class="evwhere"><span>${(e.bk||[]).length?"예약처":"입장 방법"}</span><b>${esc(e.via)}</b>${e.vl?`<a href="${esc(e.vl)}" target="_blank" rel="noopener">${(e.bk||[]).length?"예약하러 가기":"바로 가기"} ${ic("go","i sm")}</a>`:""}</div>`:""}
+      ${(e.bk||[]).length?`<ul class="evbk">${e.bk.map(b=>{const past=D(b.at)<now;return `<li class="${past?"past":""}"><span title="${esc(b.l)}">${esc(b.l)}</span><b>${md(b.at)}${hm(b.at)}</b>${past?`<em>오픈함</em>`:`<em class="dd">${dday(b.at)}</em>`}</li>`}).join("")}</ul>`:""}
+      ${(e.via||e.vl||e.link)?`<div class="evwhere"><span>${(e.bk||[]).length?"예약처":"입장 방법"}</span><b>${esc(e.via||"")}</b>${(e.vl||e.link)?`<a href="${esc(e.vl||e.link)}" target="_blank" rel="noopener">${e.vl?((e.bk||[]).length?"예약하러 가기":"바로 가기"):"자세히 보기"} ${ic("go","i sm")}</a>`:""}</div>`:""}
       ${e.note?`<p class="evn">${esc(e.note)}</p>`:""}
-      ${e.link?`<a class="evl" href="${esc(e.link)}" target="_blank" rel="noopener">자세히 보기 ${ic("go","i sm")}</a>`:""}</article>`}).join("");
+      </article>`}).join("");
   return `<div class="evw">${upH}
     <div class="evtabs">${R.map(([k,l])=>`<button type="button" data-evr="${k}" aria-pressed="${EVR===k}">${l}<span>${cnt(k)}</span></button>`).join("")}</div>
     <div class="evgrid">${cards||`<p class="evnone">지금 찾은 일정이 없어요</p>`}</div>
