@@ -767,6 +767,11 @@ def bundle():
                 i["noPrice"]=False;i["priceEst"]=False;i.pop("estKind",None)
                 if not i.get("link"):i["link"]=j.get("link","")
                 break
+    for i in c["items"]+ex:   # 대만·홍콩 한정: 대만달러 가격(699·1499 등)이 엔으로 잘못 들어간 것 고치고, 일본 상품 평균으로 짐작한 가격은 빼기
+        if i.get("shop") in ("대만 한정","홍콩 한정"):
+            pr=int(float(i.get("price") or 0))
+            if i.get("shop")=="대만 한정" and i.get("currency")=="JPY" and pr and pr%10 in (7,9):i["currency"]="TWD";i["priceEst"]=False;i.pop("estKind",None);i["noPrice"]=False
+            elif i.get("priceEst") and i.get("estKind") in ("avg",None,"sib"):i["noPrice"]=True
     _FK=load("fix_kr.json",{})
     _IF=load("imgfix.json",{})   # 공식몰 첫 사진에 '予約' 띠가 붙어 있던 상품은 띠 없는 사진으로
     for i in c["items"]+ex:
