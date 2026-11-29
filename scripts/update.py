@@ -753,6 +753,15 @@ def bundle():
         if P and P["src"] in ("collab","kuji"): i["mkq"]=P["kw"]
     HIDE={h for h in load("hidden.json",[]) if not h.startswith(("tbx-","tm-"))}   # 숨긴 상품(예약판매 복제본·캐릭터별로 나눈 원래 상품 등)은 화면 데이터에서 빼기
     c["items"]=[i for i in c["items"] if i["id"] not in HIDE];ex=[i for i in ex if i["id"] not in HIDE]
+    for i in c["items"]+ex:   # 메모에서 사진 출처·자료 출처 문구 빼기
+        if i.get("memo"):
+            parts=[x.strip() for x in re.split(r"\s*·\s*",i["memo"]) if x.strip() and not re.search(r"사진|출처|이미지|토벌수첩|메루카리 (판매글|참고)",x)]
+            i["memo"]=" · ".join(parts)
+    for i in c["items"]+ex:   # 캐릭터 이름: 후루혼야 → 카니
+        if i.get("character")=="후루혼야": i["character"]="카니"
+        if i.get("chars"): i["chars"]=["카니" if x=="후루혼야" else x for x in i["chars"]]
+        for k in ("name",):
+            if i.get(k) and "후루혼야" in i[k]: i[k]=i[k].replace("후루혼야","카니")
     tt=load("tobtype.json",{})
     for i in c["items"]+ex:   # 예약판매·발송 안내 문구 지우기 (【予約】…【…発送予定…】, (…순차 발송 예정…) 등)
         for k in ("name","nameJa"):
