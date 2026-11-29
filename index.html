@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fffaf3">
 <!-- iOS Safari용 -->
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,7 +14,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <script src="config.js"></script>
-<script src="data/events.js?v=3"></script>
+<script src="data/events.js?v=5"></script>
 <script src="data/news.js?v=5"></script>
 <script src="data/social.js?v=2"></script>
 <script src="data/bundle.js"></script>
@@ -1478,23 +1478,6 @@ body.me-mode:not(.home-mode) .kindbar{display:none!important}
 .shelf.dragging .slot{animation:none!important}
 .slot.hole{opacity:.25;outline:2px dashed var(--pink);outline-offset:-4px}
 
-/* ───── 모바일: 메뉴(홈·도감·내 굿즈·내 도감)를 맨 위에 고정 ───── */
-@media (max-width:899px){
-  body{padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))!important}
-  .tabbar{position:sticky!important;top:0!important;bottom:auto!important;left:auto!important;right:auto!important;z-index:16!important;
-    margin:0 calc(-1 * max(16px,env(safe-area-inset-left,0px))) 6px!important;border:0!important;border-bottom:1px solid var(--edge,#e6e8ef)!important;border-radius:0!important;
-    padding:calc(6px + env(safe-area-inset-top,0px)) 12px 6px!important;background:var(--bg,#f4f5f9)!important;box-shadow:none!important}
-  .tabbar .in{max-width:none!important;gap:4px}
-  .tab{flex-direction:row!important;justify-content:center;gap:5px!important;height:40px;border-radius:12px;font-size:13.5px!important;font-weight:700!important;color:#8a8f9c!important;padding:0!important}
-  .tab svg.i{width:18px!important;height:18px!important}
-  .tab[aria-current="page"]{background:var(--pink)!important;color:#fff!important}
-  .tab .badge{position:static!important;min-width:0;height:18px;font-size:10.5px;padding:0 6px;background:color-mix(in srgb,var(--pink) 18%,#fff)!important;color:var(--pink)!important}
-  .tab[aria-current="page"] .badge{background:rgba(255,255,255,.28)!important;color:#fff!important}
-  .srow2{top:calc(53px + env(safe-area-inset-top,0px))!important}
-  .toast{bottom:calc(24px + env(safe-area-inset-bottom,0px))!important}
-  .sortpop{bottom:calc(20px + env(safe-area-inset-bottom,0px))!important}
-}
-@media (max-width:899px){:root[data-skin]:not([data-skin="zz"]) body .tabbar{background:var(--bg,#f4f5f9)!important}}
 
 /* ───── 진열장 새 디자인 ───── */
 .shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr))!important;gap:0!important;padding:14px 14px 0!important;border-radius:20px!important;border:0!important;background-image:none!important}
@@ -1978,6 +1961,32 @@ i.auto{font-style:normal;font-size:10px;font-weight:800;color:#fff;background:va
 .dirsheet{width:min(720px,100%)!important}
 .nwq.inpop{border:0;margin:0;padding:22px 22px 20px}.nwq.inpop .nwqh{padding-right:40px}
 @media (max-width:620px){.nwq.slim{flex-wrap:wrap}.nwq.slim .nwqfav{order:3;flex-basis:100%}.nwqall{margin-left:auto}}
+/* ───── 모바일 간소화 ───── */
+.srow2,.srow2.stuck{position:static!important;top:auto!important}
+.srow2.stuck .searchbar{box-shadow:none!important}
+@media (max-width:600px){
+  input,select,textarea{font-size:16px!important}   /* 검색 누를 때 화면 확대 막기 */
+  .yhero h2{display:none!important}
+  .yhero{margin-top:4px}
+  .karr,.carr{display:none!important}
+  #viewSeg,.pmode{display:none!important}
+  .viewbar{flex-wrap:nowrap!important;overflow-x:auto;scrollbar-width:none;gap:6px!important}
+  .viewbar::-webkit-scrollbar{display:none}
+  .viewbar>*{flex:none}
+  .kchip{height:32px!important;font-size:13px!important;padding:0 11px!important}
+  .friends .fr,.friends button{transform:scale(.92);transform-origin:left center}
+  .ownseg button{height:34px!important;font-size:13px!important}
+  .ownseg{padding:3px!important}
+  h1#title,.ptitle{font-size:24px!important}
+  .card .nm,.card .name,.card h3{font-size:13px!important;line-height:1.35!important}
+  .card .won{font-size:16px!important}
+  .hsec h3,.hh h3{font-size:16px!important}
+  .ychars .yc b,.ychars b{font-size:13px!important}
+  .yrb b{font-size:13.5px!important}
+  .yvol b{font-size:16px!important}
+  .tab{font-size:11px!important}
+  .main{gap:14px!important}
+}
 </style>
 </head>
 <body>
