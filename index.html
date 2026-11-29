@@ -1395,6 +1395,17 @@ body.home-mode .tb-title h1,body.home-mode #subtitle{display:none!important}
 .ysplit .ynl{grid-template-columns:1fr!important}
 .ysplit .ynew{display:flex;flex-direction:column}.ysplit .ynf{margin-top:auto;padding-top:12px}
 @media (max-width:900px){.ysplit{grid-template-columns:1fr}}
+
+/* 순위·신상품: 사진 크게, 칸 밖으로 안 튀어나오게 */
+.ysplit .hsec{min-width:0;overflow:hidden;padding:18px 18px 14px!important}
+.yr,.yn{min-width:0;padding:12px 6px!important;gap:14px!important}
+.yrt{width:76px!important;height:76px!important;border-radius:14px!important}
+.yrb b{font-size:15px!important}
+.yrp{min-width:0}
+.yrp .hq,.yrp .hqx{flex:none;width:32px;height:32px}
+.yrp:not(:has(.hq))::after{content:"";width:32px;flex:none}
+.yrn{width:28px!important;font-size:20px!important}
+@media (max-width:700px){.yrt{width:64px!important;height:64px!important}.yrb b{font-size:14px!important}}
 </style>
 </head>
 <body>
@@ -2030,16 +2041,16 @@ function renderHome(){clearInterval(HERO_T);const all=state.items;const today=da
   h+=`<section class="yhero"><h2>${esc(window.dogamNick?window.dogamNick():"나")}의 치이카와 도감</h2><form class="ysearch" id="ySearch" role="search"><svg class="i"><use href="#i-search"/></svg><input id="yq" type="search" placeholder="굿즈·시리즈·캐릭터 검색 (예: 인어섬, 마법, 가챠)" aria-label="굿즈 검색" autocomplete="off"><button type="submit">검색</button></form></section>`;
   const CHS=["치이카와","하치와레","우사기","모몽가","쿠리만쥬","시사","랏코","후루혼야"];
   h+=`<section class="ychars"><div class="yhh"><h3>캐릭터 도감</h3><button type="button" class="hmore" data-hmore="all">전체 도감 보기 ›</button></div><div class="ycgrid">${CHS.map(c=>{const n=all.filter(i=>hasChar(i,c)).length,b=all.filter(i=>hasChar(i,c)&&i.status==="bought").length;return `<button type="button" class="ycg" data-ych="${esc(c)}" style="--cc:${CH_COLOR[c]||"#ccc"}"><span class="ycav">${AV[c]?`<img src="${AV[c]}" alt="">`:""}</span><b>${esc(c)}</b><small>${b?`<em>${b}</em> / `:""}${fmt(n)}</small></button>`}).join("")}</div></section>`;
-  const rsc=i=>{const m=(typeof MKT!=="undefined"&&MKT[i.id])||null;const v=m&&!m.chk&&!(typeof mktOdd==="function"&&mktOdd(i))?(m.recent||0):0;const r=(i.popRank||9999)<9999&&i.id.startsWith("jp-")?Math.max(0,40-i.popRank*4):0;return v+r};
+  const rsc=i=>{const m=(typeof MKT!=="undefined"&&MKT[i.id])||null;const v=m&&!m.chk&&!(typeof mktOdd==="function"&&mktOdd(i))?(m.recent||0):0;return v};
   const rk=uniqLine(all.map(i=>[rsc(i),i]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).map(x=>x[1]),10);
   h+=`<div id="rsSlot">${state.loaded?restockHTML():""}</div>`;
   h+=`<div class="ysplit">`;
-  if(rk.length)h+=`<section class="hsec yrank"><div class="yhh"><h3>이번 주 순위</h3><span>메루카리 거래량 + 일치마 인기</span><button type="button" class="hmore" data-hmore="pop">더 보기 ›</button></div>
+  if(rk.length)h+=`<section class="hsec yrank"><div class="yhh"><h3>이번 주 순위</h3><span>메루카리 최근 30일 거래량</span><button type="button" class="hmore" data-hmore="pop">더 보기 ›</button></div>
     <ol class="yrl">${rk.map((x,k)=>`<li class="yr recc${k<3?" top":""}" data-rid="${esc(x.id)}" role="button" tabindex="0"><span class="yrn">${k+1}</span><span class="yrt">${imgHtml(x)}</span><span class="yrb"><b>${esc(x.name)}</b><small>${(MKT[x.id]&&MKT[x.id].recent)?`메루카리 30일 ${MKT[x.id].recent}건 거래`:esc(seriesOf(x)||kindOf(x))}</small></span><span class="yrp">${x.price?fmt(krw(x))+"원":""}${hq(x)}</span></li>`).join("")}</ol></section>`;
   const fr=uniqLine(fresh,40);
   if(fr.length){const per=10,pages=Math.ceil(fr.length/per);NEWPG=Math.min(NEWPG,pages-1);const pg=fr.slice(NEWPG*per,NEWPG*per+per);
     h+=`<section class="hsec ynew"><div class="yhh"><h3>신상품</h3><span>최근 45일 · ${fr.length}종</span><span class="ynav"><button type="button" data-npg="-1" aria-label="이전" ${NEWPG?"":"disabled"}><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button><b>${NEWPG+1} / ${pages}</b><button type="button" data-npg="1" aria-label="다음" ${NEWPG<pages-1?"":"disabled"}><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></span></div>
-    <div class="ynl">${pg.map(x=>`<div class="yn recc" data-rid="${esc(x.id)}" role="button" tabindex="0"><span class="yrt">${imgHtml(x)}</span><span class="yrb"><span class="ytag${soldOut(x)?" so":""}">${soldOut(x)?"품절":"신상품"}</span><b>${esc(x.name)}</b><small>${md(relD(x))} 발매</small></span><span class="yrp">${x.price?(x.currency==="JPY"?fmt(x.price)+"엔":fmt(krw(x))+"원"):""}</span></div>`).join("")}</div>
+    <div class="ynl">${pg.map(x=>`<div class="yn recc" data-rid="${esc(x.id)}" role="button" tabindex="0"><span class="yrt">${imgHtml(x)}</span><span class="yrb"><span class="ytag${soldOut(x)?" so":""}">${soldOut(x)?"품절":"신상품"}</span><b>${esc(x.name)}</b><small>${md(relD(x))} 발매</small></span><span class="yrp">${x.price?(x.currency==="JPY"?fmt(x.price)+"엔":fmt(krw(x))+"원"):""}${hq(x)}</span></div>`).join("")}</div>
     <div class="ynf"><span>매일 자동으로 새로 고쳐져요</span><button type="button" class="hmore" data-hmore="new">신상품 전체 보기 ›</button></div></section>`}
   h+=`</div>`;
   h+=calHTML();
