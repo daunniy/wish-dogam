@@ -302,5 +302,329 @@
 "category": "마스코트",
 "released": "2026.08",
 "memo": "히든 · 퍼레이드 · 1회 500엔"
+},
+"tbx-1vntck0": {
+"name": "치이카와 앉은 누이 가챠",
+"nameJa": "ちいかわ お座りぬいぐるみ（ちいかわ）",
+"character": "치이카와",
+"chars": [
+"치이카와"
+],
+"price": 500,
+"currency": "JPY",
+"priceEst": false,
+"noPrice": false,
+"shop": "가챠",
+"category": "누이",
+"released": "2023.02",
+"link": "https://kitan.jp/products/chiikawa_osuwari/",
+"img": "https://kitan.jp/wp-content/uploads/2023/01/chiikawa.jpg",
+"memo": "키탄클럽 · 1회 500엔 · 전 5종"
+},
+"tbx-0xlxoa9": {
+"name": "하치와레 앉은 누이 가챠",
+"nameJa": "ちいかわ お座りぬいぐるみ（ハチワレ）",
+"character": "하치와레",
+"chars": [
+"하치와레"
+],
+"price": 500,
+"currency": "JPY",
+"priceEst": false,
+"noPrice": false,
+"shop": "가챠",
+"category": "누이",
+"released": "2023.02",
+"link": "https://kitan.jp/products/chiikawa_osuwari/",
+"img": "https://kitan.jp/wp-content/uploads/2023/01/hachiware.jpg",
+"memo": "키탄클럽 · 1회 500엔 · 전 5종"
+},
+"tbx-1qq56gb": {
+"name": "우사기 앉은 누이 가챠",
+"nameJa": "ちいかわ お座りぬいぐるみ（うさぎ）",
+"character": "우사기",
+"chars": [
+"우사기"
+],
+"price": 500,
+"currency": "JPY",
+"priceEst": false,
+"noPrice": false,
+"shop": "가챠",
+"category": "누이",
+"released": "2023.02",
+"link": "https://kitan.jp/products/chiikawa_osuwari/",
+"img": "https://kitan.jp/wp-content/uploads/2023/01/usagi.jpg",
+"memo": "키탄클럽 · 1회 500엔 · 전 5종"
+},
+"tbx-1qy8cyr": {
+"name": "모몽가 앉은 누이 가챠",
+"nameJa": "ちいかわ お座りぬいぐるみ（モモンガ）",
+"character": "모몽가",
+"chars": [
+"모몽가"
+],
+"price": 500,
+"currency": "JPY",
+"priceEst": false,
+"noPrice": false,
+"shop": "가챠",
+"category": "누이",
+"released": "2023.02",
+"link": "https://kitan.jp/products/chiikawa_osuwari/",
+"img": "https://kitan.jp/wp-content/uploads/2023/01/momonga.jpg",
+"memo": "키탄클럽 · 1회 500엔 · 전 5종"
+},
+"tbx-0kmajjs": {
+"name": "쿠리만쥬 앉은 누이 가챠",
+"nameJa": "ちいかわ お座りぬいぐるみ（くりまんじゅう）",
+"character": "쿠리만쥬",
+"chars": [
+"쿠리만쥬"
+],
+"price": 500,
+"currency": "JPY",
+"priceEst": false,
+"noPrice": false,
+"shop": "가챠",
+"category": "누이",
+"released": "2023.02",
+"link": "https://kitan.jp/products/chiikawa_osuwari/",
+"img": "https://kitan.jp/wp-content/uploads/2023/01/kurimanjuu.jpg",
+"memo": "키탄클럽 · 1회 500엔 · 전 5종"
+},
+"tbx-1vxsy8z": {
+"name": "치이카와 앉은 누이 2 가챠",
+"nameJa": "ちいかわ お座りぬいぐるみ2（ちいかわ）",
+"character": "치이카와",
+"chars": [
+"치이카와"
+],
+"price": 500,
+"currency": "JPY",
+"priceEst": false,
+"noPrice": false,
+"shop": "가챠",
+"category": "누이",
+"released": "2023.11",
+"link": "https://kitan.jp/products/chiikawa_osuwari2/",
+"img": "https://kitan.jp/wp-content/uploads/2023/11/chiikawa_osuwari2_01.jpg",
+"memo": "키탄클럽 · 1회 500엔 · 전 5종"
+},
+"tbx-0xby2la": {
+"name": "하치와레 앉은 누이 2 가챠",
+"nameJa": "ちいかわ お座りぬいぐるみ2（ハチワレ）",
+"character": "하치와레",
+"chars": [
+"하치와레"
+],
+"price": 500,
+"currency": "JPY",
+"priceEst": false,
+"noPrice": false,
+"shop": "가챠",
+"category": "누이",
+"released": "2023.11",
+"link": "https://kitan.jp/products/chiikawa_osuwari2/",
+"img": "https://kitan.jp/wp-content/uploads/2023/11/chiikawa_osuwari2_02.jpg",
+"memo": "키탄클럽 · 1회 500엔 · 전 5종"
+},
+"tbx-1qg5krc": {
+"name": "우사기 앉은 누이 2 가챠",
+"nameJa": "ちいかわ お座りぬいぐるみ2（うさぎ）",
+"character": "우사기",
+"chars": [
+"우사기"
+],
+"price": 500,
+"currency": "JPY",
+"priceEst": false,
+"noPrice": false,
+"shop": "가챠",
+"category": "누이",
+"released": "2023.11",
+"link": "https://kitan.jp/products/chiikawa_osuwari2/",
+"img": "https://kitan.jp/wp-content/uploads/2023/11/chiikawa_osuwari2_03-1.jpg",
+"memo": "키탄클럽 · 1회 500엔 · 전 5종"
+},
+"tbx-0ho20ds": {
+"name": "랏코 앉은 누이 2 가챠",
+"nameJa": "ちいかわ お座りぬいぐるみ2（ラッコ）",
+"character": "랏코",
+"chars": [
+"랏코"
+],
+"price": 500,
+"currency": "JPY",
+"priceEst": false,
+"noPrice": false,
+"shop": "가챠",
+"category": "누이",
+"released": "2023.11",
+"link": "https://kitan.jp/products/chiikawa_osuwari2/",
+"img": "https://kitan.jp/wp-content/uploads/2023/11/chiikawa_osuwari2_04.jpg",
+"memo": "키탄클럽 · 1회 500엔 · 전 5종"
+},
+"tbx-0kf0vy2": {
+"name": "시사 앉은 누이 2 가챠",
+"nameJa": "ちいかわ お座りぬいぐるみ2（シーサー）",
+"character": "시사",
+"chars": [
+"시사"
+],
+"price": 500,
+"currency": "JPY",
+"priceEst": false,
+"noPrice": false,
+"shop": "가챠",
+"category": "누이",
+"released": "2023.11",
+"link": "https://kitan.jp/products/chiikawa_osuwari2/",
+"img": "https://kitan.jp/wp-content/uploads/2023/11/chiikawa_osuwari2_05.jpg",
+"memo": "키탄클럽 · 1회 500엔 · 전 5종"
+},
+"tbx-1aqt8tp": {
+"name": "치이카와 퍼레이드 앉은 누이① 가챠",
+"nameJa": "ちいかわ おすわりぬいぐるみ①（ちいかわ）",
+"character": "치이카와",
+"chars": [
+"치이카와"
+],
+"price": 500,
+"currency": "JPY",
+"priceEst": false,
+"noPrice": false,
+"shop": "가챠",
+"category": "누이",
+"released": "2026.05",
+"link": "https://www.parade-inc.net/products/c260501",
+"img": "https://www.parade-inc.net/wp-parade/wp-content/uploads/2026/05/260908_restock_chiikawa_osuwari1_2-750x750.jpg",
+"memo": "퍼레이드 · 1회 500엔 · 전 4종 · 2026년 10월 재판"
+},
+"tbx-04j3ht4": {
+"name": "하치와레 퍼레이드 앉은 누이① 가챠",
+"nameJa": "ちいかわ おすわりぬいぐるみ①（ハチワレ）",
+"character": "하치와레",
+"chars": [
+"하치와레"
+],
+"price": 500,
+"currency": "JPY",
+"priceEst": false,
+"noPrice": false,
+"shop": "가챠",
+"category": "누이",
+"released": "2026.05",
+"link": "https://www.parade-inc.net/products/c260501",
+"img": "https://www.parade-inc.net/wp-parade/wp-content/uploads/2026/05/260908_restock_chiikawa_osuwari1_3-750x750.jpg",
+"memo": "퍼레이드 · 1회 500엔 · 전 4종 · 2026년 10월 재판"
+},
+"tbx-004n5id": {
+"name": "쿠리만쥬 퍼레이드 앉은 누이① 가챠",
+"nameJa": "ちいかわ おすわりぬいぐるみ①（くりまんじゅう）",
+"character": "쿠리만쥬",
+"chars": [
+"쿠리만쥬"
+],
+"price": 500,
+"currency": "JPY",
+"priceEst": false,
+"noPrice": false,
+"shop": "가챠",
+"category": "누이",
+"released": "2026.05",
+"link": "https://www.parade-inc.net/products/c260501",
+"img": "https://www.parade-inc.net/wp-parade/wp-content/uploads/2026/05/260908_restock_chiikawa_osuwari1_4-750x750.jpg",
+"memo": "퍼레이드 · 1회 500엔 · 전 4종 · 2026년 10월 재판"
+},
+"tbx-095fzis": {
+"name": "시사 퍼레이드 앉은 누이① 가챠",
+"nameJa": "ちいかわ おすわりぬいぐるみ①（シーサー）",
+"character": "시사",
+"chars": [
+"시사"
+],
+"price": 500,
+"currency": "JPY",
+"priceEst": false,
+"noPrice": false,
+"shop": "가챠",
+"category": "누이",
+"released": "2026.05",
+"link": "https://www.parade-inc.net/products/c260501",
+"img": "https://www.parade-inc.net/wp-parade/wp-content/uploads/2026/05/260908_restock_chiikawa_osuwari1_5-750x750.jpg",
+"memo": "퍼레이드 · 1회 500엔 · 전 4종 · 2026년 10월 재판"
+},
+"tbx-0405mux": {
+"name": "우사기 퍼레이드 앉은 누이② 가챠",
+"nameJa": "ちいかわ おすわりぬいぐるみ②（うさぎ）",
+"character": "우사기",
+"chars": [
+"우사기"
+],
+"price": 500,
+"currency": "JPY",
+"priceEst": false,
+"noPrice": false,
+"shop": "가챠",
+"category": "누이",
+"released": "2026.06",
+"link": "https://www.parade-inc.net/products/c260601",
+"img": "https://www.parade-inc.net/wp-parade/wp-content/uploads/2026/06/260928_restock_chiikawa_osuwari2_2-750x750.jpg",
+"memo": "퍼레이드 · 1회 500엔 · 전 4종 · 2026년 11월 재판"
+},
+"tbx-1o83ygz": {
+"name": "모몽가 퍼레이드 앉은 누이② 가챠",
+"nameJa": "ちいかわ おすわりぬいぐるみ②（モモンガ）",
+"character": "모몽가",
+"chars": [
+"모몽가"
+],
+"price": 500,
+"currency": "JPY",
+"priceEst": false,
+"noPrice": false,
+"shop": "가챠",
+"category": "누이",
+"released": "2026.06",
+"link": "https://www.parade-inc.net/products/c260601",
+"img": "https://www.parade-inc.net/wp-parade/wp-content/uploads/2026/06/260928_restock_chiikawa_osuwari2_3-750x750.jpg",
+"memo": "퍼레이드 · 1회 500엔 · 전 4종 · 2026년 11월 재판"
+},
+"tbx-052huzl": {
+"name": "카니 퍼레이드 앉은 누이② 가챠",
+"nameJa": "ちいかわ おすわりぬいぐるみ②（古本屋）",
+"character": "카니",
+"chars": [
+"카니"
+],
+"price": 500,
+"currency": "JPY",
+"priceEst": false,
+"noPrice": false,
+"shop": "가챠",
+"category": "누이",
+"released": "2026.06",
+"link": "https://www.parade-inc.net/products/c260601",
+"img": "https://www.parade-inc.net/wp-parade/wp-content/uploads/2026/06/260928_restock_chiikawa_osuwari2_4-750x750.jpg",
+"memo": "퍼레이드 · 1회 500엔 · 전 4종 · 2026년 11월 재판"
+},
+"tbx-0fj1lqp": {
+"name": "랏코 퍼레이드 앉은 누이② 가챠",
+"nameJa": "ちいかわ おすわりぬいぐるみ②（ラッコ）",
+"character": "랏코",
+"chars": [
+"랏코"
+],
+"price": 500,
+"currency": "JPY",
+"priceEst": false,
+"noPrice": false,
+"shop": "가챠",
+"category": "누이",
+"released": "2026.06",
+"link": "https://www.parade-inc.net/products/c260601",
+"img": "https://www.parade-inc.net/wp-parade/wp-content/uploads/2026/06/260928_restock_chiikawa_osuwari2_5-750x750.jpg",
+"memo": "퍼레이드 · 1회 500엔 · 전 4종 · 2026년 11월 재판"
 }
 }
