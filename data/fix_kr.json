@@ -146,9 +146,13 @@
 "category": "피규어",
 "kind": "피규어",
 "shop": "한국 한정",
-"series": "먼작귀 모니터 피규어",
 "link": "https://www.hanildi.com/product/detail.html?product_no=145",
-"memo": "딸기 버전 히든 · 개당 5,000원 (한일디아이)"
+"memo": "딸기 버전 히든 · 개당 5,000원 (한일디아이)",
+"name": "하치와레 먼작귀 모니터 랜덤 피규어 딸기 히든 (한국 한정)",
+"character": "하치와레",
+"chars": [
+"하치와레"
+]
 },
 "tbx-u-7b66ab6a": {
 "price": 5000,
@@ -158,9 +162,13 @@
 "category": "피규어",
 "kind": "피규어",
 "shop": "한국 한정",
-"series": "먼작귀 모니터 피규어",
 "link": "https://www.hanildi.com/product/detail.html?product_no=145",
-"memo": "딸기 버전 히든 · 개당 5,000원 (한일디아이)"
+"memo": "딸기 버전 히든 · 개당 5,000원 (한일디아이)",
+"name": "치이카와 먼작귀 모니터 랜덤 피규어 딸기 히든 (한국 한정)",
+"character": "치이카와",
+"chars": [
+"치이카와"
+]
 },
 "tbx-u-p7982c37134": {
 "price": 5000,
@@ -170,9 +178,13 @@
 "category": "피규어",
 "kind": "피규어",
 "shop": "한국 한정",
-"series": "먼작귀 모니터 피규어",
 "link": "https://www.hanildi.com/product/detail.html?product_no=145",
-"memo": "딸기 버전 히든 · 개당 5,000원 (한일디아이)"
+"memo": "딸기 버전 히든 · 개당 5,000원 (한일디아이)",
+"name": "우사기 먼작귀 모니터 랜덤 피규어 딸기 히든 (한국 한정)",
+"character": "우사기",
+"chars": [
+"우사기"
+]
 },
 "tbx-u-pa763fb75f9": {
 "price": 5000,
@@ -182,9 +194,13 @@
 "category": "피규어",
 "kind": "피규어",
 "shop": "한국 한정",
-"series": "먼작귀 모니터 피규어",
 "link": "https://www.hanildi.com/product/detail.html?product_no=145",
-"memo": "딸기 버전 히든 · 개당 5,000원 (한일디아이)"
+"memo": "딸기 버전 히든 · 개당 5,000원 (한일디아이)",
+"name": "시사 먼작귀 모니터 랜덤 피규어 딸기 히든 (한국 한정)",
+"character": "시사",
+"chars": [
+"시사"
+]
 },
 "tbx-u-p3e729153dc": {
 "price": 5000,
@@ -194,8 +210,12 @@
 "category": "피규어",
 "kind": "피규어",
 "shop": "한국 한정",
-"series": "먼작귀 모니터 피규어",
 "link": "https://www.hanildi.com/product/detail.html?product_no=145",
-"memo": "딸기 버전 히든 · 개당 5,000원 (한일디아이)"
+"memo": "딸기 버전 히든 · 개당 5,000원 (한일디아이)",
+"name": "랏코 먼작귀 모니터 랜덤 피규어 딸기 히든 (한국 한정)",
+"character": "랏코",
+"chars": [
+"랏코"
+]
 }
 }

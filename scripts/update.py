@@ -788,6 +788,10 @@ def bundle():
         if f:
             i.update(f)
             if f.get("priceEst") is False:i.pop("estKind",None)
+    for i in c["items"]+ex:   # 영화관 입장 특전은 따로 파는 게 아니라 관람권을 사면 받는 거라, 일본 영화관 일반 관람료(2,000엔)를 정가로
+        if i.get("shop")=="영화관 입장 특전":
+            i.update(price=2000,currency="JPY",priceEst=False,noPrice=False);i.pop("estKind",None)
+            if "관람권" not in (i.get("memo") or ""):i["memo"]=" · ".join(x for x in [i.get("memo"),"영화관 일반 관람권 정가(2,000엔)"] if x)
     HIDE|=set(load("hide_kr.json",[]))   # 한국 상품 중복(같은 상품이 대원·네이버·토벌수첩에 따로 있던 것)
     c["items"]=[i for i in c["items"] if i["id"] not in HIDE];ex=[i for i in ex if i["id"] not in HIDE]
     import sys as _s;_s.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__))))
