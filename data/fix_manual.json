@@ -626,5 +626,113 @@
 "link": "https://www.parade-inc.net/products/c260601",
 "img": "https://www.parade-inc.net/wp-parade/wp-content/uploads/2026/06/260928_restock_chiikawa_osuwari2_5-750x750.jpg",
 "memo": "퍼레이드 · 1회 500엔 · 전 4종 · 2026년 11월 재판"
+},
+"tbx-u-paaa3a77c8d": {
+"name": "하치와레 베이비 릴패스 파우치① 경품",
+"nameJa": "Chiikawa Baby ぬいぐるみパスケースポーチ①（ハチワレ）",
+"character": "하치와레",
+"chars": [
+"하치와레"
+],
+"price": 0,
+"currency": "JPY",
+"noPrice": true,
+"priceEst": false,
+"shop": "경품(프라이즈)",
+"category": "누이",
+"released": "2026.07",
+"link": "https://www.parade-inc.net/products/p260704",
+"img": "img/parade-babyreel-hachiware.jpg",
+"memo": "퍼레이드 인형뽑기 경품 · 전 4종 · 약 13cm"
+},
+"tbx-u-p84d785589f": {
+"name": "쿠리만쥬 베이비 릴패스 파우치① 경품",
+"nameJa": "Chiikawa Baby ぬいぐるみパスケースポーチ①（くりまんじゅう）",
+"character": "쿠리만쥬",
+"chars": [
+"쿠리만쥬"
+],
+"price": 0,
+"currency": "JPY",
+"noPrice": true,
+"priceEst": false,
+"shop": "경품(프라이즈)",
+"category": "누이",
+"released": "2026.07",
+"link": "https://www.parade-inc.net/products/p260704",
+"img": "img/parade-babyreel-kurimanju.jpg",
+"memo": "퍼레이드 인형뽑기 경품 · 전 4종 · 약 13cm"
+},
+"tbx-u-898c2540-3": {
+"name": "우사기 베이비 릴패스 파우치② 경품",
+"nameJa": "Chiikawa Baby ぬいぐるみパスケースポーチ②（うさぎ）",
+"character": "우사기",
+"chars": [
+"우사기"
+],
+"price": 0,
+"currency": "JPY",
+"noPrice": true,
+"priceEst": false,
+"shop": "경품(프라이즈)",
+"category": "누이",
+"released": "2026.08",
+"link": "https://www.parade-inc.net/products/p260805",
+"img": "img/parade-babyreel-usagi.jpg",
+"memo": "퍼레이드 인형뽑기 경품 · 전 4종 · 약 13cm"
+},
+"tbx-u-898c2540-2": {
+"name": "모몽가 베이비 릴패스 파우치② 경품",
+"nameJa": "Chiikawa Baby ぬいぐるみパスケースポーチ②（モモンガ）",
+"character": "모몽가",
+"chars": [
+"모몽가"
+],
+"price": 0,
+"currency": "JPY",
+"noPrice": true,
+"priceEst": false,
+"shop": "경품(프라이즈)",
+"category": "누이",
+"released": "2026.08",
+"link": "https://www.parade-inc.net/products/p260805",
+"img": "img/parade-babyreel-momonga.jpg",
+"memo": "퍼레이드 인형뽑기 경품 · 전 4종 · 약 13cm"
+},
+"tbx-u-898c2540-4": {
+"name": "랏코 베이비 릴패스 파우치② 경품",
+"nameJa": "Chiikawa Baby ぬいぐるみパスケースポーチ②（ラッコ）",
+"character": "랏코",
+"chars": [
+"랏코"
+],
+"price": 0,
+"currency": "JPY",
+"noPrice": true,
+"priceEst": false,
+"shop": "경품(프라이즈)",
+"category": "누이",
+"released": "2026.08",
+"link": "https://www.parade-inc.net/products/p260805",
+"img": "img/parade-babyreel-rakko.jpg",
+"memo": "퍼레이드 인형뽑기 경품 · 전 4종 · 약 13cm"
+},
+"tbx-u-898c2540-1": {
+"name": "카니 베이비 릴패스 파우치② 경품",
+"nameJa": "Chiikawa Baby ぬいぐるみパスケースポーチ②（古本屋）",
+"character": "카니",
+"chars": [
+"카니"
+],
+"price": 0,
+"currency": "JPY",
+"noPrice": true,
+"priceEst": false,
+"shop": "경품(프라이즈)",
+"category": "누이",
+"released": "2026.08",
+"link": "https://www.parade-inc.net/products/p260805",
+"img": "img/parade-babyreel-kani.jpg",
+"memo": "퍼레이드 인형뽑기 경품 · 전 4종 · 약 13cm"
 }
 }
