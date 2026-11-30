@@ -551,6 +551,9 @@ def update_market(catalog,added,extra,market,limit):
     _FY=load("fix_yaha.json",{})   # 야하에서 가져온 일본어 이름도 검색어로
     for i in items:
         if _FY.get(i["id"],{}).get("nameJa"): i["nameJa"]=_FY[i["id"]]["nameJa"]
+    _FM=load("fix_manual.json",{})   # 직접 확인한 일본어 이름(fix_manual)도 검색어로
+    for i in items:
+        if _FM.get(i["id"],{}).get("nameJa"): i["nameJa"]=_FM[i["id"]]["nameJa"]
     try: auto_series(items)   # 쿠지 시리즈 이름이 필요해서 (복사본에만 적용)
     except Exception as e: print("자동 시리즈 실패",e)
     alive={i["id"] for i in items if mk_plan(i)}
