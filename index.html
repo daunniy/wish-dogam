@@ -2082,6 +2082,11 @@ i.auto{font-style:normal;font-size:10px;font-weight:800;color:#fff;background:va
 :root[data-view="dex"] .card .cdeal{align-items:center;text-align:center}
 :root[data-view="dex"] .card .cdeal .dl{justify-content:center}
 @media (max-width:600px){.card .cdeal b{font-size:19px!important}.card .cdeal{padding:7px 8px}}
+
+/* 일정: 예약 없는 일정은 '자세히 보기' 버튼만 */
+.evgo.evmore{justify-content:center;background:#fff;color:var(--ink,#1c2038);box-shadow:inset 0 0 0 1.5px rgba(28,32,56,.16)}
+.evgo.evmore>b{background:transparent;color:inherit;padding:2px 0;font-size:13.5px}
+.evgo.evmore:hover{background:#f6f5f8}
 </style>
 </head>
 <body>
@@ -3171,7 +3176,7 @@ function renderEvents(){
     const nxt=nx?(when(nx.at)==="오늘"||when(nx.at)==="내일"?when(nx.at)+hm(nx.at):dday(nx.at)):"";
     const badge=`<span class="evbadges">${s==="on"?`<span class="evbadge2 on">진행 중</span>`:""}${nx?`<span class="evbadge2 bk"><small>예약 오픈</small>${nxt}</span>`:s!=="on"?`<span class="evbadge2 soon"><small>시작까지</small>${dday(e.s)}</span>`:""}</span>`;
     return `<article class="evc ${s}" data-ev="${idx}" role="button" tabindex="0" aria-label="${esc(e.title)} 자세히 보기"><div class="evphoto">${ph}${badge}</div><div class="evbody"><div class="evh"><span class="evk">${esc(e.t)}</span>${s==="on"?`<span class="evdd">~${md(e.e)}</span>`:""}</div>
-      <h4>${esc(e.title)}</h4><p class="evp"><span>📅 ${one?md(e.s):`${md(e.s)} ~ ${md(e.e)}`}</span><span>📍 ${esc(e.place)}</span></p>${(e.vl||e.link)?`<a class="evgo sm" href="${esc(e.vl||e.link)}" target="_blank" rel="noopener"><span>${esc(e.via||"공식 안내")}</span><b>${e.vl?(bk.length?"예약하기":"바로 가기"):"자세히 보기"} ${ic("go","i sm")}</b></a>`:""}</div></article>`}).join("");
+      <h4>${esc(e.title)}</h4><p class="evp"><span>📅 ${one?md(e.s):`${md(e.s)} ~ ${md(e.e)}`}</span><span>📍 ${esc(e.place)}</span></p>${(e.vl&&bk.length)?`<a class="evgo sm" href="${esc(e.vl)}" target="_blank" rel="noopener"><span>${esc(e.via||"공식 안내")}</span><b>예약하기 ${ic("go","i sm")}</b></a>`:(e.link||e.vl)?`<a class="evgo sm evmore" href="${esc(e.link||e.vl)}" target="_blank" rel="noopener"><b>자세히 보기 ${ic("go","i sm")}</b></a>`:""}</div></article>`}).join("");
   return `<div class="evw">${upH}
     <div class="evtabs">${R.map(([k,l])=>`<button type="button" data-evr="${k}" aria-pressed="${EVR===k}">${l}<span>${cnt(k)}</span></button>`).join("")}</div>
     <div class="evgrid">${cards||`<p class="evnone">지금 찾은 일정이 없어요</p>`}</div>
@@ -3189,7 +3194,7 @@ function openEv(k){const E=(window.DOGAM_EVENTS||{items:[]}),e=E.items[k];if(!e)
     <dl><dt>기간</dt><dd>${one?md(e.s):`${md(e.s)} ~ ${md(e.e)}`}</dd><dt>장소</dt><dd>${esc(e.place)}</dd>${e.via?`<dt>${bk.length?"예약처":"입장"}</dt><dd>${esc(e.via)}</dd>`:""}</dl>
     ${bk.length?`<h5>예약 일정</h5><ul class="evbk">${bk.map(x=>{const past=D(x.at)<now;return `<li class="${past?"past":""}"><span>${esc(x.l)}</span><b>${md(x.at)}${hm(x.at)}</b>${past?`<em>오픈함</em>`:`<em class="dd">${dday(x.at)}</em>`}</li>`}).join("")}</ul>`:""}
     ${e.note?`<h5>안내</h5><p class="evn">${esc(e.note)}</p>`:""}
-    ${href?`<a class="evgo" href="${esc(href)}" target="_blank" rel="noopener"><span>${esc(e.via||"공식 안내")}</span><b>${e.vl?(bk.length?"예약하러 가기":"바로 가기"):"자세히 보기"} ${ic("go","i sm")}</b></a>`:""}</div></div>`;
+    ${(e.vl&&bk.length)?`<a class="evgo" href="${esc(e.vl)}" target="_blank" rel="noopener"><span>${esc(e.via||"공식 안내")}</span><b>예약하러 가기 ${ic("go","i sm")}</b></a>`:(e.link||e.vl)?`<a class="evgo evmore" href="${esc(e.link||e.vl)}" target="_blank" rel="noopener"><b>자세히 보기 ${ic("go","i sm")}</b></a>`:""}</div></div>`;
   o.hidden=false;document.body.classList.add("evlock")}
 document.addEventListener("click",e=>{if(e.target.closest(".evc a"))return;const c=e.target.closest(".evc[data-ev]");if(c)openEv(+c.dataset.ev)});
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(".evc[data-ev]")){e.preventDefault();openEv(+e.target.dataset.ev)}if(e.key==="Escape"){const o=document.getElementById("evModal");if(o&&!o.hidden){o.hidden=true;document.body.classList.remove("evlock")}}});
