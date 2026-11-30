@@ -797,6 +797,17 @@ def bundle():
         elif i.get("shop")=="한국 한정" and ("인어섬" in (i.get("name") or "") or ("특전" in (i.get("name") or "") and re.search(r"영화|극장판",i.get("name") or ""))):
             i.update(price=15000,currency="KRW",priceEst=False,noPrice=False);i.pop("estKind",None)
             if "관람권" not in (i.get("memo") or ""):i["memo"]=" · ".join(x for x in [i.get("memo"),"한국 영화관 일반 관람권 정가(15,000원)"] if x)
+    # 영화 관람 특전 정리표(movie_bonus.json): 일본·한국 둘 다 나온 건 한국 관람료, 일본에서만 나온 건 일본 관람료
+    #  이름에 'N주차'가 들어간 한국 주차별 특전도 한국 관람료로
+    _MB=load("movie_bonus.json",{})
+    for i in c["items"]+ex:
+        m=_MB.get(i["id"])
+        if not m and re.search(r"\d+\s*주차",i.get("name") or "") and "특전" in (i.get("name") or ""):m={"to":"kr","note":""}
+        if not m:continue
+        kr=m["to"]=="kr"
+        i.update(price=15000 if kr else 2000,currency="KRW" if kr else "JPY",priceEst=False,noPrice=False);i.pop("estKind",None)
+        if i.get("shop") in ("기타 콜라보·이벤트","특전","경품(프라이즈)"):i["shop"]="영화관 입장 특전"
+        i["memo"]=" · ".join(x for x in [m.get("note"),"한국 영화관 일반 관람권 정가(15,000원)" if kr else "영화관 일반 관람권 정가(2,000엔)"] if x)
     HIDE|=set(load("hide_kr.json",[]))   # 한국 상품 중복(같은 상품이 대원·네이버·토벌수첩에 따로 있던 것)
     c["items"]=[i for i in c["items"] if i["id"] not in HIDE];ex=[i for i in ex if i["id"] not in HIDE]
     import sys as _s;_s.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__))))
