@@ -793,7 +793,8 @@ def bundle():
             i.update(price=2000,currency="JPY",priceEst=False,noPrice=False);i.pop("estKind",None)
             if "관람권" not in (i.get("memo") or ""):i["memo"]=" · ".join(x for x in [i.get("memo"),"영화관 일반 관람권 정가(2,000엔)"] if x)
         # 한국 개봉 특전(인어섬의 비밀 등)은 한국 영화관 일반 관람료(멀티플렉스 2D 성인 15,000원)를 정가로
-        elif i.get("shop")=="한국 한정" and "특전" in (i.get("name") or "") and re.search(r"인어섬|영화|극장판",i.get("name") or ""):
+        #  (한국에 나온 인어섬 굿즈는 거의 다 관람 특전이라 '특전'이 이름에 없어도 같이)
+        elif i.get("shop")=="한국 한정" and ("인어섬" in (i.get("name") or "") or ("특전" in (i.get("name") or "") and re.search(r"영화|극장판",i.get("name") or ""))):
             i.update(price=15000,currency="KRW",priceEst=False,noPrice=False);i.pop("estKind",None)
             if "관람권" not in (i.get("memo") or ""):i["memo"]=" · ".join(x for x in [i.get("memo"),"한국 영화관 일반 관람권 정가(15,000원)"] if x)
     HIDE|=set(load("hide_kr.json",[]))   # 한국 상품 중복(같은 상품이 대원·네이버·토벌수첩에 따로 있던 것)
