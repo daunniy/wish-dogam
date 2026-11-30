@@ -2522,7 +2522,9 @@ const SERIES=[[/超まじかる|まじかる|マジカル|매지컬/,"매지컬 
 const SER_CACHE=new WeakMap();
 const seriesOf=i=>{if(SER_CACHE.has(i))return SER_CACHE.get(i);if(i.series&&OFFSER.includes(i.series)){SER_CACHE.set(i,i.series);return i.series}const t=(i.nameJa||"")+" "+(i.name||"");let r="";for(const [re,n] of SERIES)if(re.test(t)){r=n;break}if(!r&&typeof lineKeyKo==="function"){const k=lineKeyKo(i);if(k){if(!SERMAP||SERMAP.n!==state.items.length){SERMAP=new Map();SERMAP.n=state.items.length;state.items.forEach(x=>{if(x.series&&OFFSER.includes(x.series)){const kk=lineKeyKo(x);if(kk&&!SERMAP.has(kk))SERMAP.set(kk,x.series)}})}r=SERMAP.get(k)||""}}SER_CACHE.set(i,r);return r};let SERMAP=null;
 const CH_COLOR={"치이카와":"#ff7aa0","하치와레":"#4a90f0","우사기":"#f5b400","검은별":"#3a3a3c","모몽가":"#8f73ff","쿠리만쥬":"#cf8448","랏코":"#5f7590","시사":"#ff8a2e","카니":"#e0607a"};
-const lineKey=i=>{const j=(i.nameJa||"").replace(/【[^】]*】/g,"").trim();if(!/[）)]\s*$/.test(j))return "";return (i.shop||"")+"|"+j.replace(/[（(][^（(）)]*[）)]\s*$/,"").trim()};
+/* 1탄·2탄(①②, マスコット2 …)처럼 번호만 다른 같은 상품은 한 라인업으로 묶기 */
+const noVol=s=>s.replace(/\s*\d+\s*탄|[①-⑳]|(\D)\s?\d(?=\s*[（(]|\s*$)/g,(m,a)=>a||"");
+const lineKey=i=>{const j=(i.nameJa||"").replace(/【[^】]*】/g,"").trim();if(!/[）)]\s*$/.test(j))return "";return (i.shop||"")+"|"+noVol(j.replace(/[（(][^（(）)]*[）)]\s*$/,"").trim())};
 const JCH={"치이카와":"ちいかわ","하치와레":"ハチワレ","우사기":"うさぎ","모몽가":"モモンガ","쿠리만쥬":"くりまんじゅう","랏코":"ラッコ","시사":"シーサー","카니":"古本屋","카니":"カニ"},JCAT={"마스코트":"マスコット","누이":"ぬいぐるみ","인형":"ぬいぐるみ","피규어":"フィギュア","키링":"キーホルダー","문구":"文房具","의류":"Tシャツ"};
 const isJp=i=>i.currency==="JPY"||/^(jp|ng|pk)-/.test(i.id||"");
 /* 메루카리 검색어: 공식 일본어 이름 그대로 (일본어 이름이 없으면 메루카리 버튼을 숨김 — 「ちいかわ マスコット」 같은 대충 만든 검색어는 엉뚱한 게 나와서)
@@ -2536,7 +2538,7 @@ const mercariQ=j=>{let q=j.replace(/【[^】]*】|［[^］]*］|[（(]ご確認�
 const bunjangQ=i=>{let q=(i.name||"").replace(/\s+/g," ").trim();if(!/치이카와/.test(q))q="치이카와 "+q;return q.slice(0,60)};
 const CHN=["치이카와","하치와레","우사기","모몽가","쿠리만쥬","쿠리만주","시사","랏코","카니","검은별","아노코","키메라","데카츠요","고블린","무챠우맨","오데","장수풍뎅이","갑옷씨","가르마","토끼","하늘다람쥐","밤만쥬","라코","해달","카니"];
 const LK=new WeakMap();
-const lineKeyKo=i=>{if(LK.has(i))return LK.get(i);let n=(i.name||"").replace(/\[[^\]]*\]/g,"");
+const lineKeyKo=i=>{if(LK.has(i))return LK.get(i);let n=noVol((i.name||"").replace(/\[[^\]]*\]/g,""));
   for(let r=0;r<2;r++)n=n.replace(/[（(][^（()）]*[）)]/g,m=>CHN.some(c=>m.includes(c))?" ":m);
   CHN.forEach(c=>{n=n.split(c).join(" ")});
   n=n.replace(/기타|한국 한정|중국 한정|대만 한정|홍콩 한정|지역 한정|가챠|경품|단품/g,"").replace(/[\s·・,\-~!]/g,"");
