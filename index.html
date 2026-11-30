@@ -2586,7 +2586,9 @@ function merge(){if(!CATMAP||CATMAP.size!==CAT.items.length)CATMAP=new Map(CAT.i
   const DUPM=CAT.dup||((window.DOGAM_DATA||{}).dup)||{};const ids=new Set(dbItems.filter(i=>!DUPM[i.id]).map(i=>i.id));const SRC=[];
   dbItems.forEach(i=>{const k=DUPM[i.id];if(!k){SRC.push(i);return}if(ids.has(k)||i.status==="cand"||i.status==="hidden")return;ids.add(k);const c=CATMAP.get(k)||{};SRC.push({...i,...c,id:k,status:i.status,_from:i.id,_cat:true,_keepSt:i.status})});
   const rows=SRC.filter(i=>i.status!=="hidden"&&!(i.status==="cand"&&HID.has(i.id))).map(i=>{const c=CATMAP.get(i.id)||exOf(i.id);if(!c)return i;const o={...i};
-    DESC.forEach(k=>{if(k in c&&!(k==="img"&&String(i.img||"").startsWith("img/")))o[k]=c[k];else if(k==="link"&&!c.link&&/tobeol\.com/.test(i.link||""))o.link=""});return o});
+    DESC.forEach(k=>{if(k in c&&!(k==="img"&&String(i.img||"").startsWith("img/")))o[k]=c[k];else if(k==="link"&&!c.link&&/tobeol\.com/.test(i.link||""))o.link=""});
+    /* 상품 정보에 정가가 있으면, 예전에 내 기록에 남은 '가격 정보 없음'·'추정' 표시는 지움 */
+    if(+c.price>0){if(!("noPrice" in c))o.noPrice=false;if(!("priceEst" in c)){o.priceEst=false;delete o.estKind}}return o});
   state.items=rows.concat(CAT.items.filter(i=>!ids.has(i.id)).map(i=>({...i,status:"cand",_cat:true})));
   state.items.forEach(i=>{const n=SHOPN[i.shop];if(n){i.shop0=i.shop;i.shop=n}});if(state.shop!=="all"&&SHOPN[state.shop])state.shop=SHOPN[state.shop];
   const rd=new Map();state.items.forEach(i=>{if(i.released){const k=lineKeyKo(i);if(k){const o=rd.get(k);if(!o||i.released<o)rd.set(k,i.released)}}});
