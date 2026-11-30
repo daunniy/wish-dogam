@@ -2903,7 +2903,7 @@ function renderFilters(){applyAccent();
 const heartBtn=i=>readOnly||!(i.status==="cand"||i.status==="wish")?"":`<button type="button" class="hb" data-act="heart" aria-pressed="${i.status==="wish"}" aria-label="${i.status==="wish"?"위시에서 빼기":"위시에 담기"}">${ic("heart")}</button>`;
 const soldTag=i=>i.available===false&&i.status==="cand"?(i.upcoming?` · <span class="so" style="color:var(--b,#6f9bd1)">판매 예정</span>`:` · <span class="so">품절</span>`):"";
 const ownBtn=i=>readOnly||i.status==="pass"?"":`<button type="button" class="ob" data-act="own" aria-pressed="${i.status==="bought"}" aria-label="${i.status==="bought"?"토벌 취소":"토벌 완료로 표시"}">${ic("spear")}</button>`;
-const passBtn=i=>readOnly?"":i.status==="pass"?`<button type="button" class="hb pb" data-act="undo" aria-pressed="true" aria-label="방어 취소" title="방어 취소">${ic("shield")}</button>`:(i.status==="wish"&&state.status==="wish")?`<button type="button" class="hb pb" data-act="pass" aria-pressed="false" aria-label="방어" title="방어">${ic("shield")}</button>`:"";
+const passBtn=i=>readOnly?"":i.status==="pass"?`<button type="button" class="hb pb" data-act="undo" aria-pressed="true" aria-label="방어 취소" title="방어 취소">${ic("shield")}</button>`:(i.status==="wish"&&state.status==="wish")?`<button type="button" class="hb pb" data-act="pass" aria-pressed="false" aria-label="방어" title="방어">${ic("shield")}</button>`:(i.status==="bought"&&state.status==="bought")?`<button type="button" class="hb pb sell" data-act="pass" aria-pressed="false" aria-label="팔았어요 (방어로 옮기기)" title="팔았어요 (방어로 옮기기)">${ic("shield")}</button>`:"";
 const mkLinks=i=>{const lh=i.link&&safeUrl(i.link);const jq=mqOf(i);
   const a=lh?`<a class="ab go" href="${esc(lh)}" target="_blank" rel="noopener">공식</a>`:"";
   const sh=!!lh&&!!jq,bj=`<a class="ab go mk" href="https://m.bunjang.co.kr/search/products?q=${encodeURIComponent(bunjangQ(i))}" target="_blank" rel="noopener">${sh?"번장":"번개장터"}</a>`;const m=jq?`<a class="ab go mk" href="https://jp.mercari.com/search?keyword=${encodeURIComponent(jq)}" target="_blank" rel="noopener">${sh?"메루":"메루카리"}</a>`+bj:bj;
@@ -3531,7 +3531,8 @@ $("list").addEventListener("click",async e=>{
       Object.assign(it,ch);quick(it);QUIET++;QUIET_UNTIL=Date.now()+2500;if(on)toast("토벌 완료!","spear");
       try{await writeItem({...it,status:prev},ch)}catch(err){it.status=prev;render();throw err}
       return}
-    if(act==="undo"){const back=it.from==="wish"?"wish":"cand";await writeItem(it,{status:back,decidedAt:null});toast((it.status==="bought"?"토벌":"방어")+" 취소 · "+(back==="wish"?"위시로 돌아갔어요":"원래대로 돌아갔어요"),"undo")}
+    if(act==="undo"){const back=it.from==="wish"?"wish":(it.status==="pass"&&it.from==="bought")?"bought":"cand";await writeItem(it,back==="bought"?{status:"bought",decidedAt:it.boughtAt||Date.now()}:{status:back,decidedAt:null});toast((it.status==="bought"?"토벌":"방어")+" 취소 · "+(back==="wish"?"위시로 돌아갔어요":back==="bought"?"토벌로 돌아갔어요":"원래대로 돌아갔어요"),"undo")}
+    else if(act==="pass"&&it.status==="bought"){/* 토벌한 걸 팔았을 때: 방어로 옮기고, 판 가격은 카드에서 적게 */await writeItem(it,{status:"pass",decidedAt:Date.now(),from:"bought",boughtAt:it.decidedAt||null,cart:false});toast("방어로 옮겼어요 · 카드를 눌러 판 가격을 적어 주세요","shield")}
     else{await writeItem(it,{status:act,decidedAt:Date.now(),from:it.status,cart:false});act==="pass"?toast(`${fmt(krw(it))}원 지켰어요`,"shield"):toast("토벌 완료","spear")}
   }catch(err){toast("저장하지 못했어요. 다시 눌러 주세요.");b.disabled=false}
 });
