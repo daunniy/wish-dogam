@@ -2600,7 +2600,8 @@ async function writeItem(it,changes){const ref=db.collection("wishes").doc(it.id
 const fmt=n=>Math.round(n).toLocaleString("ko-KR");
 const krw=it=>(+it.price||0)*(RATES[it.currency]||1);
 const effKrw=i=>{const m=mkt(i);return m?m.p*RATES.JPY:krw(i)};
-const sum=a=>a.reduce((s,i)=>s+(i.status==="wish"?effKrw(i):krw(i)),0);
+/* 방어(pass)는 내가 판 가격을 적었으면 그 가격으로 */
+const sum=a=>a.reduce((s,i)=>s+(i.status==="wish"?effKrw(i):i.status==="pass"&&i.sold!=null&&+i.sold>0?+i.sold:krw(i)),0);
 const catOf=it=>{const c=CAT_ALIAS[it.category]||it.category;return CATS.includes(c)?c:"기타"};
 /* 도감 분류: 토벌수첩처럼 마스코트·누이·경품·가챠·피규어·지역 한정·나라별 한정… (업데이트가 kind 로 미리 계산, 직접 추가한 건 종류 그대로) */
 const KINDS=["마스코트","누이","경품","가챠","피규어","지역 한정","지역 플레이트","한국 한정","중국 한정","대만 한정","홍콩 한정","키링","문구","생활","의류","특전","기타"];
@@ -2833,8 +2834,10 @@ function renderTop(){
   const mline=(a,lab)=>{if(!a.length)return "";const o=sum(a),m=msum(a),d=o?Math.round((m-o)/o*100):0;return `<span class="mkl">${lab} <b>${fmt(Math.round(m))}원</b>${d?`<i class="${d>0?"up":"dn"}">${d>0?"+":""}${d}%</i>`:""}</span>`};
   $("sWish").textContent=fmt(sum(w))+"원";$("sWishSub").innerHTML=`정가 · ${w.length}개${mline(w,"시세")}`;
   $("sBought").textContent=fmt(sum(b))+"원";const pdA=b.filter(i=>i.paid!=null),pdS=b.reduce((s,i)=>s+(i.paid!=null?+i.paid:krw(i)),0);$("sBoughtSub").innerHTML=`정가 · ${b.length}개${mline(b,"시세")}${pdA.length?`<span class="mkl">실제 쓴 돈 <b>${fmt(Math.round(pdS))}원</b></span>`:""}`;
-  $("sSaved").textContent=fmt(sum(p))+"원";
-  const dec=p.length+b.length;$("sSavedSub").innerHTML=`정가 · ${p.length}개`+(dec?` · 성공률 ${Math.round(p.length/dec*100)}%`:"")+mline(p,"시세")+(()=>{const sl=state.items.filter(i=>i.sold!=null&&+i.sold>0);if(!sl.length)return "";const sv=sl.reduce((s,i)=>s+(+i.sold),0),pv=sl.reduce((s,i)=>s+(i.paid!=null?+i.paid:krw(i)),0),gain=sv-pv;return `<span class="mkl">판 돈 <b>${fmt(Math.round(sv))}원</b><i class="${gain>=0?"up":"dn"}">${gain>=0?"+":""}${fmt(Math.round(gain))}원</i></span>`})();
+  /* 방어: 내가 판 가격을 적은 건 그 가격으로, 안 적은 건 정가로 합산 */
+  const pSold=p.filter(i=>i.sold!=null&&+i.sold>0).length;
+  $("sSaved").textContent=fmt(Math.round(sum(p)))+"원";
+  const dec=p.length+b.length;$("sSavedSub").innerHTML=`${pSold?`판 가격 ${pSold}개 + 정가`:"정가"} · ${p.length}개`+(dec?` · 성공률 ${Math.round(p.length/dec*100)}%`:"")+mline(p,"시세")+(()=>{const sl=state.items.filter(i=>i.sold!=null&&+i.sold>0);if(!sl.length)return "";const sv=sl.reduce((s,i)=>s+(+i.sold),0),pv=sl.reduce((s,i)=>s+(i.paid!=null?+i.paid:krw(i)),0),gain=sv-pv;return `<span class="mkl">판 돈 <b>${fmt(Math.round(sv))}원</b><i class="${gain>=0?"up":"dn"}">${gain>=0?"+":""}${fmt(Math.round(gain))}원</i></span>`})();
   const t=TABS.find(x=>x[0]===state.status);
   const v=visible();
   $("title").textContent=(MINE.includes(state.status)?"내 굿즈":t[1])+(state.cat!=="all"?` · ${state.cat}`:"");

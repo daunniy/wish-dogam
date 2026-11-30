@@ -127,8 +127,8 @@
 "img": "https://kitan.jp/wp-content/uploads/2023/04/9f6a5bde049d0886a48101e60e6cc9dd.jpg"
 },
 "tbx-1v7vp5a": {
-"name": "하치와레 타베모노 잇파이 마스코트 3 (유부 떡)",
-"nameJa": "ちいかわ たべものいっぱいマスコット3（いなりもち）",
+"name": "하치와레 타베모노 잇파이 마스코트 3 (유부 튀김 떡)",
+"nameJa": "ちいかわ たべものいっぱいマスコット3（いなりあげもち）",
 "character": "하치와레",
 "chars": [
 "하치와레"
@@ -140,7 +140,9 @@
 "shop": "가챠",
 "category": "마스코트",
 "released": "2026.06",
-"memo": "퍼레이드 · 1회 400엔"
+"memo": "퍼레이드 · 1회 400엔",
+"link": "https://www.parade-inc.net/products/c260602",
+"img": "https://www.parade-inc.net/wp-parade/wp-content/uploads/2026/06/260604_chiikawa_foodiemascot3_3-750x750.jpg"
 },
 "tbx-0emaw3c": {
 "name": "우사기 타베모노 잇파이 마스코트 3 (미트볼)",
@@ -156,7 +158,9 @@
 "shop": "가챠",
 "category": "마스코트",
 "released": "2026.06",
-"memo": "퍼레이드 · 1회 400엔"
+"memo": "퍼레이드 · 1회 400엔",
+"link": "https://www.parade-inc.net/products/c260602",
+"img": "https://www.parade-inc.net/wp-parade/wp-content/uploads/2026/06/260604_chiikawa_foodiemascot3_4-750x750.jpg"
 },
 "tbx-0m8lbx3": {
 "name": "모몽가 타베모노 잇파이 마스코트 3 (모던야키)",
@@ -172,7 +176,9 @@
 "shop": "가챠",
 "category": "마스코트",
 "released": "2026.06",
-"memo": "퍼레이드 · 1회 400엔"
+"memo": "퍼레이드 · 1회 400엔",
+"link": "https://www.parade-inc.net/products/c260602",
+"img": "https://www.parade-inc.net/wp-parade/wp-content/uploads/2026/06/260604_chiikawa_foodiemascot3_5-750x750.jpg"
 },
 "tbx-0l6morp": {
 "name": "랏코 타베모노 잇파이 마스코트 3 (푸딩)",
@@ -188,11 +194,13 @@
 "shop": "가챠",
 "category": "마스코트",
 "released": "2026.06",
-"memo": "퍼레이드 · 1회 400엔"
+"memo": "퍼레이드 · 1회 400엔",
+"link": "https://www.parade-inc.net/products/c260602",
+"img": "https://www.parade-inc.net/wp-parade/wp-content/uploads/2026/06/260604_chiikawa_foodiemascot3_6-750x750.jpg"
 },
 "tbx-u-4db231e1-2": {
-"name": "치이카와 인어섬 타베모노 잇파이 마스코트 (섬 과일 파르페)",
-"nameJa": "映画ちいかわ たべものいっぱいマスコット（島のフルーツパフェ）",
+"name": "치이카와 인어섬 타베모노 잇파이 마스코트 (섬 과일 파르페 A)",
+"nameJa": "映画ちいかわ たべものいっぱいマスコット（島フルーツパフェA）",
 "character": "치이카와",
 "chars": [
 "치이카와"
@@ -204,11 +212,13 @@
 "shop": "가챠",
 "category": "마스코트",
 "released": "2026.08",
-"memo": "퍼레이드 · 1회 500엔"
+"memo": "퍼레이드 · 1회 500엔",
+"link": "https://www.parade-inc.net/products/c260801",
+"img": "https://www.parade-inc.net/wp-parade/wp-content/uploads/2026/07/260731_chiikawa_movie_food_mascot_2-750x750.jpg"
 },
 "tbx-u-4db231e1-3": {
-"name": "하치와레 인어섬 타베모노 잇파이 마스코트 (섬 과일 파르페)",
-"nameJa": "映画ちいかわ たべものいっぱいマスコット（島のフルーツパフェ）",
+"name": "하치와레 인어섬 타베모노 잇파이 마스코트 (섬 과일 파르페 B)",
+"nameJa": "映画ちいかわ たべものいっぱいマスコット（島フルーツパフェB）",
 "character": "하치와레",
 "chars": [
 "하치와레"
@@ -220,7 +230,9 @@
 "shop": "가챠",
 "category": "마스코트",
 "released": "2026.08",
-"memo": "퍼레이드 · 1회 500엔"
+"memo": "퍼레이드 · 1회 500엔",
+"link": "https://www.parade-inc.net/products/c260801",
+"img": "https://www.parade-inc.net/wp-parade/wp-content/uploads/2026/07/260731_chiikawa_movie_food_mascot_3-750x750.jpg"
 },
 "tbx-u-4db231e1-4": {
 "name": "우사기 인어섬 타베모노 잇파이 마스코트 (코코넛 주스)",
@@ -236,11 +248,13 @@
 "shop": "가챠",
 "category": "마스코트",
 "released": "2026.08",
-"memo": "퍼레이드 · 1회 500엔"
+"memo": "퍼레이드 · 1회 500엔",
+"link": "https://www.parade-inc.net/products/c260801",
+"img": "https://www.parade-inc.net/wp-parade/wp-content/uploads/2026/07/260731_chiikawa_movie_food_mascot_4-750x750.jpg"
 },
 "tbx-u-4db231e1-1": {
 "name": "모몽가 인어섬 타베모노 잇파이 마스코트 (꼬치 고기와 반죽)",
-"nameJa": "映画ちいかわ たべものいっぱいマスコット（串焼き）",
+"nameJa": "映画ちいかわ たべものいっぱいマスコット（くしに刺した肉となんか生地）",
 "character": "모몽가",
 "chars": [
 "모몽가"
@@ -252,7 +266,9 @@
 "shop": "가챠",
 "category": "마스코트",
 "released": "2026.08",
-"memo": "퍼레이드 · 1회 500엔"
+"memo": "퍼레이드 · 1회 500엔",
+"link": "https://www.parade-inc.net/products/c260801",
+"img": "https://www.parade-inc.net/wp-parade/wp-content/uploads/2026/07/260731_chiikawa_movie_food_mascot_5-750x750.jpg"
 },
 "tbx-u-4db231e1-5": {
 "name": "쿠리만쥬 인어섬 타베모노 잇파이 마스코트 (야키소바와 맥주)",
@@ -268,7 +284,9 @@
 "shop": "가챠",
 "category": "마스코트",
 "released": "2026.08",
-"memo": "퍼레이드 · 1회 500엔"
+"memo": "퍼레이드 · 1회 500엔",
+"link": "https://www.parade-inc.net/products/c260801",
+"img": "https://www.parade-inc.net/wp-parade/wp-content/uploads/2026/07/260731_chiikawa_movie_food_mascot_6-750x750.jpg"
 },
 "tbx-08hemfr": {
 "name": "시마지로 인어섬 타베모노 잇파이 마스코트 (돈가스 카레)",
@@ -284,11 +302,13 @@
 "shop": "가챠",
 "category": "마스코트",
 "released": "2026.08",
-"memo": "퍼레이드 · 1회 500엔"
+"memo": "퍼레이드 · 1회 500엔",
+"link": "https://www.parade-inc.net/products/c260801",
+"img": "https://www.parade-inc.net/wp-parade/wp-content/uploads/2026/07/260731_chiikawa_movie_food_mascot_7-750x750.jpg"
 },
 "tbx-0l8y16q": {
 "name": "히토하 & 후타바 인어섬 타베모노 잇파이 마스코트 (히든)",
-"nameJa": "映画ちいかわ たべものいっぱいマスコット（ヒトハ＆フタバ）",
+"nameJa": "映画ちいかわ たべものいっぱいマスコット（シークレット）",
 "character": "히토하",
 "chars": [
 "히토하",
@@ -301,7 +321,8 @@
 "shop": "가챠",
 "category": "마스코트",
 "released": "2026.08",
-"memo": "히든 · 퍼레이드 · 1회 500엔"
+"memo": "히든 · 퍼레이드 · 1회 500엔",
+"link": "https://www.parade-inc.net/products/c260801"
 },
 "tbx-1vntck0": {
 "name": "치이카와 앉은 누이 가챠",
