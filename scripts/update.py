@@ -775,7 +775,7 @@ def bundle():
             pr=int(float(i.get("price") or 0))
             if i.get("shop")=="대만 한정" and i.get("currency")=="JPY" and pr and pr%10 in (7,9):i["currency"]="TWD";i["priceEst"]=False;i.pop("estKind",None);i["noPrice"]=False
             elif i.get("priceEst") and i.get("estKind") in ("avg",None,"sib"):i["noPrice"]=True
-    _FK=load("fix_kr.json",{})
+    _FK=load("fix_kr.json",{});_FK.update(load("fix_manual.json",{}))   # fix_manual.json: 직접 확인한 다른 상품 정보 (타베모노 가챠 등)
     _IF=load("imgfix.json",{})   # 공식몰 첫 사진에 '予約' 띠가 붙어 있던 상품은 띠 없는 사진으로
     for i in c["items"]+ex:
         if i["id"] in _IF:i["img"]=_IF[i["id"]]
