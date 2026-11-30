@@ -826,6 +826,19 @@ def bundle():
         if i.get("chars"): i["chars"]=["카니" if x=="후루혼야" else x for x in i["chars"]]
         for k in ("name",):
             if i.get(k) and "후루혼야" in i[k]: i[k]=i[k].replace("후루혼야","카니")
+    # 영화 친구들도 캐릭터로: 세이렌·시마지로·한잎두잎(히토하·후타바). '다른 친구들'이면 바꾸고, 주인공 캐릭터 상품이면 같이 나오는 친구로 추가
+    _NEW=[("세이렌",r"세이렌|セイレーン"),("시마지로",r"시마지로|島二郎|しまじろう|シマジロウ"),("한잎두잎",r"한잎|두잎|히토하|후타바|ヒトハ|フタバ")]
+    for i in c["items"]+ex:
+        t=(i.get("name") or "")+" "+(i.get("nameJa") or "")
+        hit=[n for n,rx in _NEW if re.search(rx,t)]
+        if not hit:continue
+        ch=i.get("character") or ""
+        cs=[x for x in (i.get("chars") or []) if x not in ("다른 친구들","모두 함께")]
+        if ch in ("","다른 친구들","모두 함께","히토하","후타바"):i["character"]=hit[0]
+        for n in hit:
+            if n not in cs:cs.append(n)
+        if i["character"] not in cs:cs.insert(0,i["character"])
+        i["chars"]=cs
     tt=load("tobtype.json",{})
     for i in c["items"]+ex:   # 예약판매·발송 안내 문구 지우기 (【予約】…【…発送予定…】, (…순차 발송 예정…) 등)
         for k in ("name","nameJa"):
