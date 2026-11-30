@@ -17,7 +17,7 @@
 <script src="data/events.js?v=5"></script>
 <script src="data/news.js?v=8"></script>
 <script src="data/social.js?v=4"></script>
-<script src="data/split.js?v=3"></script>
+<script src="data/split.js?v=4"></script>
 <script src="data/bundle.js"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2581,11 +2581,13 @@ const DESC=["kind","name","nameJa","img","spr","price","currency","noPrice","pri
 let CATMAP=null,HID=null,EXMAP=null;
 /* extra.json 상품은 처음 한 번만 내 기록에 복사되기 때문에, 화면을 열 때마다 최신 정보(일본어 이름·사진·가격 등)로 다시 맞춤 */
 const exOf=id=>{if(!EXMAP){EXMAP=new Map();try{((window.DOGAM_DATA||{}).extra||[]).forEach(d=>EXMAP.set(d.id,d))}catch(e){}}return EXMAP.get(id)};
+/* split.js 에서 drop:true 인 세트(전 N종) 기록은 1종씩 나뉜 상품만 남기고 화면에서 뺌 */
+const dropSet=i=>{if(!/(전|총)\s*\d+\s*종|全\s*\d+\s*種/.test((i.name||"")+(i.nameJa||"")))return false;const ja=((i.nameJa||"")+(i.name||"")).replace(/\s+/g,"");return (window.DOGAM_SPLIT||[]).some(s=>s.drop&&((s.id&&s.id===i.id)||(s.ja&&ja.includes(s.ja.replace(/\s+/g,"")))))};
 function merge(){if(!CATMAP||CATMAP.size!==CAT.items.length)CATMAP=new Map(CAT.items.map(i=>[i.id,i]));
   if(!HID){try{HID=new Set(((window.DOGAM_DATA||{}).hidden)||[])}catch(e){HID=new Set()}}
   const DUPM=CAT.dup||((window.DOGAM_DATA||{}).dup)||{};const ids=new Set(dbItems.filter(i=>!DUPM[i.id]).map(i=>i.id));const SRC=[];
   dbItems.forEach(i=>{const k=DUPM[i.id];if(!k){SRC.push(i);return}if(ids.has(k)||i.status==="cand"||i.status==="hidden")return;ids.add(k);const c=CATMAP.get(k)||{};SRC.push({...i,...c,id:k,status:i.status,_from:i.id,_cat:true,_keepSt:i.status})});
-  const rows=SRC.filter(i=>i.status!=="hidden"&&!(i.status==="cand"&&HID.has(i.id))).map(i=>{const c=CATMAP.get(i.id)||exOf(i.id);if(!c)return i;const o={...i};
+  const rows=SRC.filter(i=>i.status!=="hidden"&&!(i.status==="cand"&&HID.has(i.id))&&!dropSet(i)).map(i=>{const c=CATMAP.get(i.id)||exOf(i.id);if(!c)return i;const o={...i};
     DESC.forEach(k=>{if(k in c&&!(k==="img"&&String(i.img||"").startsWith("img/")))o[k]=c[k];else if(k==="link"&&!c.link&&/tobeol\.com/.test(i.link||""))o.link=""});
     /* 상품 정보에 정가가 있으면, 예전에 내 기록에 남은 '가격 정보 없음'·'추정' 표시는 지움 */
     if(+c.price>0){if(!("noPrice" in c))o.noPrice=false;if(!("priceEst" in c)){o.priceEst=false;delete o.estKind}}return o});
