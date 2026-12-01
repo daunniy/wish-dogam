@@ -52,5 +52,20 @@
    "치이카와 파크 크리스마스"
   ],
   "list_events": []
+ },
+ {
+  "at": "2026-12-01T12:31",
+  "by": "Claude 예약 정리",
+  "new": 0,
+  "updated": 0,
+  "manga": 0,
+  "events": 0,
+  "skipped": 1,
+  "fail": [
+   "chiikawa_pt_jp (HTTP 404)"
+  ],
+  "list_new": [],
+  "list_updated": [],
+  "list_events": []
  }
 ]
