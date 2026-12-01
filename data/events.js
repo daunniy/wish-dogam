@@ -1,4 +1,4 @@
-/* 치이카와 팝업·예약 일정 (직접 찾아서 정리 · 2026.11.30 기준)
+/* 치이카와 팝업·예약 일정 (직접 찾아서 정리 · 2026.12.01 기준)
    r: kr 한국 / jp 일본 / tw 대만·중국   t: 종류   s~e: 운영 기간   bk: 예약·판매 오픈 */
 window.DOGAM_EVENTS={updated:"2026-12-01",items:[
 {r:"jp",t:"팝업",title:"치이카와 모구모구 혼포 가마쿠라점 오픈",via:"입장 예약은 추후 공지",img:"https://pbs.twimg.com/media/HYakRcJXAAAOzX4.jpg?name=small",place:"가나가와현 가마쿠라",s:"2026-12-21",e:"2026-12-21",bk:[],note:"신규 상설 매장 · 한정 굿즈·입장 예약 정보는 공식 사이트·SNS 추후 공지",link:"https://x.com/chiikawamgmg/status/2127568506010915131"},
@@ -14,6 +14,7 @@ window.DOGAM_EVENTS={updated:"2026-12-01",items:[
 {r:"jp",t:"팝업",title:"ちいかわ POP UP STORE JR이케부쿠로역",via:"예약 없이 입장 (첫날 정리권 있을 수 있음)",img:"img/ev/ikebukuro.jpg",place:"JR 이케부쿠로역 남쪽 개찰구 밖 이벤트 스페이스",s:"2026-11-24",e:"2026-12-07",bk:[],note:"10:00~21:00",link:"https://chiikawa-info.jp/p26/pus_ikek/index.html"},
 {r:"jp",t:"팝업",title:"치이카와 × 도쿄바나나 팝업",via:"예약 없이 입장",img:"img/ev/banana.jpg",place:"JR 도쿄역 1F 개찰구 안 그랑스타 도쿄",s:"2026-11-24",e:"2026-12-13",bk:[],note:"에코백 세트·쿠키샌드 바나나밀크맛",link:"https://www.tokyobanana.jp/products/banana_chiikawa.html"},
 {r:"jp",t:"팝업",title:"むちゃうま!!ちいかわ寿司 POP UP STORE 신치토세공항",via:"예약 없이 입장 (첫날 정리권 있을 수 있음)",img:"img/ev/ikebukuro.jpg",place:"신치토세공항",s:"2026-11-27",e:"2026-12-20",bk:[],link:"https://chiikawa-info.jp/p26/muchauma-chiikawasushi/new_chitose/"},
+{r:"jp",t:"팝업",title:"ちいかわ POP UP STORE 이온몰 하마마쓰이치노",via:"예약 없이 입장 (첫날 정리권 있을 수 있음)",img:"img/ev/ikebukuro.jpg",place:"이온몰 하마마쓰이치노 (시즈오카)",s:"2026-11-20",e:"2026-12-07",bk:[],link:"https://chiikawa-info.jp/p26/pus_ahmi/"},
 {r:"jp",t:"팝업",title:"ちいかわ POP UP STORE 이온몰 아사히카와역앞",via:"예약 없이 입장 (첫날 정리권 있을 수 있음)",img:"img/ev/ikebukuro.jpg",place:"이온몰 아사히카와역앞",s:"2026-11-21",e:"2026-12-06",bk:[],link:"https://chiikawa-info.jp/p26/pus_aake/index.html"},
 {r:"jp",t:"팝업",title:"ちいかわ POP UP STORE 교토역",via:"예약 없이 입장 (첫날 정리권 있을 수 있음)",img:"img/ev/ikebukuro.jpg",place:"에키마루 아라모드 JR 교토역 서쪽 출구점",s:"2026-11-26",e:"2026-12-10",bk:[],link:"https://chiikawa-info.jp/pus.html"},
 {r:"jp",t:"팝업",title:"ちいかわ POP UP STORE 이온몰 나리타",via:"예약 없이 입장 (첫날 정리권 있을 수 있음)",img:"img/ev/ikebukuro.jpg",place:"이온몰 나리타 1F 나고미 광장",s:"2026-11-27",e:"2026-12-14",bk:[],link:"https://chiikawa-info.jp/pus.html"},
