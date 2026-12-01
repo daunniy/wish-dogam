@@ -4,6 +4,7 @@ on:
   schedule:
     - cron: "0 1 * * *"      # 매일 오전 10:00 (한국 시간)
     - cron: "0 10 * * *"     # 매일 오후 7:00 (한국 시간)
+    - cron: "30 14 * * *"    # 매일 밤 11:30 (한국 시간) · 치이카와 만화(밤 10시 40분쯤)와 번역 확인
   workflow_dispatch:          # 관리자 페이지 '지금 소식 업데이트' → Actions 탭에서 Run workflow
     inputs:
       add_tweet:

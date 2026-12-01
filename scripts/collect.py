@@ -1,4 +1,4 @@
-"""치이카와 소식 자동 수집 (GitHub Actions 에서 매일 10:00 · 19:00 한국 시간)
+"""치이카와 소식 자동 수집 (GitHub Actions 에서 매일 10:00 · 19:00 · 23:30 한국 시간)
 
 하는 일
 1. data/sources.json 의 X 계정 최근 글을 api.fxtwitter.com 으로 확인 (트윗 ID 로 중복 제외)
@@ -21,7 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 D = lambda *p: os.path.join(ROOT, "data", *p)
 KST = timezone(timedelta(hours=9))
 NOW = datetime.now(KST)
-RUN_HOURS = (10, 19)
+RUN_TIMES = ((10, 0), (19, 0), (23, 30))   # 한국 시간 (만화는 밤 10시 40분쯤 올라오고 번역은 그 뒤)
 KEEP_DAYS = 45
 CHI_RX = re.compile(r"ちいかわ|チイカワ|치이카와|먼작귀|chiikawa|ナガノ|나가노|ハチワレ|하치와레|うさぎ|모몽가|モモンガ|くりまんじゅう|ラッコ|랏코", re.I)
 TRANS_RX = re.compile(r"(\d{1,2})\s*/\s*(\d{1,2})\s*치이카와\s*번역")
@@ -149,8 +149,8 @@ def link_trans(manga, t):
 def next_run():
     for add in range(0, 2):
         day = (NOW + timedelta(days=add)).date()
-        for h in RUN_HOURS:
-            t = datetime(day.year, day.month, day.day, h, 0, tzinfo=KST)
+        for h, m in RUN_TIMES:
+            t = datetime(day.year, day.month, day.day, h, m, tzinfo=KST)
             if t > NOW:
                 return t.strftime("%Y-%m-%dT%H:%M")
     return ""
