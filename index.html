@@ -19,7 +19,7 @@
 <script src="data/manga.js?v=3"></script>
 <script src="data/status.js?v=3"></script>
 <script src="data/tweets.js?v=4"></script>
-<script src="data/social.js?v=23"></script>
+<script src="data/social.js?v=24"></script>
 <script src="data/split.js?v=4"></script>
 <script src="data/bundle.js"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -2046,6 +2046,10 @@ i.auto{font-style:normal;font-size:10px;font-weight:800;color:#fff;background:va
 .nwi p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.6!important;margin-top:2px!important}
 .nwi{min-height:390px}
 .nwi.mg{min-height:0}
+.nwdate{order:-1;font-size:13px;font-weight:900;color:#4a4f5c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.nwdate.up{color:var(--pink)}.nwdate.today{color:#fff;background:var(--pink);padding:2px 9px;border-radius:8px}.nwdate.post{font-weight:700;font-size:12px;color:#9aa0ad}
+.nwdate em{font-style:normal;margin-left:6px;font-size:11.5px;font-weight:800;padding:2px 6px;border-radius:6px;background:color-mix(in srgb,var(--pink) 13%,#fff)}
+.nwi .nwh .nwc{margin-left:auto}.nwi .nwh .nwc~.nwc{margin-left:0}
 .nwsort{display:flex;align-items:center;gap:6px;margin:-2px 0 12px;justify-content:flex-end}.nwsort span{font-size:12px;color:#9aa0ad;font-weight:700;margin-right:2px}
 .nwsort button{height:30px;padding:0 12px;border-radius:15px;border:1px solid #eceef3;background:#fff;font:inherit;font-size:12.5px;font-weight:700;color:#5d6270;cursor:pointer}
 .nwsort button[aria-pressed="true"]{background:#3b3f4c;border-color:#3b3f4c;color:#fff}
@@ -3184,9 +3188,12 @@ $("rsTop").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.t
 
 /* ───── 소식: 공식 사이트에서 올라온 치이카와 최신 소식 (공식 사진 · 누르면 공식 사이트로) ───── */
 let NWC="all";const NWDIR={k:"x",g:0};
-const NWCAT=[["all","전체"],["new","신상·발매"],["order","예약·수주·입고"],["lottery","가챠·쿠지·경품"],["event","팝업·이벤트"],["game","게임"],["notice","공지"],["manga","나가노 만화"]];
-/* 주제: 소식 글의 g(없으면 분류 k로 짐작) */
-const nwTopic=p=>p.g||(/경품|쿠지|가챠|プライズ/.test(p.k||"")?"lottery":/예약|수주|입고|재입고/.test(p.k||"")?"order":/게임/.test(p.k||"")?"game":/교환|공지|불량/.test(p.k||"")?"notice":/콜라보|이벤트|팝업|오픈|캠페인|특전/.test(p.k||"")?"event":"new");
+const NWCAT=[["all","전체"],["order","예약·수주판매"],["stock","입고·재입고"],["kuji","쿠지"],["gacha","가챠"],["prize","경품(인형뽑기)"],["event","팝업·콜라보"],["game","게임"],["notice","교환·불량 공지"],["manga","나가노 만화"]];
+const NWTAG={order:"예약·수주",stock:"입고",kuji:"쿠지",gacha:"가챠",prize:"경품",event:"팝업·콜라보",game:"게임",notice:"교환 공지",manga:"만화"};
+/* 소식 글의 분류 태그 (g: 배열. 옛 데이터는 k로 짐작) */
+const nwTags=p=>{if(Array.isArray(p.g))return p.g;const k=p.k||"";return /경품/.test(k)?["prize"]:/쿠지/.test(k)?["kuji"]:/가챠/.test(k)?["gacha"]:/입고/.test(k)?["stock"]:/예약|수주/.test(k)?["order"]:/게임/.test(k)?["game"]:/교환|불량/.test(k)?["notice"]:/콜라보|이벤트|팝업|오픈|캠페인|특전/.test(k)?["event"]:[]};
+/* 날짜 이름 통일: 발매 / 예약 시작 / 수주 시작 / 입고 / 오픈 / 마감 / 까지 */
+const nwW=w=>{w=w||"";return /까지|종료/.test(w)?"까지":/마감/.test(w)?"마감":/수주/.test(w)?"수주 시작":/예약/.test(w)?"예약 시작":/입고/.test(w)?"입고":/오픈|개장|개최|시작/.test(w)?"오픈":"발매"};
 let NWSORT="soon";try{NWSORT=localStorage.getItem("nwSort")||"soon"}catch(e){}
 /* 같은 상품이 공식 사이트 자동 소식과 트윗 소식에 둘 다 있으면 트윗 쪽만 */
 const nwNorm=t=>String(t||"").replace(/【[^】]*】|[\s　・･/／&＆×()（）「」『』!！?？~～\-ー—.,、。]|ちいかわ|チイカワ/g,"").toLowerCase();
@@ -3207,14 +3214,14 @@ function newsEntries(){
   const out=[],G=new Map();
   // 반다이 가샤폰: 가샤폰 공식 사이트 상품 (사진도 가샤폰 공식 사진), 상품 하나로 묶어서
   for(const i of state.items){if(!/^gp-/.test(i.id)||!i.link)continue;const r=rd(i.released);if(!r)continue;const diff=(r.d-now)/DAY;if(!(r.full?diff>=-7:diff>=-31))continue;
-    if(!G.has(i.link)&&!nwDup(i.nameJa))G.set(i.link,{c:"lottery",d:r.d,full:r.full,gp:{t:(i.name||i.nameJa||"").replace(/[（(][^）)]*[）)]\s*$/,""),u:i.link,img:i.img,n:0}});G.get(i.link).gp.n++}
+    if(!G.has(i.link)&&!nwDup(i.nameJa))G.set(i.link,{c:"gacha",tg:["gacha"],d:r.d,full:r.full,gp:{t:(i.name||i.nameJa||"").replace(/[（(][^）)]*[）)]\s*$/,""),u:i.link,img:i.img,n:0}});G.get(i.link).gp.n++}
   G.forEach(g=>out.push(g));
   const F=(window.DOGAM_DATA||{}).feed||{};
-  (F.kuji||[]).forEach(k=>{const r=rd(k.rel);if(nwDup(k.t))return;if(r&&(r.d-now)/DAY>=(r.full?-7:-31))out.push({c:"lottery",d:r.d,full:r.full,kuji:k})});
+  (F.kuji||[]).forEach(k=>{const r=rd(k.rel);if(nwDup(k.t))return;if(r&&(r.d-now)/DAY>=(r.full?-7:-31))out.push({c:"kuji",tg:["kuji"],d:r.d,full:r.full,kuji:k})});
   // 공식 사이트 자동 소식은 가챠·쿠지·제조사만 (나머지는 공식 X 글로)
-  (F.maker||[]).forEach(m=>{const d=new Date(m.d+"T00:00");if(nwDup(m.t))return;if(wk(d))out.push({c:m.kind==="경품"||m.kind==="가챠"?"lottery":"new",d,full:true,mk:m})});
-  ((window.DOGAM_SOCIAL||{}).posts||[]).forEach(p=>{if(NWHIDE.has(twId(p.u)))return;const d=new Date(p.d+"T00:00"),w=p.when?new Date(p.when+"T00:00"):null;if(wk(d)||(w&&w>=now))out.push({c:nwTopic(p),d,full:true,sp:p})});
-  (window.DOGAM_MANGA||[]).forEach(m=>{if(NWHIDE.has(m.id))return;const d=new Date(m.d+"T00:00");if((d-now)/DAY>=-30)out.push({c:"manga",d,full:true,nw:{id:m.id,title:m.title,link:m.link,ko:m.ko,kosrc:m.kosrc,img:(m.media||[])[0]?twImg(m.media[0]):""}})});
+  (F.maker||[]).forEach(m=>{const d=new Date(m.d+"T00:00");if(nwDup(m.t))return;if(wk(d))out.push({c:"x",tg:m.kind==="경품"?["prize"]:m.kind==="가챠"?["gacha"]:[],d,full:true,mk:m})});
+  ((window.DOGAM_SOCIAL||{}).posts||[]).forEach(p=>{if(NWHIDE.has(twId(p.u)))return;const d=new Date(p.d+"T00:00"),w=p.when?new Date(p.when+"T00:00"):null;if(wk(d)||(w&&w>=now))out.push({c:"x",tg:nwTags(p),d,full:true,sp:p})});
+  (window.DOGAM_MANGA||[]).forEach(m=>{if(NWHIDE.has(m.id))return;const d=new Date(m.d+"T00:00");if((d-now)/DAY>=-30)out.push({c:"manga",tg:["manga"],d,full:true,nw:{id:m.id,title:m.title,link:m.link,ko:m.ko,kosrc:m.kosrc,img:(m.media||[])[0]?twImg(m.media[0]):""}})});
   ((window.DOGAM_NEWS||{}).items||[]).forEach(x=>{const d=new Date((x.when||x.d)+"T00:00");if(x.c==="manga")return;if(x.c==="manga"?(d-now)/DAY>=-30:wk(d))out.push({c:x.c==="collab"?"official":x.c,d,full:true,nw:x})});
   // 정렬 기준: ① 앞으로 있을 발매·오픈·마감(오늘 포함) → 가까운 날짜 순  ② 이미 지난 것 → 최근 순
   // 기준 날짜 = 발매·진행일(있으면), 없으면 올라온 날
@@ -3229,21 +3236,23 @@ function newsEntries(){
 }
 function renderNews(){
   const N=window.DOGAM_NEWS||{accounts:[]},now=new Date();now.setHours(0,0,0,0);
-  const all=newsEntries(),list=all.filter(e=>NWC==="all"||e.c===NWC);
+  if(!NWCAT.some(c=>c[0]===NWC))NWC="all";const all=newsEntries(),list=all.filter(e=>NWC==="all"||(e.tg||[]).includes(NWC));
   const dstr=(d,full)=>full?`${d.getMonth()+1}.${d.getDate()}(${"일월화수목금토"[d.getDay()]})`:`${d.getFullYear()}.${d.getMonth()+1}월`;
-  const when=(d,full,w)=>{const n=Math.round((d-now)/864e5);return n>0?`<span class="nww2 up">${dstr(d,full)} ${w||"발매"}${/까지|마감/.test(w||"")?"":" 예정"}${full?` · D-${n}`:""}</span>`:n===0?`<span class="nww2 up">오늘 ${w||"발매"}</span>`:`<span class="nww2">${dstr(d,full)}${full?` ${w||"발매"}`:""}</span>`};
-  const lab=Object.fromEntries(NWCAT);const cnt=k=>k==="all"?all.length:all.filter(e=>e.c===k).length;
+  const when=(d,full,w)=>{w=nwW(w);const n=Math.round((d-now)/864e5);const lab=w==="까지"?"까지":" "+w;
+    return n>0?`<span class="nwdate up">${dstr(d,full)}${full?lab:" "+w+" 예정"}${full?`<em>D-${n}</em>`:""}</span>`:n===0?`<span class="nwdate today">오늘${lab}</span>`:`<span class="nwdate">${dstr(d,full)}${full?lab:""}</span>`};
+  const tagChips=e=>(e.tg||[]).filter(t=>t!=="manga").map(t=>`<span class="nwc">${NWTAG[t]||""}</span>`).join("");
+  const lab=Object.fromEntries(NWCAT);const cnt=k=>k==="all"?all.length:all.filter(e=>(e.tg||[]).includes(k)).length;
   const pic=(src,cls,lab)=>src?`<div class="nwimg ${cls||""}"><img src="${esc(src)}" alt="" loading="lazy" onerror="this.parentNode.classList.add('noimg');this.remove()"></div>`:`<div class="nwimg noimg"><span>${esc(lab||"공식 소식")}</span></div>`;
   const ytT=t=>t.replace(/^\d{8}_/,"").replace(/#\S+/g,"").replace(/\s+/g," ").trim();
   const card=e=>{
     if(e.yt){const v=e.yt;return `<a class="nwi" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener"><div class="nwimg"><img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></div><div class="nwh"><span class="nwc">애니 영상</span><span class="nwd">${dstr(e.d,true)} 업로드</span></div><h4>${esc(ytT(v.t))}</h4><small class="nws">ちいかわアニメ 공식 유튜브 ${ic("go","i sm")}</small></a>`}
-    if(e.sp){const p=e.sp;const tw=twData(p.u)?((window.DOGAM_SOCIAL||{}).posts||[]).indexOf(p):-1;return `<a class="nwi" href="${esc(p.u)}" target="_blank" rel="noopener"${tw>=0?` data-tw="${tw}"`:""}>${pic(p.img||twFirst(p.u),"sq",p.n)}<div class="nwh"><span class="nwc">${esc(p.k||"소식")}</span>${p.when?when(new Date(p.when+"T00:00"),true,p.w||"발매"):`<span class="nwd">${dstr(e.d,true)} 게시</span>`}</div><h4>${esc(p.t)}</h4><p>${esc(p.o||p.s)}</p><small class="nws">${p.c==="info"?`<b class="nwsrc info">정보 계정</b>`:`<b class="nwsrc off">공식</b>`}${esc(p.n)} @${esc(p.a)}${p.when?` · ${dstr(e.d,true)} 게시`:""} ${ic("go","i sm")}</small></a>`}
+    if(e.sp){const p=e.sp;const tw=twData(p.u)?((window.DOGAM_SOCIAL||{}).posts||[]).indexOf(p):-1;return `<a class="nwi" href="${esc(p.u)}" target="_blank" rel="noopener"${tw>=0?` data-tw="${tw}"`:""}>${pic(p.img||twFirst(p.u),"sq",p.n)}<div class="nwh">${p.when?when(new Date(p.when+"T00:00"),true,p.w):`<span class="nwdate post">${dstr(e.d,true)} 게시</span>`}${tagChips(e)}</div><h4>${esc(p.t)}</h4><p>${esc(p.o||p.s)}</p><small class="nws">${p.c==="info"?`<b class="nwsrc info">정보 계정</b>`:`<b class="nwsrc off">공식</b>`}${esc(p.n)} @${esc(p.a)}${p.when?` · ${dstr(e.d,true)} 게시`:""} ${ic("go","i sm")}</small></a>`}
     if(e.ngm){const x=e.ngm;return `<a class="nwi" href="${esc(x.u)}" target="_blank" rel="noopener">${pic(x.img[0],"sq","나가노 마켓")}<div class="nwh"><span class="nwc">신상</span>${when(e.d,true)}</div><h4>나가노 마켓 신상 · 치이카와 ${x.n}종</h4><p>${esc(x.t.join(" · "))}</p><small class="nws">나가노 마켓 공식 사이트 ${ic("go","i sm")}</small></a>`}
     if(e.ngi){const x=e.ngi;return `<a class="nwi" href="${esc(x.u)}" target="_blank" rel="noopener">${pic(x.img,"","나가노 마켓")}<div class="nwh"><span class="nwc">공지</span><span class="nwd">${dstr(e.d,true)} 게시</span></div><h4>${esc(x.t)}</h4><small class="nws">나가노 마켓 공지 ${ic("go","i sm")}</small></a>`}
-    if(e.mk){const m=e.mk;return `<a class="nwi" href="${esc(m.u)}" target="_blank" rel="noopener">${pic(m.img,"sq",m.src)}<div class="nwh"><span class="nwc">${m.kind==="굿즈·소식"?"신상":esc(m.kind)}</span><span class="nwd">${dstr(e.d,true)} 공개</span></div><h4>${esc(m.tk||m.t)}</h4>${m.tk?`<p class="nwja">${esc(m.t)}</p>`:""}<small class="nws"><b class="nwsrc off">공식</b>${esc(m.src)} 공식 사이트 ${ic("go","i sm")}</small></a>`}
-    if(e.gp){const g=e.gp;return `<a class="nwi" href="${esc(g.u)}" target="_blank" rel="noopener">${pic(g.img,"sq","반다이 가샤폰")}<div class="nwh"><span class="nwc">가챠</span>${when(e.d,e.full)}</div><h4>${esc(g.t)}${g.n>1?` <em class="nwn">${g.n}종</em>`:""}</h4><small class="nws"><b class="nwsrc off">공식</b>반다이 가샤폰 공식 사이트 ${ic("go","i sm")}</small></a>`}
-    if(e.kuji){const k=e.kuji;return `<a class="nwi" href="${esc(k.u)}" target="_blank" rel="noopener">${pic(k.img,"wide","일번쿠지")}<div class="nwh"><span class="nwc">쿠지</span>${when(e.d,e.full)}</div><h4>${esc(k.tk||k.t)}</h4>${k.tk?`<p class="nwja">${esc(k.t)}</p>`:""}<small class="nws"><b class="nwsrc off">공식</b>일번쿠지 공식 사이트 ${ic("go","i sm")}</small></a>`}
-    if(e.c==="manga"){const x=e.nw;const mid=x.id;return `<div class="nwi mg" data-mg="${esc(mid)}" role="button" tabindex="0">${x.img?pic(x.img,"sq","나가노 만화"):""}<div class="nwh"><span class="nwc">나가노 만화</span><span class="nwd">${dstr(e.d,true)} 연재</span></div><h4>${esc(x.title)}</h4><div class="nwml"><button type="button" data-mgt="ja">일본어 원본</button>${x.ko?`<button type="button" data-mgt="ko">한국어 번역<small>${esc(x.kosrc||"")}</small></button>`:`<button type="button" class="wait" data-mgt="ja" title="번역이 올라오면 다음 업데이트에 자동으로 연결돼요">번역 대기 중</button>`}</div></div>`}
+    if(e.mk){const m=e.mk;return `<a class="nwi" href="${esc(m.u)}" target="_blank" rel="noopener">${pic(m.img,"sq",m.src)}<div class="nwh"><span class="nwdate post">${dstr(e.d,true)} 공개</span>${tagChips(e)}</div><h4>${esc(m.tk||m.t)}</h4>${m.tk?`<p class="nwja">${esc(m.t)}</p>`:""}<small class="nws"><b class="nwsrc off">공식</b>${esc(m.src)} 공식 사이트 ${ic("go","i sm")}</small></a>`}
+    if(e.gp){const g=e.gp;return `<a class="nwi" href="${esc(g.u)}" target="_blank" rel="noopener">${pic(g.img,"sq","반다이 가샤폰")}<div class="nwh">${when(e.d,e.full)}${tagChips(e)}</div><h4>${esc(g.t)}${g.n>1?` <em class="nwn">${g.n}종</em>`:""}</h4><small class="nws"><b class="nwsrc off">공식</b>반다이 가샤폰 공식 사이트 ${ic("go","i sm")}</small></a>`}
+    if(e.kuji){const k=e.kuji;return `<a class="nwi" href="${esc(k.u)}" target="_blank" rel="noopener">${pic(k.img,"wide","일번쿠지")}<div class="nwh">${when(e.d,e.full)}${tagChips(e)}</div><h4>${esc(k.tk||k.t)}</h4>${k.tk?`<p class="nwja">${esc(k.t)}</p>`:""}<small class="nws"><b class="nwsrc off">공식</b>일번쿠지 공식 사이트 ${ic("go","i sm")}</small></a>`}
+    if(e.c==="manga"){const x=e.nw;const mid=x.id;return `<div class="nwi mg" data-mg="${esc(mid)}" role="button" tabindex="0">${x.img?pic(x.img,"sq","나가노 만화"):""}<div class="nwh"><span class="nwdate post">${dstr(e.d,true)} 연재</span><span class="nwc">나가노 만화</span></div><h4>${esc(x.title)}</h4><div class="nwml"><button type="button" data-mgt="ja">일본어 원본</button>${x.ko?`<button type="button" data-mgt="ko">한국어 번역<small>${esc(x.kosrc||"")}</small></button>`:`<button type="button" class="wait" data-mgt="ja" title="번역이 올라오면 다음 업데이트에 자동으로 연결돼요">번역 대기 중</button>`}</div></div>`}
     const x=e.nw;return `<a class="nwi" href="${esc(x.link)}" target="_blank" rel="noopener">${pic(x.img,"",x.src)}<div class="nwh"><span class="nwc">${lab[e.c]||""}</span>${x.when?when(e.d,true,x.w||"시작"):`<span class="nwd">${dstr(e.d,true)} 발표</span>`}</div><h4>${esc(x.title)}</h4><p>${esc(x.sum)}</p><small class="nws">${esc(x.src)} ${ic("go","i sm")}</small></a>`};
   const groups=NWDIR.k==="x"?(N.accounts||[]).map(g=>({g:g.g,list:g.list.map(([n,hh,note])=>({n,u:"https://x.com/"+hh,sub:"@"+hh,note}))})):NWSITES.map(g=>({g:g.g,list:g.list.map(([n,u,note,au])=>({n,u,sub:note.replace(" · 자동 소식",""),au}))}));
   const gi=Math.min(NWDIR.g,groups.length-1),cur=groups[gi]||{list:[]};
@@ -3254,7 +3263,7 @@ function renderNews(){
     <div class="nwqp">${cur.list.map(x=>`<a href="${esc(x.u)}" target="_blank" rel="noopener" title="${esc(x.note||x.sub)}"><b>${esc(x.n)}</b><small>${esc(x.sub)}</small>${x.au?`<i class="auto">자동</i>`:""}</a>`).join("")}</div></div>`;
   return `<div class="nww">
     ${dirH}
-    <div class="nwtabs">${NWCAT.map(([k,l])=>`<button type="button" data-nwc="${k}" aria-pressed="${NWC===k}">${l}<span>${cnt(k)}</span></button>`).join("")}</div>
+    <div class="nwtabs">${NWCAT.filter(([k])=>k==="all"||k===NWC||cnt(k)).map(([k,l])=>`<button type="button" data-nwc="${k}" aria-pressed="${NWC===k}">${l}<span>${cnt(k)}</span></button>`).join("")}</div>
     <div class="nwsort"><span>정렬</span>${[["soon","일정 가까운 순"],["recent","최근 올라온 순"]].map(([k,l])=>`<button type="button" data-nwsort="${k}" aria-pressed="${NWSORT===k}">${l}</button>`).join("")}</div>
     ${NWC==="manga"?`<section class="nwq slim"><b>만화 보러가기</b><div class="nwqfav">${[["나가노 원본 (공식)","https://x.com/ngnchiikawa/media","𝕏"],["한국어 번역 · 신책방","https://x.com/lwlwlwchj/media","𝕏"],["지난 만화 아카이브","https://chiikawa.itblog.jp/ko/","🔗"]].map(([n,u,t])=>`<a href="${esc(u)}" target="_blank" rel="noopener"><i>${t}</i>${esc(n)}</a>`).join("")}</div></section>`:""}
     <div class="nwlist">${list.map(card).join("")||`<p class="evnone">${NWC==="manga"?"아직 정리된 연재가 없어요 · 위 링크에서 최신 만화를 볼 수 있어요":"일주일 안에 올라온 소식이 없어요"}</p>`}</div>
@@ -3289,7 +3298,7 @@ function openTweetModal(idx){
   NWV={imgs:[]};const o=nwModal();const ja=t.posts.some(p=>isJa(p.text));
   const body=nwPostsHTML(t);
   o.innerHTML=`<div class="evsheet nwvsheet" role="dialog" aria-modal="true" aria-label="${esc(P.t)}"><button type="button" class="evx nwvx" aria-label="닫기">✕</button>
-    <div class="nwvhd"><span class="nwc">${esc(P.k||"소식")}</span>${P.when?`<span class="nwvwhen">${esc(P.when.slice(5).replace("-","."))} ${esc(P.w||"")}</span>`:""}${P.c==="info"?`<span class="nwvfan">정보 계정 · 공식 자료 기반</span>`:`<span class="nwvoff">공식</span>`}</div>
+    <div class="nwvhd">${P.when?`<span class="nwvwhen">${esc(P.when.slice(5).replace("-","."))}${nwW(P.w)==="까지"?"까지":" "+nwW(P.w)}</span>`:""}${nwTags(P).map(t=>`<span class="nwc">${NWTAG[t]||""}</span>`).join("")}${P.c==="info"?`<span class="nwvfan">정보 계정 · 공식 자료 기반</span>`:`<span class="nwvoff">공식</span>`}</div>
     <h3 class="nwvt">${esc(P.t)}</h3>${P.tj?`<p class="nwja">${esc(P.tj)}</p>`:""}
     ${P.o?`<div class="nwvone"><b>한줄요약</b>${esc(P.o)}</div>`:""}
     ${P.pts&&P.pts.length?`<div class="nwvpts"><b>중요사항</b><ul>${P.pts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
