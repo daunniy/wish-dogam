@@ -15,6 +15,8 @@ accounts:[
  {g:"매장·지역 한정",list:[["치이카와 랜드","chiikawa_land","공식 매장"],["마지카루 치이카와","magi_chiikawa","매지컬 치이카와 스토어"],["지역 한정 치이카와","gtchiikawa","지역 한정 굿즈"],["모구모구 혼포","chiikawamgmg","교토·가와고에"],["치이카와 베이커리","chiikawabakery","베이커리"],["치이카와 레스토랑","THEGUESTcafe","레스토랑"],["치이카와 라멘 부타","chiikawaramennp","라멘 부타"],["치이카와 포켓","chiikawa_pt_jp","게임·포켓 굿즈"]]}
 ],
 items:[
+{d:"2026-11-30",c:"manga",img:"https://pbs.twimg.com/media/HYYISLSaYAA0G9e?format=jpg&name=small",title:"치이카와 11월 30일 연재",link:"https://x.com/ngnchiikawa/status/2127396988832600261",ko:"https://x.com/lwlwlwchj/status/2127403817285394484",kosrc:"신책방"},
+{d:"2026-11-29",c:"manga",img:"https://pbs.twimg.com/media/HYSlLyGaIAA50Xo?format=jpg&name=small",title:"치이카와 11월 29일 연재",link:"https://x.com/ngnchiikawa/status/2127006553895288855",ko:"https://x.com/lwlwlwchj/status/2127036861612953993",kosrc:"신책방"},
 {d:"2026-11-28",c:"manga",img:"https://pbs.twimg.com/media/HYNalaAawAEU8lK?format=jpg&name=small",title:"치이카와 11월 28일 연재",link:"https://x.com/ngnchiikawa/status/2126643054543327465",ko:"https://x.com/lwlwlwchj/status/2126650086868521149",kosrc:"신책방"},
 {d:"2026-11-27",c:"manga",img:"https://pbs.twimg.com/media/HYEFU9QbgAATZKf?format=jpg&name=small",title:"치이카와 11월 27일 연재",link:"https://x.com/ngnchiikawa/status/2125986362369433847",ko:"https://x.com/lwlwlwchj/status/2125994676239081859",kosrc:"신책방"},
 {d:"2026-11-23",c:"manga",img:"https://pbs.twimg.com/media/HX0SXdNawAAfMIx?format=jpg&name=small",title:"치이카와 11월 23일 연재",link:"https://x.com/ngnchiikawa/status/2124874810572566772",ko:"https://x.com/lwlwlwchj/status/2124878834336203169",kosrc:"신책방"}
