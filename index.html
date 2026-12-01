@@ -14,8 +14,8 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png"><link rel="icon" type="image/svg+xml" href="icons/favicon.svg">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <script src="config.js"></script>
-<script src="data/events.js?v=7"></script>
-<script src="data/news.js?v=9"></script>
+<script src="data/events.js?v=8"></script>
+<script src="data/news.js?v=10"></script>
 <script src="data/social.js?v=4"></script>
 <script src="data/split.js?v=4"></script>
 <script src="data/bundle.js"></script>
@@ -1911,6 +1911,7 @@ html:root[data-skin]:not([data-skin="basic"]):not([data-nopat]) body,html:root[d
 .nwc{font-size:11.5px;font-weight:800;color:#fff;background:var(--nc);padding:3px 8px;border-radius:7px}
 .nwd{font-size:11.5px;color:#9aa0ad;font-weight:600}
 .nww2{margin-left:auto;font-size:11.5px;font-weight:800;color:#5d6270;background:#f1f2f6;padding:3px 8px;border-radius:7px}.nww2.up{background:color-mix(in srgb,var(--nc) 14%,#fff);color:var(--nc)}
+.nwml{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.nwml a{display:inline-flex;align-items:center;gap:4px;height:30px;padding:0 12px;border-radius:15px;background:#f6f7f9;color:#3b3f4c;font-size:12.5px;font-weight:700;text-decoration:none}.nwml a:hover{background:color-mix(in srgb,var(--pink) 12%,#fff)}
 .nwi h4{margin:2px 0 0;font-size:15.5px;font-weight:800;line-height:1.4}
 .nwi p{margin:0;font-size:13px;line-height:1.6;color:#5d6270}
 .nws{margin-top:auto;padding-top:4px;font-size:11.5px;color:#9aa0ad;display:inline-flex;align-items:center;gap:3px}.nws svg.i{width:10px;height:10px}
@@ -3120,13 +3121,14 @@ $("rsTop").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.t
 
 /* ───── 소식: 공식 사이트에서 올라온 치이카와 최신 소식 (공식 사진 · 누르면 공식 사이트로) ───── */
 let NWC="all";const NWDIR={k:"x",g:0};
-const NWCAT=[["all","전체"],["official","공식 발표"],["shop","치이카와샵 용산"],["gacha","가챠"],["prize","경품"],["kuji","쿠지"],["nagano","나가노 마켓"],["maker","굿즈 제조사"]];
+const NWCAT=[["all","전체"],["official","공식 발표"],["manga","나가노 만화"],["shop","치이카와샵 용산"],["gacha","가챠"],["prize","경품"],["kuji","쿠지"],["nagano","나가노 마켓"],["maker","굿즈 제조사"]];
 const NWSITES=[
  {g:"치이카와 공식",list:[["치이카와 인포","https://chiikawa-info.jp/","공식 종합 정보·팝업·콜라보"],["치이카와 마켓","https://chiikawamarket.jp/","공식 굿즈 판매"],["치이카와 마켓 한국어","https://chiikawamarket.jp/ko","한국어 공식 쇼핑몰"],["치이카와 쿠지","https://online-kuji.chiikawamarket.jp/","공식 온라인 쿠지"],["나가노 마켓","https://nagano-market.jp/","나가노·치이카와 굿즈"],["치이카와 포켓 굿즈 스토어","https://chiikawa-pocket-goods-store.com/","포켓 한정 굿즈"],["애니 치이카와","https://anime-chiikawa.jp/","애니메이션"],["영화 치이카와","https://chiikawa.toho-movie.jp/","극장판 굿즈·특전"],["치이카와 포켓","https://chiikawa-pocket.com/","게임"]]},
  {g:"쿠지·가챠",list:[["일번쿠지","https://1kuji.com/","일번쿠지 · 자동 소식",1],["반다이 가샤폰","https://gashapon.jp/","가챠 · 자동 소식",1],["키탄클럽","https://kitan.jp/products_category/%e3%81%a1%e3%81%84%e3%81%8b%e3%82%8f/","치이카와 가챠 · 자동 소식",1],["퍼레이드","https://www.parade-inc.net/","가챠·경품 · 자동 소식",1],["반다이 캔디","https://candy.bandai.co.jp/","식완·젤리·피규어"],["프리미엄 반다이","https://p-bandai.jp/","한정 예약 상품"],["타카라토미아츠","https://www.takaratomy-arts.co.jp/","가챠·잡화"]]},
  {g:"경품 (인형뽑기)",list:[["반프레스토","https://bsp-prize.jp/","반다이 경품"],["남코 프라이즈","https://www.bandainamco-am.co.jp/prize/","반다이남코 경품"],["타이토","https://www.taito.co.jp/","경품"],["후류 (캐러히로바)","https://charahiroba.com/","경품"],["에이코","https://www.eikoh-prize.jp/","경품"],["GiGO","https://www.gigo.jp/","게임센터"],["모리 판타지","https://www.fantasy.co.jp/","게임센터"]]},
  {g:"굿즈 제조사",list:[["엔스카이","https://www.ensky.co.jp/","잡화·문구"],["마리모크래프트","https://marimocraft.co.jp/","잡화 · 자동 소식",1],["선스타 문구","https://www.sun-star-st.jp/","문구 · 자동 소식",1],["카미오 재팬","https://www.kamiojapan.jp/","문구"],["티즈팩토리","https://www.ts-fa.jp/","잡화"],["그루만디즈","https://www.gourmandise.jp/","폰케이스·잡화"],["쇼비도","https://www.shobido-corp.co.jp/","코스메·잡화"],["스케이터","https://www.skater.co.jp/","도시락·식기"],["리멘트","https://www.re-ment.co.jp/","미니 피규어"],["하트","https://www.heart-ltd.jp/","과자"],["후루타 제과","https://www.furuta.co.jp/","과자"]]},
  {g:"매장·카페",list:[["키디랜드","https://www.kiddyland.co.jp/","캐릭터 굿즈 · 자동 소식",1],["모구모구 혼포","https://chiikawamogumogu.jp/","교토·가와고에"],["치이카와 베이커리","https://chiikawabakery.jp/","베이커리"],["치이카와 파크","https://chiikawapark-tokyo.jp/","테마파크"],["치이카와 야키","https://chiikawa-yaki.com/","치이카와 야키"],["PARCO","https://parco.jp/","팝업·전시"]]},
+ {g:"만화",list:[["치이카와 만화 아카이브","https://chiikawa.itblog.jp/ko/","지난 연재 검색·정주행 (일본어 원본)"]]},
  {g:"한국",list:[["대원미디어","https://www.daewonmedia.com/","한국 라이선스"],["대원미디어 네이버 스토어","https://brand.naver.com/daewonmedia","공식 굿즈샵"],["반다이남코코리아","https://www.bnkrmall.co.kr/","반다이남코 몰"],["학산문화사","https://www.haksanpub.co.kr/","단행본"]]}
 ];
 function newsEntries(){
@@ -3143,7 +3145,7 @@ function newsEntries(){
   (F.nagano_info||[]).forEach(x=>{const d=new Date(x.d+"T00:00");if(wk(d))out.push({c:"nagano",d,full:true,ngi:x})});
   (F.maker||[]).forEach(m=>{const d=new Date(m.d+"T00:00");if(wk(d))out.push({c:m.kind==="경품"?"prize":m.kind==="가챠"?"gacha":"maker",d,full:true,mk:m})});
   ((window.DOGAM_SOCIAL||{}).posts||[]).forEach(p=>{const d=new Date(p.d+"T00:00"),w=p.when?new Date(p.when+"T00:00"):null;if(wk(d)||(w&&w>=now))out.push({c:p.c||"shop",d,full:true,sp:p})});
-  ((window.DOGAM_NEWS||{}).items||[]).forEach(x=>{const d=new Date((x.when||x.d)+"T00:00");if(wk(d))out.push({c:x.c==="collab"?"official":x.c,d,full:true,nw:x})});
+  ((window.DOGAM_NEWS||{}).items||[]).forEach(x=>{const d=new Date((x.when||x.d)+"T00:00");if(x.c==="manga"?(d-now)/DAY>=-30:wk(d))out.push({c:x.c==="collab"?"official":x.c,d,full:true,nw:x})});
   return out.sort((a,b)=>b.d-a.d);
 }
 function renderNews(){
@@ -3162,6 +3164,7 @@ function renderNews(){
     if(e.mk){const m=e.mk;return `<a class="nwi" href="${esc(m.u)}" target="_blank" rel="noopener">${pic(m.img,"sq",m.src)}<div class="nwh"><span class="nwc">${lab[e.c]}</span><span class="nwd">${dstr(e.d,true)} 공개</span></div><h4>${esc(m.t)}</h4><small class="nws">${esc(m.src)} 공식 사이트 ${ic("go","i sm")}</small></a>`}
     if(e.gp){const g=e.gp;return `<a class="nwi" href="${esc(g.u)}" target="_blank" rel="noopener">${pic(g.img,"sq","반다이 가샤폰")}<div class="nwh"><span class="nwc">가챠</span>${when(e.d,e.full)}</div><h4>${esc(g.t)}${g.n>1?` <em class="nwn">${g.n}종</em>`:""}</h4><small class="nws">반다이 가샤폰 공식 사이트 ${ic("go","i sm")}</small></a>`}
     if(e.kuji){const k=e.kuji;return `<a class="nwi" href="${esc(k.u)}" target="_blank" rel="noopener">${pic(k.img,"wide","一番くじ")}<div class="nwh"><span class="nwc">쿠지</span>${when(e.d,e.full)}</div><h4>${esc(k.t)}</h4><small class="nws">一番くじ 공식 사이트 ${ic("go","i sm")}</small></a>`}
+    if(e.c==="manga"){const x=e.nw;const L=[[x.link,"일본어 원본"],[x.ko,"한국어 번역"+(x.kosrc?` (${x.kosrc})`:"")]].filter(l=>l[0]);return `<div class="nwi">${x.img?pic(x.img,"sq","나가노 만화"):""}<div class="nwh"><span class="nwc">나가노 만화</span><span class="nwd">${dstr(e.d,true)} 연재</span></div><h4>${esc(x.title)}</h4>${x.sum?`<p>${esc(x.sum)}</p>`:""}<div class="nwml">${L.map(([u,t])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ${ic("go","i sm")}</a>`).join("")}</div></div>`}
     const x=e.nw;return `<a class="nwi" href="${esc(x.link)}" target="_blank" rel="noopener">${pic(x.img,"",x.src)}<div class="nwh"><span class="nwc">${lab[e.c]||""}</span>${x.when?when(e.d,true,x.w||"시작"):`<span class="nwd">${dstr(e.d,true)} 발표</span>`}</div><h4>${esc(x.title)}</h4><p>${esc(x.sum)}</p><small class="nws">${esc(x.src)} ${ic("go","i sm")}</small></a>`};
   const groups=NWDIR.k==="x"?(N.accounts||[]).map(g=>({g:g.g,list:g.list.map(([n,hh,note])=>({n,u:"https://x.com/"+hh,sub:"@"+hh,note}))})):NWSITES.map(g=>({g:g.g,list:g.list.map(([n,u,note,au])=>({n,u,sub:note.replace(" · 자동 소식",""),au}))}));
   const gi=Math.min(NWDIR.g,groups.length-1),cur=groups[gi]||{list:[]};
@@ -3173,7 +3176,8 @@ function renderNews(){
   return `<div class="nww">
     ${dirH}
     <div class="nwtabs">${NWCAT.map(([k,l])=>`<button type="button" data-nwc="${k}" aria-pressed="${NWC===k}">${l}<span>${cnt(k)}</span></button>`).join("")}</div>
-    <div class="nwlist">${list.map(card).join("")||`<p class="evnone">일주일 안에 올라온 소식이 없어요</p>`}</div>
+    ${NWC==="manga"?`<section class="nwq slim"><b>만화 보러가기</b><div class="nwqfav">${[["나가노 원본 (공식)","https://x.com/ngnchiikawa/media","𝕏"],["한국어 번역 · 신책방","https://x.com/lwlwlwchj/media","𝕏"],["지난 만화 아카이브","https://chiikawa.itblog.jp/ko/","🔗"]].map(([n,u,t])=>`<a href="${esc(u)}" target="_blank" rel="noopener"><i>${t}</i>${esc(n)}</a>`).join("")}</div></section>`:""}
+    <div class="nwlist">${list.map(card).join("")||`<p class="evnone">${NWC==="manga"?"아직 정리된 연재가 없어요 · 위 링크에서 최신 만화를 볼 수 있어요":"일주일 안에 올라온 소식이 없어요"}</p>`}</div>
     <p class="evfoot">공식 사이트에 최근 일주일 안에 올라온 것과 발매 예정만 보여줘요 · 매일 자동 갱신${((window.DOGAM_DATA||{}).feed||{}).at?` (${(window.DOGAM_DATA||{}).feed.at})`:""}</p></div>`;
 }
 /* 옆으로 넘기는 분류 줄: 다시 그려도 스크롤 위치 유지 + 고른 버튼이 보이게 */
