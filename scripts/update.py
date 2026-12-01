@@ -928,6 +928,13 @@ def update_feed():
         feed["nagano_info"]=news
         print("나가노 마켓 신상",len(ng),"공지",len(news))
     except Exception as e: print("나가노 마켓 실패",e)
+    # 일본어 제목 → 한국어 (feed_ko.json 고정 번역 우선, 없으면 번역기)
+    try:
+        KO=load("feed_ko.json",{});oldk={x["u"]:x.get("tk") for k in ("kuji","maker") for x in (load("feed.json",{}).get(k) or [])}
+        for k in ("kuji","maker"):
+            for x in feed.get(k) or []:
+                x["tk"]=KO.get(x["t"]) or oldk.get(x["u"]) or translate(x["t"])[0]
+    except Exception as e: print("소식 제목 번역 실패",e)
     feed["at"]=TODAY;save("feed.json",feed)
 
 def main():

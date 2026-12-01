@@ -1,0 +1,69 @@
+name: 치이카와 소식 수집
+
+on:
+  schedule:
+    - cron: "0 1 * * *"      # 매일 오전 10:00 (한국 시간)
+    - cron: "0 10 * * *"     # 매일 오후 7:00 (한국 시간)
+  workflow_dispatch:          # 관리자 페이지 '지금 소식 업데이트' → Actions 탭에서 Run workflow
+    inputs:
+      add_tweet:
+        description: "수동 등록할 트윗 주소 (비우면 전체 수집)"
+        default: ""
+      add_kind:
+        description: "수동 등록 종류: official 공식 / info 정보 계정 / manga 만화 원본 / trans 만화 번역"
+        default: "official"
+      hide_id:
+        description: "소식·만화에서 숨길 트윗 ID (숫자)"
+        default: ""
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: dogam
+  cancel-in-progress: false
+
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 소식 수집 (또는 수동 등록·숨김)
+        env:
+          ADD_TWEET: ${{ inputs.add_tweet }}
+          ADD_KIND: ${{ inputs.add_kind }}
+          HIDE_ID: ${{ inputs.hide_id }}
+        run: |
+          if [ -n "$HIDE_ID" ]; then python scripts/collect.py --hide "$HIDE_ID"; fi
+          if [ -n "$ADD_TWEET" ]; then python scripts/collect.py --add "$ADD_TWEET" --as "${ADD_KIND:-official}"; fi
+          if [ -z "$HIDE_ID" ] && [ -z "$ADD_TWEET" ]; then python scripts/collect.py; fi
+          python scripts/tweets.py || echo "트윗 이미지 수집 일부 실패 (기존 데이터 유지)"
+
+      - name: 바뀐 데이터 저장
+        run: |
+          git config user.name "dogam-bot"
+          git config user.email "dogam-bot@users.noreply.github.com"
+          git add data/inbox.json data/manga.js data/status.json data/status.js data/tweets.js data/news_hidden.json
+          git diff --cached --quiet || git commit -m "소식 수집 $(TZ=Asia/Seoul date '+%F %H:%M')"
+          git pull --rebase
+          git push
+
+      - name: 사이트용 데이터 묶기
+        run: python scripts/update.py --bundle-only
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deploy
+        uses: actions/deploy-pages@v4

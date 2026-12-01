@@ -26,7 +26,7 @@ def load_existing():
 
 def wanted_ids():
     ids = {}
-    for f in ("social.js", "news.js"):
+    for f in ("social.js", "news.js", "manga.js", "inbox.json"):
         try:
             s = open(D(f), encoding="utf-8").read()
         except FileNotFoundError:

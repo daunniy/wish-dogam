@@ -1,0 +1,29 @@
+{
+  "_설명": "소식 자동 수집 대상 X 계정. kind: official 공식 / info 정보 계정(공식 자료 기반) / manga 만화 원본 / trans 만화 번역. filter: true 면 치이카와 관련 글만 가져옴",
+  "accounts": [
+    {"a": "ngnchiikawa", "n": "ちいかわ (나가노 연재)", "kind": "manga"},
+    {"a": "lwlwlwchj", "n": "신책방", "kind": "trans"},
+    {"a": "ngntrtr", "n": "나가노 작가", "kind": "official"},
+    {"a": "chiikawa_kouhou", "n": "치이카와 굿즈 공식", "kind": "official"},
+    {"a": "chiikawa_market", "n": "치이카와 마켓 공식", "kind": "official"},
+    {"a": "ChiikawaKr", "n": "치이카와 한국 공식", "kind": "official"},
+    {"a": "chiikawashop_kr", "n": "치이카와샵 용산", "kind": "official"},
+    {"a": "chiikawa_pt_jp", "n": "치이카와 포켓 공식", "kind": "official"},
+    {"a": "chiikawa_xmas", "n": "치이카와 크리스마스 마켓 공식", "kind": "official"},
+    {"a": "chiikawa_parkjp", "n": "치이카와 파크 공식", "kind": "official"},
+    {"a": "anymyplay", "n": "에니마이쿠지 공식", "kind": "official", "filter": true},
+    {"a": "DAEWON_POPUP", "n": "대원 팝업 공식", "kind": "official", "filter": true},
+    {"a": "candytoy_c", "n": "반다이 캔디 공식", "kind": "official", "filter": true},
+    {"a": "oshi_tsushin", "n": "반다이 굿즈 공식", "kind": "official", "filter": true},
+    {"a": "seganewsnavi", "n": "세가 프라이즈 공식", "kind": "official", "filter": true},
+    {"a": "Gashapon_Bandai", "n": "반다이 가샤폰 공식", "kind": "official", "filter": true},
+    {"a": "Taito_Toys", "n": "타이토 공식", "kind": "official", "filter": true},
+    {"a": "FURYU_prize", "n": "후류 경품 공식", "kind": "official", "filter": true},
+    {"a": "chiikawa_land", "n": "치이카와 랜드 공식", "kind": "official"},
+    {"a": "ngngoods_kouhou", "n": "나가노 굿즈 공식", "kind": "official", "filter": true},
+    {"a": "withEverland", "n": "에버랜드 공식", "kind": "official", "filter": true},
+    {"a": "photogray_kr", "n": "포토그레이 공식", "kind": "official", "filter": true},
+    {"a": "rakkodoidoi", "n": "도이", "kind": "info", "filter": true},
+    {"a": "GoMa_ww", "n": "흙고마", "kind": "info", "filter": true}
+  ]
+}

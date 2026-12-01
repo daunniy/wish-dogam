@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>소식 관리</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<script src="data/status.js"></script>
+<script src="data/social.js"></script>
+<script src="data/manga.js"></script>
+<style>
+:root{--pink:#e3809d;--ink:#2f3340;--sub:#8a90a0;--line:#eceef3;--bg:#fff8f6;--card:#fff;--soft:#f6f7f9}
+@media (prefers-color-scheme:dark){:root{--ink:#eceef3;--sub:#9aa0ad;--line:#2c2f3a;--bg:#16171d;--card:#1f2028;--soft:#262833}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;font-size:14px;line-height:1.55}
+.wrap{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:22px;margin:4px 0 4px}h2{font-size:16px;margin:0 0 10px}
+.sub{color:var(--sub);font-size:13px;margin:0 0 18px}
+a{color:inherit}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:16px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.stat small{display:block;color:var(--sub);font-size:12px;font-weight:700}.stat b{font-size:19px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:14px}
+.btn{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 16px;border-radius:12px;border:0;background:var(--pink);color:#fff;font:inherit;font-weight:800;text-decoration:none;cursor:pointer}
+.btn.ghost{background:var(--soft);color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.note{font-size:12.5px;color:var(--sub);margin:8px 0 0}
+table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:7px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--sub);font-size:12px}
+.tag{display:inline-block;font-size:11px;font-weight:800;padding:2px 7px;border-radius:6px;background:var(--soft)}
+.tag.bad{background:#ffe9ec;color:#c2405e}.tag.ok{background:#e9f7ef;color:#2f8a57}.tag.wait{background:#fff4e5;color:#b0701c}
+.txt{max-width:460px;white-space:pre-wrap;word-break:break-word;color:var(--sub)}
+input,select{height:40px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px;font:inherit;min-width:0}
+input{flex:1 1 260px}
+.empty{color:var(--sub);font-size:13px}
+details summary{cursor:pointer;font-weight:700}
+.scroll{overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a href="./" class="note">← 도감으로</a>
+  <h1>소식 관리</h1>
+  <p class="sub">자동 수집 상태 · 정리 대기 · 번역 대기 · 수동 등록과 숨김</p>
+
+  <div class="grid" id="stats"></div>
+
+  <section class="card">
+    <h2>지금 소식 업데이트</h2>
+    <div class="row">
+      <a class="btn" href="https://github.com/daunniy/wish-dogam/actions/workflows/news.yml" target="_blank" rel="noopener">GitHub에서 지금 실행</a>
+    </div>
+    <p class="note">열린 화면에서 <b>Run workflow</b> → 칸은 비워둔 채 초록 <b>Run workflow</b>를 누르면 바로 수집해요 (GitHub 로그인 필요). 끝나면 1~2분 뒤 사이트에 반영돼요.<br>
+    자동 실행: 매일 오전 10시 · 오후 7시. 새 글의 한국어 정리(요약·중요사항·일정 반영)는 같은 시간대의 Claude 예약 작업이 해요.</p>
+  </section>
+
+  <section class="card">
+    <h2>트윗 수동 등록 · 숨기기</h2>
+    <div class="row">
+      <input id="url" placeholder="https://x.com/계정/status/숫자">
+      <select id="kind"><option value="official">공식</option><option value="info">정보 계정</option><option value="manga">만화 원본</option><option value="trans">만화 번역</option></select>
+      <button class="btn" id="addBtn" type="button">등록하러 가기</button>
+    </div>
+    <p class="note">누르면 트윗 주소가 복사되고 GitHub 실행 화면이 열려요. <b>Run workflow</b> → '수동 등록할 트윗 주소'에 붙여넣고, 종류 칸에 <code id="kindName">official</code> 입력 → 실행. 만화는 바로 등록되고, 소식은 '정리 대기'에 들어가서 다음 정리 때 한국어로 올라가요.</p>
+    <div class="row" style="margin-top:12px">
+      <input id="hid" placeholder="숨길 트윗 ID 또는 주소">
+      <button class="btn ghost" id="hideBtn" type="button">숨기러 가기</button>
+    </div>
+    <p class="note">ID가 복사돼요. '소식·만화에서 숨길 트윗 ID' 칸에 붙여넣고 실행. 잘못된 내용 수정은 Claude에게 요청하면 데이터 파일을 고쳐요.</p>
+  </section>
+
+  <section class="card"><h2>최근 실행 기록</h2><div class="scroll" id="runs"></div></section>
+  <section class="card"><h2>정리 결과 보고</h2><div id="reports"></div></section>
+  <section class="card"><h2>정리 대기 <span id="pendN" class="tag wait"></span></h2><div class="scroll" id="pending"></div></section>
+  <section class="card"><h2>번역 대기 중인 만화</h2><div id="notrans"></div></section>
+  <section class="card"><details><summary>제외한 글 (이유)</summary><div class="scroll" id="skipped" style="margin-top:10px"></div></details></section>
+  <section class="card"><details><summary>등록된 소식 (숨기기용 ID)</summary><div class="scroll" id="posts" style="margin-top:10px"></div></details></section>
+</div>
+<script>
+const S=window.DOGAM_STATUS||{},P=((window.DOGAM_SOCIAL||{}).posts)||[],M=window.DOGAM_MANGA||[];
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const at=s=>s?s.replace("T"," "):"-";
+const runs=S.runs||[],last=runs[runs.length-1]||{},rep=(S.reports||[]).slice().reverse(),lr=rep[0]||{};
+document.getElementById("stats").innerHTML=[
+ ["마지막 수집",at(S.last_run)],["다음 수집 예정",at(S.next_run)],
+ ["이번 새 글",(last.new_inbox||[]).length],["이번 새 만화",(last.new_manga||[]).length],
+ ["중복 제외",last.dup??0],["수집 실패",(last.fail||[]).length],
+ ["최근 정리 신규",lr.new??"-"],["최근 정리 수정",lr.updated??"-"],["정리 대기",(S.pending||[]).length]
+].map(([k,v])=>`<div class="stat"><small>${k}</small><b>${esc(v)}</b></div>`).join("");
+document.getElementById("runs").innerHTML=runs.length?`<table><tr><th>시각</th><th>확인 계정</th><th>새 글</th><th>새 만화</th><th>번역 연결</th><th>중복</th><th>실패</th></tr>${runs.slice().reverse().map(r=>`<tr><td>${at(r.at)}${r.manual?`<br><span class="tag">수동</span>`:""}</td><td>${r.checked}</td><td>${(r.new_inbox||[]).length}</td><td>${(r.new_manga||[]).length}</td><td>${(r.trans||[]).length}</td><td>${r.dup}</td><td>${(r.fail||[]).map(f=>`<span class="tag bad">@${esc(f.a)}</span>`).join(" ")||"<span class='tag ok'>없음</span>"}</td></tr>`).join("")}</table>`:`<p class="empty">아직 기록이 없어요</p>`;
+document.getElementById("reports").innerHTML=rep.length?rep.map(r=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b>${at(r.at)}</b> <span class="tag">${esc(r.by||"")}</span><br>
+ 신규 ${r.new??0} · 수정 ${r.updated??0} · 새 만화 ${r.manga??0} · 추가 일정 ${r.events??0} · 제외 ${r.skipped??0}
+ ${(r.list_new||[]).length?`<div class="note">신규: ${r.list_new.map(esc).join(" · ")}</div>`:""}
+ ${(r.list_updated||[]).length?`<div class="note">수정: ${r.list_updated.map(esc).join(" · ")}</div>`:""}
+ ${(r.list_events||[]).length?`<div class="note">일정: ${r.list_events.map(esc).join(" · ")}</div>`:""}
+ ${(r.fail||[]).length?`<div class="note">실패: ${r.fail.map(esc).join(" · ")}</div>`:""}</div>`).join(""):`<p class="empty">아직 보고가 없어요</p>`;
+const pend=S.pending||[];document.getElementById("pendN").textContent=pend.length;
+document.getElementById("pending").innerHTML=pend.length?`<table><tr><th>시각</th><th>계정</th><th>내용</th></tr>${pend.map(x=>`<tr><td>${at(x.at)}</td><td>@${esc(x.a)}<br><span class="tag">${x.kind==="info"?"정보":"공식"}</span></td><td class="txt"><a href="${esc(x.url)}" target="_blank" rel="noopener">${esc((x.text||"").slice(0,140))}</a></td></tr>`).join("")}</table>`:`<p class="empty">대기 중인 글이 없어요</p>`;
+const nt=S.no_trans||[];document.getElementById("notrans").innerHTML=nt.length?nt.map(x=>`<div class="row" style="padding:6px 0"><span class="tag wait">번역 대기</span> ${esc(x.d)} <a href="${esc(x.link)}" target="_blank" rel="noopener">원본</a></div>`).join(""):`<p class="empty">모든 만화에 번역이 연결돼 있어요</p>`;
+const sk=S.skipped||[];document.getElementById("skipped").innerHTML=sk.length?`<table>${sk.slice().reverse().map(x=>`<tr><td>${at(x.at)}</td><td>@${esc(x.a)}</td><td>${esc(x.note||"")}</td><td><a href="${esc(x.url)}" target="_blank" rel="noopener">원문</a></td></tr>`).join("")}</table>`:`<p class="empty">없어요</p>`;
+const tid=u=>(String(u||"").match(/status\/(\d+)/)||[])[1]||"";
+document.getElementById("posts").innerHTML=`<table><tr><th>제목</th><th>계정</th><th>ID</th></tr>${P.map(p=>`<tr><td>${esc(p.t)}</td><td>@${esc(p.a)}</td><td><code>${tid(p.u)}</code></td></tr>`).join("")}${M.map(m=>`<tr><td>${esc(m.title)}</td><td>@ngnchiikawa</td><td><code>${m.id}</code></td></tr>`).join("")}</table>`;
+const RUN="https://github.com/daunniy/wish-dogam/actions/workflows/news.yml";
+const copy=t=>{try{navigator.clipboard.writeText(t)}catch(e){}};
+document.getElementById("kind").onchange=e=>document.getElementById("kindName").textContent=e.target.value;
+document.getElementById("addBtn").onclick=()=>{const u=document.getElementById("url").value.trim();if(!/status\/\d+/.test(u)){alert("x.com/계정/status/숫자 형태의 트윗 주소를 넣어줘");return}copy(u);open(RUN,"_blank")};
+document.getElementById("hideBtn").onclick=()=>{const v=document.getElementById("hid").value.trim();const id=tid(v)||v.replace(/\D/g,"");if(!id){alert("트윗 ID나 주소를 넣어줘");return}copy(id);open(RUN,"_blank")};
+</script>
+</body>
+</html>
