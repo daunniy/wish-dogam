@@ -3241,7 +3241,7 @@ function renderNews(){
     <div class="nwtabs">${NWCAT.map(([k,l])=>`<button type="button" data-nwc="${k}" aria-pressed="${NWC===k}">${l}<span>${cnt(k)}</span></button>`).join("")}</div>
     ${NWC==="manga"?`<section class="nwq slim"><b>만화 보러가기</b><div class="nwqfav">${[["나가노 원본 (공식)","https://x.com/ngnchiikawa/media","𝕏"],["한국어 번역 · 신책방","https://x.com/lwlwlwchj/media","𝕏"],["지난 만화 아카이브","https://chiikawa.itblog.jp/ko/","🔗"]].map(([n,u,t])=>`<a href="${esc(u)}" target="_blank" rel="noopener"><i>${t}</i>${esc(n)}</a>`).join("")}</div></section>`:""}
     <div class="nwlist">${list.map(card).join("")||`<p class="evnone">${NWC==="manga"?"아직 정리된 연재가 없어요 · 위 링크에서 최신 만화를 볼 수 있어요":"일주일 안에 올라온 소식이 없어요"}</p>`}</div>
-    <p class="evfoot"><a href="admin.html" style="color:inherit">소식 관리</a> · 다가오는 발매·마감이 가까운 순으로 먼저, 지난 소식은 최근 순으로 보여줘요 · 최근 일주일 소식과 발매 예정만 · 매일 자동 갱신${((window.DOGAM_DATA||{}).feed||{}).at?` (${(window.DOGAM_DATA||{}).feed.at})`:""}</p></div>`;
+    <p class="evfoot">다가오는 발매·마감이 가까운 순으로 먼저, 지난 소식은 최근 순으로 보여줘요 · 최근 일주일 소식과 발매 예정만 · 매일 자동 갱신${((window.DOGAM_DATA||{}).feed||{}).at?` (${(window.DOGAM_DATA||{}).feed.at})`:""}</p></div>`;
 }
 /* 옆으로 넘기는 분류 줄: 다시 그려도 스크롤 위치 유지 + 고른 버튼이 보이게 */
 function keepChipScroll(fn){const sel=".nwtabs,.nwqfav,.nwqg,.evtabs";const pos=[...document.querySelectorAll(sel)].map(el=>el.scrollLeft);const y=scrollY;fn();window.scrollTo(0,y);
