@@ -16,6 +16,7 @@
 <script src="config.js"></script>
 <script src="data/events.js?v=10"></script>
 <script src="data/news.js?v=13"></script>
+<script src="data/tweets.js?v=1"></script>
 <script src="data/social.js?v=9"></script>
 <script src="data/split.js?v=4"></script>
 <script src="data/bundle.js"></script>
@@ -2043,6 +2044,44 @@ i.auto{font-style:normal;font-size:10px;font-weight:800;color:#fff;background:va
 .nwi p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.6!important;margin-top:2px!important}
 .nwi{min-height:390px}
 .nwi.mg{min-height:0}
+/* 소식 상세 창 · 이미지 뷰어 */
+.nwvsheet{width:min(620px,100%)!important;padding:22px 22px 18px}
+.nwvhd{display:flex;align-items:center;gap:8px;margin:0 40px 8px 0}.nwvhd .nwc{background:var(--pink)}
+.nwvwhen{font-size:12px;font-weight:800;color:var(--pink);background:color-mix(in srgb,var(--pink) 12%,#fff);padding:3px 8px;border-radius:7px}
+.nwvt{margin:0 0 6px;font-size:19px;font-weight:900;line-height:1.4}
+.nwvsum{margin:0 0 10px;font-size:13.5px;line-height:1.7;color:#4c5160}
+.nwvby{font-size:12.5px;color:#8a90a0;padding-bottom:12px;border-bottom:1px solid #f0f1f5;margin-bottom:12px}.nwvby b{color:#3b3f4c}
+.nwvp{margin-bottom:16px}.nwvpn{font-size:11.5px;font-weight:800;color:#9aa0ad;margin-bottom:6px}
+.nwvtx{margin:0 0 8px;font-size:14px;line-height:1.7;white-space:pre-wrap;word-break:break-word;color:#2f3340}
+.nwvg{display:grid;gap:6px;grid-template-columns:repeat(2,1fr)}.nwvg.n1{grid-template-columns:1fr}.nwvg.n3 > :first-child{grid-row:span 2}
+.nwvth,.mgpg{padding:0;border:0;background:#f4f5f8;border-radius:12px;overflow:hidden;cursor:zoom-in;display:block;width:100%}
+.nwvth{aspect-ratio:1/1}.nwvg.n1 .nwvth{aspect-ratio:auto;max-height:520px}.nwvg.n3 .nwvth:first-child{aspect-ratio:auto;height:100%}
+.nwvth img{width:100%;height:100%;object-fit:cover;display:block}.nwvg.n1 .nwvth img{object-fit:contain;max-height:520px;background:#fff}
+.nwvth.bad,.mgpg.bad{display:none}
+.nwvtab{display:flex;gap:6px;margin:4px 0 12px}.nwvtab button{flex:1;height:40px;border-radius:12px;border:0;background:#f3f4f7;font-weight:800;font-size:13.5px;color:#4c5160;cursor:pointer}
+.nwvtab button[aria-pressed="true"]{background:var(--pink);color:#fff}
+.mgpages{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}.mgpg img{width:100%;display:block;background:#fff}
+.nwvft{display:flex;flex-wrap:wrap;gap:8px;padding-top:12px;border-top:1px solid #f0f1f5}
+.nwvft a{display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 14px;border-radius:12px;background:#f3f4f7;color:#3b3f4c;font-size:13px;font-weight:700;text-decoration:none}
+.nwi[data-tw],.nwi[data-mg]{cursor:pointer}
+.nwi.mg .nwml button{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:4px;height:42px;border-radius:12px;border:0;font:inherit;font-size:14px;font-weight:800;background:#f3f4f7;color:#3b3f4c;cursor:pointer;white-space:nowrap}
+.nwi.mg .nwml button:last-child{background:color-mix(in srgb,var(--pink) 14%,#fff);color:color-mix(in srgb,var(--pink) 75%,#333)}
+.nwi.mg .nwml button small{font-size:11.5px;font-weight:700;opacity:.75;margin-left:4px}
+#imgView{position:fixed;inset:0;z-index:90;background:#0c0c12;color:#fff;user-select:none;-webkit-user-select:none}
+#imgView[hidden]{display:none}body.ivlock{overflow:hidden}
+.ivtop{position:absolute;top:0;left:0;right:0;z-index:3;display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:linear-gradient(rgba(0,0,0,.5),transparent)}
+.ivn{font-size:14px;font-weight:800}.ivx{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:17px;cursor:pointer}
+.ivtrack{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}.ivtrack::-webkit-scrollbar{display:none}
+#imgView.zoomed .ivtrack{overflow-x:hidden}
+.ivs{flex:0 0 100%;height:100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:pan-x}
+#imgView.zoomed .ivs{touch-action:none}
+.ivs img{max-width:100%;max-height:100%;object-fit:contain;transform-origin:center;will-change:transform;cursor:zoom-in}
+#imgView.zoomed .ivs img{cursor:grab}
+.ivnav{position:absolute;top:50%;z-index:3;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(255,255,255,.18);color:#fff;font-size:30px;line-height:1;cursor:pointer}
+.ivnav.prev{left:14px}.ivnav.next{right:14px}.ivnav:disabled{opacity:.25;cursor:default}
+.ivhint{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);font-size:12px;opacity:.6;pointer-events:none}
+@media (max-width:640px){.nwvsheet{padding:18px 16px 14px}.ivnav{display:none}.nwvt{font-size:17px}}
+
 .nwi .nwh{gap:6px}.nwi .nwc{flex:none;white-space:nowrap}.nwi .nww2{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nwi .nws{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nwi.mg .nwml a{white-space:nowrap}.nwi.mg .nwml a small{font-size:11.5px;font-weight:700;opacity:.75;margin-left:4px}
@@ -3168,13 +3207,13 @@ function renderNews(){
   const ytT=t=>t.replace(/^\d{8}_/,"").replace(/#\S+/g,"").replace(/\s+/g," ").trim();
   const card=e=>{
     if(e.yt){const v=e.yt;return `<a class="nwi" href="https://www.youtube.com/watch?v=${esc(v.id)}" target="_blank" rel="noopener"><div class="nwimg"><img src="https://i.ytimg.com/vi/${esc(v.id)}/mqdefault.jpg" alt="" loading="lazy"><span class="play">▶</span></div><div class="nwh"><span class="nwc">애니 영상</span><span class="nwd">${dstr(e.d,true)} 업로드</span></div><h4>${esc(ytT(v.t))}</h4><small class="nws">ちいかわアニメ 공식 유튜브 ${ic("go","i sm")}</small></a>`}
-    if(e.sp){const p=e.sp;return `<a class="nwi" href="${esc(p.u)}" target="_blank" rel="noopener">${pic(p.img,"sq",p.n)}<div class="nwh"><span class="nwc">${esc(p.k||"소식")}</span>${p.when?when(new Date(p.when+"T00:00"),true,p.w||"발매"):`<span class="nwd">${dstr(e.d,true)} 게시</span>`}</div><h4>${esc(p.t)}</h4><p>${esc(p.s)}</p><small class="nws">${esc(p.n)} @${esc(p.a)}${p.when?` · ${dstr(e.d,true)} 게시`:""} ${ic("go","i sm")}</small></a>`}
+    if(e.sp){const p=e.sp;const tw=twData(p.u)?twId(p.u):"";return `<a class="nwi" href="${esc(p.u)}" target="_blank" rel="noopener"${tw?` data-tw="${tw}"`:""}>${pic(p.img||twFirst(p.u),"sq",p.n)}<div class="nwh"><span class="nwc">${esc(p.k||"소식")}</span>${p.when?when(new Date(p.when+"T00:00"),true,p.w||"발매"):`<span class="nwd">${dstr(e.d,true)} 게시</span>`}</div><h4>${esc(p.t)}</h4><p>${esc(p.s)}</p><small class="nws">${esc(p.n)} @${esc(p.a)}${p.when?` · ${dstr(e.d,true)} 게시`:""} ${ic("go","i sm")}</small></a>`}
     if(e.ngm){const x=e.ngm;return `<a class="nwi" href="${esc(x.u)}" target="_blank" rel="noopener">${pic(x.img[0],"sq","나가노 마켓")}<div class="nwh"><span class="nwc">신상</span>${when(e.d,true)}</div><h4>나가노 마켓 신상 · 치이카와 ${x.n}종</h4><p>${esc(x.t.join(" · "))}</p><small class="nws">나가노 마켓 공식 사이트 ${ic("go","i sm")}</small></a>`}
     if(e.ngi){const x=e.ngi;return `<a class="nwi" href="${esc(x.u)}" target="_blank" rel="noopener">${pic(x.img,"","나가노 마켓")}<div class="nwh"><span class="nwc">공지</span><span class="nwd">${dstr(e.d,true)} 게시</span></div><h4>${esc(x.t)}</h4><small class="nws">나가노 마켓 공지 ${ic("go","i sm")}</small></a>`}
     if(e.mk){const m=e.mk;return `<a class="nwi" href="${esc(m.u)}" target="_blank" rel="noopener">${pic(m.img,"sq",m.src)}<div class="nwh"><span class="nwc">${lab[e.c]}</span><span class="nwd">${dstr(e.d,true)} 공개</span></div><h4>${esc(m.t)}</h4><small class="nws">${esc(m.src)} 공식 사이트 ${ic("go","i sm")}</small></a>`}
     if(e.gp){const g=e.gp;return `<a class="nwi" href="${esc(g.u)}" target="_blank" rel="noopener">${pic(g.img,"sq","반다이 가샤폰")}<div class="nwh"><span class="nwc">가챠</span>${when(e.d,e.full)}</div><h4>${esc(g.t)}${g.n>1?` <em class="nwn">${g.n}종</em>`:""}</h4><small class="nws">반다이 가샤폰 공식 사이트 ${ic("go","i sm")}</small></a>`}
     if(e.kuji){const k=e.kuji;return `<a class="nwi" href="${esc(k.u)}" target="_blank" rel="noopener">${pic(k.img,"wide","一番くじ")}<div class="nwh"><span class="nwc">쿠지</span>${when(e.d,e.full)}</div><h4>${esc(k.t)}</h4><small class="nws">一番くじ 공식 사이트 ${ic("go","i sm")}</small></a>`}
-    if(e.c==="manga"){const x=e.nw;const L=[[x.link,"일본어 원본",""],[x.ko,"한국어 번역",x.kosrc||""]].filter(l=>l[0]);return `<div class="nwi mg">${x.img?pic(x.img,"sq","나가노 만화"):""}<div class="nwh"><span class="nwc">나가노 만화</span><span class="nwd">${dstr(e.d,true)} 연재</span></div><h4>${esc(x.title)}</h4>${x.sum?`<p>${esc(x.sum)}</p>`:""}<div class="nwml">${L.map(([u,t,sub])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}${sub?`<small>${esc(sub)}</small>`:""} ${ic("go","i sm")}</a>`).join("")}</div></div>`}
+    if(e.c==="manga"){const x=e.nw;const L=[[x.link,"일본어 원본",""],[x.ko,"한국어 번역",x.kosrc||""]].filter(l=>l[0]);const mid=(twData(x.link)||(x.ko&&twData(x.ko)))?twId(x.link):"";const mimg=x.img||twFirst(x.link);return `<div class="nwi mg"${mid?` data-mg="${mid}" role="button" tabindex="0"`:""}>${mimg?pic(mimg,"sq","나가노 만화"):""}<div class="nwh"><span class="nwc">나가노 만화</span><span class="nwd">${dstr(e.d,true)} 연재</span></div><h4>${esc(x.title)}</h4>${x.sum?`<p>${esc(x.sum)}</p>`:""}<div class="nwml">${L.map(([u,t,sub],k)=>mid?`<button type="button" data-mgt="${k?"ko":"ja"}">${esc(t)}${sub?`<small>${esc(sub)}</small>`:""}</button>`:`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}${sub?`<small>${esc(sub)}</small>`:""} ${ic("go","i sm")}</a>`).join("")}</div></div>`}
     const x=e.nw;return `<a class="nwi" href="${esc(x.link)}" target="_blank" rel="noopener">${pic(x.img,"",x.src)}<div class="nwh"><span class="nwc">${lab[e.c]||""}</span>${x.when?when(e.d,true,x.w||"시작"):`<span class="nwd">${dstr(e.d,true)} 발표</span>`}</div><h4>${esc(x.title)}</h4><p>${esc(x.sum)}</p><small class="nws">${esc(x.src)} ${ic("go","i sm")}</small></a>`};
   const groups=NWDIR.k==="x"?(N.accounts||[]).map(g=>({g:g.g,list:g.list.map(([n,hh,note])=>({n,u:"https://x.com/"+hh,sub:"@"+hh,note}))})):NWSITES.map(g=>({g:g.g,list:g.list.map(([n,u,note,au])=>({n,u,sub:note.replace(" · 자동 소식",""),au}))}));
   const gi=Math.min(NWDIR.g,groups.length-1),cur=groups[gi]||{list:[]};
@@ -3199,6 +3238,80 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-nwc]");if(
   const o=document.getElementById("dirModal");if(o&&!o.hidden&&(e.target===o||e.target.closest(".dirx"))){o.hidden=true;document.body.classList.remove("evlock")}});
 function openDir(){let o=document.getElementById("dirModal");if(!o){o=document.createElement("div");o.id="dirModal";o.className="evmodal";document.body.appendChild(o)}
   o.innerHTML=`<div class="evsheet dirsheet" role="dialog" aria-modal="true" aria-label="공식 바로가기"><button type="button" class="evx dirx" aria-label="닫기">✕</button>${window.__nwDirFull?window.__nwDirFull():""}</div>`;o.hidden=false;document.body.classList.add("evlock")}
+/* ───── 소식·만화 상세 창 + 자체 이미지 뷰어 (트윗 본문·이미지·타래를 사이트 안에서) ───── */
+const twId=u=>{const m=String(u||"").match(/\/status\/(\d+)/);return m?m[1]:""};
+const twData=u=>{const id=twId(u),T=window.DOGAM_TWEETS||{};const t=T[id];return t&&t.posts&&t.posts.some(p=>p.media&&p.media.length||p.text)?t:null};
+const twImg=(u,size)=>u+"?name="+(size||"small");
+const twFirst=u=>{const t=twData(u);if(!t)return "";for(const p of t.posts)if(p.media&&p.media.length)return twImg(p.media[0]);return ""};
+const twAt=s=>{if(!s)return "";const d=new Date(s);return `${d.getFullYear()}.${d.getMonth()+1}.${d.getDate()} ${s.slice(11,16)}`};
+let NWV={imgs:[]};
+function nwModal(){let o=document.getElementById("nwModal");if(!o){o=document.createElement("div");o.id="nwModal";o.className="evmodal nwmodal";o.hidden=true;document.body.appendChild(o)}return o}
+function closeNwModal(){const o=document.getElementById("nwModal");if(o){o.hidden=true;o.innerHTML=""}document.body.classList.remove("evlock")}
+function nwPostsHTML(t,start){let n=start||0;return t.posts.map((p,i)=>{const imgs=(p.media||[]).map(u=>{NWV.imgs.push(u);return `<button type="button" class="nwvth" data-vi="${n++}"><img src="${esc(twImg(u))}" alt="" loading="lazy" onerror="this.parentNode.classList.add('bad')"></button>`}).join("");
+  return `<section class="nwvp">${t.posts.length>1?`<div class="nwvpn">${i===0?"원글":`타래 ${i}`}${p.at?` · ${twAt(p.at)}`:""}</div>`:""}${p.text?`<p class="nwvtx">${esc(p.text)}</p>`:""}${imgs?`<div class="nwvg n${Math.min((p.media||[]).length,4)}">${imgs}</div>`:""}</section>`}).join("")}
+function openTweetModal(id){
+  const P=((window.DOGAM_SOCIAL||{}).posts||[]).find(p=>twId(p.u)===id);const t=(window.DOGAM_TWEETS||{})[id];if(!P||!t)return false;
+  NWV={imgs:[]};const o=nwModal();
+  o.innerHTML=`<div class="evsheet nwvsheet" role="dialog" aria-modal="true" aria-label="${esc(P.t)}"><button type="button" class="evx nwvx" aria-label="닫기">✕</button>
+    <div class="nwvhd"><span class="nwc">${esc(P.k||"소식")}</span>${P.when?`<span class="nwvwhen">${esc(P.when.slice(5).replace("-","."))} ${esc(P.w||"")}</span>`:""}</div>
+    <h3 class="nwvt">${esc(P.t)}</h3>${P.s?`<p class="nwvsum">${esc(P.s)}</p>`:""}
+    <div class="nwvby"><b>${esc(P.n)}</b> @${esc(P.a)}${t.posts[0]&&t.posts[0].at?` · ${twAt(t.posts[0].at)}`:""}</div>
+    ${nwPostsHTML(t)}
+    <div class="nwvft"><a href="${esc(P.u)}" target="_blank" rel="noopener">X에서 원문 보기 ${ic("go","i sm")}</a></div></div>`;
+  o.hidden=false;document.body.classList.add("evlock");o.querySelector(".nwvsheet").scrollTop=0;return true}
+function openMangaModal(id,tab){
+  const x=((window.DOGAM_NEWS||{}).items||[]).find(i=>i.c==="manga"&&twId(i.link)===id);if(!x)return false;
+  const ja=twData(x.link),ko=x.ko?twData(x.ko):null;if(!ja&&!ko)return false;
+  const cur=tab==="ko"&&ko?"ko":ja?"ja":"ko";const t=cur==="ko"?ko:ja;
+  NWV={imgs:[]};const o=nwModal();
+  const imgs=[];t.posts.forEach(p=>(p.media||[]).forEach(u=>imgs.push(u)));NWV.imgs=imgs.slice();
+  o.innerHTML=`<div class="evsheet nwvsheet mgv" role="dialog" aria-modal="true" aria-label="${esc(x.title)}"><button type="button" class="evx nwvx" aria-label="닫기">✕</button>
+    <div class="nwvhd"><span class="nwc">나가노 만화</span></div><h3 class="nwvt">${esc(x.title)}</h3>
+    <div class="nwvtab">${[["ja","일본어 원본",ja],["ko","한국어 번역"+(x.kosrc?` · ${x.kosrc}`:""),ko]].filter(a=>a[2]).map(([k,l])=>`<button type="button" data-mgtab="${k}" aria-pressed="${k===cur}">${esc(l)}</button>`).join("")}</div>
+    <div class="mgpages">${imgs.map((u,i)=>`<button type="button" class="mgpg" data-vi="${i}"><img src="${esc(twImg(u,"large"))}" alt="${i+1}쪽" loading="lazy" onerror="this.parentNode.classList.add('bad')"></button>`).join("")||`<p class="evnone">이미지를 못 가져왔어요</p>`}</div>
+    ${t.posts.map(p=>p.text&&/[\p{L}\p{N}]/u.test(p.text)?`<p class="nwvtx">${esc(p.text)}</p>`:"").join("")}
+    <div class="nwvft"><a href="${esc(x.link)}" target="_blank" rel="noopener">일본어 원본 트윗 ${ic("go","i sm")}</a>${x.ko?`<a href="${esc(x.ko)}" target="_blank" rel="noopener">한국어 번역 트윗${x.kosrc?` (${esc(x.kosrc)})`:""} ${ic("go","i sm")}</a>`:""}</div></div>`;
+  o.dataset.mg=id;o.hidden=false;document.body.classList.add("evlock");return true}
+document.addEventListener("click",e=>{
+  const card=e.target.closest("[data-tw]");if(card&&!e.target.closest("[data-mgtab]")){if(openTweetModal(card.dataset.tw)){e.preventDefault();return}}
+  const mg=e.target.closest("[data-mg]");if(mg){const tb=e.target.closest("[data-mgt]");if(openMangaModal(mg.dataset.mg,tb?tb.dataset.mgt:"ja")){e.preventDefault();return}}
+  const tab=e.target.closest("[data-mgtab]");if(tab){const o=nwModal();openMangaModal(o.dataset.mg,tab.dataset.mgtab);return}
+  const th=e.target.closest("#nwModal [data-vi]");if(th){if(!th.classList.contains("bad"))openViewer(NWV.imgs,+th.dataset.vi);return}
+  const o=document.getElementById("nwModal");if(o&&!o.hidden&&(e.target===o||e.target.closest(".nwvx")))closeNwModal()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){const v=document.getElementById("imgView");if(v&&!v.hidden){closeViewer();return}const o=document.getElementById("nwModal");if(o&&!o.hidden)closeNwModal()}});
+/* 이미지 뷰어: 좌우 슬라이드·스와이프, 더블탭/더블클릭 확대, 두 손가락 확대, 확대 중 드래그 이동 */
+let IV=null;
+function openViewer(list,start){if(!list.length)return;let v=document.getElementById("imgView");if(!v){v=document.createElement("div");v.id="imgView";v.hidden=true;document.body.appendChild(v)}
+  v.innerHTML=`<div class="ivtop"><span class="ivn"></span><button type="button" class="ivx" aria-label="닫기">✕</button></div>
+    <div class="ivtrack">${list.map(u=>`<div class="ivs"><img src="${esc(twImg(u,"large"))}" alt="" draggable="false" onerror="if(!this.dataset.o){this.dataset.o=1;this.src='${esc(twImg(u,"orig"))}'}"></div>`).join("")}</div>
+    ${list.length>1?`<button type="button" class="ivnav prev" aria-label="이전">‹</button><button type="button" class="ivnav next" aria-label="다음">›</button>`:""}<div class="ivhint">두 번 탭하면 확대</div>`;
+  v.hidden=false;document.body.classList.add("ivlock");IV={v,track:v.querySelector(".ivtrack"),n:list.length,i:start||0,sc:1,x:0,y:0};
+  requestAnimationFrame(()=>{IV.track.scrollLeft=IV.i*IV.track.clientWidth;ivCount()});
+  IV.track.addEventListener("scroll",()=>{if(!IV)return;const i=Math.round(IV.track.scrollLeft/IV.track.clientWidth);if(i!==IV.i){ivReset();IV.i=i;ivCount()}},{passive:true});
+  ivGestures(v)}
+function closeViewer(){const v=document.getElementById("imgView");if(v){v.hidden=true;v.innerHTML=""}IV=null;document.body.classList.remove("ivlock")}
+function ivCount(){if(!IV)return;IV.v.querySelector(".ivn").textContent=`${IV.i+1} / ${IV.n}`;const p=IV.v.querySelector(".prev"),n=IV.v.querySelector(".next");if(p)p.disabled=IV.i===0;if(n)n.disabled=IV.i===IV.n-1}
+function ivGo(d){if(!IV)return;const i=Math.max(0,Math.min(IV.n-1,IV.i+d));ivReset();IV.track.scrollTo({left:i*IV.track.clientWidth,behavior:"smooth"})}
+function ivImg(){return IV&&IV.track.children[IV.i]&&IV.track.children[IV.i].querySelector("img")}
+function ivApply(){const im=ivImg();if(!im)return;im.style.transform=`translate(${IV.x}px,${IV.y}px) scale(${IV.sc})`;IV.v.classList.toggle("zoomed",IV.sc>1.01)}
+function ivReset(){if(!IV)return;IV.sc=1;IV.x=0;IV.y=0;IV.v.querySelectorAll(".ivs img").forEach(i=>i.style.transform="");IV.v.classList.remove("zoomed")}
+function ivClamp(){const im=ivImg();if(!im)return;const r=im.getBoundingClientRect(),w=r.width/IV.sc,h=r.height/IV.sc,mx=Math.max(0,(w*IV.sc-innerWidth)/2+40),my=Math.max(0,(h*IV.sc-innerHeight)/2+40);IV.x=Math.max(-mx,Math.min(mx,IV.x));IV.y=Math.max(-my,Math.min(my,IV.y))}
+function ivZoomAt(cx,cy,to){const im=ivImg();if(!im)return;const r=im.parentNode.getBoundingClientRect(),ox=cx-(r.left+r.width/2),oy=cy-(r.top+r.height/2);const k=to/IV.sc;IV.x=(IV.x-ox)*k+ox;IV.y=(IV.y-oy)*k+oy;IV.sc=to;if(to<=1){IV.x=0;IV.y=0}ivClamp();ivApply()}
+function ivGestures(v){const pts=new Map();let pinch=null,drag=null,lastTap=0;
+  v.addEventListener("click",e=>{if(e.target.closest(".ivx")||e.target===v.querySelector(".ivtop")){closeViewer();return}if(e.target.closest(".prev"))ivGo(-1);else if(e.target.closest(".next"))ivGo(1)});
+  v.addEventListener("dblclick",e=>{if(!e.target.closest(".ivs"))return;e.preventDefault();ivZoomAt(e.clientX,e.clientY,IV.sc>1.01?1:2.5)});
+  v.addEventListener("wheel",e=>{if(!e.target.closest(".ivs")||!(e.ctrlKey||IV.sc>1.01))return;e.preventDefault();ivZoomAt(e.clientX,e.clientY,Math.max(1,Math.min(5,IV.sc*(e.deltaY<0?1.15:0.87))))},{passive:false});
+  v.addEventListener("pointerdown",e=>{if(!e.target.closest(".ivs"))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pts.size===2){const [a,b]=[...pts.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y),sc:IV.sc,cx:(a.x+b.x)/2,cy:(a.y+b.y)/2};drag=null}
+    else if(IV.sc>1.01){drag={x:e.clientX,y:e.clientY,ox:IV.x,oy:IV.y};e.target.setPointerCapture&&e.target.setPointerCapture(e.pointerId)}
+    if(e.pointerType==="touch"&&pts.size===1){const now=Date.now();if(now-lastTap<300){ivZoomAt(e.clientX,e.clientY,IV.sc>1.01?1:2.5);lastTap=0}else lastTap=now}});
+  v.addEventListener("pointermove",e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    if(pinch&&pts.size===2){const [a,b]=[...pts.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);ivZoomAt(pinch.cx,pinch.cy,Math.max(1,Math.min(5,pinch.sc*d/pinch.d)))}
+    else if(drag){IV.x=drag.ox+e.clientX-drag.x;IV.y=drag.oy+e.clientY-drag.y;ivClamp();ivApply()}});
+  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=null;if(!pts.size)drag=null};
+  v.addEventListener("pointerup",up);v.addEventListener("pointercancel",up)}
+document.addEventListener("keydown",e=>{if(!IV)return;if(e.key==="ArrowLeft")ivGo(-1);else if(e.key==="ArrowRight")ivGo(1)});
+addEventListener("resize",()=>{if(IV){ivReset();IV.track.scrollLeft=IV.i*IV.track.clientWidth}});
 /* ───── 일정: 팝업·예약·발매 (한국/일본/대만·중국) ───── */
 let EVR="kr";
 function renderEvents(){

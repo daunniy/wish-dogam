@@ -41,6 +41,7 @@ jobs:
         if: github.event_name != 'push' && github.event.schedule != '13 9 * * *'
         run: |
           pip install cryptography pillow
+          python scripts/tweets.py || echo "트윗 수집 실패 (기존 데이터 유지)"
           python scripts/update.py
         env:
           MKT_LIMIT: ${{ inputs.mkt_limit || '200' }}
