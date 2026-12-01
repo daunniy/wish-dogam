@@ -15,8 +15,8 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <script src="config.js"></script>
 <script src="data/events.js?v=9"></script>
-<script src="data/news.js?v=11"></script>
-<script src="data/social.js?v=5"></script>
+<script src="data/news.js?v=12"></script>
+<script src="data/social.js?v=6"></script>
 <script src="data/split.js?v=4"></script>
 <script src="data/bundle.js"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -3146,7 +3146,10 @@ function newsEntries(){
   (F.maker||[]).forEach(m=>{const d=new Date(m.d+"T00:00");if(wk(d))out.push({c:m.kind==="경품"?"prize":m.kind==="가챠"?"gacha":"maker",d,full:true,mk:m})});
   ((window.DOGAM_SOCIAL||{}).posts||[]).forEach(p=>{const d=new Date(p.d+"T00:00"),w=p.when?new Date(p.when+"T00:00"):null;if(wk(d)||(w&&w>=now))out.push({c:p.c||"shop",d,full:true,sp:p})});
   ((window.DOGAM_NEWS||{}).items||[]).forEach(x=>{const d=new Date((x.when||x.d)+"T00:00");if(x.c==="manga"?(d-now)/DAY>=-30:wk(d))out.push({c:x.c==="collab"?"official":x.c,d,full:true,nw:x})});
-  return out.sort((a,b)=>b.d-a.d);
+  // 정렬 기준: ① 앞으로 있을 발매·오픈·마감(오늘 포함) → 가까운 날짜 순  ② 이미 지난 것 → 최근 순
+  // 기준 날짜 = 발매·진행일(있으면), 없으면 올라온 날
+  const key=e=>e.sp&&e.sp.when?new Date(e.sp.when+"T00:00"):e.d;
+  return out.sort((a,b)=>{const ka=key(a),kb=key(b),fa=ka>=now,fb=kb>=now;if(fa!==fb)return fa?-1:1;return fa?ka-kb:kb-ka});
 }
 function renderNews(){
   const N=window.DOGAM_NEWS||{accounts:[]},now=new Date();now.setHours(0,0,0,0);
@@ -3178,7 +3181,7 @@ function renderNews(){
     <div class="nwtabs">${NWCAT.map(([k,l])=>`<button type="button" data-nwc="${k}" aria-pressed="${NWC===k}">${l}<span>${cnt(k)}</span></button>`).join("")}</div>
     ${NWC==="manga"?`<section class="nwq slim"><b>만화 보러가기</b><div class="nwqfav">${[["나가노 원본 (공식)","https://x.com/ngnchiikawa/media","𝕏"],["한국어 번역 · 신책방","https://x.com/lwlwlwchj/media","𝕏"],["지난 만화 아카이브","https://chiikawa.itblog.jp/ko/","🔗"]].map(([n,u,t])=>`<a href="${esc(u)}" target="_blank" rel="noopener"><i>${t}</i>${esc(n)}</a>`).join("")}</div></section>`:""}
     <div class="nwlist">${list.map(card).join("")||`<p class="evnone">${NWC==="manga"?"아직 정리된 연재가 없어요 · 위 링크에서 최신 만화를 볼 수 있어요":"일주일 안에 올라온 소식이 없어요"}</p>`}</div>
-    <p class="evfoot">공식 사이트에 최근 일주일 안에 올라온 것과 발매 예정만 보여줘요 · 매일 자동 갱신${((window.DOGAM_DATA||{}).feed||{}).at?` (${(window.DOGAM_DATA||{}).feed.at})`:""}</p></div>`;
+    <p class="evfoot">다가오는 발매·마감이 가까운 순으로 먼저, 지난 소식은 최근 순으로 보여줘요 · 최근 일주일 소식과 발매 예정만 · 매일 자동 갱신${((window.DOGAM_DATA||{}).feed||{}).at?` (${(window.DOGAM_DATA||{}).feed.at})`:""}</p></div>`;
 }
 /* 옆으로 넘기는 분류 줄: 다시 그려도 스크롤 위치 유지 + 고른 버튼이 보이게 */
 function keepChipScroll(fn){const sel=".nwtabs,.nwqfav,.nwqg,.evtabs";const pos=[...document.querySelectorAll(sel)].map(el=>el.scrollLeft);const y=scrollY;fn();window.scrollTo(0,y);

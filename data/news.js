@@ -1,4 +1,5 @@
-/* 소식 탭 보조 데이터: 공식 계정 · 만화(단행본·잡지) 소식
+/* 소식 탭 보조 데이터: 공식 계정 목록 · 나가노 만화 연재 (트위터 글만)
+   일반 소식은 data/social.js (공식 X 글)에 넣기
    (공식몰·가챠 신상, 애니 영상, 일번쿠지는 자동으로 들어와요)
    c: manga 만화·책 / collab 콜라보·이벤트 (공식 계정 발표만)
    d: 소식이 나온 날   when: 발매·진행 날짜 (있으면)   src: 출처   link: 원문    만화(c:"manga"): link 일본어 원본 트윗 · ko 한국어 번역 트윗 · kosrc 번역한 곳 · img 만화 이미지
@@ -14,20 +15,7 @@ accounts:[
  {g:"매장·지역 한정",list:[["치이카와 랜드","chiikawa_land","공식 매장"],["마지카루 치이카와","magi_chiikawa","매지컬 치이카와 스토어"],["지역 한정 치이카와","gtchiikawa","지역 한정 굿즈"],["모구모구 혼포","chiikawamgmg","교토·가와고에"],["치이카와 베이커리","chiikawabakery","베이커리"],["치이카와 레스토랑","THEGUESTcafe","레스토랑"],["치이카와 라멘 부타","chiikawaramennp","라멘 부타"],["치이카와 포켓","chiikawa_pt_jp","게임·포켓 굿즈"]]}
 ],
 items:[
-{d:"2026-11-28",c:"manga",title:"치이카와 11월 28일 연재",link:"https://x.com/ngnchiikawa/status/2126643054543327465",ko:"https://x.com/lwlwlwchj/status/2126650086868521149",kosrc:"신책방"},
-{d:"2026-11-27",c:"manga",title:"치이카와 11월 27일 연재",link:"https://x.com/ngnchiikawa/status/2125986362369433847",ko:"https://x.com/lwlwlwchj/status/2125994676239081859",kosrc:"신책방"},
-{d:"2026-11-23",c:"manga",title:"치이카와 11월 23일 연재",link:"https://x.com/ngnchiikawa/status/2124874810572566772",ko:"https://x.com/lwlwlwchj/status/2124878834336203169",kosrc:"신책방"},
-{d:"2026-11-30",c:"collab",img:"img/news/caribbean.jpg",title:"캐리비안 베이 × 먼작귀 '윈터 스파 캐비'",sum:"12/3 ~ 2027/3/1 운영. 원작 온천 분위기의 스파, 캐릭터 조형물, 사우나, 밤만쥬 테마 '캐비포차' 운영. 온천 가습기·사우나 핸드타월·헤어핀·랜덤 키링 등 굿즈 판매, 감옥 테마 네컷사진 부스 운영. 기간 중 캐비 방문 당일 에버랜드 무료 입장(투파크 이벤트).",when:"2026-12-03",w:"오픈",src:"삼성물산 공식 뉴스룸",link:"https://news.samsungcnt.com/ko/%ec%a0%84%ec%b2%b4%ea%b8%b0%ec%82%ac/%eb%a6%ac%ec%a1%b0%ed%8a%b8%eb%b6%80%eb%ac%b8/2026-11-%ec%b9%98%ec%9d%b4%ec%b9%b4%ec%99%80%ec%99%80-%ed%95%a8%ea%bb%98%ed%95%98%eb%8a%94-%ea%b2%a8%ec%9a%b8-%ec%8a%a4%ed%8c%8c-%ec%97%ac%ed%96%89-%ec%ba%90%eb%a6%ac%eb%b9%84%ec%95%88-%eb%b2%a0%ec%9d%b4/"},
-{d:"2026-11-26",c:"collab",img:"img/news/xmas-market.jpg",title:"치이카와 크리스마스 마켓 굿즈 수주판매 (전체 고객)",sum:"예약판매에서 주문량만큼 생산하는 수주판매로 변경. 티켓이 없어도 주문 가능. 12/26 ~ 2027/1/10 접수, 치이카와 포켓 굿즈 스토어 예정. 세부 내용은 크리스마스 마켓 공식 X 추후 공지.",when:"2026-12-26",w:"수주판매 시작",src:"치이카와 크리스마스 마켓 공식",link:"https://contents-abema.com/chiikawa-christmas-market/news/"},
-{d:"2026-11-26",c:"collab",img:"img/news/xmas-market.jpg",title:"치이카와 크리스마스 마켓 수주판매 (티켓 소지자)",sum:"행사 티켓 소지자 대상(방문 여부 무관). 12/4 12:00 ~ 12/25 23:59 아소뷰 몰에서 접수. 티켓 1장당 각 상품 1개(랜덤 상품 8개)까지, 대형 풍선·쇼핑백·트리 우사기 누이·리스 누이 등 일부 제외.",when:"2026-12-04",w:"수주판매 시작",src:"치이카와 크리스마스 마켓 공식",link:"https://contents-abema.com/chiikawa-christmas-market/news/"},
-{d:"2026-11-24",c:"kuji",img:"img/news/anymy-winter.jpg",title:"2026 겨울 에니마이쿠지 치이카와",sum:"코타츠 디오라마 피규어, 코끼리 가습기, 연결형 마스코트 등 겨울 실내생활 콘셉트. 일본 세븐일레븐·이토요카도 판매.",when:"2026-12-12",w:"발매",src:"에니마이쿠지 공식",link:"https://anymy.jp/kuji/projects/31"},
-{d:"2026-11-27",c:"maker",img:"img/news/manmaru-choco.jpg",title:"치이카와 만마루야키 초콜릿맛",sum:"반다이 캔디 과자 신상, 초콜릿맛.",when:"2026-12-01",w:"발매",src:"반다이 캔디 공식",link:"https://www.bandai.co.jp/candy/products/2026/4570117935886000.html"},
-{d:"2026-11-27",c:"maker",img:"img/news/whip-mirror.jpg",title:"치이카와 휘핑 데코 거울",sum:"반다이 라이프스타일 잡화 신상, 1,100엔.",when:"2026-12-21",w:"발매",src:"라이프스타일 반다이 공식",link:"https://bandai-lifestyle.jp/products/details.php?detail=4543112280626000"},
-{d:"2026-11-27",c:"maker",img:"img/news/bookmark6.jpg",title:"북마크 컬렉션 치이카와 Vol.6",sum:"반다이 책갈피 컬렉션 6탄.",when:"2026-12-21",w:"발매",src:"라이프스타일 반다이 공식",link:"https://bandai-lifestyle.jp/products/details.php?detail=4582770092813000"},
-{d:"2026-11-27",c:"prize",img:"img/news/sega-dome.jpg",title:"치이카와 프리미엄 돔 쿠션 (랏코 & 헌책방)",sum:"세가 크레인게임 경품.",when:"2026-12-18",w:"등장",src:"세가 플라자 공식",link:"https://segaplaza.jp/prize/D123541/"},
-{d:"2026-11-20",c:"collab",img:"img/news/park-xmas.jpg",title:"치이카와 파크 크리스마스 한정 테마",sum:"11/20 ~ 12/25 크리스마스 사양으로 운영.",when:"2026-12-25",w:"까지",src:"치이카와 파크 공식",link:"https://chiikawapark-tokyo.jp/news/cm5k0_3-gq5p/"},
-{d:"2026-11-24",c:"collab",img:"img/news/pocket-wreath.jpg",title:"치이카와 포켓 크리스마스 리스 카드 특전",sum:"11/24 ~ 12/25 치이카와 포켓 굿즈 스토어 크리스마스 리스 카드 특전.",when:"2026-12-25",w:"까지",src:"치이카와 포켓 공식 (PR TIMES)",link:"https://prtimes.jp/main/html/rd/p/000000047.000156996.html"},
-{d:"2026-11-10",c:"collab",title:"포토그레이 × 치이카와 '제초자격증' 프레임",sum:"11/11 ~ 2027/3/16 포토그레이 제초자격증 포토프레임 운영.",when:"2027-03-16",w:"까지",src:"포토그레이 공식 X",link:"https://x.com/photogray_kr/status/2120063918500405652"},
-{d:"2026-11-25",c:"collab",img:"img/news/everland.jpg",title:"에버랜드 × 먼작귀 '홀리데이 위시'",sum:"국내 테마파크 첫 먼작귀 공식 협업. 12/19 ~ 2027/3/24 운영, 포토존·체험 콘텐츠·한정 굿즈 준비. 세부 프로그램은 에버랜드 홈페이지·SNS 순차 공개. 에버랜드·캐리비안 베이 한정 콜라보 굿즈 12월 중순부터 순차 출시.",when:"2026-12-19",w:"오픈",src:"삼성물산 공식 뉴스룸",link:"https://news.samsungcnt.com/ko/%EC%A0%84%EC%B2%B4%EA%B8%B0%EC%82%AC/%EB%A6%AC%EC%A1%B0%ED%8A%B8%EB%B6%80%EB%AC%B8/2026-11-%EC%98%AC%EA%B2%A8%EC%9A%B8-%EC%97%90%EB%B2%84%EB%9E%9C%EB%93%9C%C2%B7%EC%BA%90%EB%A6%AC%EB%B9%84%EC%95%88-%EB%B2%A0%EC%9D%B4%EC%97%90-%EB%A8%BC%EC%9E%91%EA%B7%80-%EB%9C%AC%EB%8B%A4/"},
-{d:"2026-11-18",c:"collab",img:"img/ev/sendai.jpg",title:"더현대 서울 '치이카와 클리닉' 팝업 2차 예약",sum:"11/27 ~ 2027/1/10 100% 사전예약제 팝업. 2차 예약(12/11 ~ 1/10 입장) 12/7 14시 오픈.",when:"2026-12-07",w:"예약 오픈",src:"대원미디어 · 팝콘D플레이 공식 예약",link:"https://www.popcondplay.com/reserve/view/121"}
+{d:"2026-11-28",c:"manga",img:"https://pbs.twimg.com/media/HYNalaAawAEU8lK?format=jpg&name=small",title:"치이카와 11월 28일 연재",link:"https://x.com/ngnchiikawa/status/2126643054543327465",ko:"https://x.com/lwlwlwchj/status/2126650086868521149",kosrc:"신책방"},
+{d:"2026-11-27",c:"manga",img:"https://pbs.twimg.com/media/HYEFU9QbgAATZKf?format=jpg&name=small",title:"치이카와 11월 27일 연재",link:"https://x.com/ngnchiikawa/status/2125986362369433847",ko:"https://x.com/lwlwlwchj/status/2125994676239081859",kosrc:"신책방"},
+{d:"2026-11-23",c:"manga",img:"https://pbs.twimg.com/media/HX0SXdNawAAfMIx?format=jpg&name=small",title:"치이카와 11월 23일 연재",link:"https://x.com/ngnchiikawa/status/2124874810572566772",ko:"https://x.com/lwlwlwchj/status/2124878834336203169",kosrc:"신책방"}
 ]};
