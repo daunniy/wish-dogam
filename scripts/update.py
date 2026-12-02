@@ -569,8 +569,9 @@ def update_market(catalog,added,extra,market,limit):
         if i["id"] in first: return 0
         if mv(i).get("p") and mv(i).get("v")!=3: return 1   # 예전 방식(기간 제한 없음) 시세부터 다시
         if not mv(i): return 2 if hot(i) else 3
-        return 4
-    pool.sort(key=lambda i:(rank(i),pop.get(i["id"],9999),mv(i).get("at","0000")))
+        # 이번 주 순위에 오르내리는 상품(최근 30일 거래 15건 이상)은 인기 순위 상품과 같은 묶음에서 오래된 것부터 돌아가며 갱신 (순위가 멈추지 않게)
+        return 4 if (hot(i) or (mv(i).get("recent") or 0)>=15) else 5
+    pool.sort(key=lambda i:(rank(i),mv(i).get("at","0000"),pop.get(i["id"],9999)))
     todo=[i for i in pool if i["id"] in first or mv(i).get("at")!=TODAY][:limit]   # 직접 지정한 건 오늘 구했어도 다시
     print("메루카리 시세 조회",len(todo),"개")
     ok=fail=0

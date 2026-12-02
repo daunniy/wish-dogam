@@ -1,6 +1,6 @@
-/* 치이카와 팝업·예약 일정 (직접 찾아서 정리 · 2026.12.01 기준)
+/* 치이카와 팝업·예약 일정 (직접 찾아서 정리 · 2026.12.02 기준)
    r: kr 한국 / jp 일본 / tw 대만·중국   t: 종류   s~e: 운영 기간   bk: 예약·판매 오픈 */
-window.DOGAM_EVENTS={updated:"2026-12-01",items:[
+window.DOGAM_EVENTS={updated:"2026-12-02",items:[
 {r:"jp",t:"팝업",title:"치이카와 모구모구 혼포 가마쿠라점 오픈",via:"입장 예약은 추후 공지",img:"https://pbs.twimg.com/media/HYakRcJXAAAOzX4.jpg?name=small",place:"가나가와현 가마쿠라",s:"2026-12-21",e:"2026-12-21",bk:[],note:"신규 상설 매장 · 한정 굿즈·입장 예약 정보는 공식 사이트·SNS 추후 공지",link:"https://x.com/chiikawamgmg/status/2127568506010915131"},
 {r:"jp",t:"팝업",title:"치이카와 파크 크리스마스",via:"아소뷰 사전 티켓 (매진 시간대는 당일권 없음)",img:"https://pbs.twimg.com/media/HYQpPz2aIAA5R58.jpg?name=small",place:"치이카와 파크 (도쿄)",s:"2026-11-20",e:"2026-12-25",bk:[],note:"크리스마스 사양 운영",link:"https://x.com/chiikawa_parkjp/status/2126873801837224329"},
 {r:"kr",t:"팝업",title:"캐리비안 베이 × 먼작귀 윈터 스파",via:"캐리비안 베이 입장권",img:"img/news/caribbean.jpg",place:"용인 캐리비안 베이",s:"2026-12-03",e:"2027-03-01",bk:[],note:"온천 스파·조형물·사우나 · 하버마스터 레스토랑 '밤만쥬의 캐비포차' · 나비오 상품점 '먼작귀 별별상점'(온천 가습기·사우나 핸드타월·헤어핀·랜덤 키링) · 감옥 테마 네컷사진 부스 · 에버랜드·캐비 한정 굿즈 12월 중순부터 순차 출시 · 방문 당일 에버랜드 무료(투파크)",link:"https://news.samsungcnt.com/ko/%ec%a0%84%ec%b2%b4%ea%b8%b0%ec%82%ac/%eb%a6%ac%ec%a1%b0%ed%8a%b8%eb%b6%80%eb%ac%b8/2026-11-%ec%b9%98%ec%9d%b4%ec%b9%b4%ec%99%80%ec%99%80-%ed%95%a8%ea%bb%98%ed%95%98%eb%8a%94-%ea%b2%a8%ec%9a%b8-%ec%8a%a4%ed%8c%8c-%ec%97%ac%ed%96%89-%ec%ba%90%eb%a6%ac%eb%b9%84%ec%95%88-%eb%b2%a0%ec%9d%b4/"},
@@ -22,6 +22,7 @@ window.DOGAM_EVENTS={updated:"2026-12-01",items:[
 {r:"jp",t:"팝업",title:"ちいかわ POP UP STORE 이온몰 나리타",via:"예약 없이 입장 (첫날 정리권 있을 수 있음)",img:"img/ev/ikebukuro.jpg",place:"이온몰 나리타 1F 나고미 광장",s:"2026-11-27",e:"2026-12-14",bk:[],link:"https://chiikawa-info.jp/pus.html"},
 {r:"jp",t:"팝업",title:"ちいかわ POP UP STORE 이온몰 하뉴",via:"예약 없이 입장 (첫날 정리권 있을 수 있음)",img:"img/ev/ikebukuro.jpg",place:"이온몰 하뉴 1F 동쪽 코트",s:"2026-11-28",e:"2026-12-13",bk:[],link:"https://chiikawa-info.jp/pus.html"},
 {r:"jp",t:"팝업",title:"ちいかわ POP UP STORE 미토 엑셀",via:"예약 없이 입장 (첫날 정리권 있을 수 있음)",img:"img/ev/ikebukuro.jpg",place:"미토 엑셀 본관 3F 특설회장",s:"2026-12-04",e:"2026-12-20",bk:[],link:"https://chiikawa-info.jp/pus.html"},
+{r:"jp",t:"팝업",title:"ちいかわ POP UP STORE 이온몰 신리후",via:"입장 예약 없음 · 공식 사이트 확인",img:"https://pbs.twimg.com/media/HYcohHeawAAYZfp.jpg?name=small",place:"미야기 이온몰 신리후 2F 라이브 스퀘어",s:"2026-12-15",e:"2027-01-05",bk:[],note:"미야기현 개최 확정",link:"https://x.com/chiikawa_popup/status/2127714945924218913"},
 {r:"jp",t:"팝업",title:"ちいかわ POP UP STORE 마루이 패밀리 미조노쿠치",via:"예약 없이 입장 (첫날 정리권 있을 수 있음)",img:"img/ev/ikebukuro.jpg",place:"마루이 패밀리 미조노쿠치 4F",s:"2026-12-11",e:"2027-01-10",bk:[],link:"https://chiikawa-info.jp/pus.html"},
 {r:"jp",t:"팝업",title:"ちいかわ POP UP STORE 이온몰 사노신토시",via:"예약 없이 입장 (첫날 정리권 있을 수 있음)",img:"img/ev/ikebukuro.jpg",place:"이온몰 사노신토시 1F",s:"2026-12-11",e:"2026-12-27",bk:[],link:"https://chiikawa-info.jp/pus.html"},
 {r:"jp",t:"팝업",title:"ちいかわ POP UP STORE 이온몰 시모다",via:"예약 없이 입장 (첫날 정리권 있을 수 있음)",img:"img/ev/ikebukuro.jpg",place:"이온몰 시모다 1F 중앙 북쪽 입구",s:"2026-12-11",e:"2026-12-27",bk:[],link:"https://chiikawa-info.jp/pus.html"},

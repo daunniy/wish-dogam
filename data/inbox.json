@@ -1568,7 +1568,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2127674069801656384",
@@ -1586,7 +1587,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2127689168608538954",
@@ -1605,7 +1607,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2127727497823559681",
@@ -1619,7 +1622,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_xmas",
-   "status": "new"
+   "status": "skip",
+   "note": "크리스마스 마켓 당일 품절 공지(타래)"
   },
   {
    "id": "2127730520071295355",
@@ -1633,7 +1637,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_xmas",
-   "status": "new"
+   "status": "skip",
+   "note": "크리스마스 마켓 당일 품절 공지(타래)"
   },
   {
    "id": "2127923368263573805",
@@ -1647,7 +1652,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 재고·정리권·입장 안내"
   },
   {
    "id": "2127913633242099752",
@@ -1663,7 +1669,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 재고·정리권·입장 안내"
   },
   {
    "id": "2127912489824534774",
@@ -1679,7 +1686,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 재고·정리권·입장 안내"
   },
   {
    "id": "2127751010525536549",
@@ -1695,7 +1703,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 재고·정리권·입장 안내"
   },
   {
    "id": "2127746733421838429",
@@ -1711,7 +1720,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 재고·정리권·입장 안내"
   },
   {
    "id": "2127741631793336592",
@@ -1727,7 +1737,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 재고·정리권·입장 안내"
   },
   {
    "id": "2127739659686142443",
@@ -1743,7 +1754,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 재고·정리권·입장 안내"
   },
   {
    "id": "2127736819378995529",
@@ -1759,7 +1771,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 재고·정리권·입장 안내"
   },
   {
    "id": "2127736361197482254",
@@ -1775,7 +1788,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 재고·정리권·입장 안내"
   },
   {
    "id": "2127728036384854431",
@@ -1791,7 +1805,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 재고·정리권·입장 안내"
   },
   {
    "id": "2127723850570055994",
@@ -1807,7 +1822,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 재고·정리권·입장 안내"
   },
   {
    "id": "2127723695779320124",
@@ -1823,7 +1839,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 재고·정리권·입장 안내"
   },
   {
    "id": "2127722368957297123",
@@ -1839,7 +1856,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 재고·정리권·입장 안내"
   },
   {
    "id": "2127759081792491601",
@@ -1853,7 +1871,8 @@
    "reply": false,
    "kind": "info",
    "src": "GoMa_ww",
-   "status": "new"
+   "status": "skip",
+   "note": "개인 감상·구매 인증"
   }
  ],
  "seen": []
