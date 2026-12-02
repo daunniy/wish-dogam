@@ -112,5 +112,23 @@
   "list_events": [
    "이온몰 신리후 팝업"
   ]
+ },
+ {
+  "at": "2026-12-02T10:34",
+  "by": "Claude 예약 정리",
+  "new": 2,
+  "updated": 0,
+  "manga": 0,
+  "events": 1,
+  "skipped": 10,
+  "fail": [],
+  "list_new": [
+   "세븐일레븐 × 치이카와 겨울 콜라보",
+   "치이카와 컬렉트북 경품"
+  ],
+  "list_updated": [],
+  "list_events": [
+   "세븐일레븐 치이카와 굿즈 발매"
+  ]
  }
 ]
