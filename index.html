@@ -2583,7 +2583,7 @@ const TABS=[["home","홈","home"],["all","도감","grid"],["events","일정","ca
 const NAVT=[["home","홈","home"],["all","도감","grid"],["events","일정","cal"],["news","소식","bell"],["mine","내 굿즈","heart"],["me","프로필","user"]];
 const MINE=["wish","bought","pass"];let MINE_LAST="wish";
 const navOn=k=>k==="mine"?MINE.includes(state.status):state.status===k;
-const volOf=i=>{const m=(typeof MKT!=="undefined"&&MKT[i.id])||null;return m&&!m.chk&&!(typeof mktOdd==="function"&&mktOdd(i))?(m.recent||0):0};
+const volOf=i=>{const m=(typeof MKT!=="undefined"&&MKT[i.id])||null;return m&&!m.chk&&!(typeof mktOdd==="function"&&mktOdd(i))?(m.rec7!=null?m.rec7:Math.round((m.recent||0)*7/30)):0};
 const SORTS=[["rec","내 취향 추천순"],["pop","인기순 (메루카리 거래량)"],["prem","플미 높은순"],["rel_new","출시 최신순"],["rel_old","출시 오래된순"],["price","가격 높은순"],["cheap","가격 낮은순"],["new","최근 담은순"]];
 const VIEWS=[["card","card","grid","카드"],["dex","dex","dex","도감"],["list","list","list","리스트"]];
 const RATES={KRW:1,JPY:9.4,CNY:190,TWD:45};
@@ -2851,11 +2851,11 @@ function renderHome(){clearInterval(HERO_T);const all=state.items;const today=da
   h+=`<section class="yhero"><h2>${esc(window.dogamNick?window.dogamNick():"나")}의 치이카와 도감</h2><form class="ysearch" id="ySearch" role="search"><svg class="i"><use href="#i-search"/></svg><input id="yq" type="search" placeholder="굿즈·시리즈·캐릭터 검색 (예: 인어섬, 마법, 가챠)" aria-label="굿즈 검색" autocomplete="off"><button type="submit">검색</button></form></section>`;
   const CHS=["치이카와","하치와레","우사기","모몽가","쿠리만쥬","시사","랏코","카니"];
   h+=`<section class="ychars"><div class="yhh"><h3>캐릭터 도감</h3><button type="button" class="hmore" data-hmore="all">전체 도감 보기 ›</button></div><div class="ycgrid">${CHS.map(c=>{const n=all.filter(i=>hasChar(i,c)).length,b=all.filter(i=>hasChar(i,c)&&i.status==="bought").length;return `<button type="button" class="ycg" data-ych="${esc(c)}" style="--cc:${CH_COLOR[c]||"#ccc"}"><span class="ycav">${AV[c]?`<img src="${AV[c]}" alt="">`:""}</span><b>${esc(c)}</b><small>${b?`<em>${b}</em> / `:""}${fmt(n)}</small></button>`}).join("")}</div></section>`;
-  const rsc=i=>{const m=(typeof MKT!=="undefined"&&MKT[i.id])||null;const v=m&&!m.chk&&!(typeof mktOdd==="function"&&mktOdd(i))?(m.recent||0):0;return v};
+  const rsc=i=>{const m=(typeof MKT!=="undefined"&&MKT[i.id])||null;const v=m&&!m.chk&&!(typeof mktOdd==="function"&&mktOdd(i))?(m.rec7!=null?m.rec7:Math.round((m.recent||0)*7/30)):0;return v};
   const rk=uniqLine(all.map(i=>[rsc(i),i]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).map(x=>x[1]),6);
   h+=`<div id="rsSlot">${state.loaded?restockHTML():""}</div>`;
   h+=`<div class="ysplit">`;
-  if(rk.length)h+=`<section class="hsec yrank"><div class="yhh"><h3>이번 주 순위</h3><span>메루카리 최근 30일 거래량</span><button type="button" class="hmore" data-hmore="pop">더 보기 ›</button></div>
+  if(rk.length)h+=`<section class="hsec yrank"><div class="yhh"><h3>이번 주 순위</h3><span>메루카리 최근 7일 거래량</span><button type="button" class="hmore" data-hmore="pop">더 보기 ›</button></div>
     <ol class="yrl">${rk.map((x,k)=>`<li class="yr recc${k<3?" top":""}" data-rid="${esc(x.id)}" role="button" tabindex="0"><span class="yrn">${k+1}</span><span class="yrt">${imgHtml(x)}</span><span class="yrb"><b>${esc(x.name)}</b><small>${esc(seriesOf(x)||kindOf(x)||"")}</small></span><span class="yvol"><b>${fmt(rsc(x))}</b><small>건 거래</small></span></li>`).join("")}</ol></section>`;
   const fr=uniqLine(fresh,40);
   if(fr.length){const per=6,pages=Math.ceil(fr.length/per);NEWPG=Math.min(NEWPG,pages-1);const pg=fr.slice(NEWPG*per,NEWPG*per+per);

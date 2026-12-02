@@ -539,7 +539,8 @@ def mkt_job(it):
     old=len(recent)<3   # 최근 30일 안에 3건이 안 모이면 더 예전 판매까지 (화면에 '오래된 시세'로 표시)
     top=(sold if old else recent)[:need];last=[t[1] for t in top]
     day=lambda t:time.strftime("%Y.%m.%d",time.gmtime(t+9*3600)) if t else ""
-    base={"at":TODAY,"v":3,"src":P["src"],"days":MKT_DAYS,"recent":len(recent)}
+    cut7=time.time()-7*86400
+    base={"at":TODAY,"v":3,"src":P["src"],"days":MKT_DAYS,"recent":len(recent),"rec7":sum(1 for t in sold if t[0]>=cut7)}   # recent=30일(시세용) · rec7=최근 7일 거래량(이번 주 순위용)
     if sold: base["last"]=[sold[0][1],day(sold[0][0])]   # 가장 최근에 팔린 가격·날짜
     if len(last)<3: return it["id"],{**base,"n":len(last)}
     if old: base["old"]=True
@@ -571,8 +572,8 @@ def update_market(catalog,added,extra,market,limit):
         if not mv(i): return 2 if hot(i) else 3
         # 이번 주 순위에 오르내리는 상품(최근 30일 거래 15건 이상)은 인기 순위 상품과 같은 묶음에서 오래된 것부터 돌아가며 갱신 (순위가 멈추지 않게)
         return 4 if (hot(i) or (mv(i).get("recent") or 0)>=15) else 5
-    pool.sort(key=lambda i:(rank(i),mv(i).get("at","0000"),pop.get(i["id"],9999)))
-    todo=[i for i in pool if i["id"] in first or mv(i).get("at")!=TODAY][:limit]   # 직접 지정한 건 오늘 구했어도 다시
+    pool.sort(key=lambda i:(rank(i),"rec7" in mv(i),mv(i).get("at","0000"),pop.get(i["id"],9999)))   # 7일 거래량이 아직 없는 상품부터
+    todo=[i for i in pool if i["id"] in first or mv(i).get("at")!=TODAY or "rec7" not in mv(i)][:limit]   # 직접 지정한 건 오늘 구했어도 다시
     print("메루카리 시세 조회",len(todo),"개")
     ok=fail=0
     with cf.ThreadPoolExecutor(3) as ex:
