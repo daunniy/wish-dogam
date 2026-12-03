@@ -1,6 +1,9 @@
-/* 치이카와 팝업·예약 일정 (직접 찾아서 정리 · 2026.12.02 기준)
+/* 치이카와 팝업·예약 일정 (직접 찾아서 정리 · 2026.12.03 기준)
    r: kr 한국 / jp 일본 / tw 대만·중국   t: 종류   s~e: 운영 기간   bk: 예약·판매 오픈 */
-window.DOGAM_EVENTS={updated:"2026-12-02",items:[
+window.DOGAM_EVENTS={updated:"2026-12-03",items:[
+{r:"jp",t:"예약",title:"세븐일레븐 치이카와 뚜껑 머그컵 예약",via:"일본 세븐일레븐 매장 예약",img:"https://pbs.twimg.com/media/HYfiW2aaQAAowXg.jpg?name=small",place:"일본 세븐일레븐 매장",s:"2026-12-03",e:"2026-12-03",bk:[],note:"각 5,000개 한정 · 예정 수량 도달 시 접수 종료",link:"https://x.com/711SEJ/status/2127948366420361428"},
+{r:"jp",t:"이벤트",title:"세븐일레븐 × 치이카와 중화만 라이트 X 캠페인",via:"@711SEJ 팔로우 + 인용 게시",img:"https://pbs.twimg.com/media/HYfsuB9boAAi-kA.jpg?name=small",place:"X (세븐일레븐 재팬 공식)",s:"2026-12-03",e:"2026-12-09",bk:[],note:"'빛나는! 치이카와 동글 중화만 라이트' 추첨 · LINE 미니앱 시리얼 응모 캠페인도 12/3부터 진행",link:"https://x.com/711SEJ/status/2128293146346107193"},
+{r:"kr",t:"발매",title:"롯데시네마 치이카와 플로킹 미니 피규어",via:"롯데시네마 판매 지점",img:"https://pbs.twimg.com/media/HYjBgZvakAAar8P.jpg?name=small",place:"롯데시네마 (판매 지점 공지 확인)",s:"2026-12-04",e:"2026-12-04",bk:[],note:"판매 지점은 롯데시네마 이벤트 공지 확인",link:"https://www.lottecinema.co.kr/NLCHS/Event/EventTemplateInfo?eventId=201010050526070"},
 {r:"jp",t:"팝업",title:"ちいかわ POP UP STORE 이온몰 기사라즈",via:"입장 예약 없음",img:"https://pbs.twimg.com/media/HYhkIZ_a4AAaVaC.jpg?name=small",place:"지바현 이온몰 기사라즈 1F 사우스 아트리움",s:"2026-12-16",e:"2026-12-27",bk:[],note:"상세는 공식 안내 페이지 확인",link:"https://chiikawa-info.jp/p26/pus_aksr/"},
 {r:"jp",t:"팝업",title:"ちいかわ POP UP STORE 다카사키 다카시마야",via:"입장 예약 없음",img:"https://pbs.twimg.com/media/HYhklnqaUAASw7V.jpg?name=small",place:"군마현 다카사키 다카시마야 6층 행사장",s:"2026-12-16",e:"2027-01-04",bk:[],note:"상세는 공식 안내 페이지 확인",link:"https://chiikawa-info.jp/p26/pus_tsts/"},
 {r:"jp",t:"이벤트",title:"영화 치이카와 입장자 특전 리바이벌 배포 (9~11탄)",via:"일본 상영관 (극장별 수량 한정)",img:"https://pbs.twimg.com/amplify_video_thumb/2127929914628440064/img/Nw2Oufk7zWZqcjty.jpg?name=small",place:"일본 『영화 치이카와 인어 섬의 비밀』 상영관",s:"2026-11-28",e:"2026-12-18",bk:[],note:"9탄 참 미니 피규어(4종) 11/28~12/4 · 10탄 고키겐 세이렌(3종) 12/5~12/11 · 11탄 참 미니 피규어(2종) 12/12~12/18 · 12탄 '비밀로 하려는 건 용서 못 라이트' 12/19부터",link:"https://chiikawa.toho-movie.jp/specialitem.html"},
