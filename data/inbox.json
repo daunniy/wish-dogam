@@ -5886,7 +5886,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2128821170996941153",
@@ -5902,7 +5903,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2128817762730721685",
@@ -5921,7 +5923,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2128817143169073186",
@@ -5938,7 +5941,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2128816808409059618",
@@ -5956,7 +5960,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2128776824813728004",
@@ -5973,7 +5978,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "치이카와 클리닉 2탄 소식에 연결"
   },
   {
    "id": "2128776573054505288",
@@ -5990,7 +5996,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "치이카와 클리닉 2탄 소식에 연결"
   },
   {
    "id": "2128776331832054157",
@@ -6007,7 +6014,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "치이카와 클리닉 2탄 소식에 연결"
   },
   {
    "id": "2128685753915850940",
@@ -6023,7 +6031,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2128323352125145557",
@@ -6039,7 +6048,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "카드다스·모아모아 씰껌 소식에 연결"
   },
   {
    "id": "2128685725562589398",
@@ -6055,7 +6065,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2128700830303834543",
@@ -6071,7 +6082,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2128676346041958812",
@@ -6085,7 +6097,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "홍백가합전 소식에 연결"
   },
   {
    "id": "2128670834336358732",
@@ -6099,7 +6112,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "홍백가합전 소식에 연결(대표 글로 교체)"
   },
   {
    "id": "2128655535109230682",
@@ -6115,7 +6129,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "베이커리 크리스마스 쇼퍼 소식에 연결"
   },
   {
    "id": "2128800611768660231",
@@ -6134,7 +6149,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "복신 쿠리만쥬 마스코트 소식에 연결"
   },
   {
    "id": "2128800685189902514",
@@ -6148,7 +6164,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "자전거 치이프라 소식에 연결"
   },
   {
    "id": "2128800774662860968",
@@ -6162,7 +6179,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "복신 쿠리만쥬 마스코트 소식에 연결"
   },
   {
    "id": "2128821445744885771",
@@ -6178,7 +6196,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 정리권·입장 안내"
   },
   {
    "id": "2128817875909791795",
@@ -6192,7 +6211,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 입장 종료 안내"
   },
   {
    "id": "2128809517970542664",
@@ -6206,7 +6226,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 입장 종료 안내"
   },
   {
    "id": "2128804965288468594",
@@ -6220,7 +6241,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 입장 종료 안내"
   },
   {
    "id": "2128800051866816805",
@@ -6234,7 +6256,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 입장 종료 안내"
   },
   {
    "id": "2128799343201472689",
@@ -6248,7 +6271,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 입장 종료 안내"
   },
   {
    "id": "2128777648566608147",
@@ -6264,7 +6288,8 @@
    "reply": false,
    "kind": "official",
    "src": "ngngoods_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2128778894509838736",
@@ -6281,7 +6306,8 @@
    "reply": false,
    "kind": "official",
    "src": "ngngoods_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "나가노 마켓 5주년 마스코트 소식에 연결"
   },
   {
    "id": "2128791869798928522",
@@ -6299,7 +6325,8 @@
    "reply": false,
    "kind": "official",
    "src": "ngngoods_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2128814188181258418",
@@ -6313,7 +6340,8 @@
    "reply": false,
    "kind": "info",
    "src": "GoMa_ww",
-   "status": "new"
+   "status": "done",
+   "note": "복신 쿠리만쥬 마스코트 소식에 연결"
   },
   {
    "id": "2128813636487655707",
@@ -6327,7 +6355,8 @@
    "reply": false,
    "kind": "info",
    "src": "GoMa_ww",
-   "status": "new"
+   "status": "skip",
+   "note": "예전 트윗 링크만 있음"
   },
   {
    "id": "2128815273537143043",
@@ -6345,7 +6374,183 @@
    "reply": false,
    "kind": "info",
    "src": "rakkodoidoi",
-   "status": "new"
+   "status": "done",
+   "note": "복신 쿠리만쥬 마스코트 소식에 연결"
+  },
+  {
+   "id": "2129010614521454859",
+   "a": "chiikawa_parkjp",
+   "n": "ちいかわパーク【公式】",
+   "url": "https://x.com/chiikawa_parkjp/status/2129010614521454859",
+   "at": "2026-12-05T09:31",
+   "text": "／\n #ちいかわパーク\nグッズ再入荷のお知らせ🛍\n＼  \n\n・ちいかわパーク ミニ小物チャーム（星）\n\n上記の商品が再入荷いたしました✨\n\n #ちいかわ #ちいかわパーク #Chiikawapark",
+   "media": [
+    "https://pbs.twimg.com/media/HYu8QotaAAAQDyi.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_parkjp",
+   "status": "done",
+   "note": "신규 등록"
+  },
+  {
+   "id": "2129010365174624363",
+   "a": "chiikawa_parkjp",
+   "n": "ちいかわパーク【公式】",
+   "url": "https://x.com/chiikawa_parkjp/status/2129010365174624363",
+   "at": "2026-12-05T09:30",
+   "text": "【グッズ品切れのお知らせ】\n\n・ちいかわパーク レンチキュラートートバッグ 4級は一緒に受けよう サックス/ネイビー ONE\n・ちいかわパーク Tシャツ 集合 ホワイト S\n・ちいかわパーク リバーシブルバケットハット みんな ライトブルー\n・ちいかわパーク ミニキャラチャーム （くりまんじゅう）\n\n上記の商品が欠品しております。\n再入荷の際は、改めてお知らせいたします。\n\n#ちいかわ #ちいかわパーク #Chiikawapark",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_parkjp",
+   "status": "skip",
+   "note": "품절 공지"
+  },
+  {
+   "id": "2129021643549032864",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2129021643549032864",
+   "at": "2026-12-05T10:14",
+   "text": "#ちいかわらんど金沢フォーラス店\n\n🍀新商品入荷のお知らせ🍀\n\n・カードダス\n\nが入荷いたしました🙌\n\nご来店の際はぜひチェックしてくださいね👀✨",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "카드다스·모아모아 씰껌 소식에 연결"
+  },
+  {
+   "id": "2129018264688959917",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2129018264688959917",
+   "at": "2026-12-05T10:01",
+   "text": "#ちいかわらんど名古屋パルコ店\n\n🎵新商品入荷のお知らせ🎵\n\nアニメちいかわ レジャーシートS\nアニメちいかわ ふんわりレジャーシート1畳／2畳\n\nが入荷致しました✨\nご来店の際はぜひチェックしてください‼️",
+   "media": [
+    "https://pbs.twimg.com/media/HYvK0oKaAAAfS6p.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "레저 시트 소식에 연결"
+  },
+  {
+   "id": "2129018011986313665",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2129018011986313665",
+   "at": "2026-12-05T10:00",
+   "text": "#ちいかわらんど池袋パルコ店 \n\n【ちいかわクリニック新商品コーナー整理券配布のお知らせ】\n\n本日も多くのお客様にご来店いただき、誠にありがとうございます。\nただ今よりお客様の安全確保のため、ちいかわクリニックコーナーの整理券を配布させていただきます。\n\n※ちいかわクリニックコーナーのご入場にはお一人様1枚整理券が必要となります。\n※整理券に記載された時間の5分前にちいかわらんど店頭までお集まりください。\n※整理券は、商品のご購入を約束するものではございません。\n※整理券はなくなり次第終了となります。\n※お時間はお選びいただけません。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장 정리권·입장 안내"
+  },
+  {
+   "id": "2129017311835439541",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2129017311835439541",
+   "at": "2026-12-05T09:57",
+   "text": "#ちいかわらんど大阪梅田店　\n\n＼✨新商品入荷のお知らせ✨／\n\n『アニメちいかわ レジャーシートS』\n『アニメちいかわ ふんわりレジャーシート1畳／2畳』\nが入荷致しました❗️\n\nぜひチェックしてくださいね👀",
+   "media": [
+    "https://pbs.twimg.com/media/HYvIgOHbsAAdGPj.jpg",
+    "https://pbs.twimg.com/media/HYvIgOTakAAxR4o.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "레저 시트 소식에 연결"
+  },
+  {
+   "id": "2129017231199920312",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2129017231199920312",
+   "at": "2026-12-05T09:57",
+   "text": "#ちいかわらんど大阪梅田店　\n\n＼✨新商品入荷のお知らせ✨／\n\n『フロッキーぷにぷにステッカー（全4種）』\n『フロッキーケーブルホルダー（全３種）』\nが入荷致しました❗️\n\nぜひチェックしてくださいね👀",
+   "media": [
+    "https://pbs.twimg.com/media/HYvImsrbkAAf71t.jpg",
+    "https://pbs.twimg.com/media/HYvImtCasAA7Fch.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "플로키 스티커 소식에 연결"
+  },
+  {
+   "id": "2129001403633049998",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2129001403633049998",
+   "at": "2026-12-05T08:54",
+   "text": "#ちいかわらんど福岡パルコ店\n【入場整理券配布のお知らせ】\n混雑緩和のため、只今より『11月27日(金)発売 ちいかわクリニック商品』への入場整理券を配布させていただきます。\n整理券は無くなり次第終了です。\n※9時50分以降の整理券の配布は開店後に店舗にて配布いたします。\n※購入をお約束するものではありません。お品物は売り切れる可能性がございます。\n※既に売り切れている商品もございます。\n※時間帯はお選び頂けません。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장 정리권·입장 안내"
+  },
+  {
+   "id": "2129016448601510143",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2129016448601510143",
+   "at": "2026-12-05T09:54",
+   "text": "#ちいかわらんど福岡パルコ店\n【入場整理券につきまして】\n『11月27日(金)発売 ちいかわクリニック商品』への入場整理券の配布ですが、\nパルコ正面入り口での整理券配布は終了しました。\n開店後は８階キデイランド（ちいかわらんど）店頭にて整理券配布いたします。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장 정리권·입장 안내"
+  },
+  {
+   "id": "2129014064391278906",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2129014064391278906",
+   "at": "2026-12-05T09:44",
+   "text": "#ちいかわらんど新宿店\n\n【12月5日（土）ちいかわクリニック新商品コーナー入場について】\n \nただいまよりお客様の安全確保のため、キデイランド新宿店1階店頭正面入り口にてちいかわ新商品コーナー入場整理券を配布いたします。\n新商品コーナーのご入場にはお一人様1枚整理券が必要となります。\n整理券に記載された時間の5分前にキデイランド新宿店2階のちいかわらんど店頭までお集まりください。\n指定時間に遅れた場合ご入店いただけない可能性がございます。予めご了承ください。\n\n※整理券は商品のご購入をお約束するものではございません。\n※お会計は整理券1枚につき1回のみとなり、新商品コーナーの再入場はできませんのでご注意ください。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장 정리권·입장 안내"
+  },
+  {
+   "id": "2129012397797196091",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2129012397797196091",
+   "at": "2026-12-05T09:38",
+   "text": "#ちいかわらんど越谷レイクタウン店\n\nただいまより、\n混雑緩和のため3階P3立体駐車場にて入店整理券を配布いたします。\nご入店にはお1人様1枚整理券が必要となります。\n整理券に記載された時間の10分前に3階P3立体駐車場までお集まりいただくようにお願いいたします。\n指定時間に遅れた場合、ご入店できません。予めご了承ください。\n\n※整理券は商品のご購入をお約束するものではございません。\n※整理券は1日1枚までのお渡しとさせていただきます。\n※お会計は整理券1枚につき1回のみ、再入場はできません。\n※お連れ様がいる場合は、集まってから整理券をお受け取りください。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장 정리권·입장 안내"
   }
  ],
  "seen": []

@@ -1,6 +1,11 @@
-/* 치이카와 팝업·예약 일정 (직접 찾아서 정리 · 2026.12.04 기준)
+/* 치이카와 팝업·예약 일정 (직접 찾아서 정리 · 2026.12.05 기준)
    r: kr 한국 / jp 일본 / tw 대만·중국   t: 종류   s~e: 운영 기간   bk: 예약·판매 오픈 */
-window.DOGAM_EVENTS={updated:"2026-12-04",items:[
+window.DOGAM_EVENTS={updated:"2026-12-05",items:[
+{r:"jp",t:"팝업",title:"ちいかわ POP UP STORE 긴테쓰 백화점 나라점",via:"예약 없이 입장 (상세는 공식 페이지)",img:"https://pbs.twimg.com/media/HYsXSJoasAAd1mT.jpg?name=small",place:"긴테쓰 백화점 나라점 3F 행사장 (나라)",s:"2026-12-18",e:"2027-01-04",bk:[],note:"",link:"https://chiikawa-info.jp/p26/pus_kthn/"},
+{r:"jp",t:"팝업",title:"ちいかわ POP UP STORE 소고 오미야점",via:"예약 없이 입장 (상세는 공식 페이지)",img:"https://pbs.twimg.com/media/HYsXgyyboAE0UPI.jpg?name=small",place:"소고 오미야점 7F 행사장 (사이타마)",s:"2026-12-18",e:"2027-01-12",bk:[],note:"",link:"https://chiikawa-info.jp/p26/pus_sgom/"},
+{r:"jp",t:"발매",title:"치이카와 마켓 12/18 신상 발매 · 자전거 치이프라 선행 예약",via:"치이카와 마켓 (공식 통판) 11:00",img:"https://pbs.twimg.com/media/HYsE3wbboAA1_dv.jpg?name=small",place:"치이카와 마켓 · 치이카와 랜드",s:"2026-12-18",e:"2026-12-18",bk:[{l:"치이카와 마켓 발매·예약",at:"2026-12-18T11:00"}],note:"복신 쿠리만쥬·오카메 마스코트 · 상냥해진 우사기와 부적 세트 등 · 자전거 치이프라는 12/25 발매",link:"https://x.com/chiikawa_market/status/2128800611768660231"},
+{r:"jp",t:"발매",title:"나가노 마켓 12/18 신상 발매 · 5주년 배달원 마스코트 예약",via:"나가노 마켓 (공식 통판) 11:00",img:"https://pbs.twimg.com/media/HYrv-8PbAAAeVhg.jpg?name=small",place:"나가노 마켓",s:"2026-12-18",e:"2026-12-18",bk:[{l:"나가노 마켓 발매·예약",at:"2026-12-18T11:00"}],note:"Colorful KUMA · 연회 마스코트 · 후와모치 누이 S · 배달원 한정 마스코트 예약 (전종 예약 시 송료 무료)",link:"https://x.com/nagano_market/status/2128777648566608147"},
+{r:"jp",t:"이벤트",title:"치이카와·하치와레·우사기 이온몰 구미야마 그리팅",via:"정리권 등은 회장 홈페이지 안내",img:"https://pbs.twimg.com/media/HYqJrOga0AAMcmm.jpg?name=small",place:"이온몰 구미야마 (교토)",s:"2026-12-12",e:"2026-12-12",bk:[],note:"11:00 · 14:00 · 16:00 3회",link:"https://x.com/chiikawa_kouhou/status/2128700830303834543"},
 {r:"jp",t:"발매",title:"치이카와 웨하스 응원 카드 컬렉션 발매",via:"일본 전국 과자 매장",img:"https://pbs.twimg.com/media/HYqBK5aacAAcg6S.jpg?name=small",place:"일본 전국 과자 매장",s:"2026-12-07",e:"2026-12-07",bk:[],note:"메탈릭 카드 전 25종",link:"https://x.com/candytoy_c/status/2128655825187250236"},
 {r:"jp",t:"예약",title:"세븐일레븐 치이카와 뚜껑 머그컵 예약",via:"일본 세븐일레븐 매장 예약",img:"https://pbs.twimg.com/media/HYfiW2aaQAAowXg.jpg?name=small",place:"일본 세븐일레븐 매장",s:"2026-12-03",e:"2026-12-03",bk:[],note:"각 5,000개 한정 · 예정 수량 도달 시 접수 종료",link:"https://x.com/711SEJ/status/2127948366420361428"},
 {r:"jp",t:"이벤트",title:"세븐일레븐 × 치이카와 중화만 라이트 X 캠페인",via:"@711SEJ 팔로우 + 인용 게시",img:"https://pbs.twimg.com/media/HYfsuB9boAAi-kA.jpg?name=small",place:"X (세븐일레븐 재팬 공식)",s:"2026-12-03",e:"2026-12-09",bk:[],note:"'빛나는! 치이카와 동글 중화만 라이트' 추첨 · LINE 미니앱 시리얼 응모 캠페인도 12/3부터 진행",link:"https://x.com/711SEJ/status/2128293146346107193"},
