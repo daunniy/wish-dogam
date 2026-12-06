@@ -1,6 +1,7 @@
 /* 치이카와 팝업·예약 일정 (직접 찾아서 정리 · 2026.12.05 기준)
    r: kr 한국 / jp 일본 / tw 대만·중국   t: 종류   s~e: 운영 기간   bk: 예약·판매 오픈 */
-window.DOGAM_EVENTS={updated:"2026-12-05",items:[
+window.DOGAM_EVENTS={updated:"2026-12-06",items:[
+{r:"kr",t:"이벤트",title:"CGV 치이카와 인어섬의 비밀 앙코르 TTT 특전",via:"CGV 대상 극장 (소진 시까지)",img:"https://pbs.twimg.com/media/HYyOOInaEAElAJp.jpg?name=small",place:"CGV 대상 극장 (공지 확인)",s:"2026-12-10",e:"2026-12-31",bk:[],note:"12/10부터 소진 시까지 배포 · 히든 티켓도 있음 · 종료일은 소진 시까지라 임시값",link:"https://x.com/rakkodoidoi/status/2129233791348879432"},
 {r:"jp",t:"팝업",title:"ちいかわ POP UP STORE 긴테쓰 백화점 나라점",via:"예약 없이 입장 (상세는 공식 페이지)",img:"https://pbs.twimg.com/media/HYsXSJoasAAd1mT.jpg?name=small",place:"긴테쓰 백화점 나라점 3F 행사장 (나라)",s:"2026-12-18",e:"2027-01-04",bk:[],note:"",link:"https://chiikawa-info.jp/p26/pus_kthn/"},
 {r:"jp",t:"팝업",title:"ちいかわ POP UP STORE 소고 오미야점",via:"예약 없이 입장 (상세는 공식 페이지)",img:"https://pbs.twimg.com/media/HYsXgyyboAE0UPI.jpg?name=small",place:"소고 오미야점 7F 행사장 (사이타마)",s:"2026-12-18",e:"2027-01-12",bk:[],note:"",link:"https://chiikawa-info.jp/p26/pus_sgom/"},
 {r:"jp",t:"발매",title:"치이카와 마켓 12/18 신상 발매 · 자전거 치이프라 선행 예약",via:"치이카와 마켓 (공식 통판) 11:00",img:"https://pbs.twimg.com/media/HYsE3wbboAA1_dv.jpg?name=small",place:"치이카와 마켓 · 치이카와 랜드",s:"2026-12-18",e:"2026-12-18",bk:[{l:"치이카와 마켓 발매·예약",at:"2026-12-18T11:00"}],note:"복신 쿠리만쥬·오카메 마스코트 · 상냥해진 우사기와 부적 세트 등 · 자전거 치이프라는 12/25 발매",link:"https://x.com/chiikawa_market/status/2128800611768660231"},

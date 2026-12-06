@@ -381,5 +381,31 @@
    "애니 치이카와 레저 시트"
   ],
   "list_events": []
+ },
+ {
+  "at": "2026-12-06T11:00",
+  "by": "Claude 예약 정리",
+  "new": 2,
+  "updated": 5,
+  "manga": 0,
+  "events": 1,
+  "skipped": 9,
+  "fail": [
+   "chiikawa_parkjp 타임라인 못 읽음 (404)"
+  ],
+  "list_new": [
+   "CGV 치이카와 인어섬의 비밀 앙코르 TTT 특전",
+   "한국 맥도날드 × 치이카와 피규어 출시 예정"
+  ],
+  "list_updated": [
+   "오니기리 팍 봉투",
+   "레저 시트",
+   "플로키 스티커·케이블 홀더 입고",
+   "mitamemo 북클립 2",
+   "실링 핀즈"
+  ],
+  "list_events": [
+   "CGV 앙코르 TTT 특전"
+  ]
  }
 ]
