@@ -7348,7 +7348,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "치이포케 크리스마스 챌린지 소식에 연결"
   },
   {
    "id": "2129399654232264965",
@@ -7362,7 +7363,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_xmas",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 품절 공지"
   },
   {
    "id": "2129490407306502197",
@@ -7376,7 +7378,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_xmas",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 품절 공지"
   },
   {
    "id": "2129494094577811727",
@@ -7390,7 +7393,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_xmas",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 품절 공지"
   },
   {
    "id": "2129376644280504662",
@@ -7408,7 +7412,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_parkjp",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2129376093098606860",
@@ -7422,7 +7427,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_parkjp",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 품절 공지"
   },
   {
    "id": "2129466271444107655",
@@ -7436,7 +7442,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 품절 공지"
   },
   {
    "id": "2129443106974232582",
@@ -7450,7 +7457,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 정리권·입장 안내"
   },
   {
    "id": "2129439769809834048",
@@ -7464,7 +7472,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 정리권·입장 안내"
   },
   {
    "id": "2129439639018799564",
@@ -7478,7 +7487,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 정리권·입장 안내"
   },
   {
    "id": "2129438272527183922",
@@ -7494,7 +7504,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "플로키 스티커·케이블 홀더 소식에 연결"
   },
   {
    "id": "2129433830826401952",
@@ -7508,7 +7519,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 정리권·입장 안내"
   },
   {
    "id": "2129420440427024811",
@@ -7522,7 +7534,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 정리권·입장 안내"
   },
   {
    "id": "2129418558002335867",
@@ -7538,7 +7551,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "레저 시트 소식에 연결"
   },
   {
    "id": "2129406014227366312",
@@ -7554,7 +7568,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "오니기리 팍 봉투 소식에 연결"
   },
   {
    "id": "2129393035305947190",
@@ -7568,7 +7583,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 정리권·입장 안내"
   },
   {
    "id": "2129391474748055631",
@@ -7582,7 +7598,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 정리권·입장 안내"
   },
   {
    "id": "2129391415792972224",
@@ -7596,7 +7613,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 정리권·입장 안내"
   },
   {
    "id": "2129407421584183717",
@@ -7612,7 +7630,150 @@
    "reply": false,
    "kind": "info",
    "src": "rakkodoidoi",
-   "status": "new"
+   "status": "done",
+   "note": "광저우 팝업 소식에 연결"
+  },
+  {
+   "id": "2129506014827626751",
+   "a": "chiikawa_xmas",
+   "n": "ちいかわクリスマスマーケット【公式】",
+   "url": "https://x.com/chiikawa_xmas/status/2129506014827626751",
+   "at": "2026-12-06T18:19",
+   "text": "◼️グッズ\n・ちいかわクリスマスマーケット サンタさんなマスコット（くりまんじゅう）",
+   "media": [],
+   "via": "",
+   "reply": true,
+   "kind": "official",
+   "src": "chiikawa_xmas",
+   "status": "skip",
+   "note": "당일 품절 공지"
+  },
+  {
+   "id": "2129509221645566270",
+   "a": "chiikawa_xmas",
+   "n": "ちいかわクリスマスマーケット【公式】",
+   "url": "https://x.com/chiikawa_xmas/status/2129509221645566270",
+   "at": "2026-12-06T18:32",
+   "text": "◼️鎧さんマーケットパーツ\n・ちいかわクリスマスマーケット 【鎧さんマーケット】カスタムキーチャーム アクリルパーツ（うさぎ）",
+   "media": [],
+   "via": "",
+   "reply": true,
+   "kind": "official",
+   "src": "chiikawa_xmas",
+   "status": "skip",
+   "note": "당일 품절 공지"
+  },
+  {
+   "id": "2129501113669857353",
+   "a": "anymyplay",
+   "n": "エニマイ",
+   "url": "https://x.com/anymyplay/status/2129501113669857353",
+   "at": "2026-12-06T18:00",
+   "text": "／\n📢エニマイくじ🍊ちいかわ 12/12(土)発売予定！\n＼\n\n最後の1枚を引くと貰える\nラスト賞は、あのこの『振り子時計』\n\nしっぽがゆらゆらと動きます👀\n（盤面には、ちいかわたちもいるよ😊）\n\n可愛くて、インパクトも大‼️なアイテムです♪\n\n詳細🔗https://anymy.jp/kuji/projects/31\n\n#ちいかわ #エニマイくじ",
+   "media": [
+    "https://pbs.twimg.com/amplify_video_thumb/2125038345613135872/img/5WIdbKNvzoOSQiFa.jpg",
+    "https://pbs.twimg.com/media/HX2nHczbEAAdtPV.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "anymyplay",
+   "status": "done",
+   "note": "에니마이쿠지 치이카와 소식에 연결"
+  },
+  {
+   "id": "2129516575850176515",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2129516575850176515",
+   "at": "2026-12-06T19:01",
+   "text": "#ちいかわらんど金沢フォーラス店 \n\n【お品切れのお知らせ】   \n\n・カードダス\n\nは大好評につきお品切れいたしました。   \n次回入荷は未定となります。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "당일 품절 공지"
+  },
+  {
+   "id": "2129515926467068104",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2129515926467068104",
+   "at": "2026-12-06T18:58",
+   "text": "#ちいかわらんど東京スカイツリータウン・ソラマチ店\n\n【整理券配布終了のお知らせ】\n\n本日の整理券配布は終了いたしました。\nフリー入場のご案内はございません。あらかじめご了承ください。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장별 정리권·입장 안내"
+  },
+  {
+   "id": "2129515524455621019",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2129515524455621019",
+   "at": "2026-12-06T18:57",
+   "text": "#ちいかわらんど金沢フォーラス店 \n\n💕新商品入荷のお知らせ💕\n\n『アニメちいかわ デコステッカー ガムつき』\n\nが入荷いたしました✨\n\n※1会計につき1BOX（20点）までの購入制限がございます。\n\nご来店の際はぜひチェックしてみてくださいね🎀",
+   "media": [
+    "https://pbs.twimg.com/media/HY2PFEpa4AErTDe.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "데코 스티커 껌 소식에 연결"
+  },
+  {
+   "id": "2129510460001235348",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2129510460001235348",
+   "at": "2026-12-06T18:37",
+   "text": "#ちいかわらんど福岡パルコ店\n【12月7日(月)　ちいかわクリニック商品販売について】\n混雑緩和のため、「11月27日(金)発売 ちいかわクリニック商品」をお求めのお客様は、添付画像を確認いただき、お並びをお願いいたします。\n※状況に応じて整理券の配布に切り替えさせていただく場合がございます。",
+   "media": [
+    "https://pbs.twimg.com/media/HY2JgIcbgAA4Dyr.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장별 정리권·입장 안내"
+  },
+  {
+   "id": "2129501971543728348",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2129501971543728348",
+   "at": "2026-12-06T18:03",
+   "text": "＃ちいかわらんど福岡パルコ店\n\n🍓新商品のお知らせ🍓\n\n・アニメちいかわ　おにぎりパクッと袋\n・アニメちいかわ　レジャーシートS\n・アニメちいかわ　ふんわりレジャーシート1畳／2畳  \n\nが入荷いたしました。\nぜひチェックしてくださいね✨",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "오니기리 팍 봉투 소식에 연결 (레저 시트 입고는 레저 시트 소식 pts 보강)"
+  },
+  {
+   "id": "2129496096091300304",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2129496096091300304",
+   "at": "2026-12-06T17:40",
+   "text": "＃ちいかわらんど福岡パルコ店\n\n🍓新商品のお知らせ🍓\n\n・デジタルスケール 2kg\n・時計付防水タイマー\n\nが入荷いたしました✨\n\nご来店の際にはぜひチェックしてみて下さい🎶",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "방수 타이머·디지털 저울 소식에 연결"
   }
  ],
  "seen": []
