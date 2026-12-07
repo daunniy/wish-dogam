@@ -6,11 +6,8 @@ on:
     - cron: "13 9 * * *"     # 매일 저녁 6:13 (한국 시간) 재입고만 확인
   workflow_dispatch:          # Actions 탭에서 'Run workflow'로 바로 실행
     inputs:
-      mkt_limit:
-        description: "이번에 메루카리 시세를 구할 상품 수 (보통 200)"
-        default: "200"
-      mkt_first:
-        description: "먼저 구할 상품 id (쉼표로 구분, 비워도 됨)"
+      note:
+        description: "(미사용) 메루카리 자동 수집은 하지 않아요"
         default: ""
   push:
     branches: [main]          # 내가 파일을 고치면 사이트에 바로 반영
@@ -43,10 +40,13 @@ jobs:
           pip install cryptography pillow
           python scripts/tweets.py || echo "트윗 수집 실패 (기존 데이터 유지)"
           python scripts/update.py
-        env:
-          SKIP_MERCARI: "1"   # 메루카리 비공개 API 수집 중단 (공식 허용 방법 확보 전까지)
-          MKT_LIMIT: ${{ inputs.mkt_limit || '200' }}
-          MKT_FIRST: ${{ inputs.mkt_first }}
+
+      - name: 시세 갱신 (하루 1회 · 수동 등록분 반영, 실패해도 기존 값 유지)
+        if: github.event_name != 'push' && github.event.schedule != '13 9 * * *'
+        run: |
+          python scripts/update.py --bundle-only
+          python scripts/price_pipeline.py --selftest
+          python scripts/price_pipeline.py --daily || echo "시세 갱신 실패 (마지막 정상 데이터 유지)"
 
       - name: 재입고만 확인 (저녁)
         if: github.event.schedule == '13 9 * * *'

@@ -558,7 +558,8 @@ def mk_name(it):
     p=mk_plan(it);return p["kw"] if p else ""
 
 def mkt_job(it):
-    from mercari import search
+    raise RuntimeError('비공식 메루카리 수집은 제거됨 (price_pipeline.py 사용)')
+    search=None
     P=mk_plan(it)
     want=P["want"];low=lambda x:norm(unicodedata.normalize("NFKC",x)).lower()   # 전각 Ｄ賞·ＴＥＥ 등도 같게
     others=[c for c in CHJ if c!="ちいかわ" and c not in P["ctx"] and c not in want]   # 이 상품과 상관없는 다른 캐릭터
@@ -1004,7 +1005,7 @@ def bundle():
         i["series"]=official_series(i)   # 시리즈는 치이카와샵 공식 시리즈만
     try: RK=build_rank(c["items"]+ex)
     except Exception as e: print("주간 순위 실패",e);RK=None
-    data={"catalog":c,"rank7":RK,"market":load("market.json",{}),"extra":ex,"restock":load("restock.json",{"items":[]}),"hidden":[h for h in load("hidden.json",[]) if not h.startswith(("tbx-","tm-"))],"dup":load("dup.json",{}),"updated":load("sync.json",{}).get("lastRun",""),"feed":load("feed.json",{})}
+    data={"catalog":c,"rank7":RK,"market":load("market.json",{}),"price":load("price.json",{}),"priceHist":load("price_history.json",{}),"mergeMeta":load("merge_meta.json",{}),"extra":ex,"restock":load("restock.json",{"items":[]}),"hidden":[h for h in load("hidden.json",[]) if not h.startswith(("tbx-","tm-"))],"dup":load("dup.json",{}),"updated":load("sync.json",{}).get("lastRun",""),"feed":load("feed.json",{})}
     with open(D("bundle.js.tmp"),"w",encoding="utf-8") as f: f.write("window.DOGAM_DATA="+json.dumps(data,ensure_ascii=False,separators=(",",":"))+";\n")
     os.replace(D("bundle.js.tmp"),D("bundle.js"))
     print("bundle.js 작성",os.path.getsize(D("bundle.js"))//1024,"KB")
@@ -1110,10 +1111,8 @@ def main():
         except Exception as e: print("발매일 확정 실패 (기존 값 유지)",e)
         save("extra.json",extra)
         save("catalog.json",catalog);save("added.json",added)
-    if not os.environ.get("SKIP_MERCARI"):
-        try: update_market(catalog,added,extra,market,int(os.environ.get("MKT_LIMIT","200")))
-        except Exception as e: print("메루카리 갱신 실패",e)
-        save("market.json",market)
+    # 메루카리 자동 수집은 하지 않음 (공식 허용 수단 미확인 · 비공식 서명 호출은 제거함). 시세는 scripts/price_pipeline.py 가 수동 등록분을 처리해.
+    print("메루카리 자동 수집 안 함 — 수동 등록분은 price_pipeline.py 참고")
     try: update_restock(catalog["items"]+added+extra)
     except Exception as e: print("재입고 갱신 실패",e)
     try: update_feed()

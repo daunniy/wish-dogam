@@ -1,0 +1,129 @@
+{
+ "name": "pre-dedup-20261207",
+ "files": {
+  "added.json": {
+   "bytes": 11377299,
+   "sha256": "fa8de3a1f32279bbcac0fdfdfaa59c6946d12e0eafca9b129f685e7e695e9cde"
+  },
+  "catalog.json": {
+   "bytes": 976955,
+   "sha256": "d694b25780c0fef0ceaab455e96edab8d2f6b22a31e9fb378d9d042d65e0c8a2"
+  },
+  "dup.json": {
+   "bytes": 46108,
+   "sha256": "6a1fdf3023ac9e82abf235289d122859a97d4d58c1cd6ef51bbe071f279e1e7a"
+  },
+  "events.js": {
+   "bytes": 31833,
+   "sha256": "de0023785c725ddea4bb492a3673b9f3ff8a8c6ee7849c75045e6ee9a9d25fff"
+  },
+  "extra.json": {
+   "bytes": 123820,
+   "sha256": "8fba1f1c18eddffa4ba948aae356131d824f02644c2cd3beef0a1dea755fef83"
+  },
+  "feed.json": {
+   "bytes": 4846,
+   "sha256": "ab03dfcfb173469e1d2668baedc2a8da16d47004299337ac364e5a23a21d980c"
+  },
+  "feed_ko.json": {
+   "bytes": 2184,
+   "sha256": "d88d88bb1a2f8e67498f027048f69146c81e00539feccd502858ba713f4badeb"
+  },
+  "fix_kr.json": {
+   "bytes": 6755,
+   "sha256": "365e8217f68a4a6952f1d0aa8e18ee81fa6ec4799f4c738c91c31c37b457c42f"
+  },
+  "fix_manual.json": {
+   "bytes": 31182,
+   "sha256": "deaf5a65b5ed6a17668eb2fe9efdc0916ad9683d2d5ccf8feea463a236baceb7"
+  },
+  "fix_yaha.json": {
+   "bytes": 52385,
+   "sha256": "95555741762fadb43e4fb5b462a7520e33a77f7bac51f1f0c1b8b81b647f796c"
+  },
+  "hidden.json": {
+   "bytes": 36297,
+   "sha256": "ef521b7b3210c9ed29872c6d7e5bd1298cf0066e03c9c38a10f2b59863d9c761"
+  },
+  "hide_kr.json": {
+   "bytes": 1574,
+   "sha256": "2d495dfcd251b7ebcb5918553eeff72ffe4a80cf4453878f7bf7e9713106ef91"
+  },
+  "imgfix.json": {
+   "bytes": 10741,
+   "sha256": "af09969ff7298211c9c432a91ea3a51cce13064768478a359eb280b1744bd18c"
+  },
+  "inbox.json": {
+   "bytes": 436109,
+   "sha256": "42632a318bf3935679f76071bdd755d6072861c41bfb78c372101284bbad62ed"
+  },
+  "manga.js": {
+   "bytes": 3082,
+   "sha256": "db4991223d49ec6d1565ef6ccffb4313c99ef670ab4721eb34137cb732f688e9"
+  },
+  "market.json": {
+   "bytes": 3392447,
+   "sha256": "fd33fc794bbeef18f11d8f3da9565ef93c39f8c2655218dedd6a3c7cc07dd979"
+  },
+  "movie_bonus.json": {
+   "bytes": 3589,
+   "sha256": "d432cf69918f9910a91b7d88043128b70ee6fe93741545d23a71c4ae2d8b690b"
+  },
+  "news.js": {
+   "bytes": 3484,
+   "sha256": "17ec59fa4ec7dae313c7c82f693e79859baefb9b606702c9759679c909cfccd4"
+  },
+  "news_hidden.json": {
+   "bytes": 3,
+   "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "reports.json": {
+   "bytes": 15986,
+   "sha256": "c0a1ca06c25fd2e5f8d7b05a4decbf99075e8e0df906fed2840bd4f7a0cfe418"
+  },
+  "restock.json": {
+   "bytes": 93598,
+   "sha256": "485bba53d809a0ac43240c322f724543331111e68ba6d083eaea89c2db036de3"
+  },
+  "social.js": {
+   "bytes": 99530,
+   "sha256": "f364b194be34a71396ced491a9755efc017b2f1f7166eae437f98efb26ea8545"
+  },
+  "sources.json": {
+   "bytes": 2310,
+   "sha256": "aafb5e6df2eeefc293ee99543017022eee7d070e4c91a3ba54efcbc7eef6153d"
+  },
+  "split.js": {
+   "bytes": 17018,
+   "sha256": "91b343d7984c96739ba5ffaa3c178beb9380f4bf56ec28e6b6b643ba049d48bc"
+  },
+  "status.js": {
+   "bytes": 36267,
+   "sha256": "afda7d2fc2fc734018756977ace3063208856b4703f1447ce7fa63c3da42b780"
+  },
+  "status.json": {
+   "bytes": 44153,
+   "sha256": "f9c299a440c37b4662f9debfa514e6a96a85ca6b8e6a0a361be9e3cb0ba38719"
+  },
+  "sync.json": {
+   "bytes": 34,
+   "sha256": "9f4c2f5de1b45edc5270a7bb57d3cfeccce1bb5d0b18418dbbbc6d813b9cfee6"
+  },
+  "tobtype.json": {
+   "bytes": 24200,
+   "sha256": "e7c17f60377c75bb5b9eebcc0add38a8f6718c00ee011bd4322411eba7e4203c"
+  },
+  "tweets.js": {
+   "bytes": 938580,
+   "sha256": "f62d374a558b21a4289cc1aa45706cdc7f68786cccf02fd58eccd68681f451cc"
+  }
+ },
+ "counts": {
+  "catalog.items": 1724,
+  "added": 17188,
+  "extra": 190,
+  "hidden": 1932,
+  "dup": 1237,
+  "market": 11347
+ }
+}
