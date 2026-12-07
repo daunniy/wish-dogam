@@ -2197,6 +2197,27 @@ i.auto{font-style:normal;font-size:10px;font-weight:800;color:#fff;background:va
 .rkna{font-style:normal;color:#b9bdc8;font-weight:600}
 .rklink{font-size:12.5px;font-weight:700;color:var(--tint,#d0698a);text-decoration:none}
 .rkup .rkh{padding:4px 0}
+
+/* 해외 구매 비용 계산기 */
+.fcalc .cchint{font-size:12.5px;color:var(--label2);padding:0 16px 4px;line-height:1.5}
+.fcalc .group{margin-bottom:10px}
+.fcalc .list{background:var(--pink3);border-radius:14px;overflow:hidden}
+.fcalc .row{border-bottom:.5px solid var(--edge)}.fcalc .row:last-child{border-bottom:0}
+.fcalc .row input{font-variant-numeric:tabular-nums}
+.ccout{margin:4px 8px 12px;padding:12px 14px;border-radius:14px;background:var(--pink2);color:var(--brown);font-variant-numeric:tabular-nums}
+.ccout .ln{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;padding:2px 0}
+.ccout .ln.tot{border-top:1px dashed var(--pink);margin-top:6px;padding-top:8px;font-size:16px;font-weight:800}
+.ccout .vs{margin-top:10px;padding:10px 12px;border-radius:12px;background:#fff;font-size:14.5px;font-weight:700;text-align:center}
+.ccout .vs.ov{color:#2e9e6b}.ccout .vs.dm{color:#e3809d}
+.ccout .vs small{display:block;font-weight:500;color:var(--label2);font-size:12px;margin-top:2px}
+/* TOP 버튼 */
+.totop{position:fixed;z-index:14;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(92px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border-radius:50%;border:2px solid color-mix(in srgb,var(--pink) 45%,#fff);background:#fff;color:var(--pink);box-shadow:0 4px 14px rgba(227,128,157,.3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;cursor:pointer;font-family:inherit;font-weight:800;font-size:9.5px;line-height:1;letter-spacing:.3px;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .22s,transform .22s;-webkit-tap-highlight-color:transparent}
+.totop[hidden]{display:none}
+.totop.on{opacity:1;transform:none;pointer-events:auto}
+.totop span{margin-top:1px}
+.totop:active{transform:scale(.94)}
+@media (min-width:900px){.totop{bottom:28px;right:28px}}
+@media (prefers-reduced-motion:reduce){.totop{transition:none}}
 </style>
 </head>
 <body>
@@ -2223,6 +2244,7 @@ i.auto{font-style:normal;font-size:10px;font-weight:800;color:#fff;background:va
   <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
 </svg>
 
+<button type="button" class="totop" id="toTop" aria-label="맨 위로" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V6M6 12l6-6 6 6"/></svg><span>TOP</span></button>
 <nav class="tabbar" aria-label="탭"><div class="in" id="tabs"></div></nav>
 <div class="app">
   <aside class="side" aria-label="사이드바">
@@ -2285,6 +2307,7 @@ i.auto{font-style:normal;font-size:10px;font-weight:800;color:#fff;background:va
       <div class="lineup" id="fLineup" hidden></div>
       <div class="lineup serrel" id="fSeries" hidden></div>
       <div class="mkt" id="fMkt"></div>
+      <details class="fedit fcalc" id="fCalc" hidden><summary>해외 구매 비용 계산기</summary><div id="fCalcBody"></div></details>
       <div class="group" id="dealGroup" hidden><span class="glab">내 거래 기록</span><div class="list"><label class="row" id="paidRow"><span>실제 산 가격</span><input id="fPaid" type="number" min="0" step="1" inputmode="numeric" placeholder="원 · 배송·대행비 포함"></label><label class="row" id="soldRow"><span>판 가격</span><input id="fSold" type="number" min="0" step="1" inputmode="numeric" placeholder="원 · 팔았으면 적어요"></label></div></div>
       <details class="fedit" id="fEdit"><summary>정보 수정</summary>
       <div class="group">
@@ -2442,10 +2465,10 @@ const db={
     const give=v=>f({exists:!!v,data:()=>v||{}});
     give(r);
     const today=new Date().toISOString().slice(0,10);
-    if(!r||r.day!==today){
+    if(!r||r.day!==today||!r.usdRate){
       fetch("https://open.er-api.com/v6/latest/KRW").then(x=>x.json()).then(j=>{
         if(!j||!j.rates)return;
-        const v={jpyRate:+(1/j.rates.JPY).toFixed(2),cnyRate:+(1/j.rates.CNY).toFixed(1),rateDate:today.replace(/-/g,"."),day:today};
+        const v={jpyRate:+(1/j.rates.JPY).toFixed(2),cnyRate:+(1/j.rates.CNY).toFixed(1),usdRate:j.rates.USD?+(1/j.rates.USD).toFixed(1):0,twdRate:j.rates.TWD?+(1/j.rates.TWD).toFixed(2):0,rateDate:today.replace(/-/g,"."),day:today};
         try{localStorage.setItem(RATE_LS,JSON.stringify(v))}catch(e){}
         give(v);
       }).catch(()=>{});
@@ -3857,6 +3880,7 @@ function openForm(it){
   const mm=it&&mkt(it);
   $("fMkt").innerHTML=(mm?`<details class="mbox mfold"><summary><b>메루카리 시세 ¥${fmt(mm.p)}</b><em>약 ${fmt(mm.p*RATES.JPY)}원</em></summary><span>약 ${fmt(mm.p*RATES.JPY)}원 · ${mm.r?"최근 팔린 "+mm.r.length+"개 "+mm.r.map(p=>"¥"+fmt(p)).join(" · "):`보통 ¥${fmt(mm.lo)}~¥${fmt(mm.hi)}`}</span>${mm.last?`<span class="mlast">마지막 판매 <b>¥${fmt(mm.last[0])}</b> · ${esc(mm.last[1])}</span>`:""}${mm.old?`<span class="mold">오래된 시세 · 최근 ${mm.days||30}일 동안 ${mm.recent||0}건만 팔려서 예전 판매까지 포함했어요</span>`:""}<small>${mm.r?(mm.src==="kuji"?"같은 쿠지·같은 상·같은 캐릭터 중 가장 최근 팔린 "+mm.r.length+"개 (추정)":(mm.v===3&&!mm.old?"최근 "+(mm.days||30)+"일 안에 팔린 것 중 ":"")+"가장 최근 팔린 "+mm.r.length+"개의 중간값"):"최근 판매완료 "+mm.n+"건 기준"} · ${esc(mm.at)}</small>${mm.m?`<details class="mev"><summary>계산에 쓴 메루카리 매물 보기</summary>${mm.m.map(x=>`<a href="https://jp.mercari.com/item/${encodeURIComponent(x[0])}" target="_blank" rel="noopener">¥${fmt(x[2])}${x[3]?` · ${esc(x[3])}`:""} · ${esc(x[1])}</a>`).join("")}</details>`:""}</details>`:"")+(it?((jq?`<a class="mb" href="https://jp.mercari.com/search?keyword=${encodeURIComponent(jq)}" target="_blank" rel="noopener">메루카리에서 찾기${ic("go","i sm")}</a>`:"")+`<a class="mb" href="https://m.bunjang.co.kr/search/products?q=${encodeURIComponent(bunjangQ(it))}" target="_blank" rel="noopener">번개장터에서 찾기${ic("go","i sm")}</a>${kreamOk(it)?`<a class="mb" href="https://kream.co.kr/search?keyword=${encodeURIComponent(bunjangQ(it))}&tab=products" target="_blank" rel="noopener">KREAM에서 찾기${ic("go","i sm")}</a>`:""}`):"");
   renderLineup(it);
+  try{calcInit(it)}catch(_){}
   {const H=$("fHead");if(!it){H.innerHTML="";}else{const rel=normDate(it.released||"");const so=soldOut(it);
     const meta=[...new Set([it.character&&it.character!=="모두 함께"?it.character:"",kindOf(it),rel?rel.replace(/^(\d{4})\.(\d{2})(?:\.(\d{2}))?$/,(m,y,mo,d)=>`${y}.${+mo}${d?"."+(+d):""}`)+" 발매":"",(it.shop0||it.shop||"")===kindOf(it)?"":(it.shop0||it.shop||"")])].filter(Boolean);
     H.innerHTML=`<h3 class="dn2">${esc(it.name)}</h3>${it.nameJa?`<p class="dja">${esc(it.nameJa)}</p>`:""}<div class="dmeta">${meta.map(x=>`<span>${esc(x)}</span>`).join("")}${so?`<span class="so">품절</span>`:""}</div>${it.noPrice?`<div class="dprice"><small class="dnp">${/경품|특전/.test(it.shop||"")?"정가 없음 (경품·특전)":"가격 정보 없음"}</small></div>`:it.price?`<div class="dprice"><b>${fmt(krw(it))}원</b>${it.priceEst?`<span class="dest">${it.estKind==="sib"?"시리즈 정가":it.estKind==="avg"?"추정가":"시세"}</span>`:""}${isBlind(it)?`<span class="unit">랜덤 1개 가격</span>`:""}${it.currency&&it.currency!=="KRW"&&!/한국|대원/.test(it.shop||"")?`<small>${it.currency==="JPY"?"¥":it.currency==="TWD"?"NT$":"CN¥"}${fmt(it.price)}</small>`:""}</div>`:""}`}}
@@ -3944,8 +3968,71 @@ rateText();render();
     if(state.loaded&&(QUIET>0||Date.now()<QUIET_UNTIL)){if(QUIET>0)QUIET--;return}
     state.loaded=true;render();
   },()=>{clearTimeout(timer);state.error="불러오지 못했어요.";render()});
-  db.doc("meta/settings").onSnapshot(s=>{const v=s.exists?s.data():{};if(v.jpyRate>0)RATES.JPY=v.jpyRate;if(v.cnyRate>0)RATES.CNY=v.cnyRate;if(v.rateDate)RATE_DATE=v.rateDate;rateText();render()},()=>{});
+  db.doc("meta/settings").onSnapshot(s=>{const v=s.exists?s.data():{};if(v.jpyRate>0)RATES.JPY=v.jpyRate;if(v.cnyRate>0)RATES.CNY=v.cnyRate;if(v.usdRate>0)RATES.USD=v.usdRate;if(v.twdRate>0)RATES.TWD=v.twdRate;if(v.rateDate)RATE_DATE=v.rateDate;rateText();render()},()=>{});
 })();
+
+/*CALC_TOP*/
+/* ---------- 해외 구매 비용 계산기 (상세 화면) ---------- */
+const CC_CUR={JPY:"엔",CNY:"위안",USD:"달러",TWD:"대만달러"};
+function calcInit(it){
+  const d=$("fCalc");if(!d)return;d.hidden=!it;d.open=false;if(!it)return;
+  const sv=((window.DOGAM_PROFILE&&window.DOGAM_PROFILE.get())||{}).calc||{};
+  const cur=CC_CUR[it.currency]?it.currency:"JPY";
+  const offi=CC_CUR[it.currency]&&+it.price>0&&!it.noPrice;
+  const o=Object.keys(CC_CUR).map(k=>`<option value="${k}"${k===cur?" selected":""}>${CC_CUR[k]}</option>`).join("");
+  const num=(id,ph,v)=>`<input id="${id}" type="number" min="0" step="any" inputmode="decimal" placeholder="${ph}" value="${v==null?"":v}">`;
+  $("fCalcBody").innerHTML=`<p class="cchint">${offi?`공식 정가 ${esc(CC_CUR[it.currency])} ${fmt(it.price)}${it.priceEst?" (추정가)":""}를 불러왔어요. 해외 판매 가격이 다르면 직접 고쳐 쓰세요.`:"공식 정가가 없어요. 해외 판매 가격을 직접 입력하세요."}</p>
+  <div class="group"><span class="glab">해외 구매</span><div class="list">
+    <label class="row"><span>통화</span><select id="ccCur">${o}</select></label>
+    <label class="row"><span>환율 (원)</span>${num("ccRate","환율",RATES[cur]||"")}</label>
+    <label class="row"><span>해외 판매가</span>${num("ccP","현지 통화",offi?it.price:"")}</label>
+    <label class="row"><span>현지 배송비</span>${num("ccLs","현지 통화",null)}</label>
+  </div></div>
+  <div class="group"><span class="glab">수수료 · 추가 비용</span><div class="list">
+    <label class="row"><span>구매대행 수수료 (%)</span>${num("ccFee","10",sv.fee??10)}</label>
+    <label class="row"><span>국제 배송비 (원)</span>${num("ccIntl","0",sv.intl)}</label>
+    <label class="row"><span>추가 비용 (원)</span>${num("ccExtra","관세·부가세 등",sv.extra)}</label>
+  </div></div>
+  <div class="group"><span class="glab">국내 비교</span><div class="list">
+    <label class="row"><span>국내 구매 가격 (원)</span>${num("ccDom","배송비 포함",null)}</label>
+  </div></div>
+  <div class="ccout" id="ccOut"></div>`;
+  ccCalc();
+}
+function ccCalc(){
+  const g=id=>{const e=$(id);return e?Math.max(0,parseFloat(e.value)||0):0};
+  const out=$("ccOut");if(!out)return;
+  const r=g("ccRate"),p=g("ccP"),ls=g("ccLs"),fp=g("ccFee"),intl=g("ccIntl"),ex=g("ccExtra"),dom=g("ccDom");
+  if(!(p>0)||!(r>0)){out.innerHTML=`<div class="ln"><span>${r>0?"해외 판매가를 입력하면 계산해요":"환율을 입력하면 계산해요"}</span></div>`;return}
+  const a=Math.round(p*r),b=Math.round(ls*r),f=Math.round((a+b)*fp/100),tot=a+b+f+Math.round(intl)+Math.round(ex);
+  const L=(k,v)=>`<div class="ln"><span>${k}</span><span>${fmt(v)}원</span></div>`;
+  let h=L("상품가",a)+(b?L("현지 배송비",b):"")+(f?L(`대행 수수료 ${fp}%`,f):"")+(intl?L("국제 배송비",Math.round(intl)):"")+(ex?L("추가 비용",Math.round(ex)):"")+`<div class="ln tot"><span>해외 구매 총액</span><span>${fmt(tot)}원</span></div>`;
+  if(dom>0){const df=Math.round(dom)-tot;
+    h+=df>0?`<div class="vs ov">해외 구매가 ${fmt(df)}원 저렴해요<small>국내 ${fmt(dom)}원 · 해외 ${fmt(tot)}원</small></div>`
+      :df<0?`<div class="vs dm">국내 구매가 ${fmt(-df)}원 저렴해요<small>국내 ${fmt(dom)}원 · 해외 ${fmt(tot)}원</small></div>`
+      :`<div class="vs">국내와 해외 비용이 같아요</div>`}
+  out.innerHTML=h+`<small style="display:block;margin-top:8px;color:var(--label2);font-size:11.5px">수수료는 상품가+현지 배송비에 붙는 걸로 계산해요${RATE_DATE?` · ${RATE_DATE} 환율`:""}</small>`;
+}
+(()=>{const b=document.getElementById("fCalcBody");if(!b)return;
+  b.addEventListener("input",e=>{if(e.target.id==="ccCur"){return}
+    if(["ccFee","ccIntl","ccExtra"].includes(e.target.id)&&window.DOGAM_PROFILE){const g=id=>{const v=$(id).value;return v===""?null:Math.max(0,parseFloat(v)||0)};clearTimeout(window.__ccT);window.__ccT=setTimeout(()=>window.DOGAM_PROFILE.set({calc:{fee:g("ccFee"),intl:g("ccIntl"),extra:g("ccExtra")}}),500)}
+    ccCalc()});
+  b.addEventListener("change",e=>{if(e.target.id==="ccCur"){const v=e.target.value;$("ccRate").value=RATES[v]||"";ccCalc()}});
+  b.addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.tagName==="INPUT")e.preventDefault()});
+})();
+
+/* ---------- TOP 버튼 ---------- */
+(()=>{const t=document.getElementById("toTop");if(!t)return;let tick=false,vis=false;
+  const MODAL=".overlay:not([hidden]),.evmodal:not([hidden]),#imgView:not([hidden]),#shareView:not([hidden]),.favov,dialog[open]";
+  const upd=()=>{tick=false;const show=scrollY>300&&!document.body.classList.contains("sharing")&&!document.querySelector(MODAL);
+    if(show===vis)return;vis=show;
+    if(show){t.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add("on")))}
+    else{t.classList.remove("on");setTimeout(()=>{if(!vis)t.hidden=true},230)}};
+  const q=()=>{if(!tick){tick=true;requestAnimationFrame(upd)}};
+  addEventListener("scroll",q,{passive:true});addEventListener("resize",q);
+  new MutationObserver(q).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["hidden","class","open"]});
+  t.addEventListener("click",()=>{scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})});
+  q()})();
 
 /* 오프라인 지원: 사이트로 열었을 때만 (파일 더블클릭으로 열면 건너뜀) */
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
