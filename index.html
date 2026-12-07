@@ -2996,8 +2996,10 @@ function visible(){if(VISC&&INR)return VISC;
   const TODAY_S=(()=>{const d=new Date(Date.now()+9*36e5);return d.toISOString().slice(0,10).replace(/-/g,".")})();
   const rel=(i,d)=>(!i.released||i.released>TODAY_S)?(d?"0000":"9999"):i.released;
   const gk=i=>{let g=GK.get(i);if(g===undefined){let n=(i.name||"").replace(/[（(][^（()）]*[）)]\s*$/,"").replace(/[（(][^（()）]*[）)]\s*$/,"");CHN.forEach(c=>{n=n.split(c).join("")});g=n.replace(/[\s·・]/g,"")||"~";GK.set(i,g)}return g};const co=i=>{const k=CHARS.indexOf(i.character);return k<0?99:k};
+  const upk=i=>i.upcoming&&i.available===false?(i.released&&i.released>TODAY_S?1:2):0;   // 출시 예정: 날짜 있는 것(가까운 순) → 미정
+  const upc=(x,y)=>{const a=upk(x),b=upk(y);if(a||b){if(!a)return 1;if(!b)return -1;return a-b||(a===1?x.released.localeCompare(y.released):0)}return 0};
   const tb=(x,y)=>rel(y,1).localeCompare(rel(x,1))||gk(x).localeCompare(gk(y))||(co(x)-co(y))||String(x.id).localeCompare(String(y.id));
-  a.sort((x,y)=>s==="rec"?(recScore(y)-recScore(x))||tb(x,y):s==="rel_new"?rel(y,1).localeCompare(rel(x,1))||tb(x,y):s==="rel_old"?rel(x,0).localeCompare(rel(y,0))||tb(x,y):s==="pop"?(volOf(y)-volOf(x))||(premOf(y)-premOf(x))||tb(x,y):s==="prem"?(premOf(y)-premOf(x))||(volOf(y)-volOf(x))||tb(x,y):s==="price"?(krw(y)-krw(x))||tb(x,y):s==="cheap"?(krw(x)-krw(y))||tb(x,y):((nk(y)-nk(x)))||tb(x,y));
+  a.sort((x,y)=>s==="rec"?(recScore(y)-recScore(x))||tb(x,y):s==="rel_new"?upc(x,y)||rel(y,1).localeCompare(rel(x,1))||tb(x,y):s==="rel_old"?rel(x,0).localeCompare(rel(y,0))||tb(x,y):s==="pop"?(volOf(y)-volOf(x))||(premOf(y)-premOf(x))||tb(x,y):s==="prem"?(premOf(y)-premOf(x))||(volOf(y)-volOf(x))||tb(x,y):s==="price"?(krw(y)-krw(x))||tb(x,y):s==="cheap"?(krw(x)-krw(y))||tb(x,y):((nk(y)-nk(x)))||tb(x,y));
   if(INR)VISC=a;return a;
 }
 
@@ -3078,7 +3080,7 @@ function renderFilters(){applyAccent();
 }
 
 const heartBtn=i=>readOnly||!(i.status==="cand"||i.status==="wish")?"":`<button type="button" class="hb" data-act="heart" aria-pressed="${i.status==="wish"}" aria-label="${i.status==="wish"?"위시에서 빼기":"위시에 담기"}">${ic("heart")}</button>`;
-const soldTag=i=>i.available===false&&i.status==="cand"?(i.upcoming?` · <span class="so" style="color:var(--b,#6f9bd1)">판매 예정 · ${(()=>{const d=relD(i);return d?(evDD(d.replace(/\./g,"-"))||"출시일 확인"):(/^\d{4}\.\d{1,2}$/.test(i.released||"")?i.released+" 중 (날짜 미정)":"출시일 미정")})()}</span>`:` · <span class="so">발매 완료 · 품절</span>`):"";
+const soldTag=i=>i.available===false&&i.status==="cand"?(i.upcoming?` · <span class="so" style="color:var(--b,#6f9bd1)">판매 예정 · ${(()=>{const d=relD(i);return d?(evDD(d.replace(/\./g,"-"))||"출시일 확인"):(/^\d{4}\.\d{1,2}$/.test(i.released||"")?i.released+" 중 (날짜 미정)":"출시일 미정")})()}</span>`:""):"";
 const ownBtn=i=>readOnly||i.status==="pass"?"":`<button type="button" class="ob" data-act="own" aria-pressed="${i.status==="bought"}" aria-label="${i.status==="bought"?"토벌 취소":"토벌 완료로 표시"}">${ic("spear")}</button>`;
 const passBtn=i=>readOnly?"":i.status==="pass"?`<button type="button" class="hb pb" data-act="undo" aria-pressed="true" aria-label="방어 취소" title="방어 취소">${ic("shield")}</button>`:(i.status==="wish"&&state.status==="wish")?`<button type="button" class="hb pb" data-act="pass" aria-pressed="false" aria-label="방어" title="방어">${ic("shield")}</button>`:(i.status==="bought"&&state.status==="bought")?`<button type="button" class="hb pb sell" data-act="pass" aria-pressed="false" aria-label="팔았어요 (방어로 옮기기)" title="팔았어요 (방어로 옮기기)">${ic("shield")}</button>`:"";
 const mkLinks=i=>{const lh=i.link&&safeUrl(i.link);const jq=mqOf(i);
