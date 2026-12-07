@@ -44,6 +44,7 @@ jobs:
           python scripts/tweets.py || echo "트윗 수집 실패 (기존 데이터 유지)"
           python scripts/update.py
         env:
+          SKIP_MERCARI: "1"   # 메루카리 비공개 API 수집 중단 (공식 허용 방법 확보 전까지)
           MKT_LIMIT: ${{ inputs.mkt_limit || '200' }}
           MKT_FIRST: ${{ inputs.mkt_first }}
 
