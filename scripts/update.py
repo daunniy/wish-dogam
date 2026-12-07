@@ -456,6 +456,8 @@ SETW=re.compile(r"セット|まとめ|\d+点|\d+体|\d+個|全種|コンプ|\d+�
 JUNK_MK=re.compile(r"ジャンク|難あり|難有|訳あり|訳有|汚れ|破損|傷あり|キズあり|タグ(なし|無し|切|カット)|のみ|空箱|外箱|台紙|同梱|専用|おまけ|ハンドメイド|類似|パロディ|非公式|(?<![仕同模])様")   # ○○様 = 특정 사람에게 맞춰 판 것
 CHJ=[ja for ja,_ in CH]
 MKT_DAYS=30    # 이 기간 안에 팔린 것만으로 시세를 냄
+MKT_PAGE=120   # 메루카리 검색 한 번에 가져오는 매물 수 (이보다 많이 팔린 상품은 건수가 잘려서 '최소 N건'으로 봄)
+AGENT_MK=re.compile(r"代行|代理購入|購入代理|海外発送|輸入品|並行輸入|コピー品|偽物|レプリカ")   # 구매 대행·가품·병행수입 매물은 순위에서 뺌
 MKT_FLOOR=0.4   # 정가의 40% 미만으로 팔린 건 다른 상품(미니 사이즈 등)일 가능성이 커서 뺌
 def norm(s): return re.sub(r"[\s　・/／&＆×()（）【】「」!！?？~～]+","",s)
 OFF_PREFIX=re.compile(r"^(jp|ng|pk)-")
@@ -514,13 +516,14 @@ def mkt_job(it):
     retail=float(it.get("price") or 0) if it.get("currency")=="JPY" else 0
     d=None
     for a in range(3):
-        try: d=search(P["kw"][:80],n=120);break
+        try: d=search(P["kw"][:80],n=MKT_PAGE);break
         except Exception: time.sleep(3+a*5)
     if d is None: return it["id"],None
     sold=[]
-    for x in d.get("items",[]):
+    raw=d.get("items",[])
+    for x in raw:
         nm=x.get("name","");n=low(nm)
-        if SETW.search(nm) or JUNK_MK.search(nm): continue
+        if SETW.search(nm) or JUNK_MK.search(nm) or AGENT_MK.search(nm): continue
         if sum(1 for alts in P["must"] if not any(low(t) in n for t in alts))>P["miss"]: continue   # 이름의 단어가 (거의) 다 들어 있어야
         if want and not all(c in nm for c in want): continue
         if P["paren"] and low(P["paren"])[:6] not in n: continue
@@ -542,10 +545,106 @@ def mkt_job(it):
     cut7=time.time()-7*86400
     base={"at":TODAY,"v":3,"src":P["src"],"days":MKT_DAYS,"recent":len(recent),"rec7":sum(1 for t in sold if t[0]>=cut7)}   # recent=30일(시세용) · rec7=최근 7일 거래량(이번 주 순위용)
     if sold: base["last"]=[sold[0][1],day(sold[0][0])]   # 가장 최근에 팔린 가격·날짜
+    # 주간 순위용 관측 기록 (매물 ID·시각·가격). 시각은 메루카리의 updated 값이라 '판매완료 시각'으로 확정할 수 없음 → 화면에선 추정치로 표시
+    oldest=min((t[0] for t in sold),default=0) if sold else 0
+    base["_obs"]=[[i,t,p] for t,p,i,_ in sold if i]
+    base["_cap"]=len(raw)>=MKT_PAGE and bool(raw)   # 검색 결과가 한 번에 가져오는 개수만큼 꽉 찼으면 더 있을 수 있음 → 건수는 '최소값'
+    base["_oldest"]=oldest
     if len(last)<3: return it["id"],{**base,"n":len(last)}
     if old: base["old"]=True
     return it["id"],{**base,"p":int(statistics.median(last)),"lo":min(last),"hi":max(last),"r":last,"n":len(last),
         "m":[[t[2],t[3],t[1],day(t[0])] for t in top]}   # 계산에 쓴 메루카리 매물 (화면에서 직접 확인용)
+
+
+# ---------- 메루카리 주간 순위 (관측 기반) ----------
+#  · 집계 주: 월요일 00:00 ~ 일요일 24:00 (한국·일본 시간)
+#  · 시세 조회 때 걸러낸 '판매완료' 매물의 ID·시각·가격을 이번 주 것만 모아 둠 (data/rank_obs.json)
+#  · 시각은 메루카리의 updated 값 → 판매완료 시각으로 확정할 수 없어서 '관측 기반 추정'
+#  · 같은 매물이 두 상품에 걸리면 어느 쪽인지 알 수 없어 양쪽 모두에서 뺌
+#  · 관측 3건 미만, 출시 전 상품은 순위에 넣지 않음 · 지난주 순위가 없으면 변동은 null
+RANK_MIN=3
+def week_start(t=None):
+    t=time.time() if t is None else t
+    k=datetime.datetime.utcfromtimestamp(t+9*3600)
+    d=datetime.datetime(k.year,k.month,k.day)-datetime.timedelta(days=k.weekday())
+    return int((d-datetime.datetime(1970,1,1)).total_seconds())-9*3600
+def kday(t,fmt="%Y.%m.%d"): return time.strftime(fmt,time.gmtime(t+9*3600))
+def rank_obs_load():
+    RO=load("rank_obs.json",{});ws=week_start()
+    if RO.get("start")!=ws:
+        if RO.get("items"): RO={"prev":{"week":RO.get("week"),"start":RO.get("start"),"items":RO["items"]}}
+        else: RO={}
+        RO.update(week=kday(ws),start=ws,items={})
+    return RO
+def rank_obs_add(RO,iid,obs,cap,oldest):
+    ws=RO["start"];e=RO["items"].setdefault(iid,{"o":{},"cap":False,"seen":[]})
+    for lid,t,p in obs:
+        if t>=ws: e["o"][lid]=[t,p]
+    if cap and oldest>=ws: e["cap"]=True   # 이번 주 안에서 결과가 잘림 → 실제로는 더 많을 수 있음
+    if TODAY not in e["seen"]: e["seen"].append(TODAY)
+def _released(i):
+    if i.get("upcoming"): return False
+    r=(i.get("released") or "").strip()
+    return not (re.match(r"\d{4}\.\d{2}\.\d{2}",r) and r[:10]>TODAY)
+def rank_table(obs_items,ws,we,I):
+    owner={}
+    for iid,e in obs_items.items():
+        for lid,(t,p) in e["o"].items():
+            if ws<=t<we: owner.setdefault(lid,set()).add(iid)
+    amb={lid for lid,o in owner.items() if len(o)>1}
+    rows=[];held=0;unrel=0
+    for iid,e in obs_items.items():
+        it=I.get(iid)
+        if not it: continue
+        if not _released(it): unrel+=1;continue
+        ps=[p for lid,(t,p) in e["o"].items() if ws<=t<we and lid not in amb]
+        if not ps: continue
+        if len(ps)<RANK_MIN: held+=1;continue
+        rows.append((iid,ps,e))
+    rows.sort(key=lambda x:(-len(x[1]),x[0]))
+    out=[];prevn=None;r=0
+    for k,(iid,ps,e) in enumerate(rows):
+        if len(ps)!=prevn: r=k+1;prevn=len(ps)
+        out.append((r,iid,ps,e))
+    return out,held,len(amb),unrel
+def build_rank(items):
+    I={i["id"]:i for i in items}
+    RO=load("rank_obs.json",{});H=load("rank_hist.json",{})
+    pv=RO.get("prev")
+    if pv and pv.get("week") and pv["week"] not in H:   # 지난주 최종 순위 저장 (전주 대비 변동용)
+        t,_,_,_=rank_table(pv["items"],pv["start"],pv["start"]+7*86400,I)
+        H[pv["week"]]={"rank":{iid:r for r,iid,_,_ in t},"at":kday(time.time(),"%Y.%m.%d %H:%M")}
+        save("rank_hist.json",H)
+    ws=week_start();we=ws+7*86400
+    if RO.get("start")!=ws: RO={"items":{}}
+    prev_week=kday(ws-7*86400);PH=(H.get(prev_week) or {}).get("rank")
+    t,held,amb,unrel=rank_table(RO.get("items",{}),ws,we,I)
+    real=[]
+    for r,iid,ps,e in t[:30]:
+        it=I[iid];med=int(statistics.median(ps))
+        retail=float(it.get("price") or 0) if (it.get("currency")=="JPY" and not it.get("priceEst") and not it.get("noPrice")) else 0
+        P=mk_plan(it)
+        real.append({"id":iid,"rank":r,"prev":(PH.get(iid) if PH else None),
+          "change":(None if PH is None else (PH[iid]-r if iid in PH else "new")),
+          "n":len(ps),"cap":bool(e.get("cap")),"newList":None,"med":med,"lo":min(ps),"hi":max(ps),
+          "retail":int(retail) if retail else None,"cur":"JPY" if retail else None,
+          "prem":round(med/retail-1,3) if retail else None,
+          "link":("https://jp.mercari.com/search?status=sold_out&keyword="+urllib.parse.quote(P["kw"])) if P else None,
+          "seen":e.get("seen",[]),
+          "rel":"낮음" if (e.get("cap") or len(ps)<5) else "보통"})
+    G={}
+    for i in items:
+        r=(i.get("released") or "")[:10]
+        if not re.match(r"\d{4}\.\d{2}\.\d{2}",r) or not (TODAY<r<=kday(time.time()+30*86400)): continue
+        if not (re.match(r"(jp|ng|pk)-",i["id"]) or i.get("srcOfficial")): continue   # 공식 발표(공식몰·공식 출처)가 있는 것만
+        base=re.sub(r"\s*[（(][^）)]*[）)]\s*$","",i.get("name") or "")
+        key=(r,i.get("series") or i.get("collection") or base)   # 같은 날 같은 시리즈는 한 줄로
+        g=G.setdefault(key,{"id":i["id"],"released":r,"name":key[1],"count":0})
+        g["count"]+=1
+    up=sorted(G.values(),key=lambda x:(x["released"],-x["count"],x["name"]))
+    return {"period":[kday(ws),kday(we-1)],"updated":kday(time.time(),"%Y.%m.%d %H:%M"),"basis":"메루카리 판매완료 매물 관측 (시각은 매물 수정 시각 기준 · 판매완료 시각 미확인 → 추정치)",
+      "min":RANK_MIN,"observed":len(RO.get("items",{})),"held":held,"ambiguous":amb,"unreleased":unrel,"prevWeek":prev_week if PH else None,
+      "real":real,"rising":{"status":"미집계","reason":"좋아요 수·신규 출품 수를 수집하지 않아 산정하지 않음"},"upcoming":up[:12]}
 
 def update_market(catalog,added,extra,market,limit):
     items=[dict(i) for i in catalog["items"]+added+extra]
@@ -576,14 +675,17 @@ def update_market(catalog,added,extra,market,limit):
     todo=[i for i in pool if i["id"] in first or mv(i).get("at")!=TODAY or "rec7" not in mv(i)][:limit]   # 직접 지정한 건 오늘 구했어도 다시
     print("메루카리 시세 조회",len(todo),"개")
     ok=fail=0
+    RO=rank_obs_load()
     with cf.ThreadPoolExecutor(3) as ex:
         for iid,r in ex.map(mkt_job,todo):
             if r is None: fail+=1;continue
+            rank_obs_add(RO,iid,r.pop("_obs",[]),r.pop("_cap",False),r.pop("_oldest",0))
             old=market.get(iid) or {}
             if r.get("p") or not old.get("p") or old.get("v")!=3: market[iid]=r   # 예전 방식 값은 믿지 않고 바꿈
             else: old["at"]=TODAY;market[iid]=old   # 이번에 3건이 안 모이면 지난번 값 유지
             ok+=1
     print("시세 성공",ok,"실패",fail)
+    save("rank_obs.json",RO)
     for m in market.values(): m.pop("chk",None)   # (같은 라인업보다 비싸도 진짜인 경우가 많아서 숨기지 않음 · 근거 매물 링크로 확인)
     if todo and fail==len(todo): print("※ 메루카리 조회가 전부 실패했어요 (차단됐을 수 있음)")
 
@@ -851,7 +953,9 @@ def bundle():
     for i in c["items"]+ex:
         i["kind"]=kind_of(i,tt)
         i["series"]=official_series(i)   # 시리즈는 치이카와샵 공식 시리즈만
-    data={"catalog":c,"market":load("market.json",{}),"extra":ex,"restock":load("restock.json",{"items":[]}),"hidden":[h for h in load("hidden.json",[]) if not h.startswith(("tbx-","tm-"))],"dup":load("dup.json",{}),"updated":load("sync.json",{}).get("lastRun",""),"feed":load("feed.json",{})}
+    try: RK=build_rank(c["items"]+ex)
+    except Exception as e: print("주간 순위 실패",e);RK=None
+    data={"catalog":c,"rank7":RK,"market":load("market.json",{}),"extra":ex,"restock":load("restock.json",{"items":[]}),"hidden":[h for h in load("hidden.json",[]) if not h.startswith(("tbx-","tm-"))],"dup":load("dup.json",{}),"updated":load("sync.json",{}).get("lastRun",""),"feed":load("feed.json",{})}
     with open(D("bundle.js.tmp"),"w",encoding="utf-8") as f: f.write("window.DOGAM_DATA="+json.dumps(data,ensure_ascii=False,separators=(",",":"))+";\n")
     os.replace(D("bundle.js.tmp"),D("bundle.js"))
     print("bundle.js 작성",os.path.getsize(D("bundle.js"))//1024,"KB")

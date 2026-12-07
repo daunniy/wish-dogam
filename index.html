@@ -2178,6 +2178,25 @@ i.auto{font-style:normal;font-size:10px;font-weight:800;color:#fff;background:va
 .evgo.evmore{justify-content:center;background:#fff;color:var(--ink,#1c2038);box-shadow:inset 0 0 0 1.5px rgba(28,32,56,.16)}
 .evgo.evmore>b{background:transparent;color:inherit;padding:2px 0;font-size:13.5px}
 .evgo.evmore:hover{background:#f6f5f8}
+
+/* 이번 주 순위 (관측 기반) */
+.rknote{margin:8px 2px 0;font-size:11.5px;color:#9aa0ad}
+.rkhold{margin:6px 0 4px;padding:12px 14px;border-radius:14px;background:var(--pink3,#fff7f9);font-size:13px;line-height:1.55;color:#6b7080}
+.rkhold b{display:block;color:var(--ink,#3a2d33);font-size:14px;margin-bottom:2px}
+.rksheet .sbody{padding-bottom:28px}
+.rkmeta{display:flex;flex-direction:column;gap:4px;padding:12px 14px;border-radius:14px;background:#f6f6f8;font-size:12px;color:#6b7080;line-height:1.5}
+.rkmeta b{color:var(--ink,#3a2d33)}
+.rkt{margin:18px 2px 8px;font-size:15px;font-weight:800}.rkt small{font-size:11.5px;color:#9aa0ad;font-weight:600;margin-left:4px}
+.rkl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.rkc{border:1px solid var(--edge,#eee);border-radius:16px;padding:10px 12px;background:#fff}
+.rkh{display:flex;align-items:center;gap:10px;cursor:pointer}
+.rkh .yrt{width:52px;height:52px;flex:none;border-radius:12px;overflow:hidden;background:#f6f6f8}.rkh .yrt img{width:100%;height:100%;object-fit:cover}
+.rkh .yrb{display:flex;flex-direction:column;min-width:0}.rkh .yrb b{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rkh .yrb small{font-size:12px;color:#9aa0ad}
+.rkd{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin:10px 0 6px;font-size:12.5px}
+.rkd div{display:flex;justify-content:space-between;gap:6px}.rkd dt{color:#9aa0ad;white-space:nowrap}.rkd dd{margin:0;font-weight:700;text-align:right}.rkd small{font-weight:500;color:#9aa0ad}
+.rkna{font-style:normal;color:#b9bdc8;font-weight:600}
+.rklink{font-size:12.5px;font-weight:700;color:var(--tint,#d0698a);text-decoration:none}
+.rkup .rkh{padding:4px 0}
 </style>
 </head>
 <body>
@@ -2316,6 +2335,14 @@ i.auto{font-style:normal;font-size:10px;font-weight:800;color:#fff;background:va
     <div class="grab"></div>
     <div class="shead"><span></span><h2>장바구니</h2><button type="button" class="r" id="cClose">닫기</button></div>
     <div class="sbody" id="cBody"></div>
+  </div>
+</div>
+<!-- 이번 주 메루카리 순위 시트 -->
+<div class="overlay" id="rOverlay" hidden>
+  <div class="sheet rksheet">
+    <div class="grab"></div>
+    <div class="shead"><span></span><h2>이번 주 순위</h2><button type="button" class="r" id="rClose">닫기</button></div>
+    <div class="sbody" id="rBody"></div>
   </div>
 </div>
 <!-- 로그인 시트 -->
@@ -2583,8 +2610,10 @@ const TABS=[["home","홈","home"],["all","도감","grid"],["events","일정","ca
 const NAVT=[["home","홈","home"],["all","도감","grid"],["events","일정","cal"],["news","소식","bell"],["mine","내 굿즈","heart"],["me","프로필","user"]];
 const MINE=["wish","bought","pass"];let MINE_LAST="wish";
 const navOn=k=>k==="mine"?MINE.includes(state.status):state.status===k;
-const volOf=i=>{const m=(typeof MKT!=="undefined"&&MKT[i.id])||null;return m&&!m.chk&&!(typeof mktOdd==="function"&&mktOdd(i))?(m.rec7!=null?m.rec7:Math.round((m.recent||0)*7/30)):0};
-const SORTS=[["rec","내 취향 추천순"],["pop","인기순 (메루카리 거래량)"],["prem","플미 높은순"],["rel_new","출시 최신순"],["rel_old","출시 오래된순"],["price","가격 높은순"],["cheap","가격 낮은순"],["new","최근 담은순"]];
+/* 인기순: 이번 주 메루카리 판매완료 '관측' 건수 (data/bundle.js 의 rank7 · 순위에 든 상품만, 추정치를 만들어 넣지 않음) */
+let RANK7=null,RANK7M=new Map();
+const volOf=i=>{const r=RANK7M.get(i.id);return r?r.n:0};
+const SORTS=[["rec","내 취향 추천순"],["pop","인기순 (이번 주 판매완료 관측)"],["prem","플미 높은순"],["rel_new","출시 최신순"],["rel_old","출시 오래된순"],["price","가격 높은순"],["cheap","가격 낮은순"],["new","최근 담은순"]];
 const VIEWS=[["card","card","grid","카드"],["dex","dex","dex","도감"],["list","list","list","리스트"]];
 const RATES={KRW:1,JPY:9.4,CNY:190,TWD:45};
 const $=id=>document.getElementById(id);
@@ -2802,6 +2831,24 @@ const HSK={chiikawa:"치이카와",hachiware:"하치와레",usagi:"우사기",mo
 const favChar=()=>{let f="";try{f=(store&&store.profile&&store.profile.fav)||""}catch(e){}return HSK[f||document.documentElement.dataset.skin]||""};
 const daysAgo=n=>new Date(Date.now()+9*36e5-n*864e5).toISOString().slice(0,10).replace(/-/g,".");
 const relD=i=>{const m=String(i.released||"").match(/(\d{4})\.(\d{1,2})(?:\.(\d{1,2}))?/);return m?`${m[1]}.${m[2].padStart(2,"0")}.${(m[3]||"01").padStart(2,"0")}`:""};
+const rkChg=r=>r.change==null?"변동 비교 불가":r.change==="new"?"NEW":r.change>0?`▲${r.change}`:r.change<0?`▼${-r.change}`:"—";
+function renderRank7(){const R=RANK7,B=$("rBody");if(!R){B.innerHTML=`<p class="rkhold">순위 데이터가 아직 없어요.</p>`;return}
+  const IM=new Map(state.items.map(i=>[i.id,i]));const na="<em class=\"rkna\">미집계</em>";
+  const meta=`<div class="rkmeta"><span>집계 기간 <b>${esc(R.period.join(" ~ "))}</b> (한국·일본 시간)</span><span>최종 업데이트 <b>${esc(R.updated)}</b></span><span>관측한 상품 ${fmt(R.observed)}개 · 표본 부족으로 보류 ${fmt(R.held)}개 · 출시 전 제외 ${fmt(R.unreleased)}개 · 여러 상품에 걸린 매물 제외 ${fmt(R.ambiguous)}건</span><span>${esc(R.basis)}</span><span>${R.prevWeek?`전주(${esc(R.prevWeek)}) 대비 변동`:"지난주 순위 기록이 없어 변동은 표시하지 않아요"}</span></div>`;
+  const real=(R.real||[]).map(r=>[r,IM.get(r.id)]).filter(x=>x[1]);
+  const card=([r,x])=>`<li class="rkc"><div class="rkh recc" data-rid="${esc(x.id)}" role="button" tabindex="0"><span class="yrn">${r.rank}</span><span class="yrt">${imgHtml(x)}</span><span class="yrb"><b>${esc(x.name)}</b><small>${esc((x.chars&&x.chars.length?x.chars:[x.character]).filter(Boolean).join("·")||"캐릭터 미확인")} · ${rkChg(r)}</small></span></div>
+    <dl class="rkd"><div><dt>판매완료 관측</dt><dd>${fmt(r.n)}건${r.cap?" 이상":""} <small>(추정)</small></dd></div><div><dt>신규 출품</dt><dd>${r.newList==null?na:fmt(r.newList)+"건"}</dd></div>
+    <div><dt>거래가 중앙값</dt><dd>¥${fmt(r.med)}</dd></div><div><dt>거래가 범위</dt><dd>¥${fmt(r.lo)}~¥${fmt(r.hi)}</dd></div>
+    <div><dt>공식 정가</dt><dd>${r.retail?"¥"+fmt(r.retail):na}</dd></div><div><dt>정가 대비</dt><dd>${r.prem==null?na:(r.prem>=0?"+":"")+Math.round(r.prem*100)+"%"}</dd></div>
+    <div><dt>표본 수</dt><dd>${fmt(r.n)}건</dd></div><div><dt>신뢰도</dt><dd>${esc(r.rel)}</dd></div></dl>
+    ${r.link?`<a class="rklink" href="${esc(r.link)}" target="_blank" rel="noopener">메루카리에서 판매완료 매물 보기 ›</a>`:""}</li>`;
+  const up=(R.upcoming||[]).map(u=>[u,IM.get(u.id)]).filter(x=>x[1]);
+  B.innerHTML=meta+`<h3 class="rkt">1. 실거래 인기순위 <small>최근 판매완료 관측량</small></h3>${real.length?`<ol class="rkl">${real.map(card).join("")}</ol>`:`<p class="rkhold"><b>순위 보류</b>이번 주에 ${R.min}건 이상 관측된 상품이 아직 없어요.</p>`}
+  <h3 class="rkt">2. 급상승 관심 상품</h3><p class="rkhold"><b>${esc(R.rising.status)}</b>${esc(R.rising.reason)}</p>
+  <h3 class="rkt">3. 출시 예정 주목 상품 <small>공식 발표 기준 · 30일 안</small></h3>${up.length?`<ol class="rkl rkup">${up.map(([u,x])=>`<li class="rkh recc" data-rid="${esc(x.id)}" role="button" tabindex="0"><span class="yrt">${imgHtml(x)}</span><span class="yrb"><b>${esc(u.name)}</b><small>${esc(u.released)} 발매 예정${u.count>1?` · ${fmt(u.count)}개 상품`:""}</small></span></li>`).join("")}</ol>`:`<p class="rkhold">30일 안에 공식 발표된 출시 예정 상품이 없어요.</p>`}`}
+document.addEventListener("click",e=>{if(e.target.closest("[data-rank7]")){$("rOverlay").hidden=false;renderRank7();return}
+  if(e.target.id==="rOverlay"||e.target.closest("#rClose")){$("rOverlay").hidden=true;return}
+  if(e.target.closest("#rOverlay .recc"))$("rOverlay").hidden=true});
 function uniqLine(a,n){const seen=new Set();return a.filter(i=>{const k=lineKeyKo(i)||i.id;if(seen.has(k))return false;seen.add(k);return true}).slice(0,n)}
 const hcard=(i,sub)=>`<div class="rsc recc hc" data-rid="${esc(i.id)}" role="button" tabindex="0"><div class="rsi">${imgHtml(i)}${i.status==="wish"?`<span class="hst w">${ic("heart")}</span>`:i.status==="bought"?`<span class="hst b">${ic("spear")}</span>`:""}</div><b>${esc(i.name)}</b>${sub?`<span class="rwhy">${esc(sub)}</span>`:""}</div>`;
 const hsec=(t,sub,a,more,fn)=>a.length?`<section class="hsec"><div class="hh"><h3>${t}</h3>${sub?`<span>${sub}</span>`:""}${more?`<button type="button" class="hmore" data-hmore="${more}">더 보기 ›</button>`:""}</div><div class="rsrow">${a.map(fn).join("")}</div></section>`:"";
@@ -2851,12 +2898,11 @@ function renderHome(){clearInterval(HERO_T);const all=state.items;const today=da
   h+=`<section class="yhero"><h2>${esc(window.dogamNick?window.dogamNick():"나")}의 치이카와 도감</h2><form class="ysearch" id="ySearch" role="search"><svg class="i"><use href="#i-search"/></svg><input id="yq" type="search" placeholder="굿즈·시리즈·캐릭터 검색 (예: 인어섬, 마법, 가챠)" aria-label="굿즈 검색" autocomplete="off"><button type="submit">검색</button></form></section>`;
   const CHS=["치이카와","하치와레","우사기","모몽가","쿠리만쥬","시사","랏코","카니"];
   h+=`<section class="ychars"><div class="yhh"><h3>캐릭터 도감</h3><button type="button" class="hmore" data-hmore="all">전체 도감 보기 ›</button></div><div class="ycgrid">${CHS.map(c=>{const n=all.filter(i=>hasChar(i,c)).length,b=all.filter(i=>hasChar(i,c)&&i.status==="bought").length;return `<button type="button" class="ycg" data-ych="${esc(c)}" style="--cc:${CH_COLOR[c]||"#ccc"}"><span class="ycav">${AV[c]?`<img src="${AV[c]}" alt="">`:""}</span><b>${esc(c)}</b><small>${b?`<em>${b}</em> / `:""}${fmt(n)}</small></button>`}).join("")}</div></section>`;
-  const rsc=i=>{const m=(typeof MKT!=="undefined"&&MKT[i.id])||null;const v=m&&!m.chk&&!(typeof mktOdd==="function"&&mktOdd(i))?(m.rec7!=null?m.rec7:Math.round((m.recent||0)*7/30)):0;return v};
-  const rk=uniqLine(all.map(i=>[rsc(i),i]).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).map(x=>x[1]),6);
+  const IM=new Map(all.map(i=>[i.id,i]));const rk=((RANK7&&RANK7.real)||[]).map(r=>[r,IM.get(r.id)]).filter(x=>x[1]).slice(0,6);
   h+=`<div id="rsSlot">${state.loaded?restockHTML():""}</div>`;
   h+=`<div class="ysplit">`;
-  if(rk.length)h+=`<section class="hsec yrank"><div class="yhh"><h3>이번 주 순위</h3><span>메루카리 최근 7일 거래량</span><button type="button" class="hmore" data-hmore="pop">더 보기 ›</button></div>
-    <ol class="yrl">${rk.map((x,k)=>`<li class="yr recc${k<3?" top":""}" data-rid="${esc(x.id)}" role="button" tabindex="0"><span class="yrn">${k+1}</span><span class="yrt">${imgHtml(x)}</span><span class="yrb"><b>${esc(x.name)}</b><small>${esc(seriesOf(x)||kindOf(x)||"")}</small></span><span class="yvol"><b>${fmt(rsc(x))}</b><small>건 거래</small></span></li>`).join("")}</ol></section>`;
+  if(RANK7)h+=`<section class="hsec yrank"><div class="yhh"><h3>이번 주 순위</h3><span>메루카리 판매완료 관측 · ${esc(RANK7.period.join("~"))}</span><button type="button" class="hmore" data-rank7="1">자세히 ›</button></div>
+    ${rk.length?`<ol class="yrl">${rk.map(([r,x])=>`<li class="yr recc${r.rank<=3?" top":""}" data-rid="${esc(x.id)}" role="button" tabindex="0"><span class="yrn">${r.rank}</span><span class="yrt">${imgHtml(x)}</span><span class="yrb"><b>${esc(x.name)}</b><small>${rkChg(r)} · 중앙값 ¥${fmt(r.med)}</small></span><span class="yvol"><b>${fmt(r.n)}${r.cap?"+":""}</b><small>건 관측</small></span></li>`).join("")}</ol><p class="rknote">추정치 · 판매완료 시각을 확인할 수 없어 관측 기반으로 셌어요</p>`:`<p class="rkhold"><b>순위 보류</b>이번 주 관측이 아직 부족해요 (상품당 ${RANK7.min}건 이상부터 순위에 넣어요). 매일 자동으로 모여요.</p>`}</section>`;
   const fr=uniqLine(fresh,40);
   if(fr.length){const per=6,pages=Math.ceil(fr.length/per);NEWPG=Math.min(NEWPG,pages-1);const pg=fr.slice(NEWPG*per,NEWPG*per+per);
     h+=`<section class="hsec ynew"><div class="yhh"><h3>신상품</h3><span>최근 45일 · ${fr.length}종</span><span class="ynav"><button type="button" data-npg="-1" aria-label="이전" ${NEWPG?"":"disabled"}><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button><b>${NEWPG+1} / ${pages}</b><button type="button" data-npg="1" aria-label="다음" ${NEWPG<pages-1?"":"disabled"}><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></span></div>
@@ -3882,7 +3928,7 @@ document.addEventListener("click",async e=>{const b=e.target.closest("[data-spli
 let RATE_DATE="";
 function rateText(){$("rateNote").textContent=`1엔 = ${RATES.JPY}원 · 1위안 = ${RATES.CNY}원`+(RATE_DATE?` · ${RATE_DATE} 환율`:"")+(window.__DOGAM_UPDATED?` · 굿즈 목록 ${window.__DOGAM_UPDATED} 업데이트`:"")}
 rateText();render();
-{const DD=window.DOGAM_DATA||{};if(DD.market)MKT=DD.market;if(DD.restock)RESTOCK=DD.restock;if(DD.catalog){CAT=DD.catalog;catIds=new Set(CAT.items.map(i=>i.id));merge()}
+{const DD=window.DOGAM_DATA||{};if(DD.market)MKT=DD.market;if(DD.rank7){RANK7=DD.rank7;RANK7M=new Map((RANK7.real||[]).map(r=>[r.id,r]))}if(DD.restock)RESTOCK=DD.restock;if(DD.catalog){CAT=DD.catalog;catIds=new Set(CAT.items.map(i=>i.id));merge()}
   if(DD.updated)setTimeout(()=>{const n=$("rateNote");if(n&&!n.dataset.u){n.dataset.u=1}},0);window.__DOGAM_UPDATED=DD.updated||""}
 (async()=>{
   const cl=window.claude;
