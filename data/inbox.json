@@ -7787,7 +7787,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_xmas",
-   "status": "new"
+   "status": "skip",
+   "note": "크리스마스 마켓 당일 품절 안내"
   },
   {
    "id": "2129528537376018691",
@@ -7801,7 +7802,293 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 당일 입장 마감 안내"
+  },
+  {
+   "id": "2129737720838893602",
+   "a": "chiikawa_parkjp",
+   "n": "ちいかわパーク【公式】",
+   "url": "https://x.com/chiikawa_parkjp/status/2129737720838893602",
+   "at": "2026-12-07T09:40",
+   "text": "／\n#ちいかわパーク\nグッズ再入荷のお知らせ🛍️\n＼\n\n・ちいかわパーク 小物チャーム（ハチワレさすまた）\n\n上記の商品が再入荷いたしました✨\n\n#ちいかわ #ちいかわパーク #Chiikawapark",
+   "media": [
+    "https://pbs.twimg.com/media/HY5ZH7FawAAghM6.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_parkjp",
+   "status": "done",
+   "note": "신규 등록"
+  },
+  {
+   "id": "2129737512692351261",
+   "a": "chiikawa_parkjp",
+   "n": "ちいかわパーク【公式】",
+   "url": "https://x.com/chiikawa_parkjp/status/2129737512692351261",
+   "at": "2026-12-07T09:39",
+   "text": "【グッズ品切れのお知らせ】\n\n・ちいかわパーク フィギュアキーホルダー（ハチワレ）\n・ちいかわパーク ミニ小物チャーム（ハチワレさすまた）\n・ちいかわパーク ストライプ フェイスタオル イエロー\n・ちいかわパーク アルファベットなスマホに貼れるサイズの耐熱耐水ステッカー（シーサー）\n・ちいかわパーク まめまめフィギュア（シーサー, あのこ）\n・ちいかわパーク 紙コップみたいなメラミンカップ（ピンク）\n\n上記の商品が欠品しております。\n再入荷の際は、改めてお知らせいたします。\n\n#ちいかわ #ちいかわパーク #Chiikawapark",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_parkjp",
+   "status": "skip",
+   "note": "품절 공지"
+  },
+  {
+   "id": "2129742928180564078",
+   "a": "candytoy_c",
+   "n": "バンダイ キャンディ【公式】",
+   "url": "https://x.com/candytoy_c/status/2129742928180564078",
+   "at": "2026-12-07T10:00",
+   "text": "✨本日発売✨\nちいかわ ウエハース エールカードコレクション\n本日より 全国のお菓子売場で発売！\n\nメタリックに輝くカードは全25種🌟\n是非チェックしてね♪\n\n詳細はこちら🔍\nhttps://www.bandai.co.jp/candy/products/2026/4570117930188000.html\n\n#ちいかわ #chiikawa",
+   "media": [
+    "https://pbs.twimg.com/media/HY5d4X4bMAAgsh8.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "candytoy_c",
+   "status": "done",
+   "note": "웨하스 응원 카드 컬렉션 소식에 연결"
+  },
+  {
+   "id": "2129745447409602746",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2129745447409602746",
+   "at": "2026-12-07T10:10",
+   "text": "#ちいかわらんど金沢フォーラス店\n\n🎀新商品入荷のお知らせ🎀\n\n・ウエハース エールカードコレクション\n・つくっチョ\n\n入荷致しました🙌\n\nご来店の際は是非チェックしてみてください👀✨",
+   "media": [
+    "https://pbs.twimg.com/media/HY5gMbwaMAA5AYp.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "웨하스 응원 카드 컬렉션 소식에 연결"
+  },
+  {
+   "id": "2129744334916636889",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2129744334916636889",
+   "at": "2026-12-07T10:06",
+   "text": "#ちいかわらんどTOKYO_Station \n\n✨新商品入荷のお知らせ✨\n\n・アニメちいかわ つくっチョ\n・ウエハース エールカードコレクション\n\nが入荷いたしました❗️\n\nご来店の際はぜひチェックしてみてくださいね👀\n\n#ちいかわ",
+   "media": [
+    "https://pbs.twimg.com/media/HY5fLysbwAA-KBg.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "만들초코 소식에 연결"
+  },
+  {
+   "id": "2129743212873204079",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2129743212873204079",
+   "at": "2026-12-07T10:02",
+   "text": "#ちいかわらんど広島パルコ店\n\n🤎新商品入荷のお知らせ🤎\n\n・ウエハース エールカードコレクション\n・つくっチョ\n\n入荷致しました❣️\nご来店の際は是非チェックしてみてね👀💕",
+   "media": [
+    "https://pbs.twimg.com/media/HY5eKFbbMAAC4cT.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "웨하스 응원 카드 컬렉션 소식에 연결"
+  },
+  {
+   "id": "2129743148578656561",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2129743148578656561",
+   "at": "2026-12-07T10:01",
+   "text": "#ちいかわらんど札幌パルコ店\n\n🍈新商品入荷のお知らせ🍈\n\n🍙おにぎりパクッと袋\n\nが入荷致しました✨\n\nぜひチェックしてくださいね👀",
+   "media": [
+    "https://pbs.twimg.com/media/HY5eGnpaUAATyWS.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "오니기리 팍 봉투 소식에 연결"
+  },
+  {
+   "id": "2129743146187977084",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2129743146187977084",
+   "at": "2026-12-07T10:01",
+   "text": "#ちいかわらんど名古屋パルコ店\n\n💫新商品入荷のお知らせ💫\n\n・ちいかわ つくっチョ\n・ウエハース エールカードコレクション\n\nが入荷いたしました✨\n\nご来店の際はぜひチェックしてみてくださいね👀",
+   "media": [
+    "https://pbs.twimg.com/media/HY5eGXwaYAAgY7x.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "만들초코 소식에 연결"
+  },
+  {
+   "id": "2129743142454956428",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2129743142454956428",
+   "at": "2026-12-07T10:01",
+   "text": "#ちいかわらんど越谷レイクタウン店\n\n🍫新商品入荷のお知らせ🍫\n\n・ちいかわ つくっチョ\n・ウエハース エールカードコレクション\n\nが入荷いたしました💝✨\n\nご来店の際はぜひチェックしてみてください❗️👀",
+   "media": [
+    "https://pbs.twimg.com/media/HY5eF-yb0AAsAWF.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "만들초코 소식에 연결"
+  },
+  {
+   "id": "2129742973181260229",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2129742973181260229",
+   "at": "2026-12-07T10:01",
+   "text": "#ちいかわらんど福岡パルコ店\n\n🍓新商品入荷のお知らせ🍓\n\n『ちいかわ　つくっチョ』\n\nが入荷いたしました✨️\n\nぜひ、チェックしてください👀",
+   "media": [
+    "https://pbs.twimg.com/media/HY5d8hJb0AAfkE-.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "만들초코 소식에 연결"
+  },
+  {
+   "id": "2129742953220596121",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2129742953220596121",
+   "at": "2026-12-07T10:01",
+   "text": "#ちいかわらんど札幌パルコ店\n\n🍈新商品入荷のお知らせ🍈\n\n・ちいかわ　つくっチョ\n・ウエハース エールカードコレクション\n\nが入荷いたしました❗️\n\nご来店の際はぜひチェックしてくださいね✨",
+   "media": [
+    "https://pbs.twimg.com/media/HY5d7E_a8AAfVmv.jpg",
+    "https://pbs.twimg.com/media/HY5d7E-bcAAjXJU.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "만들초코 소식에 연결"
+  },
+  {
+   "id": "2129742860031590554",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2129742860031590554",
+   "at": "2026-12-07T10:00",
+   "text": "#ちいかわらんど仙台パルコ店 \n\n🍫新商品入荷のお知らせ🍫\n\n『つくっチョ』が入荷致しました✨\n\n※1会計8点（1BOX）までの個数制限がございます。\n\nご来店の際はぜひチェックしてみてくださいね🎀",
+   "media": [
+    "https://pbs.twimg.com/media/HY5d01CbIAA0GN6.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "만들초코 소식에 연결"
+  },
+  {
+   "id": "2129742826862940448",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2129742826862940448",
+   "at": "2026-12-07T10:00",
+   "text": "#ちいかわらんど福岡パルコ店\n\n🍓新商品入荷のお知らせ🍓\n\n『ちいかわウエハースエールカードコレクション』\n\nが入荷いたしました✨️\n\nぜひ、チェックしてください👀",
+   "media": [
+    "https://pbs.twimg.com/media/HY5d0ADboAALrgc.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "웨하스 응원 카드 컬렉션 소식에 연결"
+  },
+  {
+   "id": "2129742797976875374",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2129742797976875374",
+   "at": "2026-12-07T10:00",
+   "text": "#ちいかわらんど大阪梅田店　\n\n＼✨新商品入荷のお知らせ✨／\n\n『アニメちいかわ つくっチョ』\n『ウエハース エールカードコレクション』\nが入荷致しました❗️\n\nぜひチェックしてくださいね👀",
+   "media": [
+    "https://pbs.twimg.com/media/HY5UdAUaQAAGMFK.jpg",
+    "https://pbs.twimg.com/media/HY5UdATbQAARdM0.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "만들초코 소식에 연결"
+  },
+  {
+   "id": "2129742745258578296",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2129742745258578296",
+   "at": "2026-12-07T10:00",
+   "text": "#ちいかわらんど仙台パルコ店 \n\n🎀新商品入荷のお知らせ🎀\n\n『ウエハース　エールカードコレクション』が入荷致しました🍓\n\n※1会計20個（1BOX）までの個数制限がございます。\n\nご来店の際はぜひチェックしてみてくださいね✨",
+   "media": [
+    "https://pbs.twimg.com/media/HY5du3tawAAIgqf.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "웨하스 응원 카드 컬렉션 소식에 연결"
+  },
+  {
+   "id": "2129733191443571162",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2129733191443571162",
+   "at": "2026-12-07T09:22",
+   "text": "#ちいかわらんど福岡パルコ店\n【入場整理券配布のお知らせ】\n混雑緩和のため、只今より『11月27日(金)発売 ちいかわクリニック商品』への入場整理券を配布させていただきます。\n整理券は無くなり次第終了です。\n※9時50分以降の整理券の配布は開店後に店舗にて配布いたします。\n※購入をお約束するものではありません。お品物は売り切れる可能性がございます。\n※既に売り切れている商品もございます。\n※時間帯はお選び頂けません。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장 정리권 안내"
+  },
+  {
+   "id": "2129740758504870160",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2129740758504870160",
+   "at": "2026-12-07T09:52",
+   "text": "#ちいかわらんど福岡パルコ店\n【入場整理券につきまして】\n『11月27日(金)発売 ちいかわクリニック商品』への入場整理券の配布ですが、\nパルコ正面入り口での整理券配布は終了しました。\n開店後は８階キデイランド（ちいかわらんど）店頭にて整理券配布いたします。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장 정리권 안내"
   }
  ],
  "seen": []
