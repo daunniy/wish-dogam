@@ -165,6 +165,55 @@ def apply_official_names(lists,maps):
             if nm and it.get("name")!=nm: it["name"]=nm;it["nameSrc"]="official";n+=1
     print("공식 한국어 이름 적용",n,"개")
 
+
+# ---------- 발매일 확정 · 판매 예정 정리 ----------
+# 일본 공식몰 상품의 published_at 은 '등록일'이지 발매일이 아니라서, 공식몰 컬렉션(YYYYMMDD 발매 / preYYYYMMDD 예약)의 날짜로 확정한다.
+# 확정할 수 없는 판매 예정 상품은 임의 날짜를 넣지 않고 released="" (출시일 미정) 으로 두고 등록일은 regAt 에 보관한다.
+def release_map(base="https://chiikawamarket.jp"):
+    m={};hs=[];page=1
+    lim=time.strftime("%Y%m%d",time.gmtime(time.time()+9*3600-90*86400))
+    while True:
+        d=get_json(f"{base}/collections.json?limit=250&page={page}")
+        cs=d.get("collections",[])
+        if not cs: break
+        for c in cs:
+            x=re.fullmatch(r"(pre)?(\d{8})",c["handle"])
+            if x and x.group(2)>=lim: hs.append((c["handle"],bool(x.group(1)),x.group(2)))
+        page+=1;time.sleep(.3)
+    for h,pre,dt in sorted(hs,key=lambda z:(z[1],z[2])):   # 일반 발매가 예약보다 우선
+        try: dt2=f"{dt[:4]}.{dt[4:6]}.{dt[6:]}";pg=1
+        except Exception: continue
+        while True:
+            ps=get_json(f"{base}/collections/{h}/products.json?limit=250&page={pg}").get("products",[])
+            if not ps: break
+            for x in ps:
+                if not pre: m[x["handle"]]=(dt2,"발매")
+                else: m.setdefault(x["handle"],(dt2,"예약"))
+            pg+=1;time.sleep(.3)
+    return m
+def apply_release(lists,rmap):
+    n=a=0
+    for L in lists:
+        for it in L:
+            iid=it["id"];shop=iid[:3] in ("jp-","ng-","pk-")
+            if iid.startswith("jp-") and iid[3:] in rmap:
+                d,k=rmap[iid[3:]]
+                if it.get("released")!=d or it.get("relSrc")!="market":
+                    if it.get("regAt") is None and it.get("released") and it.get("relSrc")!="market": it["regAt"]=it["released"]
+                    it["released"]=d;it["relSrc"]="market";n+=1
+                it["preorder"]=(k=="예약")
+                if d>TODAY: it["upcoming"]=True
+                elif it.get("upcoming"): it["upcoming"]=False;a+=1
+                continue
+            if not it.get("upcoming"): continue
+            r=it.get("released") or ""
+            if shop and it.get("relSrc")!="market":      # 등록일일 뿐이라 발매일로 쓰지 않음 → 출시일 미정
+                if it.get("regAt") is None: it["regAt"]=r
+                if r: it["released"]="";n+=1
+            elif re.fullmatch(r"\d{4}\.\d{2}\.\d{2}",r) and r<=TODAY: it["upcoming"]=False;a+=1
+            elif re.fullmatch(r"\d{4}\.\d{2}",r) and r<TODAY[:7]: it["upcoming"]=False;a+=1
+    print("발매일 확정·정리",n,"개 · 판매 예정에서 내림",a,"개")
+
 # ---------- 쇼핑몰 상품 불러오기 ----------
 def all_products(base):
     out=[];page=1
@@ -203,7 +252,7 @@ def to_item(p,shop,prefix,base):
     nm,src=translate(t)
     return {"id":prefix+h,"name":nm,"nameSrc":src,"nameJa":t,"character":chs[0] if chs else ("다른 친구들" if re.search("島二郎|セイレーン|ヒトハ|フタバ|人魚|びんよよ",t) else "모두 함께"),"chars":chs,"series":"",
         "category":cat_of(t,p.get("product_type") or ""),"price":int(float(v.get("price") or 0)),"currency":"JPY","shop":shop,
-        "released":pub.replace("-","."),"link":f"{base}/products/{h}","img":img,"colors":[],"memo":"",
+        "released":("" if (not avail and recent) else pub.replace("-",".")),"regAt":pub.replace("-","."),"link":f"{base}/products/{h}","img":img,"colors":[],"memo":"",
         "available":avail,"upcoming":(not avail and bool(recent)),"popRank":9999,"addedAt":TODAY}
 
 def retranslate(added,limit):
@@ -1056,7 +1105,10 @@ def main():
         apply_official_names([catalog["items"],added,extra],maps)
         try: link_official(catalog,added,extra,official,maps)
         except Exception as e: print("공식몰 사진 교체 실패",e)
-        update_series([catalog["items"],added,extra]);save("extra.json",extra)
+        update_series([catalog["items"],added,extra])
+        try: apply_release([catalog["items"],added,extra],release_map())
+        except Exception as e: print("발매일 확정 실패 (기존 값 유지)",e)
+        save("extra.json",extra)
         save("catalog.json",catalog);save("added.json",added)
     if not os.environ.get("SKIP_MERCARI"):
         try: update_market(catalog,added,extra,market,int(os.environ.get("MKT_LIMIT","200")))
