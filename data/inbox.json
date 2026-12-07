@@ -8104,7 +8104,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2129848394650705988",
@@ -8120,7 +8121,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2129803086952575342",
@@ -8136,7 +8138,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2129757793431224378",
@@ -8152,7 +8155,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2129742700026949939",
@@ -8174,7 +8178,8 @@
    "reply": false,
    "kind": "official",
    "src": "ChiikawaKr",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2129818187298689445",
@@ -8190,7 +8195,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "치이포케 크리스마스 2026 소식에 연결"
   },
   {
    "id": "2129775445289947312",
@@ -8206,7 +8212,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "치이포케 굿즈 5탄 소식에 연결"
   },
   {
    "id": "2129775758457618667",
@@ -8222,7 +8229,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "치이포케 POP UP STORE 5탄 소식에 연결"
   },
   {
    "id": "2129774892455428347",
@@ -8238,7 +8246,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2129773964201521517",
@@ -8254,7 +8263,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "치이포케 굿즈 5탄 소식에 연결"
   },
   {
    "id": "2129773549749715068",
@@ -8272,7 +8282,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "skip",
+   "note": "굿즈 스토어 홈 화면 추가 안내 (소식 아님)"
   },
   {
    "id": "2129763075293401296",
@@ -8286,7 +8297,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_xmas",
-   "status": "new"
+   "status": "skip",
+   "note": "크리스마스 마켓 당일 품절 공지"
   },
   {
    "id": "2129856328164384955",
@@ -8300,7 +8312,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_xmas",
-   "status": "new"
+   "status": "skip",
+   "note": "크리스마스 마켓 당일 품절 공지"
   },
   {
    "id": "2129867811027820789",
@@ -8314,7 +8327,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_xmas",
-   "status": "new"
+   "status": "skip",
+   "note": "크리스마스 마켓 당일 품절 공지"
   },
   {
    "id": "2129775607190053024",
@@ -8331,7 +8345,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_parkjp",
-   "status": "new"
+   "status": "skip",
+   "note": "파크 기존 상품 추천 글 (신규·재입고 아님)"
   },
   {
    "id": "2129750517861736933",
@@ -8345,7 +8360,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 당일 정리권 안내"
   },
   {
    "id": "2129804342152827332",
@@ -8359,7 +8375,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 당일 대기열 안내"
   },
   {
    "id": "2129787589280649604",
@@ -8375,7 +8392,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "플로키 스티커·케이블 홀더 입고 소식에 연결"
   },
   {
    "id": "2129757446608761176",
@@ -8391,7 +8409,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "만들초코·웨하스 응원 카드 소식에 연결"
   },
   {
    "id": "2129750375100207245",
@@ -8407,7 +8426,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "웨하스 응원 카드 소식에 연결"
   },
   {
    "id": "2129750310830981414",
@@ -8423,7 +8443,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "만들초코 소식에 연결"
   },
   {
    "id": "2129863647216459853",
@@ -8439,7 +8460,8 @@
    "reply": false,
    "kind": "info",
    "src": "rakkodoidoi",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2129772910428422144",
@@ -8457,7 +8479,8 @@
    "reply": false,
    "kind": "info",
    "src": "rakkodoidoi",
-   "status": "new"
+   "status": "done",
+   "note": "시사 초BIG 누이 소식에 연결"
   },
   {
    "id": "2129775318198350193",
@@ -8476,7 +8499,8 @@
    "reply": false,
    "kind": "info",
    "src": "rakkodoidoi",
-   "status": "new"
+   "status": "done",
+   "note": "치이포케 굿즈 5탄 소식에 연결"
   },
   {
    "id": "2129774306146312611",
@@ -8492,7 +8516,8 @@
    "reply": false,
    "kind": "info",
    "src": "rakkodoidoi",
-   "status": "new"
+   "status": "done",
+   "note": "치이포케 굿즈 5탄 소식에 연결"
   },
   {
    "id": "2129758835355369614",
@@ -8508,7 +8533,8 @@
    "reply": false,
    "kind": "info",
    "src": "rakkodoidoi",
-   "status": "new"
+   "status": "done",
+   "note": "맥도날드 해피밀 치이카와 소식에 연결"
   },
   {
    "id": "2129754209797181519",
@@ -8524,7 +8550,8 @@
    "reply": false,
    "kind": "info",
    "src": "GoMa_ww",
-   "status": "new"
+   "status": "done",
+   "note": "맥도날드 해피밀 치이카와 소식에 연결 (공식 글로 대표 교체)"
   },
   {
    "id": "2129777485051257003",
@@ -8540,7 +8567,8 @@
    "reply": false,
    "kind": "info",
    "src": "GoMa_ww",
-   "status": "new"
+   "status": "done",
+   "note": "치이포케 굿즈 5탄 소식에 연결"
   },
   {
    "id": "2129777834122256625",
@@ -8554,7 +8582,267 @@
    "reply": false,
    "kind": "info",
    "src": "GoMa_ww",
-   "status": "new"
+   "status": "done",
+   "note": "치이포케 굿즈 5탄 소식에 연결"
+  },
+  {
+   "id": "2129879049720009173",
+   "a": "chiikawa_market",
+   "n": "ちいかわマーケット公式",
+   "url": "https://x.com/chiikawa_market/status/2129879049720009173",
+   "at": "2026-12-07T19:01",
+   "text": "💊#ちいかわくじ 新商品💊\n\n『ちいかわクリニック ないぞういろいろマスコット（全9種）』\n1回990円(税込)　※オンラインくじ限定📣\n\n体内ぎゅむっと ふわふわ臓器🫁\n\nいつでも、じっと、見つめています🫀\nどの内臓も たいせつに🧠\n\n#ちいかわ くじ（公式オンラインくじショップ）にて\n12/11(金)11時発売💉\n\n🔻グッズ詳細はリプライをCHECK🔻",
+   "media": [
+    "https://pbs.twimg.com/media/HY7ZsxTbAAA20T9.jpg",
+    "https://pbs.twimg.com/media/HY7ZsxAbEAEzc9c.jpg",
+    "https://pbs.twimg.com/media/HY7ZswfaYAAX0aq.jpg",
+    "https://pbs.twimg.com/media/HY7ZsxKbwAAaQ6V.jpg",
+    "https://pbs.twimg.com/media/HY7ZtG6asAAnvsX.jpg"
+   ],
+   "via": "chiikawa_kouhou",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_kouhou",
+   "status": "done",
+   "note": "신규 등록"
+  },
+  {
+   "id": "2129878600107053468",
+   "a": "chiikawa_kouhou",
+   "n": "ちいかわグッズ公式",
+   "url": "https://x.com/chiikawa_kouhou/status/2129878600107053468",
+   "at": "2026-12-07T19:00",
+   "text": "＼9090 × ちいかわ collaboration／\n\nちいかわたちが\nダル着ギャル＆制服ギャル姿で登場🎀✨\n\n🛒ONLINE\n2027/1/8(金) 11:00〜\n9090公式オンラインストア（YZ STORE）\n※グッズは受注販売、アパレルはなくなり次第終了\n\n🇯🇵国内4都市＆🌏海外4都市でPOPUP TOUR開催！\n\n🔍詳細は9090公式Instagramをチェック！\nhttps://instagram.com/9090s_/\n\n#ちいかわ",
+   "media": [
+    "https://pbs.twimg.com/media/HY7TvO2aYAAFweF.jpg",
+    "https://pbs.twimg.com/media/HY7TvPUbcAAvese.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_kouhou",
+   "status": "done",
+   "note": "신규 등록"
+  },
+  {
+   "id": "2129867273225863462",
+   "a": "anime_chiikawa",
+   "n": "『ちいかわ』アニメ公式",
+   "url": "https://x.com/anime_chiikawa/status/2129867273225863462",
+   "at": "2026-12-07T18:15",
+   "text": "🌼今週のリバイバル放送・配信のお知らせ🌼\n\n今週のTVアニメちいかわは\n「おっきい討伐」編を放送・配信します✨\n\n詳細は画像をご確認ください！\n\nお楽しみに♪\n\n#アニメちいかわ\n#ちいかわ",
+   "media": [
+    "https://pbs.twimg.com/media/HY7LmVxaMAAL6A9.jpg"
+   ],
+   "via": "chiikawa_kouhou",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_kouhou",
+   "status": "skip",
+   "note": "애니 리바이벌 방송 안내"
+  },
+  {
+   "id": "2129879115855794559",
+   "a": "chiikawa_market",
+   "n": "ちいかわマーケット公式",
+   "url": "https://x.com/chiikawa_market/status/2129879115855794559",
+   "at": "2026-12-07T19:02",
+   "text": "💊#ちいかわくじ 新商品💊\n\n『ちいかわクリニック ないぞういろいろマスコット（全9種）』\nちいかわくじ（公式オンラインくじショップ）にて\n12/11(金)11時発売💉\n\n⚠️#ちいかわマーケット（公式通販）とは別サイト\n\n🔻詳細はこちら🔻　※発売直前に一時非表示となります。\nhttps://online-kuji.chiikawamarket.jp/store/lottery/clinic-naizomc?utm_source=t.co&utm_medium=social&utm_campaign=new26120718",
+   "media": [],
+   "via": "",
+   "reply": true,
+   "kind": "official",
+   "src": "chiikawa_market",
+   "status": "done",
+   "note": "클리닉 내장 마스코트 쿠지 소식에 연결"
+  },
+  {
+   "id": "2129878635607912947",
+   "a": "chiikawa_pt_jp",
+   "n": "ちいかわぽけっと公式",
+   "url": "https://x.com/chiikawa_pt_jp/status/2129878635607912947",
+   "at": "2026-12-07T19:00",
+   "text": "╭━━━━━━━━━━━╮\n 🎄クリスマス2026衣装🎄\n　　　　 ちいかわ\n╰━━━━━━━━━━━╯\n\nちいかわのクリスマス2026衣装をご紹介✨\nドキドキ！大きなクラッカーを鳴らします🎉\n\n#ちいぽけ\n#ちいかわぽけっと\n#ちいぽけクリスマス2026",
+   "media": [
+    "https://pbs.twimg.com/media/HY7ZUxJaQAAiwpE.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_pt_jp",
+   "status": "done",
+   "note": "치이포케 크리스마스 2026 소식에 연결"
+  },
+  {
+   "id": "2129871339922338247",
+   "a": "chiikawa_xmas",
+   "n": "ちいかわクリスマスマーケット【公式】",
+   "url": "https://x.com/chiikawa_xmas/status/2129871339922338247",
+   "at": "2026-12-07T18:31",
+   "text": "◼️グッズ\n・ちいかわクリスマスマーケット ビニールショッパー（大）",
+   "media": [],
+   "via": "",
+   "reply": true,
+   "kind": "official",
+   "src": "chiikawa_xmas",
+   "status": "skip",
+   "note": "크리스마스 마켓 당일 품절 공지"
+  },
+  {
+   "id": "2129875073771413734",
+   "a": "chiikawa_xmas",
+   "n": "ちいかわクリスマスマーケット【公式】",
+   "url": "https://x.com/chiikawa_xmas/status/2129875073771413734",
+   "at": "2026-12-07T18:46",
+   "text": "◼️鎧さんマーケットパーツ\n・ちいかわクリスマスマーケット 【鎧さんマーケット】カスタムキーチャーム ナスカンパーツ（くりまんじゅう）",
+   "media": [],
+   "via": "",
+   "reply": true,
+   "kind": "official",
+   "src": "chiikawa_xmas",
+   "status": "skip",
+   "note": "크리스마스 마켓 당일 품절 공지"
+  },
+  {
+   "id": "2129885135088832943",
+   "a": "ngngoods_kouhou",
+   "n": "ナガノグッズ公式",
+   "url": "https://x.com/ngngoods_kouhou/status/2129885135088832943",
+   "at": "2026-12-07T19:26",
+   "text": "＼新商品／\n\n『無礼講なくまマスコット』\n\n12月18日(金)より順次\nナガノマーケット ほかにて発売！\n発売日の詳細、お取り扱いは下記ページよりご確認ください🙇\n\n🔍ナガノマーケットインフォ\nhttps://nagano-info.jp/index.html\n\n#ナガノマーケット",
+   "media": [
+    "https://pbs.twimg.com/media/HY7fOYKa0AAm5La.jpg",
+    "https://pbs.twimg.com/media/HY7fPLUbsAA5eeU.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "ngngoods_kouhou",
+   "status": "done",
+   "note": "나가노 마켓 12/18 신상 소식에 연결"
+  },
+  {
+   "id": "2129884233208656083",
+   "a": "ngngoods_kouhou",
+   "n": "ナガノグッズ公式",
+   "url": "https://x.com/ngngoods_kouhou/status/2129884233208656083",
+   "at": "2026-12-07T19:22",
+   "text": "＼新商品／\n\n『くま ふわもちぬいぐるみS』\n\n12月18日(金)より順次\nナガノマーケット ほかにて発売！\n発売日の詳細、お取り扱いは下記ページよりご確認ください🙇\n\n🔍ナガノマーケットインフォ\nhttps://nagano-info.jp/index.html\n\n#ナガノマーケット",
+   "media": [
+    "https://pbs.twimg.com/media/HY7eZxnbEAA4Uxl.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "ngngoods_kouhou",
+   "status": "done",
+   "note": "나가노 마켓 12/18 신상 소식에 연결"
+  },
+  {
+   "id": "2129884378859999480",
+   "a": "rakkodoidoi",
+   "n": "도이",
+   "url": "https://x.com/rakkodoidoi/status/2129884378859999480",
+   "at": "2026-12-07T19:23",
+   "text": "나가노센세 재벌다정공이 맞는거같습니다..\n플미미친 갸루 치이카와 재판에 신상도 ㅈㅉ 귀여움",
+   "media": [
+    "https://pbs.twimg.com/media/HY7eVLcaUAEW37J.jpg",
+    "https://pbs.twimg.com/media/HY7eX3ibYAAKfDO.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "info",
+   "src": "rakkodoidoi",
+   "status": "done",
+   "note": "9090 콜라보 소식에 연결"
+  },
+  {
+   "id": "2129881271350489487",
+   "a": "rakkodoidoi",
+   "n": "도이",
+   "url": "https://x.com/rakkodoidoi/status/2129881271350489487",
+   "at": "2026-12-07T19:10",
+   "text": "헐 갸루 치이카와 9090 콜라보 판매 & 팝업 공지 뜸!!\n\n📣한국 서울 팝업 일정도 있음 !!\n🗓️27/01/27 ~ 01/31\n\n🛒온라인 판매\n🗓️2027/1/8 11:00~ \n▶️9090 공식 온라인 스토어(YZ STORE)\n※굿즈는 주문 제작 판매, 의류는 품절 시 종료",
+   "media": [
+    "https://pbs.twimg.com/media/HY7a9dia4AAh-Q6.jpg",
+    "https://pbs.twimg.com/media/HY7a-5saAAEVKFa.jpg",
+    "https://pbs.twimg.com/media/HY7bRw2bUAE0ryc.jpg",
+    "https://pbs.twimg.com/media/HY7blVCaMAIawFN.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "info",
+   "src": "rakkodoidoi",
+   "status": "done",
+   "note": "9090 콜라보 소식에 연결"
+  },
+  {
+   "id": "2129883645569880188",
+   "a": "rakkodoidoi",
+   "n": "도이",
+   "url": "https://x.com/rakkodoidoi/status/2129883645569880188",
+   "at": "2026-12-07T19:20",
+   "text": "보다 자세한 건 아래 공식 계정/사이트 참고하시기~!!\n\n공식 9090 치이카와 콜라보 인스타 링크 :\n🔗https://instagram.com/9090s_/\n\n공식 9090 치이카와 콜라보 사이트:\n🔗https://yz-store.com/ko/pages/9090-chiikawa?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAaenkqf8-608htmTImvde0fqX4wzxNRrZ1F2KtOfEIaUdgnpul4zt_OoAZ3uvA_aem_--NcxWMnyCSrPDd6t31XKQ",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "info",
+   "src": "rakkodoidoi",
+   "status": "done",
+   "note": "9090 콜라보 소식에 연결"
+  },
+  {
+   "id": "2129863132290171112",
+   "a": "nagano_mkt_shop",
+   "n": "ナガノマーケットSHOP公式",
+   "url": "https://x.com/nagano_mkt_shop/status/2129863132290171112",
+   "at": "2026-12-07T17:58",
+   "text": "＼ナガノマーケット POP UP SHOP／\n\n『#ナガノマーケット POP UP SHOP』\n韓国での開催決定！\n\n🔸会場\n　新世界百貨店 光州新世界店 B1F A館\n\n🔸開催期間\n　2026年12月18日(金)～2026年12月31日(木)\n\n🔍詳しくはこちら\n　https://nagano-info.jp/popupshop/shinsegae_g/",
+   "media": [
+    "https://pbs.twimg.com/media/HY7LOxSbQAAOm_V.jpg"
+   ],
+   "via": "rakkodoidoi",
+   "reply": false,
+   "kind": "info",
+   "src": "rakkodoidoi",
+   "status": "done",
+   "note": "신규 등록"
+  },
+  {
+   "id": "2129883910779908363",
+   "a": "GoMa_ww",
+   "n": "흙고마",
+   "url": "https://x.com/GoMa_ww/status/2129883910779908363",
+   "at": "2026-12-07T19:21",
+   "text": "9090 갸루 치이카와 팝업 한국 개최‼️\n\n➰ 한국(서울)\n🗓️ 1월 27일 ~ 1월 31일 개최 예정\n\n➰ 온라인 판매\n🗓️ 1월 8일 오전 11:00(일본 시간)부터",
+   "media": [
+    "https://pbs.twimg.com/media/HY7eH5GaEAAQzey.jpg",
+    "https://pbs.twimg.com/media/HY7eH5Ea0AAcal9.jpg",
+    "https://pbs.twimg.com/media/HY7eH5ma0AA3NAf.jpg",
+    "https://pbs.twimg.com/media/HY7eH5IbIAAXOtp.jpg",
+    "https://pbs.twimg.com/media/HY7eH5UacAAAmso.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "info",
+   "src": "GoMa_ww",
+   "status": "done",
+   "note": "9090 콜라보 소식에 연결"
+  },
+  {
+   "id": "2129884195694715024",
+   "a": "GoMa_ww",
+   "n": "흙고마",
+   "url": "https://x.com/GoMa_ww/status/2129884195694715024",
+   "at": "2026-12-07T19:22",
+   "text": "자세한 내용은 아래 특설사이트 참고!\nhttps://yz-store.com/ko/pages/9090-chiikawa?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAcGRvZgJzcnRjBmFwcF9pZA85MzY2MTk3NDMzOTI0NTkAAaenkqf8-608htmTImvde0fqX4wzxNRrZ1F2KtOfEIaUdgnpul4zt_OoAZ3uvA_aem_--NcxWMnyCSrPDd6t31XKQ",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "info",
+   "src": "GoMa_ww",
+   "status": "done",
+   "note": "9090 콜라보 소식에 연결"
   }
  ],
  "seen": []
