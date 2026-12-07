@@ -2226,6 +2226,7 @@ i.auto{font-style:normal;font-size:10px;font-weight:800;color:#fff;background:va
 .evgrp > summary::-webkit-details-marker{display:none}.evgrp > summary b{font-weight:800}.evgrp > summary span{margin-left:auto;font-size:12px;color:#8a8f9c}
 .evgrp > summary::after{content:"›";font-size:19px;color:#9aa0ad;transition:transform .2s}.evgrp[open] > summary::after{transform:rotate(90deg)}
 .evgrp .evgrid.in{min-height:0;padding-bottom:12px}
+.evut{position:relative;width:44px;height:44px;flex:none;border-radius:10px;overflow:hidden;background:#fff4f7;display:flex}.evut img{width:100%;height:100%;object-fit:cover}.evun{display:flex;flex-direction:column;min-width:0;flex:1}.evun b{font-size:13px;line-height:1.3}.evun small{color:#9a8890;font-size:11px}.evupl .evrs li{display:flex;align-items:center;gap:10px}
 .evrs{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .evrs li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;background:#fff;border:1.5px solid var(--edge,#e3e6ee);border-radius:14px;padding:11px 13px;cursor:pointer}
 .evrs li span{font-size:13.5px;font-weight:700;grid-column:1}.evrs li small{grid-column:1;color:#8a8f9c;font-size:12px}
@@ -3450,7 +3451,7 @@ const evDD=x=>{const n=dayN(x)-dayN(kstDay());return n===0?"D-DAY":n>0?`D-${n}`:
 const evPast=at=>at.length>10?at<=kstMin():at<kstDay();   // 날짜만 있는 일정은 당일까지 진행 중으로 봄
 const EVKIND={open:"신청·오픈",close:"신청 마감",result:"당첨 발표"};
 const evCat=e=>/쿠지|くじ/.test(e.title)?"kuji":e.t==="발매"?"new":e.t==="예약"?"pre":"event";
-const EVFIL=[["all","전체"],["new","신상품"],["pre","예약판매"],["restock","재입고"],["event","이벤트"],["kuji","쿠지"]];
+const EVFIL=[["all","전체"],["new","신상품"],["pre","예약판매"],["restock","재입고"],["up","출시 예정"],["event","이벤트"],["kuji","쿠지"]];
 const evSrc=u=>/(^|\.)x\.com|twitter\.com/.test(u)?"공식 SNS 공지":"공식 출처";
 function renderEvents(){
   const E=(window.DOGAM_EVENTS||{items:[]}),today=kstDay();
@@ -3462,7 +3463,8 @@ function renderEvents(){
   const live=e=>st(e)!=="end";
   const cnt=r=>E.items.filter(e=>e.r===r&&live(e)).length;
   const inReg=E.items.filter(e=>e.r===EVR&&live(e));
-  const fc=k=>k==="all"?inReg.length:k==="restock"?(EVR==="jp"?restockRows().length:0):inReg.filter(e=>evCat(e)===k).length;
+  const upItems=()=>state.items.filter(i=>i.upcoming&&!i.hidden&&(!relD(i)||relD(i).replace(/\./g,"-")>=today)).sort((a,b)=>(relD(a)||"9999").localeCompare(relD(b)||"9999")||String(a.series||"").localeCompare(String(b.series||"")));
+  const fc=k=>k==="up"?upItems().length:k==="all"?inReg.length:k==="restock"?(EVR==="jp"?restockRows().length:0):inReg.filter(e=>evCat(e)===k).length;
   const list=inReg.filter(e=>EVF==="all"||evCat(e)===EVF).sort((a,b)=>a.s.localeCompare(b.s)||a.e.localeCompare(b.e));   // 날짜 오름차순
   const ups=E.items.flatMap(e=>(e.bk||[]).map(b=>({e,b}))).filter(x=>(x.b.k||"open")==="open"&&!evPast(x.b.at)).sort((a,b)=>a.b.at.localeCompare(b.b.at)).slice(0,3);
   const when=x=>{const dd=evDD(x);return dd==="D-1"?"내일":dd};
@@ -3484,12 +3486,15 @@ function renderEvents(){
     if(k&&gc[k]>=3){if(done[k])return;done[k]=1;const m=list.filter(x=>gk(x)===k);
       cards+=`<details class="evgrp"><summary><b>${esc(k)}</b><span>${m.length}곳 · ${md(m[0].s)}부터</span></summary><div class="evgrid in">${m.map(card).join("")}</div></details>`}
     else cards+=card(e)});
+  const upBlock=()=>{const U=upItems();if(!U.length)return `<p class="evnone">출시 예정 상품이 없어요</p>`;const g=new Map();U.forEach(i=>{const k=relD(i)||"";(g.get(k)||g.set(k,[]).get(k)).push(i)});let n=0;
+    return `<div class="evupl">`+[...g].map(([k,a])=>{const dd=k?evDD(k.replace(/\./g,"-")):"";const t=k?`${md(k.replace(/\./g,"-"))} 출시`:"출시일 미정";const o=n++<2?" open":"";
+      return `<details class="evgrp"${o}><summary><b>${t}${dd?` · ${dd}`:""}</b><span>${a.length}개</span></summary><ul class="evrs">${a.map(i=>`<li class="recc" data-rid="${esc(i.id)}" role="button" tabindex="0"><span class="evut">${imgHtml(i)}</span><span class="evun"><b>${esc(i.name)}</b><small>${esc(i.shop||"")}${i.price?` · ${i.currency==="JPY"?"¥":""}${i.price.toLocaleString()}`:""}${i.preorder?" · 예약":""}</small></span></li>`).join("")}</ul></details>`}).join("")+`<p class="evfoot">공식 발표된 출시일 기준 · 월만 공개된 상품은 맨 아래 미정으로 둬요</p></div>`};
   const rs=EVF==="restock"?restockRows():[];
   const restock=EVF==="restock"?(EVR!=="jp"?`<p class="evnone">재입고 정보는 일본 공식몰만 모아요</p>`:rs.length?`<ul class="evrs">${rs.map(r=>`<li class="recc" data-rid="${esc(r.id)}" role="button" tabindex="0"><span>${esc(r.title)}</span><small>${md(r.at.slice(0,10))}${hm(r.at)} 재입고</small><em class="${r.avail?"ok":""}">${r.avail?"판매 중":"품절"}</em></li>`).join("")}</ul><p class="evfoot">재입고 시각은 공식몰에서 확인한 값이에요. 지금 재고가 있는지는 오른쪽 표시를 보세요</p>`:`<p class="evnone">최근 재입고 기록이 없어요</p>`):"";
   const fil=`<div class="evtabs evfil">${EVFIL.map(([k,l])=>`<button type="button" data-evf="${k}" aria-pressed="${EVF===k}">${l}<span>${fc(k)}</span></button>`).join("")}</div>`;
   return `<div class="evw">${upH}
     <div class="evtabs evreg">${R.map(([k,l])=>`<button type="button" data-evr="${k}" aria-pressed="${EVR===k}">${l}<span>${cnt(k)}</span></button>`).join("")}</div>${fil}
-    <div class="evgrid">${EVF==="restock"?restock:(cards||`<p class="evnone">지금 찾은 일정이 없어요</p>`)}</div>
+    <div class="evgrid">${EVF==="up"?upBlock():EVF==="restock"?restock:(cards||`<p class="evnone">지금 찾은 일정이 없어요</p>`)}</div>
     <p class="evfoot">${E.updated.replace(/-/g,".")} 기준으로 정리한 일정이에요 · 모든 날짜는 한국·일본 시간 기준 · 방문 전 공식 공지를 꼭 확인해요</p></div>`;
 }
 function restockRows(){const A=(RESTOCK&&RESTOCK.items)||[];const lim=new Date(Date.now()+9*36e5-14*864e5).toISOString().slice(0,16);
