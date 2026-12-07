@@ -1,10 +1,13 @@
 # HANDOFF (2026-12-07)
 
 ## 진행 상태 (2026-12-07 세션 2)
-- 작업 브랜치 `claude/funny-keller-pwm0fi`에 순위 커밋(61c7ebc)을 fast-forward로 가져옴. main(6e8e494)에는 아직 미배포.
-- 1번(메루카리 순위·실데이터 검증): 코드 반영은 끝. **실데이터 검증은 이 환경에서 불가**(jp.mercari.com 연결 실패). main에 올려 Actions가 한 번 돌아야 `data/rank_obs.json`이 처음 쌓임. 배포 승인과 아래 DPoP 결정 대기 중.
-- 2~6번: 미착수.
-
+- 메루카리 수집 **중단**: `.github/workflows/update.yml`의 update 단계에 `SKIP_MERCARI=1`. 수집·순위 코드와 `market.json`은 그대로 둠. 공식 허용 수집 방법을 확보하기 전까지 순위는 "미집계"(홈 문구 변경). 다시 켜려면 해당 env 줄 삭제.
+- 검증: SKIP_MERCARI로 `update.py` 전체 실행 정상(실패는 이 환경 차단 호스트뿐), 순위 단위 테스트 ALL OK(스크립트 `/tmp/claude-0/s/788800921376/scratchpad/test_rank.py`, 임시), Playwright 모바일 홈·순위 시트 에러 0.
+- main 배포 완료(2bfebff, Actions push 런 success). 실사이트(daunniy.github.io)는 이 환경에서 차단돼 직접 확인 못 함. 스케줄 런(SKIP_MERCARI 경로)은 다음 정기 실행에서 확인 필요.
+- 신상품: 반다이 캔디 공식 `candy/characters/character465`에서 DB에 없던 10개 추가(`bd-<JAN>`, shop "반다이 식완", 이미지는 공식 og:image URL). 2027.02~04 3종은 `upcoming`. 비교 기준은 JAN을 added/extra/catalog 전체에서 검색.
+- 확인한 것: 에니마이쿠지 치이카와(12/12)는 `events.js`에 이미 있음. 클리닉2탄 등은 자동 업데이트가 반영.
+- 이 환경에서 확인 못 한 곳: 세가 플라자(JS 렌더링 페이지라 목록 못 읽음), 세븐일레븐·모구모구·베이커리·X 등(차단). 해당 신상은 사용자가 링크/내용을 주거나 접근 가능한 환경에서 해야 함.
+- 3~6번(정가-실거래가 비교, 해외 구매 비용 계산기, 시세 이력·그래프, 목표가 알림): 미착수. 메루카리 수집이 꺼져서 3·5·6번은 시세 데이터 출처부터 정해야 함(기존 `market.json` 스냅샷만 있음, 이력 없음).
 
 ## 완료
 1. **미니소 중국 크리스마스 2026** — `data/added.json`, 36개 (main 배포됨)
