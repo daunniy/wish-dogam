@@ -8858,7 +8858,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "9090 × 치이카와 콜라보 소식에 연결"
   },
   {
    "id": "2129887034647171133",
@@ -8874,7 +8875,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2129887106273341622",
@@ -8888,7 +8890,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "클리닉 너스 캔배지 소식에 연결"
   },
   {
    "id": "2129886853612658710",
@@ -8904,7 +8907,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2129886915386388608",
@@ -8918,7 +8922,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "클리닉 너스 아크릴 스탠드 소식에 연결"
   },
   {
    "id": "2129890204169498923",
@@ -8932,7 +8937,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_xmas",
-   "status": "new"
+   "status": "skip",
+   "note": "크리스마스 마켓 당일 품절 타래"
   },
   {
    "id": "2129894759468839252",
@@ -8946,7 +8952,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 품절 공지"
   },
   {
    "id": "2129893026806043031",
@@ -8960,7 +8967,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 당일 입장 종료 안내"
   },
   {
    "id": "2129888333769924623",
@@ -8974,7 +8982,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 당일 입장 종료 안내"
   },
   {
    "id": "2129905454553989503",
@@ -8990,7 +8999,43 @@
    "reply": false,
    "kind": "info",
    "src": "rakkodoidoi",
-   "status": "new"
+   "status": "done",
+   "note": "나가노 마켓 광주신세계 팝업 소식에 연결"
+  },
+  {
+   "id": "2130105076924436610",
+   "a": "parade_prize",
+   "n": "パレード プライズ【公式】",
+   "url": "https://x.com/parade_prize/status/2130105076924436610",
+   "at": "2026-12-08T10:00",
+   "text": "／\n#ちいかわ より\nコレクトブックが #プライズ で登場🤎🩷🩵\n＼\n\nシールやカードをコレクション♪\n\nちいかわたちの可愛いコレクトブック全3種は\n窓付きで正面からも中身が見える\nかわいらしい仕様です📖🤏🏻\n\n12月中旬より全国のアミューズメント施設にて\n順次展開予定\n\n詳細💭\nhttps://parade-inc.net/products/p261226",
+   "media": [
+    "https://pbs.twimg.com/media/HYaq0LjakAAF7Op.jpg",
+    "https://pbs.twimg.com/media/HYaq0ymbQAAeEDy.jpg",
+    "https://pbs.twimg.com/media/HYaq1mUbMAAb_FZ.jpg",
+    "https://pbs.twimg.com/media/HYaq2RkboAAyUni.jpg"
+   ],
+   "via": "chiikawa_kouhou",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_kouhou",
+   "status": "done",
+   "note": "컬렉트북 경품 소식에 연결"
+  },
+  {
+   "id": "2130097528171299193",
+   "a": "chiikawa_parkjp",
+   "n": "ちいかわパーク【公式】",
+   "url": "https://x.com/chiikawa_parkjp/status/2130097528171299193",
+   "at": "2026-12-08T09:30",
+   "text": "【グッズ品切れのお知らせ】\n\n・ちいかわパーク ZIPパーカー 集合 アッシュ M\n・ちいかわパーク ヘアバンド ブルー\n・ちいかわパーク アルファベットなスマホに貼れるサイズの耐熱耐水ステッカー（うさぎ）\n\n上記の商品が欠品しております。\n再入荷の際は、改めてお知らせいたします。\n\n#ちいかわ #ちいかわパーク #Chiikawapark",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_parkjp",
+   "status": "skip",
+   "note": "품절 공지"
   }
  ],
  "seen": []
