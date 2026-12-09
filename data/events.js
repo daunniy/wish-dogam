@@ -1,6 +1,6 @@
 /* 치이카와 팝업·예약 일정 (직접 찾아서 정리 · 2026.12.05 기준)
    r: kr 한국 / jp 일본 / tw 대만·중국   t: 종류   s~e: 운영 기간   bk: 예약·판매 오픈 */
-window.DOGAM_EVENTS={updated:"2026-12-08",items:[
+window.DOGAM_EVENTS={updated:"2026-12-09",items:[
 {r:"jp",t:"이벤트",title:"치이카와 워크숍 그린시티 · 스마 파티오",via:"예약 없이 참가 (상세는 각 시설 페이지)",img:"https://pbs.twimg.com/media/HYsOkwRbsAETUgs.jpg?name=small",place:"그린시티 · 스마 파티오",s:"2026-12-13",e:"2026-12-13",bk:[],note:"그린시티 10:15~17:30 · 스마 파티오 11:00~17:00 · 비니페타 공작 워크숍",link:"https://x.com/chiikawa_kouhou/status/2130165480631517244"},
 {r:"jp",t:"발매",title:"토킹 ODM 치이카와 커스텀 컬러 아이템 판매",via:"토킹 ODM 숍 12:00",img:"https://pbs.twimg.com/media/HY65HeRaAAAVpVT.jpg?name=small",place:"토킹 ODM 온라인 숍",s:"2026-12-09",e:"2026-12-09",bk:[{l:"판매 시작",at:"2026-12-09T12:00"}],note:"캐릭터 × 색 × 문자 조합 온디맨드 제작",link:"https://odm-shop.talking.design/collections/ck-custom-colors-key"},
 {r:"jp",t:"이벤트",title:"치이카와 워크숍 이온 후지이데라",via:"예약 없이 참가 (상세는 이온몰 페이지)",img:"https://pbs.twimg.com/media/HYsN9gCacAAHJbz.jpg?name=small",place:"이온 후지이데라 쇼핑센터 (오사카)",s:"2026-12-12",e:"2026-12-12",bk:[],note:"10:00~17:00 · 비니페타 공작 워크숍",link:"https://x.com/chiikawa_kouhou/status/2129803086952575342"},

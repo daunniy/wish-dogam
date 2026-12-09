@@ -9569,7 +9569,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "카드다스·씰껌 BOX 소식에 연결"
   },
   {
    "id": "2130260921927012846",
@@ -9583,7 +9584,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 당일 입장 종료 안내"
   },
   {
    "id": "2130253110610481650",
@@ -9599,7 +9601,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "카드다스·씰껌 BOX 소식에 연결"
   },
   {
    "id": "2130252827000008941",
@@ -9613,7 +9616,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 당일 입장 종료 안내"
   },
   {
    "id": "2130291883444478218",
@@ -9631,7 +9635,8 @@
    "reply": false,
    "kind": "info",
    "src": "rakkodoidoi",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2130286946757046643",
@@ -9649,7 +9654,60 @@
    "reply": false,
    "kind": "info",
    "src": "rakkodoidoi",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
+  },
+  {
+   "id": "2130460451222007968",
+   "a": "chiikawa_parkjp",
+   "n": "ちいかわパーク【公式】",
+   "url": "https://x.com/chiikawa_parkjp/status/2130460451222007968",
+   "at": "2026-12-09T09:32",
+   "text": "／\n#ちいかわパーク\nグッズ再入荷のお知らせ🛍️\n＼\n\n・ちいかわパーク ストライプ フェイスタオル イエロー\n・ちいかわパーク おみやげバッグ（フラッグ）\n\n上記の商品が再入荷いたしました✨\n\n#ちいかわ #ちいかわパーク #Chiikawapark",
+   "media": [
+    "https://pbs.twimg.com/media/HZDqfO7asAAhxPK.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_parkjp",
+   "status": "done",
+   "note": "신규 등록"
+  },
+  {
+   "id": "2130460386646433813",
+   "a": "chiikawa_parkjp",
+   "n": "ちいかわパーク【公式】",
+   "url": "https://x.com/chiikawa_parkjp/status/2130460386646433813",
+   "at": "2026-12-09T09:31",
+   "text": "【グッズ品切れのお知らせ】\n\n・ちいかわパーク フェイスタオル\n・ちいかわパーク サラサクリップ 3本セット（ちいかわ・ハチワレ・うさぎ）\n・ちいかわパーク フラッグヘアバンド ピンク\n・ちいかわパーク ストライプ ミニタオルハンカチ ブルー\n・ちいかわパーク アクションボールペン（ラッコ）\n\n上記の商品が欠品しております。\n再入荷の際は、改めてお知らせいたします。\n\n#ちいかわ #ちいかわパーク #Chiikawapark",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_parkjp",
+   "status": "skip",
+   "note": "품절 공지"
+  },
+  {
+   "id": "2130429721741779036",
+   "a": "hehenggg0_0",
+   "n": "헤헹(૭ ᐕ)૭",
+   "url": "https://x.com/hehenggg0_0/status/2130429721741779036",
+   "at": "2026-12-09T07:30",
+   "text": "호주 치이카와 키링 실물 존귀라내요..\n마코는 캐릭터당 5개씩 제한 있고 개당 29불!\n키링도 아마 갯수제한은 같을듯? 키링은 10불이었읍니다\n수량은 9시 전엔 넉넉했는데 직원들끼리 이게 마지막이라고 박스 하나 까는거 보니까 오전까지밖에 못갈듯합니두\n트친깅들 댈구 성공해서 기분조으미~",
+   "media": [
+    "https://pbs.twimg.com/media/HZDOiHBaoAAW7zj.jpg",
+    "https://pbs.twimg.com/media/HZDOiHAaoAAmR6x.jpg",
+    "https://pbs.twimg.com/media/HZDOiHHacAAUSDq.jpg",
+    "https://pbs.twimg.com/media/HZDOiHBb0AAQvJW.jpg"
+   ],
+   "via": "rakkodoidoi",
+   "reply": false,
+   "kind": "info",
+   "src": "rakkodoidoi",
+   "status": "skip",
+   "note": "구매 인증·개인 후기"
   }
  ],
  "seen": []
