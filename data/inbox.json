@@ -10270,7 +10270,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2130633420074369480",
@@ -10284,7 +10285,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "클리닉 신상 소식에 연결"
   },
   {
    "id": "2130633000199295310",
@@ -10301,7 +10303,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2130633100246081775",
@@ -10315,7 +10318,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "클리닉 신상 소식에 연결"
   },
   {
    "id": "2130632748700414114",
@@ -10336,7 +10340,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2130632807617868131",
@@ -10350,7 +10355,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "클리닉 신상 소식에 연결"
   },
   {
    "id": "2130632379136192866",
@@ -10367,7 +10373,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2130632462917341533",
@@ -10381,7 +10388,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "클리닉 신상 소식에 연결"
   },
   {
    "id": "2130626535795396623",
@@ -10397,7 +10405,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2130626637352026560",
@@ -10411,7 +10420,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "클리닉 신상 소식에 연결"
   },
   {
    "id": "2130626309797917080",
@@ -10427,7 +10437,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2130626380748698031",
@@ -10441,7 +10452,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "클리닉 신상 소식에 연결"
   },
   {
    "id": "2130626106051227652",
@@ -10458,7 +10470,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2130626163286614129",
@@ -10472,7 +10485,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "클리닉 신상 소식에 연결"
   },
   {
    "id": "2130625811472642457",
@@ -10490,7 +10504,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2130625871774200051",
@@ -10504,7 +10519,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "클리닉 신상 소식에 연결"
   },
   {
    "id": "2130625422371258656",
@@ -10524,7 +10540,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2130625472350564499",
@@ -10538,7 +10555,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "클리닉 신상 소식에 연결"
   },
   {
    "id": "2130611450364453199",
@@ -10552,7 +10570,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_xmas",
-   "status": "new"
+   "status": "skip",
+   "note": "크리스마스 마켓 당일 품절 안내"
   },
   {
    "id": "2130652599242379640",
@@ -10568,7 +10587,8 @@
    "reply": false,
    "kind": "official",
    "src": "ngntrtr",
-   "status": "new"
+   "status": "skip",
+   "note": "나가노 개인 그림 (굿즈 소식 아님)"
   },
   {
    "id": "2130611943551746150",
@@ -10582,7 +10602,91 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 당일 입장 종료 안내"
+  },
+  {
+   "id": "2130822306221932549",
+   "a": "chiikawa_parkjp",
+   "n": "ちいかわパーク【公式】",
+   "url": "https://x.com/chiikawa_parkjp/status/2130822306221932549",
+   "at": "2026-12-10T09:30",
+   "text": "【グッズ品切れのお知らせ】\n\n・ちいかわパーク Tシャツ 集合 ホワイト M\n・ちいかわパーク ZIPパーカー 集合 アッシュ L\n・ちいかわパーク スカーフ（Chiikawa's story）\n・ちいかわパーク アルファベットなスマホに貼れるサイズの耐熱耐水ステッカー（くりまんじゅう）\n\n上記の商品が欠品しております。\n再入荷の際は、改めてお知らせいたします。\n\n#ちいかわ #ちいかわパーク #Chiikawapark",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_parkjp",
+   "status": "skip",
+   "note": "품절 공지"
+  },
+  {
+   "id": "2130835075503939780",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2130835075503939780",
+   "at": "2026-12-10T10:20",
+   "text": "#ちいかわらんど広島パルコ店\n\n🎖️新商品入荷のお知らせ🎖️\n\n『mitamemo缶バッジ3』\n\nが入荷致しました😊\n\n※1会計12個（1BOX）までの個数制限がございます。\n\nご来店の際はぜひチェックしてみてくださいね👀✨",
+   "media": [
+    "https://pbs.twimg.com/media/HZI_M7xawAAoWeH.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "mitamemo 캔배지 3 소식에 연결"
+  },
+  {
+   "id": "2130829988823965997",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2130829988823965997",
+   "at": "2026-12-10T10:00",
+   "text": "#ちいかわらんど札幌パルコ店\n\n🍈新商品入荷のお知らせ🍈\n\n🌟アニメちいかわ　あつめてシールガム\n\n入荷致しました💫\n\n※こちらの商品は1会計20点（1BOX）までとなります。\n\nご来店の際はぜひチェックしてみてください👀✨",
+   "media": [
+    "https://pbs.twimg.com/media/HZI6itnbEAADHW-.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "카드다스·씰껌 BOX 소식에 연결"
+  },
+  {
+   "id": "2130819881969074658",
+   "a": "rakkodoidoi",
+   "n": "도이",
+   "url": "https://x.com/rakkodoidoi/status/2130819881969074658",
+   "at": "2026-12-10T09:20",
+   "text": "맥도날드 X 치이카와 해피밀 공식 공지 떴었구나\n\n쿠리 바리스타 직함도 있었네",
+   "media": [
+    "https://pbs.twimg.com/media/HZIwpu-bYAA8Fzz.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "info",
+   "src": "rakkodoidoi",
+   "status": "done",
+   "note": "한국 맥도날드 해피밀 소식에 연결"
+  },
+  {
+   "id": "2130737821094965318",
+   "a": "bbang9to9",
+   "n": "방구토마토",
+   "url": "https://x.com/bbang9to9/status/2130737821094965318",
+   "at": "2026-12-10T03:54",
+   "text": "맥도날드 먼작귀 100개 들어왔는데 4명이서 100개 다사간다고 품절띄워버림 수량제한 왜 안둠 ..",
+   "media": [
+    "https://pbs.twimg.com/media/HZHmwOKbEAAf4BS.jpg"
+   ],
+   "via": "rakkodoidoi",
+   "reply": false,
+   "kind": "info",
+   "src": "rakkodoidoi",
+   "status": "skip",
+   "note": "개인 감상·구매 후기"
   }
  ],
  "seen": []

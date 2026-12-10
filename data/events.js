@@ -1,6 +1,7 @@
 /* 치이카와 팝업·예약 일정 (직접 찾아서 정리 · 2026.12.05 기준)
    r: kr 한국 / jp 일본 / tw 대만·중국   t: 종류   s~e: 운영 기간   bk: 예약·판매 오픈 */
-window.DOGAM_EVENTS={updated:"2026-12-09",items:[
+window.DOGAM_EVENTS={updated:"2026-12-10",items:[
+{r:"kr",t:"발매",title:"한국 맥도날드 × 치이카와 해피밀 피규어",via:"맥도날드 매장 해피밀 구매 시 선택",img:"https://pbs.twimg.com/media/HZIwpu-bYAA8Fzz.jpg?name=small",place:"한국 맥도날드 매장",s:"2026-12-10",e:"2026-12-17",bk:[],note:"1차 12/10(목) 치이카와·하치와레·쿠리만쥬·랏코 · 2차 12/17(목) 우사기·모몽가·시사·후루혼야",link:"https://x.com/KOR_McDonalds/status/2129754209797181519"},
 {r:"jp",t:"팝업",title:"むちゃうま!!ちいかわ寿司 POP UP STORE 가와고에",via:"입장 방법은 공식 페이지 확인",img:"https://pbs.twimg.com/media/HZFhbWOagAExagD.jpg?name=small",place:"마루히로 가와고에점 5F 행사장 (사이타마)",s:"2026-12-23",e:"2027-01-11",bk:[],link:"https://chiikawa-info.jp/p26/muchauma-chiikawasushi/kawagoe/"},
 {r:"jp",t:"팝업",title:"むちゃうま!!ちいかわ寿司 POP UP STORE 교토 다카시마야",via:"입장 방법은 공식 페이지 확인",img:"https://pbs.twimg.com/media/HZFhy2Lb0AABfgJ.jpg?name=small",place:"교토 다카시마야 S.C.(백화점) 7F 행사장",s:"2026-12-23",e:"2027-01-06",bk:[],link:"https://chiikawa-info.jp/p26/muchauma-chiikawasushi/kyoto_tk/"},
 {r:"jp",t:"예약",title:"치이카와 레스토랑 이케부쿠로 PARCO 입점 정리권 (12/26~1/11분)",via:"로손 티켓 선착순",vl:"https://l-tike.com/event/mevent/?mid=704741",img:"https://pbs.twimg.com/media/HZFRjKtbIAA3sK8.jpg?name=small",place:"이케부쿠로 PARCO 치이카와 레스토랑",s:"2026-12-26",e:"2027-01-11",bk:[{l:"로손 티켓 일반 발매 (선착순)",at:"2026-12-13T12:00"}],note:"식사권 포함 입점 정리권 · BOX 시트석 예약 정리권 · 굿즈 숍은 자유 입장 · 테이크아웃 음료는 예약 불필요",link:"https://x.com/THEGUEST_ikb/status/2130575678126850437"},
