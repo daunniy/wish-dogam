@@ -11653,7 +11653,8 @@
    "reply": false,
    "kind": "info",
    "src": "rakkodoidoi",
-   "status": "new"
+   "status": "done",
+   "note": "포왓토모 신상 소식에 연결"
   },
   {
    "id": "2131207348148736015",
@@ -11674,7 +11675,8 @@
    "reply": false,
    "kind": "info",
    "src": "rakkodoidoi",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2131208056394662026",
@@ -11692,7 +11694,8 @@
    "reply": false,
    "kind": "info",
    "src": "rakkodoidoi",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2131211456763060310",
@@ -11706,7 +11709,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_xmas",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 품절 공지"
   },
   {
    "id": "2131218868622459067",
@@ -11720,7 +11724,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_xmas",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 품절 공지"
   },
   {
    "id": "2131222726497173793",
@@ -11734,7 +11739,364 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_xmas",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 품절 공지"
+  },
+  {
+   "id": "2131335760527945950",
+   "a": "chiikawa_market",
+   "n": "ちいかわマーケット公式",
+   "url": "https://x.com/chiikawa_market/status/2131335760527945950",
+   "at": "2026-12-11T19:30",
+   "text": "🚧年末年始休業のお知らせ🚧\n\n誠に勝手ながら #ちいかわマーケット（公式通販）は\n下記期間お休みさせていただきます。\n\n⚠️出荷倉庫 休業日：12/30(水)～1/3(日)\n⚠️カスタマーサポート 休業日：12/29(火)～1/3(日)\n\n🚨休業前後のご注文は出荷にお時間をいただきます\n\n🔻詳細はこちら\nhttp://gps-inc.link/3VKniQh",
+   "media": [
+    "https://pbs.twimg.com/media/HZQGk1QbcAEgbl6.png"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_market",
+   "status": "done",
+   "note": "신규 등록"
+  },
+  {
+   "id": "2131333617007927654",
+   "a": "chiikawa_market",
+   "n": "ちいかわマーケット公式",
+   "url": "https://x.com/chiikawa_market/status/2131333617007927654",
+   "at": "2026-12-11T19:21",
+   "text": "＼🍚どっちゃり🍚／\n\n「#ちいかわクリニック」の #ボンボンドロップシール💉\n\nちいかわマーケット（公式通販）では\nボリューム たぷたぷで販売中🍜🍔\n\n🔻ご購入はリプライから🔻",
+   "media": [
+    "https://pbs.twimg.com/media/HZQEoJKbUAEltYF.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_market",
+   "status": "done",
+   "note": "클리닉 2탄 굿즈 소식에 연결"
+  },
+  {
+   "id": "2131333682619458004",
+   "a": "chiikawa_market",
+   "n": "ちいかわマーケット公式",
+   "url": "https://x.com/chiikawa_market/status/2131333682619458004",
+   "at": "2026-12-11T19:22",
+   "text": "『#ちいかわクリニック ボンボンドロップシール（全2種）』\n#ちいかわマーケット（公式通販）で発売中💊\n\n🔻ご購入はこちら🔻\nhttps://chiikawamarket.jp/collections/chiikawaclinic-bonbon-drop-stickers?utm_source=t.co&utm_medium=social&utm_campaign=recommend26121118",
+   "media": [],
+   "via": "",
+   "reply": true,
+   "kind": "official",
+   "src": "chiikawa_market",
+   "status": "done",
+   "note": "클리닉 2탄 굿즈 소식에 연결"
+  },
+  {
+   "id": "2131332347773788393",
+   "a": "chiikawa_market",
+   "n": "ちいかわマーケット公式",
+   "url": "https://x.com/chiikawa_market/status/2131332347773788393",
+   "at": "2026-12-11T19:16",
+   "text": "＼🦷🦷🦷／\n\n「歯」　そろってます🪥\n\n乳歯、むし歯、金歯、銀歯、\n一生ものな あなたの1本🦷\n\n🔻「#ちいかわクリニック」ご購入はリプライから🔻",
+   "media": [
+    "https://pbs.twimg.com/media/HZQDd5KbsAAZrl8.jpg",
+    "https://pbs.twimg.com/media/HZQDd5fagAAE8NS.jpg",
+    "https://pbs.twimg.com/media/HZQDd5eaAAA_yKX.jpg",
+    "https://pbs.twimg.com/media/HZQDd5AbUAAq-Bn.jpg",
+    "https://pbs.twimg.com/media/HZQDeOnaAAAJcUE.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_market",
+   "status": "done",
+   "note": "이빨 모두의 마스코트 소식에 연결"
+  },
+  {
+   "id": "2131332421518000221",
+   "a": "chiikawa_market",
+   "n": "ちいかわマーケット公式",
+   "url": "https://x.com/chiikawa_market/status/2131332421518000221",
+   "at": "2026-12-11T19:17",
+   "text": "『#ちいかわクリニック 歯なみんなのマスコット（全9種）』\n#ちいかわマーケット（公式通販）で発売中💊\n\n🔻ご購入はこちら🔻\nhttps://chiikawamarket.jp/collections/chiikawaclinic-toothgroup-mascot?filter.v.availability=1&utm_source=t.co&utm_medium=social&utm_campaign=recommend26121118",
+   "media": [],
+   "via": "",
+   "reply": true,
+   "kind": "official",
+   "src": "chiikawa_market",
+   "status": "done",
+   "note": "이빨 모두의 마스코트 소식에 연결"
+  },
+  {
+   "id": "2131267740048462183",
+   "a": "chiikawa_parkjp",
+   "n": "ちいかわパーク【公式】",
+   "url": "https://x.com/chiikawa_parkjp/status/2131267740048462183",
+   "at": "2026-12-11T15:00",
+   "text": "🚩ちいかわパーク 新商品情報🚩\n\n12月18日（金）より登場⭐️\n\n・ちいかわパーク ジップパーカー\n パークなみんな スミクロ（M, L）　\n 各¥7,150（税込）\n\nエントランスのゲート上にいるあのこから、\n各エリアで出会えるキャラクターたちの\nデザインに注目…👀\n\n#ちいかわ #ちいかわパーク #Chiikawapark",
+   "media": [
+    "https://pbs.twimg.com/media/HZOiVW_aIAADaWd.jpg",
+    "https://pbs.twimg.com/media/HZOiWkraAAAYyzJ.jpg",
+    "https://pbs.twimg.com/media/HZOiX1Ka0AA3g97.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_parkjp",
+   "status": "done",
+   "note": "신규 등록"
+  },
+  {
+   "id": "2131222450117411028",
+   "a": "chiikawa_parkjp",
+   "n": "ちいかわパーク【公式】",
+   "url": "https://x.com/chiikawa_parkjp/status/2131222450117411028",
+   "at": "2026-12-11T12:00",
+   "text": "🚩ちいかわパーク 新商品情報🚩\n\n12月18日（金）より登場⭐️\n\n・ちいかわパーク トートバッグ パークなみんな\nナチュラル ONE　¥2,750円（税込）\n\nパークの思い出がぎゅっと詰まった、\nキャラクター勢ぞろいのデザインです✨\n\n#ちいかわ #ちいかわパーク #Chiikawapark",
+   "media": [
+    "https://pbs.twimg.com/media/HZOdpriasAA4O0E.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_parkjp",
+   "status": "done",
+   "note": "파크 집업 파카·토트백 소식에 연결"
+  },
+  {
+   "id": "2131313055124631559",
+   "a": "anymyplay",
+   "n": "エニマイ",
+   "url": "https://x.com/anymyplay/status/2131313055124631559",
+   "at": "2026-12-11T18:00",
+   "text": "／\n📢エニマイくじ🍊ちいかわ いよいよ明日！\n＼\n\n12/12(土)より\n全国のセブン‐イレブン、イトーヨーカドーにて発売予定✨\n\nぬくぬくと過ごす、冬のおうちじかんに\nぜひ可愛いアイテムたちを迎えてあげてくださいね💓\n\n詳細🔗https://anymy.jp/kuji/projects/31\n\n#ちいかわ #エニマイくじ",
+   "media": [
+    "https://pbs.twimg.com/media/HX2kycgaEAA6uK4.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "anymyplay",
+   "status": "done",
+   "note": "에니마이쿠지 치이카와 소식에 연결"
+  },
+  {
+   "id": "2131330199371272371",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2131330199371272371",
+   "at": "2026-12-11T19:08",
+   "text": "#ちいかわらんど横浜店 \n\n【本日のご入店に関して】\n\n本日もたくさんのお客様にご来店いただき誠にありがとうございます。\n混雑緩和と安全対策の為、ただいまご入店いただいているお客様をもちまして本日のご入店案内を終了させていただきます。\n\n何卒、ご了承くださいませ。\nこれからご来店のお客様にはご迷惑をおかけしてしまい、\n申し訳ございません。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장 당일 입장 종료 안내"
+  },
+  {
+   "id": "2131317399328809264",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2131317399328809264",
+   "at": "2026-12-11T18:17",
+   "text": "#ちいかわらんど名古屋パルコ店\n\n🍀新商品入荷のお知らせ🍀\n\n・サガラプチポーチ（全9種）\n\nが入荷いたしました🌟\n\nご来店の際はぜひチェックしてみてくださいね❣️",
+   "media": [
+    "https://pbs.twimg.com/media/HZP13-BbUAE1G6S.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "사가라 쁘띠 파우치 소식에 연결"
+  },
+  {
+   "id": "2131310017253187957",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2131310017253187957",
+   "at": "2026-12-11T17:48",
+   "text": "#ちいかわらんど金沢フォーラス店 \n\n🫧新商品入荷のお知らせ🫧\n\n『シール収納BOX』(全4種)が入荷いたしました✨\n\nご来店の際はぜひチェックしてみてくださいね👀",
+   "media": [
+    "https://pbs.twimg.com/media/HZPvKWabEAAdOBD.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "스티커 수납 BOX 소식에 연결"
+  },
+  {
+   "id": "2131264118342787076",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2131264118342787076",
+   "at": "2026-12-11T14:45",
+   "text": "#ちいかわらんどTOKYO_Station\n\n🌼新商品入荷のお知らせ🌼\n\n・サガラプチポーチ（全9種）\n\nが入荷いたしました‼️\n\nご来店の際はぜひチェックしてみてくださいね🎵\n\n#ちいかわ",
+   "media": [
+    "https://pbs.twimg.com/media/HZPFa1RbMAAV7G7.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "사가라 쁘띠 파우치 소식에 연결"
+  },
+  {
+   "id": "2131254488774386135",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2131254488774386135",
+   "at": "2026-12-11T14:07",
+   "text": "#ちいかわらんど横浜店\n\n🎀新商品入荷のお知らせ🎀\n\n『サガラプチポーチ』が入荷いたしました❣️\n\n全9種類入荷しております✨\n\nご来店の際はぜひチェックしてみてくださいね👀✨",
+   "media": [
+    "https://pbs.twimg.com/media/HZO8qOFbMAAKydS.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "사가라 쁘띠 파우치 소식에 연결"
+  },
+  {
+   "id": "2131252510451286393",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2131252510451286393",
+   "at": "2026-12-11T13:59",
+   "text": "#ちいかわらんど仙台パルコ店 \n\n✨新商品入荷のお知らせ✨\n\n『シール収納BOX（全4種）』が入荷致しました🎀\n\nご来店の際はぜひチェックしてみてくださいね⭐️",
+   "media": [
+    "https://pbs.twimg.com/media/HZO628VbAAAAHe5.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "스티커 수납 BOX 소식에 연결"
+  },
+  {
+   "id": "2131247882489704560",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2131247882489704560",
+   "at": "2026-12-11T13:41",
+   "text": "#ちいかわらんど横浜店\n\n🎀新商品入荷のお知らせ🎀\n\n『サガラプチポーチ』が入荷いたしました❣️\n\nご来店の際はぜひチェックしてみてくださいね👀✨",
+   "media": [
+    "https://pbs.twimg.com/media/HZO2pj2boAAshzB.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "사가라 쁘띠 파우치 소식에 연결"
+  },
+  {
+   "id": "2131247852806644109",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2131247852806644109",
+   "at": "2026-12-11T13:40",
+   "text": "#ちいかわらんど仙台パルコ店 \n\n🍀新商品入荷のお知らせ🍀\n\n『サガラプチポーチ（全9種）』が入荷致しました💫\n\nご来店の際はぜひチェックしてみてくださいね👀",
+   "media": [
+    "https://pbs.twimg.com/media/HZO2nQUbcAAWRCM.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "사가라 쁘띠 파우치 소식에 연결"
+  },
+  {
+   "id": "2131234386414833705",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2131234386414833705",
+   "at": "2026-12-11T12:47",
+   "text": "#ちいかわらんど名古屋パルコ店\n\n【新商品入荷のお知らせ】\n\n『シール収納BOX』(全4種)が入荷いたしました！\n\nご来店の際はぜひチェックしてみてくださいね☺️",
+   "media": [
+    "https://pbs.twimg.com/media/HZOqYKHbsAA5puG.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "스티커 수납 BOX 소식에 연결"
+  },
+  {
+   "id": "2131221514855076351",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2131221514855076351",
+   "at": "2026-12-11T11:56",
+   "text": "#ちいかわらんど金沢フォーラス店\n\n【お品切れのお知らせ】\n\n・ぷからいず(ちいかわ)\n\nは大好評につきお品切れいたしました。\n\n次回入荷は未定となります。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장별 품절 공지"
+  },
+  {
+   "id": "2131218241330757683",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2131218241330757683",
+   "at": "2026-12-11T11:43",
+   "text": "#ちいかわらんど原宿店   \n\n本日より「ちいかわクリニック第2弾」の新商品が発売です💊✨    \n\n原宿店では店頭ラッピングや店内装飾がクリニック仕様になっています🩵 \n入り口の扉が閉まっている朝と夜だけの 特別なラッピング装飾もあります‼️  \n\n※本日から12月12日までの2日間、新商品コーナーはご予約のお客様のみになります。  \n\n通常コーナーはご入店いただけます。\nぜひご来店お待ちしております🎶",
+   "media": [
+    "https://pbs.twimg.com/media/HZObEEAa4AAZisY.jpg",
+    "https://pbs.twimg.com/media/HZObJgVbcAAANoz.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "클리닉 2탄 랜드 입점 예약 소식에 연결"
+  },
+  {
+   "id": "2131192388093911331",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2131192388093911331",
+   "at": "2026-12-11T10:00",
+   "text": "#ちいかわらんど金沢フォーラス店\n\n🧡新商品入荷のお知らせ🧡\n\n✨PUKU CHURU seal ②✨\n\nが入荷いたしました🩵\nこちらの商品は1会計1BOX（12点）までとなります。\n\nご来店の際はぜひチェックしてくださいね❣️",
+   "media": [
+    "https://pbs.twimg.com/media/HZOELYcbkAAxOIi.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "푸쿠츄루 씰 ② 소식에 연결"
+  },
+  {
+   "id": "2131179713276281161",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2131179713276281161",
+   "at": "2026-12-11T09:10",
+   "text": "#ちいかわらんど札幌パルコ店 \n\n【お詫びと訂正のお知らせ】\n\n昨日投稿いたしましたご案内時間の画像に誤りがございました。\nご迷惑をおかけし申し訳ございません。\n\n正しくは、下記の画像です。\n\nお詫びして訂正させていただきます。",
+   "media": [
+    "https://pbs.twimg.com/media/HZN4pvTbYAAefKE.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장 안내 시간 이미지 정정 (매장별 안내)"
   }
  ],
  "seen": []
