@@ -693,5 +693,31 @@
    "메가박스 치이카와 인어섬의 비밀 오리지널 티켓",
    "치이카와 포켓 공식 굿즈 5탄 발매 (스마트폰 스티커 추가)"
   ]
+ },
+ {
+  "at": "2026-12-11T11:20",
+  "by": "Claude 예약 정리",
+  "new": 2,
+  "updated": 2,
+  "manga": 0,
+  "events": 3,
+  "skipped": 13,
+  "fail": [
+   "X 수집 실패(fxtwitter 404/500): ngnchiikawa, lwlwlwchj, ngntrtr, chiikawa_kouhou, chiikawashop_kr, chiikawa_pt_jp, Taito_Toys, FURYU_prize, chiikawa_land, ngngoods_kouhou, photogray_kr, rakkodoidoi",
+   "chiikawa-info.jp 팝업 일정 페이지 접근 차단(403)"
+  ],
+  "list_new": [
+   "치이카와 폭신폭신 퍼 소재 파우치·미니 토트백",
+   "치이카와 파크 테마 아크릴 키홀더 · 마메마메 피규어(시사) 재입고"
+  ],
+  "list_updated": [
+   "치이카와 웨하스 응원 카드 컬렉션 (마켓 BOX 판매·봉입 정정)",
+   "치이카와 클리닉 2탄 굿즈 · 온라인 쿠지 한정 굿즈 12/11 발매 (구매 링크 글 연결)"
+  ],
+  "list_events": [
+   "추가: 치이카와 마켓 12/11 신상 발매",
+   "삭제(종료): 세븐일레븐 뚜껑 머그컵 예약",
+   "삭제(종료): 세븐일레븐 × 치이카와 굿즈"
+  ]
  }
 ]

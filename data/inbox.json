@@ -11308,7 +11308,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_xmas",
-   "status": "new"
+   "status": "skip",
+   "note": "크리스마스 마켓 당일 품절 안내"
   },
   {
    "id": "2131002510093774961",
@@ -11324,7 +11325,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 추첨 입장·집합 시간 안내"
   },
   {
    "id": "2131002451549626641",
@@ -11340,7 +11342,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 추첨 입장·집합 시간 안내"
   },
   {
    "id": "2131001004732924284",
@@ -11356,7 +11359,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 추첨 입장·집합 시간 안내"
   },
   {
    "id": "2131000832024002763",
@@ -11372,7 +11376,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 추첨 입장·집합 시간 안내"
   },
   {
    "id": "2130999257029304385",
@@ -11389,7 +11394,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 추첨 입장·집합 시간 안내"
   },
   {
    "id": "2130993409292964276",
@@ -11403,7 +11409,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 입점 종료 안내"
   },
   {
    "id": "2130992102821556242",
@@ -11419,7 +11426,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 추첨 입장·집합 시간 안내"
   },
   {
    "id": "2130991694380494984",
@@ -11435,7 +11443,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 추첨 입장·집합 시간 안내"
   },
   {
    "id": "2130985929083105505",
@@ -11451,7 +11460,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 추첨 입장·집합 시간 안내"
   },
   {
    "id": "2130981892677832725",
@@ -11467,7 +11477,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 추첨 입장·집합 시간 안내"
   },
   {
    "id": "2130973491856031891",
@@ -11481,7 +11492,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 입점 종료 안내"
   },
   {
    "id": "2130963274330161537",
@@ -11500,7 +11512,8 @@
    "reply": false,
    "kind": "official",
    "src": "rakkodoidoi",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2130996515300888996",
@@ -11518,7 +11531,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "웨하스 응원 카드 컬렉션 소식에 연결"
   },
   {
    "id": "2130996563547930839",
@@ -11532,7 +11546,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "웨하스 응원 카드 컬렉션 소식에 연결"
   },
   {
    "id": "2130976122443841801",
@@ -11546,7 +11561,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "클리닉 2탄 12/11 발매 소식에 연결"
   },
   {
    "id": "2130976173979238904",
@@ -11560,7 +11576,63 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "클리닉 2탄 12/11 발매 소식에 연결"
+  },
+  {
+   "id": "2131169666404057115",
+   "a": "chiikawa_market",
+   "n": "ちいかわマーケット公式",
+   "url": "https://x.com/chiikawa_market/status/2131169666404057115",
+   "at": "2026-12-11T08:30",
+   "text": "＼このあと 11時から💊／\n\n#ちいかわマーケット＆ちいかわくじ（公式通販）で\n#ちいかわクリニック 第2弾グッズが発売🫀\n\n💊12/11(金)11時 発売一覧\n・ちいかわマーケット → https://gps-inc.link/4DakrRR\n　⚠️10～18時は決済方法制限あり／発売時間に再掲載\n・ちいかわくじ → https://gps-inc.link/4D7ntpU",
+   "media": [
+    "https://pbs.twimg.com/media/HZNvgjXbkAAo7dN.jpg",
+    "https://pbs.twimg.com/media/HZNvgjmbMAA-Fuy.jpg",
+    "https://pbs.twimg.com/media/HZNvgjzbUAAO4cx.jpg",
+    "https://pbs.twimg.com/media/HZNvgj3bcAAASGw.jpg",
+    "https://pbs.twimg.com/media/HZNvg5za4AA9IZ4.jpg",
+    "https://pbs.twimg.com/media/HZNvg6CacAAc_AO.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_market",
+   "status": "done",
+   "note": "클리닉 2탄 12/11 발매 소식에 연결"
+  },
+  {
+   "id": "2131188938941559292",
+   "a": "chiikawa_parkjp",
+   "n": "ちいかわパーク【公式】",
+   "url": "https://x.com/chiikawa_parkjp/status/2131188938941559292",
+   "at": "2026-12-11T09:46",
+   "text": "／\n#ちいかわパーク\nグッズ再入荷のお知らせ🛍️\n＼\n\n・ちいかわパーク テーマアクリルキーホルダー\n （ちいかわの家, ループ, 悪夢, 穴に落ちたハチワレ, 拾魔, オデとゴブリン）\n・ちいかわパーク まめまめフィギュア（シーサー）\n\n上記の商品が再入荷いたしました✨\n\n#ちいかわ #ちいかわパーク #Chiikawapark",
+   "media": [
+    "https://pbs.twimg.com/media/HZOBCxGbAAAv-Qd.jpg",
+    "https://pbs.twimg.com/media/HZOBCxHacAAbNcc.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_parkjp",
+   "status": "done",
+   "note": "신규 등록"
+  },
+  {
+   "id": "2131188646158180405",
+   "a": "chiikawa_parkjp",
+   "n": "ちいかわパーク【公式】",
+   "url": "https://x.com/chiikawa_parkjp/status/2131188646158180405",
+   "at": "2026-12-11T09:45",
+   "text": "【グッズ品切れのお知らせ】\n\n・ちいかわパーク Tシャツ 集合 ホワイト（L, XL）\n・ちいかわパーク キャップ ロゴ ベージュ ONE\n・ちいかわパーク キッズTシャツ ビッグキャラクター ちいかわ ピンク 130\n・ちいかわパーク 蓄光Tシャツ 光るうさぎ ブラック XL\n・ちいかわパーク レンチキュラートートバッグ ヤな夢みた パープル/グレー ONE\n・ちいかわパーク 小物チャーム（郎）\n・ちいかわパーク まめまめフィギュア（ハチワレ/ドヤ, 古本屋）\n\n上記の商品が欠品しております。\n再入荷の際は、改めてお知らせいたします。\n\n#ちいかわ #ちいかわパーク #Chiikawapark",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_parkjp",
+   "status": "skip",
+   "note": "파크 굿즈 품절 안내"
   }
  ],
  "seen": []
