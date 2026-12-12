@@ -12619,7 +12619,8 @@
    "reply": false,
    "kind": "official",
    "src": "ngntrtr",
-   "status": "new"
+   "status": "skip",
+   "note": "작가 일러스트 글 (소식 아님)"
   },
   {
    "id": "2131569729949302870",
@@ -12635,7 +12636,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2131570231890137213",
@@ -12651,7 +12653,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "치이포케 백설공주·서커스 핸드타월 소식에 연결"
   },
   {
    "id": "2131558402979508536",
@@ -12667,7 +12670,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "영화 특전 11탄·12탄 소식에 연결"
   },
   {
    "id": "2131328159920349641",
@@ -12683,7 +12687,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "발렌타인 동전 지갑 파우치 소식에 연결(공식 글로 교체)"
   },
   {
    "id": "2131331048063812072",
@@ -12699,7 +12704,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "치이카와 파크 스토어 소식에 연결"
   },
   {
    "id": "2131282843020222816",
@@ -12716,7 +12722,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2131267746122105075",
@@ -12732,7 +12739,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2130950656177709315",
@@ -12746,7 +12754,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "치이카와 파크 스토어 소식에 연결"
   },
   {
    "id": "2131222456257953903",
@@ -12762,7 +12771,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "스티커 수납 BOX 소식에 연결"
   },
   {
    "id": "2131237545308742057",
@@ -12778,7 +12788,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2131222451006955575",
@@ -12794,7 +12805,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "영화 특전 11탄·12탄 소식에 연결"
   },
   {
    "id": "2131207844573872137",
@@ -12810,7 +12822,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "치이포케 백설공주·서커스 클리어파일 소식에 연결"
   },
   {
    "id": "2131207344055046302",
@@ -12826,7 +12839,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2131569965514059926",
@@ -12842,7 +12856,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "클리닉 2탄 소식에 연결"
   },
   {
    "id": "2131570048645099546",
@@ -12856,7 +12871,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "클리닉 2탄 소식에 연결"
   },
   {
    "id": "2131570736372629702",
@@ -12872,7 +12888,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "skip",
+   "note": "스토어 홈 화면 추가 안내"
   },
   {
    "id": "2131298693831889317",
@@ -12886,7 +12903,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "★7 오타스케 77% 가챠 소식에 연결"
   },
   {
    "id": "2131297945236680954",
@@ -12902,7 +12920,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "치이포케 스노 크리스마스 소식에 연결"
   },
   {
    "id": "2131275304861917391",
@@ -12918,7 +12937,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "치이포케 스노 크리스마스 소식에 연결"
   },
   {
    "id": "2131275793338900835",
@@ -12934,7 +12954,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "치이포케 스노 크리스마스 소식에 연결"
   },
   {
    "id": "2131276045508923804",
@@ -12951,7 +12972,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "치이포케 스노 크리스마스 소식에 연결"
   },
   {
    "id": "2131269502822412486",
@@ -12967,7 +12989,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "치이포케 크리스마스 2026 소식에 연결"
   },
   {
    "id": "2131269000361546234",
@@ -12983,7 +13006,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "치이포케 스노 크리스마스 소식에 연결"
   },
   {
    "id": "2131268244476752084",
@@ -12999,7 +13023,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "치이포케 스노 크리스마스 소식에 연결"
   },
   {
    "id": "2131267779332559243",
@@ -13015,7 +13040,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2131574005446664404",
@@ -13029,7 +13055,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_xmas",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 품절 공지"
   },
   {
    "id": "2131581607316492742",
@@ -13043,7 +13070,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_xmas",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 품절 공지"
   },
   {
    "id": "2131585140031889500",
@@ -13057,7 +13085,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_xmas",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 품절 공지"
   },
   {
    "id": "2131574184019198408",
@@ -13073,7 +13102,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "사가라 쁘띠 파우치 소식에 연결"
   },
   {
    "id": "2131572734228677113",
@@ -13089,7 +13119,149 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "스티커 수납 BOX 소식에 연결"
+  },
+  {
+   "id": "2131645225898803276",
+   "a": "chiikawa_pt_jp",
+   "n": "ちいかわぽけっと公式",
+   "url": "https://x.com/chiikawa_pt_jp/status/2131645225898803276",
+   "at": "2026-12-12T16:00",
+   "text": "／\n『#ちいぽけ』公式グッズ新商品✨\n＼\n\n12/19(土)より「🥪🌸ピクニック衣装🌸🥪」をモチーフにした『ちいかわぽけっと』のシール帳とフレークシールが登場！\n\n「シール」をあつめて、自分だけのシール帳をつくろう🌟\n\n▶︎詳細はこちら\nhttps://chiikawa-pocket-goods-store.com/news/detail/?newsId=635783774495\n\n#ちいかわぽけっと\n#ちいぽけグッズ",
+   "media": [
+    "https://pbs.twimg.com/media/HZT5yqxbkAASWf2.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_pt_jp",
+   "status": "done",
+   "note": "치이포케 굿즈 5탄 소식에 연결"
+  },
+  {
+   "id": "2131645730624512348",
+   "a": "chiikawa_pt_jp",
+   "n": "ちいかわぽけっと公式",
+   "url": "https://x.com/chiikawa_pt_jp/status/2131645730624512348",
+   "at": "2026-12-12T16:02",
+   "text": "※12/7(月)12:04に投稿した画像に誤りがありましたため、再度投稿させていただきました。",
+   "media": [],
+   "via": "",
+   "reply": true,
+   "kind": "official",
+   "src": "chiikawa_pt_jp",
+   "status": "skip",
+   "note": "이미지 재게시 안내"
+  },
+  {
+   "id": "2131630145782141049",
+   "a": "chiikawa_pt_jp",
+   "n": "ちいかわぽけっと公式",
+   "url": "https://x.com/chiikawa_pt_jp/status/2131630145782141049",
+   "at": "2026-12-12T15:00",
+   "text": "✨ふれあい交換所更新！✨\n\nふれあい交換所に「森」シリーズの家具が追加🪑\nお気に入りの家具を交換して、お部屋のコーディネートを楽しもう！\n\n詳しくはアプリ内お知らせをチェック🌟\n\n#ちいぽけ　#ちいかわぽけっと",
+   "media": [
+    "https://pbs.twimg.com/media/HZPk5yybgAAgSvi.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_pt_jp",
+   "status": "done",
+   "note": "신규 등록"
+  },
+  {
+   "id": "2131690559123476674",
+   "a": "chiikawa_xmas",
+   "n": "ちいかわクリスマスマーケット【公式】",
+   "url": "https://x.com/chiikawa_xmas/status/2131690559123476674",
+   "at": "2026-12-12T19:00",
+   "text": "◼️鎧さんマーケットパーツ\n・ちいかわクリスマスマーケット 【鎧さんマーケット】カスタムキーチャーム ナスカンパーツ（古本屋）",
+   "media": [],
+   "via": "",
+   "reply": true,
+   "kind": "official",
+   "src": "chiikawa_xmas",
+   "status": "skip",
+   "note": "당일 품절 공지"
+  },
+  {
+   "id": "2131698083197280614",
+   "a": "chiikawa_xmas",
+   "n": "ちいかわクリスマスマーケット【公式】",
+   "url": "https://x.com/chiikawa_xmas/status/2131698083197280614",
+   "at": "2026-12-12T19:30",
+   "text": "◼️鎧さんマーケットパーツ\n・ちいかわクリスマスマーケット 【鎧さんマーケット】カスタムキーチャーム ナスカンパーツ（くりまんじゅう）\n・ちいかわクリスマスマーケット 【鎧さんマーケット】カスタムキーチャーム ラバーパーツ（シーサー）",
+   "media": [],
+   "via": "",
+   "reply": true,
+   "kind": "official",
+   "src": "chiikawa_xmas",
+   "status": "skip",
+   "note": "당일 품절 공지"
+  },
+  {
+   "id": "2131681080290021519",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2131681080290021519",
+   "at": "2026-12-12T18:22",
+   "text": "#ちいかわらんど金沢フォーラス店\n\n【お品切れのお知らせ】\n\n 『シーリングピンズ』\n \n は大好評につきお品切れいたしました。\n  次回入荷は未定となります。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장 품절 공지"
+  },
+  {
+   "id": "2131640990473810241",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2131640990473810241",
+   "at": "2026-12-12T15:43",
+   "text": "#ちいかわらんど横浜店\n\n【本日のご入店に関して】\n\n只今のお時間を持ちまして、ご入店整理券配布は終了致しました。\nフリー入場のご案内はございません。あらかじめご了承ください。\n\n※ちいかわクリニック第二弾のチケットお持ちのお客様はご入場いただくことが可能です。\n※ご当選チケットお持ちのお客様は【ちいかわらんどエントランス】にお時間になりましたらお集まりください。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "당일 정리권 안내"
+  },
+  {
+   "id": "2131632673600770498",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2131632673600770498",
+   "at": "2026-12-12T15:10",
+   "text": "#ちいかわらんど横浜店 \n\n【本日のご入店に関して】\n\n本日もたくさんのお客様にご来店いただき誠にありがとうございます。\n混雑緩和と安全対策の為、只今より通常エリアに入るための整理券を配布いたします。\n\n※整理券には数に限りがございます。\n※本日フリー入場はございません。\n※整理券お求めのお客様は8階連絡通路にお越しください。\n※キデイランド横浜店全てのショップで制限をかけさせていただいております。何卒、ご了承ください。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "당일 정리권 안내"
+  },
+  {
+   "id": "2131609985255940460",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2131609985255940460",
+   "at": "2026-12-12T13:39",
+   "text": "#ちいかわらんど広島パルコ店\n\n👜新商品入荷のお知らせ👜\n\nミルキーファーシリーズ\n\n・巾着ポーチ（全4種）\n・ミニポーチ（全4種）\n・コスメポーチ（全4種）\n・ミニトートバッグ（全4種）\n\nが入荷いたしました💖\n\nご来店の際はぜひチェックしてみてくださいね👀✨",
+   "media": [
+    "https://pbs.twimg.com/media/HZT_-dfagAEpmV7.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "밀키 퍼 시리즈 소식에 연결"
   }
  ],
  "seen": []
