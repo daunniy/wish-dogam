@@ -1,6 +1,6 @@
 /* 치이카와 팝업·예약 일정 (직접 찾아서 정리 · 2026.12.05 기준)
    r: kr 한국 / jp 일본 / tw 대만·중국   t: 종류   s~e: 운영 기간   bk: 예약·판매 오픈 */
-window.DOGAM_EVENTS={updated:"2026-12-12",items:[
+window.DOGAM_EVENTS={updated:"2026-12-13",items:[
 {r:"jp",t:"이벤트",title:"치이카와·하치와레·우사기 나라 패밀리 그리팅",via:"정리권 등은 회장 홈페이지 안내",img:"https://pbs.twimg.com/media/HYqJ4e_aoAAQKiL.jpg?name=small",place:"나라 패밀리 (나라)",s:"2026-12-19",e:"2026-12-19",bk:[],note:"11:00 · 13:00 · 15:00 3회 · 무차 포토 파티",link:"https://x.com/chiikawa_kouhou/status/2131237545308742057"},
 {r:"jp",t:"이벤트",title:"치이포케 스노 크리스마스 코디네이트 X 캠페인",via:"치이카와 포켓 공식 X",img:"https://pbs.twimg.com/media/HZPPlYhbAAAA-Iv.jpg?name=small",place:"치이카와 포켓 (게임) · X",s:"2026-12-11",e:"2026-12-17",bk:[],note:"팔로우&리포스트로 블리스터풍 아크릴 참(스노 크리스마스) 50명 추첨 · 12/17(목)까지",link:"https://x.com/chiikawa_pt_jp/status/2131275304861917391"},
 {r:"jp",t:"예약",title:"치이카와 파크 스토어 (오사카) LINE 입점 정리권 (12/14~12/31)",via:"치이카와 파크 스토어 공식 X · LINE",vl:"https://lin.ee/Hn7oCrt",img:"https://pbs.twimg.com/media/HZQCSlga0AA9GMK.jpg?name=small",place:"치이카와 파크 스토어 (오사카)",s:"2026-12-14",e:"2026-12-31",bk:[{l:"12/14분 정리권 접수",at:"2026-12-13T19:00"}],note:"각 날 전날 19시부터 LINE 접수 · 1인 각 날 1회 입장 · 줄 선 순서대로 안내",link:"https://x.com/chiikawapark_s/status/2131331048063812072"},
@@ -68,7 +68,7 @@ window.DOGAM_EVENTS={updated:"2026-12-12",items:[
 {r:"jp",t:"팝업",title:"ちいかわ POP UP STORE 이온몰 나리타",via:"예약 없이 입장 (첫날 정리권 있을 수 있음)",img:"img/ev/ikebukuro.jpg",place:"이온몰 나리타 1F 나고미 광장",s:"2026-11-27",e:"2026-12-14",bk:[],link:"https://chiikawa-info.jp/pus.html"},
 {r:"jp",t:"팝업",title:"ちいかわ POP UP STORE 이온몰 하뉴",via:"예약 없이 입장 (첫날 정리권 있을 수 있음)",img:"img/ev/ikebukuro.jpg",place:"이온몰 하뉴 1F 동쪽 코트",s:"2026-11-28",e:"2026-12-13",bk:[],link:"https://chiikawa-info.jp/pus.html"},
 {r:"jp",t:"팝업",title:"ちいかわ POP UP STORE 미토 엑셀",via:"예약 없이 입장 (첫날 정리권 있을 수 있음)",img:"img/ev/ikebukuro.jpg",place:"미토 엑셀 본관 3F 특설회장",s:"2026-12-04",e:"2026-12-20",bk:[],link:"https://chiikawa-info.jp/pus.html"},
-{r:"jp",t:"팝업",title:"ちいかわ POP UP STORE 이온몰 신리후",via:"입장 예약 없음 · 공식 사이트 확인",img:"https://pbs.twimg.com/media/HYcohHeawAAYZfp.jpg?name=small",place:"미야기 이온몰 신리후 2F 라이브 스퀘어",s:"2026-12-15",e:"2027-01-05",bk:[],note:"미야기현 개최 확정",link:"https://x.com/chiikawa_popup/status/2127714945924218913"},
+{r:"jp",t:"팝업",title:"ちいかわ POP UP STORE 이온몰 신리후",via:"입장 예약 없음 · 공식 사이트 확인",img:"https://pbs.twimg.com/media/HYcohHeawAAYZfp.jpg?name=small",place:"미야기 이온몰 신리후 2F 라이브 스퀘어",s:"2026-12-18",e:"2027-01-05",bk:[],note:"공식 사이트 기준 12/18(금)~1/5(화) (처음 발표는 12/15 시작)",link:"https://x.com/chiikawa_popup/status/2127714945924218913"},
 {r:"jp",t:"팝업",title:"ちいかわ POP UP STORE 마루이 패밀리 미조노쿠치",via:"예약 없이 입장 (첫날 정리권 있을 수 있음)",img:"img/ev/ikebukuro.jpg",place:"마루이 패밀리 미조노쿠치 4F",s:"2026-12-11",e:"2027-01-10",bk:[],link:"https://chiikawa-info.jp/pus.html"},
 {r:"jp",t:"팝업",title:"ちいかわ POP UP STORE 이온몰 사노신토시",via:"예약 없이 입장 (첫날 정리권 있을 수 있음)",img:"img/ev/ikebukuro.jpg",place:"이온몰 사노신토시 1F",s:"2026-12-11",e:"2026-12-27",bk:[],link:"https://chiikawa-info.jp/pus.html"},
 {r:"jp",t:"팝업",title:"ちいかわ POP UP STORE 이온몰 시모다",via:"예약 없이 입장 (첫날 정리권 있을 수 있음)",img:"img/ev/ikebukuro.jpg",place:"이온몰 시모다 1F 중앙 북쪽 입구",s:"2026-12-11",e:"2026-12-27",bk:[],link:"https://chiikawa-info.jp/pus.html"},

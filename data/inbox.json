@@ -13275,7 +13275,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_xmas",
-   "status": "new"
+   "status": "skip",
+   "note": "품절 공지"
   },
   {
    "id": "2131739119386825195",
@@ -13291,7 +13292,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 재고 안내"
   },
   {
    "id": "2131736027970871359",
@@ -13307,7 +13309,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 재고 안내"
   },
   {
    "id": "2131729690935415287",
@@ -13323,7 +13326,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 재고 안내"
   },
   {
    "id": "2131729521544192262",
@@ -13337,7 +13341,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "노벨티 배포 종료 안내"
   },
   {
    "id": "2131727670954410346",
@@ -13353,7 +13358,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 재고 안내"
   },
   {
    "id": "2131727093461627390",
@@ -13369,7 +13375,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 재고 안내"
   },
   {
    "id": "2131726215845433434",
@@ -13385,7 +13392,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 재고 안내"
   },
   {
    "id": "2131721632939151541",
@@ -13401,7 +13409,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 재고 안내"
   },
   {
    "id": "2131720071513075997",
@@ -13417,7 +13426,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 재고 안내"
   },
   {
    "id": "2131716031542649270",
@@ -13433,7 +13443,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 재고 안내"
   },
   {
    "id": "2131715591673426341",
@@ -13449,7 +13460,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 재고 안내"
   },
   {
    "id": "2131714631613948004",
@@ -13465,7 +13477,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 재고 안내"
   },
   {
    "id": "2131713584715772034",
@@ -13481,7 +13494,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 재고 안내"
   },
   {
    "id": "2131708450627555566",
@@ -13495,7 +13509,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 입장 마감 안내"
   },
   {
    "id": "2131913456307888380",
@@ -13511,7 +13526,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_parkjp",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2131913294948807140",
@@ -13525,7 +13541,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_parkjp",
-   "status": "new"
+   "status": "skip",
+   "note": "품절 공지"
   },
   {
    "id": "2131926078948302912",
@@ -13542,7 +13559,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "밀키 퍼 시리즈 소식에 연결"
   },
   {
    "id": "2131924698879697382",
@@ -13558,7 +13576,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "밀키 퍼 시리즈 소식에 연결"
   },
   {
    "id": "2131919431060296077",
@@ -13576,7 +13595,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "밀키 퍼 시리즈 소식에 연결"
   },
   {
    "id": "2131919355185361337",
@@ -13592,7 +13612,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "밀키 퍼 시리즈 소식에 연결"
   },
   {
    "id": "2131917284319105169",
@@ -13608,7 +13629,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "밀키 퍼 시리즈 소식에 연결"
   },
   {
    "id": "2131915847753248918",
@@ -13622,7 +13644,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "정리권 안내"
   },
   {
    "id": "2131912855607967807",
@@ -13638,7 +13661,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 재고 안내"
   },
   {
    "id": "2131910665095012427",
@@ -13654,7 +13678,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "오쵸코 3 소식에 연결"
   }
  ],
  "seen": []

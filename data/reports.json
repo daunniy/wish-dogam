@@ -838,5 +838,30 @@
    "치이포케 스노 크리스마스 코디네이트 X 캠페인",
    "치이카와 파크 스토어 (오사카) LINE 입점 정리권 (12/14~12/31)"
   ]
+ },
+ {
+  "at": "2026-12-13T11:10",
+  "by": "Claude 예약 정리",
+  "new": 1,
+  "updated": 2,
+  "manga": 0,
+  "events": 1,
+  "skipped": 18,
+  "fail": [
+   "lwlwlwchj",
+   "ngntrtr",
+   "chiikawa_kouhou",
+   "withEverland"
+  ],
+  "list_new": [
+   "치이카와 파크 인형 머리띠 · 우키우키 인형 캡 · 사라사 클립 3개 세트 재입고"
+  ],
+  "list_updated": [
+   "치이카와 밀키 퍼 시리즈 (쇼비도)",
+   "치이카와 술잔(오쵸코) 3"
+  ],
+  "list_events": [
+   "ちいかわ POP UP STORE 이온몰 신리후 (시작일 12/18로 수정)"
+  ]
  }
 ]
