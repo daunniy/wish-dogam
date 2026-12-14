@@ -892,5 +892,33 @@
   "list_events": [
    "치이카와 포켓 공식 굿즈 5탄 발매 (토트백·구매 특전 추가)"
   ]
+ },
+ {
+  "at": "2026-12-14T11:20",
+  "by": "Claude 예약 정리",
+  "new": 1,
+  "updated": 2,
+  "manga": 0,
+  "events": 3,
+  "skipped": 24,
+  "fail": [
+   "ngnchiikawa 타임라인 (HTTP 500)",
+   "lwlwlwchj 타임라인 (HTTP 404)",
+   "ngntrtr 타임라인 (HTTP 404)",
+   "chiikawa_kouhou 타임라인 (HTTP 404)",
+   "FURYU_prize 타임라인 (HTTP 500)"
+  ],
+  "list_new": [
+   "치이카와 오마모리 하트 라무네 입고"
+  ],
+  "list_updated": [
+   "치이카와 파크 크리스마스",
+   "치이카와 사가라 자수 쁘띠 파우치"
+  ],
+  "list_events": [
+   "삭제: 치이카와샵 용산점 네이버 사전예약 입장(12/4~12/6)",
+   "삭제: 치이포케 크리스마스 챌린지(12/1~12/6)",
+   "삭제: ちいかわ POP UP STORE 이온몰 아사히카와역앞(~12/6)"
+  ]
  }
 ]

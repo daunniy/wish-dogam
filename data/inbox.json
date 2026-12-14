@@ -14062,7 +14062,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_parkjp",
-   "status": "new"
+   "status": "done",
+   "note": "치이카와 파크 크리스마스 소식에 연결"
   },
   {
    "id": "2132096732628693407",
@@ -14078,7 +14079,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 재고 안내"
   },
   {
    "id": "2132091420202905702",
@@ -14094,7 +14096,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 정리권·입장 안내"
   },
   {
    "id": "2132091218859557140",
@@ -14110,7 +14113,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 재고 안내"
   },
   {
    "id": "2132089643185422661",
@@ -14126,7 +14130,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 재고 안내"
   },
   {
    "id": "2132089575720067344",
@@ -14142,7 +14147,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 재고 안내"
   },
   {
    "id": "2132088415156162566",
@@ -14158,7 +14164,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 재고 안내"
   },
   {
    "id": "2132087478769320189",
@@ -14174,7 +14181,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 재고 안내"
   },
   {
    "id": "2132086703238349275",
@@ -14191,7 +14199,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 정리권·입장 안내"
   },
   {
    "id": "2132086231865733159",
@@ -14207,7 +14216,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 재고 안내"
   },
   {
    "id": "2132086136638218345",
@@ -14223,7 +14233,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 정리권·입장 안내"
   },
   {
    "id": "2132075633220141483",
@@ -14239,7 +14250,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 재고 안내"
   },
   {
    "id": "2132074377588113480",
@@ -14255,7 +14267,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 정리권·입장 안내"
   },
   {
    "id": "2132073653340889438",
@@ -14271,7 +14284,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 재고 안내"
   },
   {
    "id": "2132072848844025918",
@@ -14287,7 +14301,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 재고 안내"
   },
   {
    "id": "2132066802478051719",
@@ -14301,7 +14316,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "노벨티 배포 종료 안내"
   },
   {
    "id": "2132287180370550888",
@@ -14317,7 +14333,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "오마모리 하트 라무네 소식에 연결"
   },
   {
    "id": "2132287108132085856",
@@ -14331,7 +14348,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 정리권·입장 안내"
   },
   {
    "id": "2132284987710042515",
@@ -14347,7 +14365,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "오마모리 하트 라무네 소식에 연결"
   },
   {
    "id": "2132284148358447366",
@@ -14363,7 +14382,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "오마모리 하트 라무네 소식에 연결"
   },
   {
    "id": "2132283465613869062",
@@ -14377,7 +14397,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 정리권·입장 안내"
   },
   {
    "id": "2132283260835409988",
@@ -14393,7 +14414,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "오마모리 하트 라무네 소식에 연결"
   },
   {
    "id": "2132281165910556875",
@@ -14407,7 +14429,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 정리권·입장 안내"
   },
   {
    "id": "2132280505894887848",
@@ -14423,7 +14446,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "오마모리 하트 라무네 소식에 연결"
   },
   {
    "id": "2132280376597115164",
@@ -14439,7 +14463,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "오마모리 하트 라무네 소식에 연결"
   },
   {
    "id": "2132279733694132527",
@@ -14453,7 +14478,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "사가라 쁘띠 파우치 소식에 연결"
   },
   {
    "id": "2132279700076867636",
@@ -14467,7 +14493,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 정리권·입장 안내"
   },
   {
    "id": "2132279489954824379",
@@ -14481,7 +14508,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "오마모리 하트 라무네 소식에 연결"
   },
   {
    "id": "2132279479590613369",
@@ -14497,7 +14525,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2132279476373623033",
@@ -14513,7 +14542,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "사가라 쁘띠 파우치 소식에 연결"
   },
   {
    "id": "2132279114287792582",
@@ -14527,7 +14557,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 정리권·입장 안내"
   },
   {
    "id": "2132275953217024000",
@@ -14541,7 +14572,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 정리권·입장 안내"
   },
   {
    "id": "2132275934481002821",
@@ -14555,7 +14587,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 정리권·입장 안내"
   },
   {
    "id": "2132271272403124376",
@@ -14569,7 +14602,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 정리권·입장 안내"
   },
   {
    "id": "2132275169293164733",
@@ -14583,7 +14617,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_parkjp",
-   "status": "new"
+   "status": "skip",
+   "note": "품절 공지"
   }
  ],
  "seen": []
