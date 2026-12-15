@@ -15567,7 +15567,8 @@
    "reply": false,
    "kind": "official",
    "src": "seganewsnavi",
-   "status": "new"
+   "status": "done",
+   "note": "프리미엄 돔 쿠션 랏코&후루혼야 (경품) 소식에 연결"
   },
   {
    "id": "2132728580836831586",
@@ -15583,7 +15584,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "치이카와 밀키 퍼 시리즈 (쇼비도) 소식에 연결"
   },
   {
    "id": "2132694389323694405",
@@ -15597,7 +15599,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 특전 배포 종료 안내"
   },
   {
    "id": "2132659793265648052",
@@ -15614,7 +15617,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "치이카와 밀키 퍼 시리즈 (쇼비도) 소식에 연결"
   },
   {
    "id": "2132654578424570079",
@@ -15628,7 +15632,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 당일 정리권 안내"
   },
   {
    "id": "2132676279094911427",
@@ -15645,7 +15650,8 @@
    "reply": false,
    "kind": "info",
    "src": "GoMa_ww",
-   "status": "new"
+   "status": "skip",
+   "note": "개인 방문 후기"
   },
   {
    "id": "2132694891365081414",
@@ -15661,7 +15667,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2132694641535590750",
@@ -15677,7 +15684,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2132656894493986992",
@@ -15693,7 +15701,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2132657395302388142",
@@ -15709,7 +15718,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "치이카와 포켓 백설공주 사과 머그컵 · 티포트 소식에 연결"
   },
   {
    "id": "2132672988302725468",
@@ -15726,7 +15736,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2132661145379168767",
@@ -15740,7 +15751,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_xmas",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 품절 안내"
   },
   {
    "id": "2132733110215475590",
@@ -15754,7 +15766,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_xmas",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 품절 안내"
   },
   {
    "id": "2132736925517877342",
@@ -15768,7 +15781,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_xmas",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 품절 안내"
   },
   {
    "id": "2132674060807254385",
@@ -15785,7 +15799,8 @@
    "reply": false,
    "kind": "info",
    "src": "rakkodoidoi",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2132676280508371302",
@@ -15799,7 +15814,8 @@
    "reply": false,
    "kind": "info",
    "src": "rakkodoidoi",
-   "status": "new"
+   "status": "done",
+   "note": "타이베이점 한정 수도(복숭아) 마스코트 (전 3종) 소식에 연결"
   },
   {
    "id": "2132658192010359242",
@@ -15818,7 +15834,422 @@
    "reply": false,
    "kind": "info",
    "src": "rakkodoidoi",
-   "status": "new"
+   "status": "done",
+   "note": "치이카와 광저우 바이어탄 완샹청 플래그십 스토어 오픈 소식에 연결"
+  },
+  {
+   "id": "2132777697743188193",
+   "a": "parade_prize",
+   "n": "パレード プライズ【公式】",
+   "url": "https://x.com/parade_prize/status/2132777697743188193",
+   "at": "2026-12-15T19:00",
+   "text": "／\n#ちいかわ より\nビーズライト①が #プライズ で登場🩷🩵\n＼\n\nお部屋のインテリアにぴったりな\nビーズでできたルームライト💡\nライトがＯＮでもＯＦＦでも☀️🌙\nとってもかわいい全2種です\n\n12月中旬より全国のアミューズメント施設にて\n順次展開予定\n\n展開店舗様の情報は後日公開いたします。\nもう少々お待ちくださいませ❣️",
+   "media": [
+    "https://pbs.twimg.com/media/HZi7Oq2a8AAysXz.jpg",
+    "https://pbs.twimg.com/media/HZi7Oq_bEAEa0bt.jpg",
+    "https://pbs.twimg.com/media/HZi7Oq9akAEVHHt.jpg",
+    "https://pbs.twimg.com/media/HZi7OrIagAA20i9.jpg"
+   ],
+   "via": "chiikawa_kouhou",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_kouhou",
+   "status": "done",
+   "note": "치이카와 비즈 라이트 ① (경품) 소식에 연결"
+  },
+  {
+   "id": "2132762594679062986",
+   "a": "chiikawa_kouhou",
+   "n": "ちいかわグッズ公式",
+   "url": "https://x.com/chiikawa_kouhou/status/2132762594679062986",
+   "at": "2026-12-15T18:00",
+   "text": "＼新商品／\n\nアニメちいかわのオックス生地が登場！\n\n入園入学アイテム制作にもオススメ♪\n自分だけのオリジナルアイテムを作ってみてね！\n\n12月15日(火)より順次\n全国の手芸店にて発売\n※店舗によりお取り扱いがない場合がございます。\n\n🔍ECサイトでも販売中\nhttps://item.rakuten.co.jp/hc-sh/g-2584-1/\n\n#アニメちいかわ　#ちいかわ",
+   "media": [
+    "https://pbs.twimg.com/media/HZOgC9Ra8AA0Wk-.jpg",
+    "https://pbs.twimg.com/media/HZOgC9FbUAAk5js.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_kouhou",
+   "status": "done",
+   "note": "신규 등록"
+  },
+  {
+   "id": "2132765637965643981",
+   "a": "chiikawa_market",
+   "n": "ちいかわマーケット公式",
+   "url": "https://x.com/chiikawa_market/status/2132765637965643981",
+   "at": "2026-12-15T18:12",
+   "text": "🌱#ちいかわ 新商品🌱\n\n『アニメ『ちいかわ』 ヤーッ！！グミ』\n270円(税込)\n\nさすまたピックで\nヤーーッ‼️と 討伐🍴\n\nグミは マスカットとブドウ味🍇\n\n#ちいかわマーケット（公式通販）では\n12/18(金)11時発売🌱",
+   "media": [
+    "https://pbs.twimg.com/media/HZkbCmwbMAAsO0k.jpg",
+    "https://pbs.twimg.com/media/HZkbCnBbAAASyji.jpg",
+    "https://pbs.twimg.com/media/HZkbCm8aIAA-mE1.jpg",
+    "https://pbs.twimg.com/media/HZkbCnZbYAAqgRW.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_market",
+   "status": "done",
+   "note": "신규 등록"
+  },
+  {
+   "id": "2132765377499406603",
+   "a": "chiikawa_market",
+   "n": "ちいかわマーケット公式",
+   "url": "https://x.com/chiikawa_market/status/2132765377499406603",
+   "at": "2026-12-15T18:11",
+   "text": "🌱#ちいかわ 新商品🌱\n\n『アニメ『ちいかわ』 ステップアップ箸』\n1,100円(税込)\n\nただしい おはしの持ち方を\nいっしょに 練習🥢\n\n右手・左手 どちらでも\nつかえます💮\n\n#ちいかわマーケット（公式通販）では\n12/18(金)11時発売🌱",
+   "media": [
+    "https://pbs.twimg.com/media/HZkazo4bcAAydeX.jpg",
+    "https://pbs.twimg.com/media/HZkazpIb0AAY43c.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_market",
+   "status": "done",
+   "note": "애니 치이카와 물티슈 케이스 · 물티슈 뚜껑 · 스텝업 젓가락 소식에 연결"
+  },
+  {
+   "id": "2132765144661016963",
+   "a": "chiikawa_market",
+   "n": "ちいかわマーケット公式",
+   "url": "https://x.com/chiikawa_market/status/2132765144661016963",
+   "at": "2026-12-15T18:10",
+   "text": "🌱#ちいかわ 新商品🌱\n\n『ボンボンドロップ とうめいシールバインダー（全4種）』\n各1,320円(税込)\n\nお気にいりシールを\nあつめ つめ・・・🤏\nみんなで持ちよれば もりあがる交換会🪇\n\nじまんの ぷっくりシールも\nすっきり収納💮\n\n#ちいかわマーケット（公式通販）では\n12/18(金)11時発売🌱",
+   "media": [
+    "https://pbs.twimg.com/media/HZkamAsa4AATbFG.jpg",
+    "https://pbs.twimg.com/media/HZkamA3acAAS0lI.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_market",
+   "status": "done",
+   "note": "신규 등록"
+  },
+  {
+   "id": "2132763291730817452",
+   "a": "chiikawa_market",
+   "n": "ちいかわマーケット公式",
+   "url": "https://x.com/chiikawa_market/status/2132763291730817452",
+   "at": "2026-12-15T18:02",
+   "text": "🌱#ちいかわ 新商品🌱\n\n『Tシャツ（M／L／XL）（全2柄）』各3,850円(税込)\n『ショルダーバッグ ちいかわ（惑星）』4,180円(税込)\n\n“今年も おわり”\n\n惑星になっちゃった ちいかわの\nアパレルグッズなどが登場🪐🛸\n\n#ちいかわマーケット（公式通販）では\n12/18(金)11時発売🌱",
+   "media": [
+    "https://pbs.twimg.com/media/HZkY58uaMAAZN1A.jpg",
+    "https://pbs.twimg.com/media/HZkY58abAAAyUqE.jpg",
+    "https://pbs.twimg.com/media/HZkY59QagAAaFP_.jpg",
+    "https://pbs.twimg.com/media/HZkY58vbkAA-n58.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_market",
+   "status": "done",
+   "note": "신규 등록"
+  },
+  {
+   "id": "2132763226685485211",
+   "a": "chiikawa_market",
+   "n": "ちいかわマーケット公式",
+   "url": "https://x.com/chiikawa_market/status/2132763226685485211",
+   "at": "2026-12-15T18:02",
+   "text": "🌱#ちいかわ 新商品🌱\n\n『アニメ『ちいかわ』 108ラージピースジグソーパズル（No.108-L928 パジャマパーティーズ！）』\n1,980円(税込)\n\n大きめピースで\nパズルデビューに おすすめ🧩\n\nおやすみの日に\nもくもく、ぱちぱち…🏠\n\n#ちいかわマーケット（公式通販）では\n12/18(金)11時発売🌱",
+   "media": [
+    "https://pbs.twimg.com/media/HZkY2QPakAAApnU.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_market",
+   "status": "done",
+   "note": "신규 등록"
+  },
+  {
+   "id": "2132762955615998094",
+   "a": "chiikawa_market",
+   "n": "ちいかわマーケット公式",
+   "url": "https://x.com/chiikawa_market/status/2132762955615998094",
+   "at": "2026-12-15T18:01",
+   "text": "🌱#ちいかわ 新商品🌱\n\n『ホイップデコミラー（全4種）』\n各1,100円(税込)\n\nホイップ たっぷりの\nおおきめ ハンドミラー🪞\n\nメイクや髪型を\nいつでも チェック🎀\n\n#ちいかわマーケット（公式通販）では\n12/18(金)11時発売🌱",
+   "media": [
+    "https://pbs.twimg.com/media/HZkYmjVaAAAQNZT.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_market",
+   "status": "done",
+   "note": "신규 등록"
+  },
+  {
+   "id": "2132760360595947933",
+   "a": "chiikawa_market",
+   "n": "ちいかわマーケット公式",
+   "url": "https://x.com/chiikawa_market/status/2132760360595947933",
+   "at": "2026-12-15T17:51",
+   "text": "🌷先行予約販売🌷\n\n『#ちいプラ ちいかわ／ハチワレと自転車』\n1,650～1,980円(税込)\n\n前回のご予約をのがしてしまった方々、お待たせしました📣\n#ちいかわマーケット（公式通販）にて\n12/18(金)11時より 数量限定で先行予約販売いたします🌷\n\n⚠️12/25(金)発売商品\n\n🔻グッズ詳細はリプライをCHECK🔻",
+   "media": [
+    "https://pbs.twimg.com/media/HZkWPlQa0AAm77I.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_market",
+   "status": "done",
+   "note": "치이프라 치이카와와 자전거 · 하치와레와 자전거 소식에 연결"
+  },
+  {
+   "id": "2132760419001639286",
+   "a": "chiikawa_market",
+   "n": "ちいかわマーケット公式",
+   "url": "https://x.com/chiikawa_market/status/2132760419001639286",
+   "at": "2026-12-15T17:51",
+   "text": "🌷先行予約販売🌷\n\n『#ちいプラ ちいかわ／ハチワレと自転車』\n#ちいかわマーケット（公式通販）にて\n12/18(金)11時より 数量限定で先行予約販売スタート🌷\n\n⚠️12/25(金)発売商品\n\n🔻詳細はこちら🔻　※発売直前に一時非表示となります。\nhttps://chiikawamarket.jp/collections/chiipla-bicycle-ch?utm_source=t.co&utm_medium=social&utm_campaign=new26121517",
+   "media": [],
+   "via": "",
+   "reply": true,
+   "kind": "official",
+   "src": "chiikawa_market",
+   "status": "done",
+   "note": "치이프라 치이카와와 자전거 · 하치와레와 자전거 소식에 연결"
+  },
+  {
+   "id": "2132760092680532211",
+   "a": "chiikawa_market",
+   "n": "ちいかわマーケット公式",
+   "url": "https://x.com/chiikawa_market/status/2132760092680532211",
+   "at": "2026-12-15T17:50",
+   "text": "🌱#ちいかわ 新商品🌱\n\n『ラバーストラップキーホルダー（全8種）』\n各770円(税込)\n\nおもいで連なる ストラップ🧸🎀🌰\n\nカラビナ ＆ U字ナスカン で\n1つ付けたり じゃら付けしたり📱👜\n\n#ちいかわマーケット（公式通販）にて\n12/18(金)11時発売🌱\n\n🔻グッズ詳細はリプライをCHECK🔻",
+   "media": [
+    "https://pbs.twimg.com/media/HZkV_4Aa0AAvest.jpg",
+    "https://pbs.twimg.com/media/HZkV_3wbYAA7PVU.jpg",
+    "https://pbs.twimg.com/media/HZkV_3_bkAA6PFa.jpg",
+    "https://pbs.twimg.com/media/HZkV_4FboAAuOe3.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_market",
+   "status": "done",
+   "note": "신규 등록"
+  },
+  {
+   "id": "2132760172619780162",
+   "a": "chiikawa_market",
+   "n": "ちいかわマーケット公式",
+   "url": "https://x.com/chiikawa_market/status/2132760172619780162",
+   "at": "2026-12-15T17:50",
+   "text": "🌱#ちいかわ 新商品🌱\n\n『ラバーストラップキーホルダー（全8種）』\n#ちいかわマーケット（公式通販）にて\n12/18(金)11時発売🌱\n\n🔻詳細はこちら🔻　※発売直前に一時非表示となります。\nhttps://chiikawamarket.jp/collections/rubber-strap-keychain?utm_source=t.co&utm_medium=social&utm_campaign=new26121517",
+   "media": [],
+   "via": "",
+   "reply": true,
+   "kind": "official",
+   "src": "chiikawa_market",
+   "status": "done",
+   "note": "치이카와 러버 스트랩 키홀더 (전 8종) 소식에 연결"
+  },
+  {
+   "id": "2132759100140486759",
+   "a": "chiikawa_market",
+   "n": "ちいかわマーケット公式",
+   "url": "https://x.com/chiikawa_market/status/2132759100140486759",
+   "at": "2026-12-15T17:46",
+   "text": "🌱#ちいかわ 新商品🌱\n\n『優しくなったうさぎとお守りセット』\n2,750円(税込)\n\nらしさ蝕む 「やさしい」呪い👼\n縫いつく笑顔に ハイハイ❤️イヤイヤ💔ﾝｳﾞｯｯ\n合格応援まもり付き🎀\n\n#ちいかわマーケット（公式通販）にて\n12/18(金)11時発売🌱\n\n🔻グッズ詳細はリプライをCHECK🔻",
+   "media": [
+    "https://pbs.twimg.com/media/HZkVGJNbcAAR1Q3.jpg",
+    "https://pbs.twimg.com/media/HZkVGJPbUAAeYpx.jpg",
+    "https://pbs.twimg.com/media/HZkVGJHbsAAtwM7.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_market",
+   "status": "done",
+   "note": "상냥해진 우사기와 부적 세트 소식에 연결"
+  },
+  {
+   "id": "2132759164586016997",
+   "a": "chiikawa_market",
+   "n": "ちいかわマーケット公式",
+   "url": "https://x.com/chiikawa_market/status/2132759164586016997",
+   "at": "2026-12-15T17:46",
+   "text": "🌱#ちいかわ 新商品🌱\n\n『優しくなったうさぎとお守りセット』\n#ちいかわマーケット（公式通販）にて\n12/18(金)11時発売🌱\n\n⚠️【通常納品】／【予約（数量限定）※「4月下旬」以降、入荷次第の順次発送】同時販売\n\n🔻詳細はこちら🔻　※発売直前に一時非表示となります。\nhttps://chiikawamarket.jp/collections/20261218/products/4571609413790?utm_source=t.co&utm_medium=social&utm_campaign=new26121517",
+   "media": [],
+   "via": "",
+   "reply": true,
+   "kind": "official",
+   "src": "chiikawa_market",
+   "status": "done",
+   "note": "상냥해진 우사기와 부적 세트 소식에 연결"
+  },
+  {
+   "id": "2132758840093630602",
+   "a": "chiikawa_market",
+   "n": "ちいかわマーケット公式",
+   "url": "https://x.com/chiikawa_market/status/2132758840093630602",
+   "at": "2026-12-15T17:45",
+   "text": "🌱#ちいかわ 新商品🌱\n\n『マスコットセット（福の神なくりまんじゅう・おかめ）』\n3,080円(税込)\n\n福～よ こいこい、福もってこい🎼\nおわしましたら おそばに固定🔨\n年のはじめも 福だらけ🔥\n\n#ちいかわマーケット（公式通販）にて\n12/18(金)11時発売🌱\n\n🔻グッズ詳細はリプライをCHECK🔻",
+   "media": [
+    "https://pbs.twimg.com/media/HZkU2_daUAEc1Xk.jpg",
+    "https://pbs.twimg.com/media/HZkU2_5aAAEDWbM.jpg",
+    "https://pbs.twimg.com/media/HZkU2_hbcAAZnIL.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_market",
+   "status": "done",
+   "note": "마스코트 세트 (복신 쿠리만쥬·오카메) 소식에 연결"
+  },
+  {
+   "id": "2132758925313556498",
+   "a": "chiikawa_market",
+   "n": "ちいかわマーケット公式",
+   "url": "https://x.com/chiikawa_market/status/2132758925313556498",
+   "at": "2026-12-15T17:45",
+   "text": "🌱#ちいかわ 新商品🌱\n\n『マスコットセット（福の神なくりまんじゅう・おかめ）』\n#ちいかわマーケット（公式通販）にて\n12/18(金)11時発売🌱\n\n⚠️【通常納品】／【予約（数量限定）※「4月下旬」以降、入荷次第の順次発送】同時販売\n\n🔻詳細はこちら🔻　※発売直前に一時非表示となります。\nhttps://chiikawamarket.jp/collections/20261218/products/4571609413806?utm_source=t.co&utm_medium=social&utm_campaign=new26121517",
+   "media": [],
+   "via": "",
+   "reply": true,
+   "kind": "official",
+   "src": "chiikawa_market",
+   "status": "done",
+   "note": "마스코트 세트 (복신 쿠리만쥬·오카메) 소식에 연결"
+  },
+  {
+   "id": "2132785255488856162",
+   "a": "chiikawa_pt_jp",
+   "n": "ちいかわぽけっと公式",
+   "url": "https://x.com/chiikawa_pt_jp/status/2132785255488856162",
+   "at": "2026-12-15T19:30",
+   "text": "╭━━━━━━━━━━━╮\n🎄クリスマス2026衣装🎄\n　　　　  モモンガ\n╰━━━━━━━━━━━╯\n\nモモンガのクリスマス2026衣装をご紹介✨\n赤と緑 2色のリボンがポイントです🎀\n\n#ちいぽけ\n#ちいかわぽけっと\n#ちいぽけクリスマス2026",
+   "media": [
+    "https://pbs.twimg.com/media/HZks4IPaIAA0odj.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_pt_jp",
+   "status": "done",
+   "note": "치이포케 크리스마스 2026 이벤트·의상 소식에 연결"
+  },
+  {
+   "id": "2132774455281934561",
+   "a": "chiikawa_xmas",
+   "n": "ちいかわクリスマスマーケット【公式】",
+   "url": "https://x.com/chiikawa_xmas/status/2132774455281934561",
+   "at": "2026-12-15T18:47",
+   "text": "◼️グッズ\n・ちいかわクリスマスマーケット くるくる回るうさぎのクリスマスカードセット\n・ちいかわクリスマスマーケット ふわふわソックス（ハチワレ）",
+   "media": [],
+   "via": "",
+   "reply": true,
+   "kind": "official",
+   "src": "chiikawa_xmas",
+   "status": "skip",
+   "note": "당일 품절 안내"
+  },
+  {
+   "id": "2132778409461752150",
+   "a": "chiikawa_xmas",
+   "n": "ちいかわクリスマスマーケット【公式】",
+   "url": "https://x.com/chiikawa_xmas/status/2132778409461752150",
+   "at": "2026-12-15T19:02",
+   "text": "◼️グッズ\n・ちいかわクリスマスマーケット ビニールショッパー（大）\n\n◼️鎧さんマーケットパーツ\n・ちいかわクリスマスマーケット 【鎧さんマーケット】カスタムキーチャーム ラバーパーツ（シーサー）\n・ちいかわクリスマスマーケット 【鎧さんマーケット】カスタムキーチャーム アクリルパーツ（うさぎ）\n・ちいかわクリスマスマーケット 【鎧さんマーケット】カスタムキーチャーム リボンパーツ（ちいかわ）",
+   "media": [],
+   "via": "",
+   "reply": true,
+   "kind": "official",
+   "src": "chiikawa_xmas",
+   "status": "skip",
+   "note": "당일 품절 안내"
+  },
+  {
+   "id": "2132786518641246213",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2132786518641246213",
+   "at": "2026-12-15T19:35",
+   "text": "#ちいかわらんど心斎橋パルコ店\n\n【本日のご入店に関して】\n\n本日もたくさんのお客様にご来店いただき誠にありがとうございます。\n混雑緩和と安全対策の為、只今をもちまして本日のご入店を終了させていただきます。\nまたのご来店をお待ちしております。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장 당일 입점 종료 안내"
+  },
+  {
+   "id": "2132778886836494597",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2132778886836494597",
+   "at": "2026-12-15T19:04",
+   "text": "#ちいかわらんど池袋パルコ店\n\n【12月16日（水）のちいかわクリニック第二弾コーナーのご入場について】\n\n混雑緩和のため、開店から16時までは「ちいかわクリニック第二弾コーナー」は整理券による入場制限を実施いたします。\n\n開店前にお越しのお客様は下図の場所よりお並びをお願いいたします。\n詳しくは、画像にてご確認下さい。\n\n16時以降は、フリー入場を予定しておりますが、混雑状況により変更となる場合がございます。\n\n※整理券はなくなり次第配布終了となります。\n ※整理券の時間はお選びいただけません\n※グループでお越しのお客様は、皆様お揃いの上お並びください\n※購入をお約束するものではありません。既に売り切れてる商品もございます。",
+   "media": [
+    "https://pbs.twimg.com/media/HZknF5Ba8AAAY6t.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장 당일 정리권 안내"
+  },
+  {
+   "id": "2132769591134650770",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2132769591134650770",
+   "at": "2026-12-15T18:27",
+   "text": "#ちいかわらんど越谷レイクタウン店       \n\n【12月16日（水）のご入店について】       \n\n12月16日（水）にお越しのお客様は、下図★印の場所よりお並びをお願いいたします。     \n※早朝、深夜からのお並び及び座り込みはご遠慮ください。    \n※開店より前に3階P3入口にお越しの際はP2立体駐車場エレベーターをご利用ください。   \n※グループでお越しの際は、全員が揃ってからお並びください。   \n※混雑状況により入場整理券を配布させていただく場合がございます。   \n※状況により運営方法を変更する場合がございます。",
+   "media": [
+    "https://pbs.twimg.com/media/HZkenV1a4AAgAZV.png"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장 당일 대기 안내"
+  },
+  {
+   "id": "2132752326096265520",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2132752326096265520",
+   "at": "2026-12-15T17:19",
+   "text": "#ちいかわらんど池袋パルコ店 \n\n【入場整理券配布終了のお知らせ】\n\n店頭にてお配りしておりましたちいかわクリニック第二弾コーナーの入場整理券の配布は終了いたしました。\n\n本日ちいかわクリニック第二弾コーナーのフリー入場のご案内はございません。\n\nあらかじめご了承ください。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장 당일 정리권 안내"
+  },
+  {
+   "id": "2132762592489730095",
+   "a": "parade_prize",
+   "n": "パレード プライズ【公式】",
+   "url": "https://x.com/parade_prize/status/2132762592489730095",
+   "at": "2026-12-15T18:00",
+   "text": "／\n#ちいかわ より\nおかおBIGシリコンポーチが #プライズ で登場！\n＼\n\nちいかわたちのおかおがそのままポーチに👝🩷\n\n約10cmと少し大きめで\n可愛いキャラカラーのラバータグもポイントです✨\n\n12月下旬より全国のアミューズメント施設にて\n順次展開予定\n\n展開店舗様の情報は後日公開いたします。\nもう少々お待ちくださいませ❣️",
+   "media": [
+    "https://pbs.twimg.com/media/HZj0r3ea0AEjnrM.jpg",
+    "https://pbs.twimg.com/media/HZj0r3dbQAAuyQi.jpg",
+    "https://pbs.twimg.com/media/HZj0r3haQAATfly.jpg",
+    "https://pbs.twimg.com/media/HZj0r3dawAABEyP.jpg"
+   ],
+   "via": "rakkodoidoi",
+   "reply": false,
+   "kind": "info",
+   "src": "rakkodoidoi",
+   "status": "done",
+   "note": "치이카와 오카오 BIG 실리콘 파우치 (경품) 소식에 연결"
   }
  ],
  "seen": []
