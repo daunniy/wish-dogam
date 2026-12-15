@@ -15119,7 +15119,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 재고 안내"
   },
   {
    "id": "2132449083113808354",
@@ -15135,7 +15136,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 재고 안내"
   },
   {
    "id": "2132448699095945424",
@@ -15151,7 +15153,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 재고 안내"
   },
   {
    "id": "2132447327726227498",
@@ -15167,7 +15170,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 재고 안내"
   },
   {
    "id": "2132442384869069271",
@@ -15183,7 +15187,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 재고 안내"
   },
   {
    "id": "2132441069673754802",
@@ -15199,7 +15204,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 재고 안내"
   },
   {
    "id": "2132436676630982867",
@@ -15215,7 +15221,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 재고 안내"
   },
   {
    "id": "2132435309967368247",
@@ -15231,7 +15238,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 재고 안내"
   },
   {
    "id": "2132279674130608395",
@@ -15249,7 +15257,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "모구모구 혼포 가마쿠라점 오픈 소식에 연결"
   },
   {
    "id": "2132281178992296311",
@@ -15265,7 +15274,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "모구모구 혼포 가마쿠라점 오픈 소식에 연결"
   },
   {
    "id": "2132287047943528708",
@@ -15281,7 +15291,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "모구모구 혼포 가마쿠라점 오픈 소식에 연결"
   },
   {
    "id": "2132287410809553215",
@@ -15300,7 +15311,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "모구모구 혼포 가마쿠라점 오픈 소식에 연결"
   },
   {
    "id": "2132309623755464924",
@@ -15316,7 +15328,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2132309868430135793",
@@ -15332,7 +15345,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "오타루점 한정 노렌·데누구이 소식에 연결"
   },
   {
    "id": "2132331040664695257",
@@ -15350,7 +15364,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2132400204427206746",
@@ -15366,7 +15381,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2132403993150357736",
@@ -15382,7 +15398,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "skip",
+   "note": "애니 재방송 안내"
   },
   {
    "id": "2132385108820897988",
@@ -15399,7 +15416,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2132438875666813413",
@@ -15416,7 +15434,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "복신 쿠리만쥬·오카메 마스코트 / 상냥해진 우사기 부적 세트 소식에 연결"
   },
   {
    "id": "2132438626592252234",
@@ -15433,7 +15452,106 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "복신 쿠리만쥬·오카메 마스코트 / 상냥해진 우사기 부적 세트 소식에 연결"
+  },
+  {
+   "id": "2132635292385632375",
+   "a": "chiikawa_parkjp",
+   "n": "ちいかわパーク【公式】",
+   "url": "https://x.com/chiikawa_parkjp/status/2132635292385632375",
+   "at": "2026-12-15T09:34",
+   "text": "【グッズ品切れのお知らせ】\n\n・ちいかわパーク アクションボールペン （ちいかわ）\n・ちいかわパーク 刺繍チャーム （ハチワレ）\n・ちいかわパーク ぱっちんバンド（シーサー）\n・ちいかわパーク ミニマスコットキーリング（シーサー）\n・ちいかわパーク お宝探しの旅 タオル手拭い\n\n上記の商品が欠品しております。\n再入荷の際は、改めてお知らせいたします。\n\n#ちいかわ #ちいかわパーク #Chiikawapark",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_parkjp",
+   "status": "skip",
+   "note": "품절 공지"
+  },
+  {
+   "id": "2132649363206025519",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2132649363206025519",
+   "at": "2026-12-15T10:30",
+   "text": "#ちいかわらんど横浜店\n\n📢新商品入荷のお知らせ📢\n\n『ミルキーファーシリーズ』\n\n・ミニトートバッグ（全4種）\n・ミニポーチ（全4種）\n・巾着ポーチ（全4種）\n・コスメポーチ（全4種）\n\nが入荷いたしました🪽\n\nご来店の際はぜひチェックしてみてくださいね👀💞",
+   "media": [
+    "https://pbs.twimg.com/media/HZixSnrbAAEkPbH.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "밀키 퍼 시리즈 소식에 연결"
+  },
+  {
+   "id": "2132643066687422902",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2132643066687422902",
+   "at": "2026-12-15T10:05",
+   "text": "#ちいかわらんど池袋パルコ店\n\n【ちいかわクリニック第二弾コーナー入場整理券配布のお知らせ】\n\n本日も多くのお客様にご来店いただき誠にありがとうございます。\nちいかわクリニック第二弾コーナーの入場整理券をただいまより配布させていただきます。\n\n※整理券は無くなり次第終了となります。  \n※入場整理券は、商品の購入をお約束するものではございません。\nアイテムによっては売り切れる可能性がございます。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장 정리권 안내"
+  },
+  {
+   "id": "2132642846658482446",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2132642846658482446",
+   "at": "2026-12-15T10:04",
+   "text": "#ちいかわらんど広島パルコ店\n\n📱新商品入荷のお知らせ📱\n\n『キャラタグストラップ』（全5色）\n\nが入荷いたしました‼️\n\n自分らしくカスタマイズしやすく、とても使いやすいデザインになっています💖\n\nご来店の際はぜひチェックしてみてください👀✨",
+   "media": [
+    "https://pbs.twimg.com/media/HZirXR4b0AABSiF.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "신규 등록"
+  },
+  {
+   "id": "2132642667813286382",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2132642667813286382",
+   "at": "2026-12-15T10:03",
+   "text": "#ちいかわらんど金沢フォーラス店\n\n💜新商品入荷のお知らせ💜\n\nミルキーファーシリーズ\n\n・巾着ポーチ（全4種）\n・ミニポーチ（全4種）\n・コスメポーチ（全4種）\n・ミニトートバッグ（全4種）\n\nが入荷いたしました💗\n\nご来店の際はぜひチェックしてみてくださいね💞",
+   "media": [
+    "https://pbs.twimg.com/media/HZirM2easAABK1B.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "밀키 퍼 시리즈 소식에 연결"
+  },
+  {
+   "id": "2132642289860346249",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2132642289860346249",
+   "at": "2026-12-15T10:01",
+   "text": "#ちいかわらんど札幌パルコ店\n\n🍈新商品入荷のお知らせ🍈\n\n🩷おまもりハートラムネ\n\n入荷いたしました💝\n\nご来店の際はぜひチェックしてみてくださいね👀✨",
+   "media": [
+    "https://pbs.twimg.com/media/HZiq2ZIbkAAjNJI.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "오마모리 하트 라무네 소식에 연결"
   }
  ],
  "seen": []
