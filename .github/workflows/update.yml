@@ -47,6 +47,7 @@ jobs:
           python scripts/update.py --bundle-only
           python scripts/price_pipeline.py --selftest
           python scripts/price_pipeline.py --daily || echo "시세 갱신 실패 (마지막 정상 데이터 유지)"
+          python scripts/update.py --bundle-only   # 방금 반영한 판매완료 매물로 일일 순위 다시 계산
 
       - name: 재입고만 확인 (저녁)
         if: github.event.schedule == '13 9 * * *'
