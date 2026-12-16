@@ -119,7 +119,7 @@ def ingest(inbox,L,items,now):
                 if not l.get("url"):del rec["url"]
             if lid in bag:
                 old=bag[lid]
-                if old.get("status")=="active" and rec["status"]=="sold":bag[lid]=rec;touched.add(iid)   # 판매 중 → 판매 완료로 바뀐 건 갱신
+                if ((old.get("status")=="active" or (old.get("manualSeed") and rec.get("soldAt"))) and rec["status"]=="sold"):bag[lid]=rec;touched.add(iid)   # 판매 중 → 판매 완료로 바뀐 건 갱신
                 else:rep["dup"]+=1
                 continue
             bag[lid]=rec;rep["added"]+=1;touched.add(iid)
@@ -128,6 +128,19 @@ def daily(items,dry=False):
     now=pdate(today());t=today()
     inbox=load("price_inbox.json",[]);L=load("price_listings.json",{});P=load("price.json",{});H=load("price_history.json",{})
     touched,rep=ingest(inbox,L,items,now)
+    # Public sold pages manually observed: date unknown; never use as dated sales.
+    # Keep observations separate from the rolling/monthly ranking and legacy market fields.
+    seed=load("price_manual_seed.json",{}).get("items",{})
+    for iid,entry in seed.items():
+        if iid not in items:continue
+        bag=L.setdefault(iid,{})
+        for row in entry.get("listings",[]):
+            lid=row.get("lid");price=row.get("price")
+            if not lid or not isinstance(price,int) or price<=0 or lid in bag:continue
+            bag[lid]={"lid":lid,"url":row["url"],"title":row["title"],"price":price,
+                      "status":"sold","soldAt":None,"seenAt":row["seenAt"],
+                      "cls":"ok","why":"","manualSeed":1}
+            touched.add(iid)
     # 오래된 표본 정리(판매 완료 + 날짜 있는 것만. 날짜 없는 건 그대로)
     for iid,bag in L.items():
         for lid in [k for k,l in bag.items() if l.get("soldAt") and (now-pdate(l["soldAt"])).days>(KEEP_AUTO if l.get("auto") else KEEP_DAYS)]:del bag[lid]
@@ -141,6 +154,14 @@ def daily(items,dry=False):
             st["month"]=({k:v for k,v in monthly_item.items() if k!="listings"} if monthly_item else
                          {"month":monthly["month"],"n":0,"nEstimated":0,"nReported":0,"median":None,
                           "min":None,"max":None,"ambiguous":0,"undated":0})
+            # Sale-date-unknown reference prices, not a monthly or rolling estimate.
+            ref=[l for l in L[iid].values() if l.get("manualSeed") and l.get("cls")=="ok"
+                 and l.get("status")=="sold" and not l.get("soldAt")]
+            rp=[l["price"] for l in ref]
+            st["undatedReference"]={"n":len(rp),"median":med(rp) if len(rp)>=MIN_SOLD else None,
+                                    "min":min(rp) if rp else None,"max":max(rp) if rp else None,
+                                    "checkedAt":max((l.get("seenAt","") for l in ref),default=None),
+                                    "dateBasis":"unknown"}
             P[iid]=st   # 새로 계산 성공했을 때만 덮어씀 (실패하면 마지막 정상 값 유지)
             h=H.setdefault(iid,[]);snap={"d":t,"lo":st["lo"],"medA":st["medA"],"med30":st["med30"],"n30":st["n30"],"nA":st["nA"]}
             if h and h[-1]["d"]==t:h[-1]=snap
