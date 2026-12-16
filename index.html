@@ -2349,6 +2349,17 @@ html[data-theme="light"] .toolbar .tb-btns .iconbtn::after,html[data-theme="ligh
 #form.simple .shead h2{grid-column:2;grid-row:1}
 #form.simple #fLinks{grid-template-columns:1fr 1fr}
 #form.simple .sbody{padding-bottom:20px}
+/* 보관함에서 연 토벌 굿즈: 구매가·판매가 칸과 저장 버튼 */
+#form.simple.deal #dealGroup:not([hidden]){display:block!important}
+#form.simple.deal #fSave{display:inline-block!important;grid-column:3;grid-row:1;justify-self:end}
+#form.simple.deal #fCancel{grid-column:1;justify-self:start;font-weight:400}
+#form.own #statusGroup,#form.own #fPx,#form.own #fMkt,#form.own #fCalc{display:none!important}
+#form.own:not(.deal) #dealGroup{display:none!important}
+/* 필터 창: 칩 옆 개수 숨김 */
+#fOverlay .n{display:none!important}
+.mact{display:flex;flex-direction:column;gap:6px;justify-content:center}
+.mact button{display:flex;align-items:center;gap:6px;justify-content:center;padding:8px 10px;border-radius:12px;border:1.5px solid var(--edge,#e5e8eb);background:#fff;font:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
+.mact button svg.i{width:16px;height:16px}
 /* ───── 소식: X 타임라인 스타일 ───── */
 .nww{max-width:640px;width:100%;min-width:0;margin:0 auto}
 .xtl .nwi .nwh em{background:none!important;padding:0!important;color:inherit!important}
@@ -3115,11 +3126,18 @@ async function writeItem(it,changes){const ref=db.collection("wishes").doc(it.id
 
 const fmt=n=>Math.round(n).toLocaleString("ko-KR");
 const krw=it=>(+it.price||0)*(RATES[it.currency]||1);
+/* 가격순 정렬용: '가격 정보 없음'은 어느 쪽 정렬이든 맨 뒤로 */
+const pz=(i,asc)=>i.noPrice||!(+i.price>0)?(asc?Infinity:-1):krw(i);
 /* 구매 금액: 내가 적은 가격(없으면 정가) + 중복 상품 병합 때 따로 보관된 다른 구매 기록(extraBuys) */
 const buyTotal=i=>(i.paid!=null?+i.paid:krw(i))+(Array.isArray(i.extraBuys)?i.extraBuys.reduce((t,e)=>t+(e&&e.paid!=null?+e.paid:krw(i)),0):0);
 const effKrw=i=>{const m=mkt(i);return m?m.p*RATES.JPY:krw(i)};
 /* 방어(pass)는 내가 판 가격을 적었으면 그 가격으로 */
-const sum=a=>a.reduce((s,i)=>s+(i.status==="wish"?effKrw(i):i.status==="pass"&&i.sold!=null&&+i.sold>0?+i.sold:krw(i)),0);
+/* 합계는 확인된 공식 정가만 더함 ('가격 정보 없음'·추정 가격·중고 시세는 빼고, 가격 모르는 개수는 따로 표시) */
+const priceKnown=i=>!i.noPrice&&!i.priceEst&&+i.price>0;
+const sum=a=>a.reduce((s,i)=>s+(i.status==="pass"&&i.sold!=null&&+i.sold>0?+i.sold:priceKnown(i)?krw(i):0),0);
+const unknownN=a=>a.filter(i=>!priceKnown(i)).length;
+/* 내가 직접 적은 구매가만 (안 적은 건 정가로 채우지 않음) */
+const paidOnly=i=>(i.paid!=null&&i.paid!==""?+i.paid:0)+(Array.isArray(i.extraBuys)?i.extraBuys.reduce((t,e)=>t+(e&&e.paid!=null?+e.paid:0),0):0);
 const catOf=it=>{const c=CAT_ALIAS[it.category]||it.category;return CATS.includes(c)?c:"기타"};
 /* 도감 분류: 토벌수첩처럼 마스코트·누이·경품·가챠·피규어·지역 한정·나라별 한정… (업데이트가 kind 로 미리 계산, 직접 추가한 건 종류 그대로) */
 const KINDS=["마스코트","누이","경품","가챠","피규어","지역 한정","지역 플레이트","한국 한정","중국 한정","대만 한정","홍콩 한정","키링","문구","생활","의류","특전","기타"];
@@ -3387,7 +3405,7 @@ function visible(){if(VISC&&INR)return VISC;
   const upk=i=>i.upcoming&&i.available===false?(relFull(i)&&relFull(i)>TODAY_S?1:2):0;   // 출시 예정: 날짜 있는 것(가까운 순) → 미정
   const upc=(x,y)=>{const a=upk(x),b=upk(y);if(a||b){if(!a)return 1;if(!b)return -1;return a-b||(a===1?relFull(x).localeCompare(relFull(y)):0)}return 0};
   const tb=(x,y)=>rel(y,1).localeCompare(rel(x,1))||gk(x).localeCompare(gk(y))||(co(x)-co(y))||String(x.id).localeCompare(String(y.id));
-  a.sort((x,y)=>s==="rec"?(recScore(y)-recScore(x))||tb(x,y):s==="rel_new"?upc(x,y)||rel(y,1).localeCompare(rel(x,1))||tb(x,y):s==="rel_old"?rel(x,0).localeCompare(rel(y,0))||tb(x,y):s==="pop"?(volOf(y)-volOf(x))||(premOf(y)-premOf(x))||tb(x,y):s==="prem"?(premOf(y)-premOf(x))||(volOf(y)-volOf(x))||tb(x,y):s==="price"?(krw(y)-krw(x))||tb(x,y):s==="cheap"?(krw(x)-krw(y))||tb(x,y):((nk(y)-nk(x)))||tb(x,y));
+  a.sort((x,y)=>s==="rec"?(recScore(y)-recScore(x))||tb(x,y):s==="rel_new"?upc(x,y)||rel(y,1).localeCompare(rel(x,1))||tb(x,y):s==="rel_old"?rel(x,0).localeCompare(rel(y,0))||tb(x,y):s==="pop"?(volOf(y)-volOf(x))||(premOf(y)-premOf(x))||tb(x,y):s==="prem"?(premOf(y)-premOf(x))||(volOf(y)-volOf(x))||tb(x,y):s==="price"?(pz(y)-pz(x))||tb(x,y):s==="cheap"?(pz(x,1)-pz(y,1))||tb(x,y):((nk(y)-nk(x)))||tb(x,y));
   if(INR)VISC=a;return a;
 }
 
@@ -3401,8 +3419,8 @@ function renderTop(){
   const mkw=i=>{const m=(typeof MKT!=="undefined"&&MKT)?MKT[i.id]:null;return m&&m.p&&!m.chk&&(m.n||0)>=3&&!i.priceEst?m.p*(RATES.JPY||9.4):krw(i)};
   const msum=a=>a.reduce((s,i)=>s+mkw(i),0);
   const mline=(a,lab)=>{if(!a.length)return "";const o=sum(a),m=msum(a),d=o?Math.round((m-o)/o*100):0;return `<span class="mkl">${lab} <b>${fmt(Math.round(m))}원</b>${d?`<i class="${d>0?"up":"dn"}">${d>0?"+":""}${d}%</i>`:""}</span>`};
-  $("sWish").textContent=fmt(sum(w))+"원";$("sWishSub").innerHTML=`정가 · ${w.length}개${mline(w,"시세")}`;
-  $("sBought").textContent=fmt(sum(b))+"원";const pdA=b.filter(i=>i.paid!=null),pdS=b.reduce((s,i)=>s+buyTotal(i),0);$("sBoughtSub").innerHTML=`정가 · ${b.length}개${mline(b,"시세")}${pdA.length?`<span class="mkl">실제 쓴 돈 <b>${fmt(Math.round(pdS))}원</b></span>`:""}`;
+  $("sWish").textContent=fmt(sum(w))+"원";{const u=unknownN(w);$("sWishSub").innerHTML=`공식 정가 기준 · ${w.length}개${u?` · 가격 모름 ${u}개 제외`:""}`}
+  $("sBought").textContent=fmt(sum(b))+"원";const pdA=b.filter(i=>paidOnly(i)>0),pdS=b.reduce((s,i)=>s+paidOnly(i),0);{const u=unknownN(b);$("sBoughtSub").innerHTML=`공식 정가 기준 · ${b.length}개${u?` · 가격 모름 ${u}개 제외`:""}${pdA.length?`<span class="mkl">내가 적은 구매가 ${pdA.length}개 <b>${fmt(Math.round(pdS))}원</b></span>`:""}`}
   /* 방어: 내가 판 가격을 적은 건 그 가격으로, 안 적은 건 정가로 합산 */
   const pSold=p.filter(i=>i.sold!=null&&+i.sold>0).length;
   $("sSaved").textContent=fmt(Math.round(sum(p)))+"원";
@@ -4138,10 +4156,10 @@ async function shareLink(kind){
   note.textContent="지금 목록을 찍어 둔 링크예요. 나중에 바뀐 건 다시 공유해야 보여요.";note.hidden=false;
   try{if(navigator.share&&matchMedia("(pointer:coarse)").matches){await navigator.share({title:"나의 "+SHARE_LABEL[kind],url});}}catch(_){}
 }
-function openShare(){const P=$("sharePop"),k=state.status;if(!SHARE_LABEL[k])return;
+function openShare(anchor){const P=$("sharePop"),k=state.status;if(!SHARE_LABEL[k])return;
   $("shTitle").textContent=SHARE_LABEL[k]+" 공유하기";$("shSub").textContent=`${byStatus(k).length}개 · 합계 ${fmt(sum(byStatus(k)))}원`;
   $("shRes").hidden=true;$("shNote").hidden=true;P.hidden=false;
-  const r=$("moreBtn").getBoundingClientRect();P.style.top=(r.bottom+8)+"px";P.style.right=Math.max(16,innerWidth-r.right)+"px"}
+  const r=(anchor||$("moreBtn")).getBoundingClientRect();P.style.top=Math.max(16,Math.min(r.bottom+8,innerHeight-P.offsetHeight-16))+"px";P.style.right=Math.max(16,innerWidth-r.right)+"px"}
 $("shareBtn").addEventListener("click",e=>{e.stopPropagation();$("sharePop").hidden?openShare():($("sharePop").hidden=true)});
 $("shImg").addEventListener("click",()=>shareImage(state.status).catch(()=>toast("이미지를 만들지 못했어요")));
 $("shLink").addEventListener("click",()=>shareLink(state.status).catch(e=>{$("shLink").disabled=false;$("shNote").textContent="링크를 만들지 못했어요";$("shNote").hidden=false}));
@@ -4409,7 +4427,10 @@ function openForm(it){
   $("fErr").hidden=true;
   try{renderNav(it)}catch(err){console.error(err)}
   /* 기존 굿즈는 사진·이름·가격·판매처 링크만 간단히 (새 굿즈 추가는 입력 칸 그대로) */
-  $("form").classList.toggle("simple",!!it);$("fCancel").textContent=it?"닫기":"취소";
+  /* 직접 추가한 굿즈(my-)는 수정·삭제 가능, 보관함에서 연 토벌 굿즈는 구매가·판매가 입력 가능 */
+  const own=!!it&&/^my-/.test(it.id||""),deal=!!it&&!readOnly&&MINE.includes(state.status)&&it.status==="bought";
+  $("form").classList.toggle("simple",!!it&&!own);$("form").classList.toggle("own",own);$("form").classList.toggle("deal",deal);
+  $("fCancel").textContent=it?"닫기":"취소";
   $("overlay").hidden=false;
 }
 window.openForm=openForm;
@@ -4466,6 +4487,11 @@ $("fDelete").onclick=async()=>{
 $("form").addEventListener("submit",async e=>{
   e.preventDefault();
   if(readOnly)return closeForm();
+  /* 도감 상품: 보관함에서 적은 구매가·판매가만 저장 (상품 정보는 건드리지 않음) */
+  if(editing&&$("form").classList.contains("simple")){if(!$("form").classList.contains("deal")||!db)return closeForm();
+    const num=id=>$(id).value===""?null:Math.max(0,+$(id).value||0);
+    try{await writeItem(editing,{paid:num("fPaid"),sold:num("fSold")});toast("저장했어요");closeForm()}catch(err){$("fErr").textContent="저장하지 못했어요. 잠시 후 다시 시도해 주세요.";$("fErr").hidden=false}
+    return}
   const name=$("fName").value.trim();
   if(!name){$("fErr").textContent="굿즈 이름을 적어 주세요.";$("fErr").hidden=false;return}
   if(!db){$("fErr").textContent="저장소에 연결되지 않았어요. 로그인한 상태에서 다시 열어 주세요.";$("fErr").hidden=false;return}
@@ -4594,7 +4620,10 @@ if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))addEventLis
 
 
 function mineSeg(){const L=[["wish","위시","heart",""],["bought","토벌","spear",""]].filter(Boolean);
-  return `<div class="mseg" role="tablist">${L.map(([k,l,icn,suf])=>{const a=byStatus(k);return `<button type="button" role="tab" data-mine="${k}" aria-selected="${state.status===k}">${ic(icn)}<span class="ml"><b>${l} <em>${a.length}</em></b><small>${fmt(sum(a))}원${suf?" "+suf:""}</small></span></button>`}).join("")}</div>`}
+  return `<div class="mseg" role="tablist">${L.map(([k,l,icn,suf])=>{const a=byStatus(k);return `<button type="button" role="tab" data-mine="${k}" aria-selected="${state.status===k}">${ic(icn)}<span class="ml"><b>${l} <em>${a.length}</em></b><small>${fmt(sum(a))}원${suf?" "+suf:""}</small></span></button>`}).join("")}${readOnly?"":`<div class="mact"><button type="button" data-mact="share">${ic("share","i sm")}<span>공유</span></button><button type="button" data-mact="add">${ic("plus","i sm")}<span>직접 추가</span></button></div>`}</div>`}
+/* 보관함: 공유하기 · 굿즈 직접 추가 (예전 ⋯ 메뉴에 있던 것) */
+document.addEventListener("click",e=>{const b=e.target.closest("[data-mact]");if(!b)return;e.stopPropagation();
+  if(b.dataset.mact==="share"){const P=$("sharePop");if(P.hidden)openShare(b);else P.hidden=true}else if(!readOnly)openForm()});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-mine]");if(b&&b.dataset.mine!==state.status){setStatus(b.dataset.mine)}});
 /* PC: 위쪽 버튼은 맨 위 헤더 오른쪽으로 */
 (()=>{const bar=document.querySelector(".tb-btns"),side=document.querySelector(".side"),home=document.querySelector(".toolbar"),mq=matchMedia("(min-width:900px)");
