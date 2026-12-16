@@ -1,4 +1,5 @@
-"""메루카리 시세 파이프라인 — 자동 수집 없음.
+"""메루카리 시세 파이프라인.
+(2026-12-16~) 자동 수집은 scripts/mercari_collect.py 가 같은 inbox 형식으로 넣어 줌 ("auto":1 표시). 아래는 원래 설명.
 메루카리는 시세 조회용 공식 API를 공개하지 않고(확인 못 함), 이용약관상 자동 수집 허용 여부도 확인되지 않았어. 그래서 이 스크립트는
 메루카리에 접속하지 않고, 사람이 직접 확인해 적어 둔 매물만 처리해: data/price_inbox.json → 필터·통계 → price.json / price_history.json.
 공식 허용 수단이 생기면 같은 inbox 형식으로 넣기만 하면 돼.
@@ -13,6 +14,7 @@ import json,os,re,sys,statistics,datetime,collections
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)));D=lambda f:os.path.join(ROOT,"data",f)
 MIN_SOLD=3                       # 판매 완료 표본이 이보다 적으면 '시세 데이터 부족'
 KEEP_DAYS=120                    # 표본 보관 기간
+KEEP_AUTO=40                     # 자동 수집(mercari_collect.py) 표본은 짧게 보관 (데이터 크기 때문)
 def load(f,default):
     try:return json.load(open(D(f),encoding="utf-8"))
     except Exception:return default
@@ -77,6 +79,9 @@ def ingest(inbox,L,items,now):
             cls,why=classify(l.get("title"),it)
             rec={"lid":lid,"url":l.get("url") or "https://jp.mercari.com/item/"+lid,"title":(l.get("title") or "")[:120],"price":price,"status":l["status"],
                  "soldAt":l.get("soldAt") if pdate(l.get("soldAt") or "") else None,"seenAt":e.get("checkedAt") or now.isoformat(),"cls":cls,"why":why}
+            if e.get("auto"):   # 자동 수집분은 작게: 주소는 매물 ID로 만들 수 있어서 안 적고 표시만
+                rec["auto"]=1
+                if not l.get("url"):del rec["url"]
             if lid in bag:
                 old=bag[lid]
                 if old.get("status")=="active" and rec["status"]=="sold":bag[lid]=rec;touched.add(iid)   # 판매 중 → 판매 완료로 바뀐 건 갱신
@@ -90,7 +95,7 @@ def daily(items,dry=False):
     touched,rep=ingest(inbox,L,items,now)
     # 오래된 표본 정리(판매 완료 + 날짜 있는 것만. 날짜 없는 건 그대로)
     for iid,bag in L.items():
-        for lid in [k for k,l in bag.items() if l.get("soldAt") and (now-pdate(l["soldAt"])).days>KEEP_DAYS]:del bag[lid]
+        for lid in [k for k,l in bag.items() if l.get("soldAt") and (now-pdate(l["soldAt"])).days>(KEEP_AUTO if l.get("auto") else KEEP_DAYS)]:del bag[lid]
     for iid in touched:
         try:
             st=stats(L[iid],now);st["at"]=t;st["link"]={"sold":"https://jp.mercari.com/search?status=sold_out&keyword=","active":"https://jp.mercari.com/search?status=on_sale&keyword="}

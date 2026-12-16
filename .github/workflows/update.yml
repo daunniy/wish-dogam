@@ -7,7 +7,7 @@ on:
   workflow_dispatch:          # Actions 탭에서 'Run workflow'로 바로 실행
     inputs:
       note:
-        description: "(미사용) 메루카리 자동 수집은 하지 않아요"
+        description: "(미사용) 메모"
         default: ""
   push:
     branches: [main]          # 내가 파일을 고치면 사이트에 바로 반영
@@ -41,10 +41,13 @@ jobs:
           python scripts/tweets.py || echo "트윗 수집 실패 (기존 데이터 유지)"
           python scripts/update.py
 
-      - name: 시세 갱신 (하루 1회 · 수동 등록분 반영, 실패해도 기존 값 유지)
+      - name: 메루카리 판매완료 수집 + 시세 갱신 (하루 1회, 실패해도 기존 값 유지)
         if: github.event_name != 'push' && github.event.schedule != '13 9 * * *'
+        env:
+          SKIP_MERCARI: ${{ vars.SKIP_MERCARI }}   # 끄려면 저장소 Settings › Variables 에 SKIP_MERCARI=1
         run: |
           python scripts/update.py --bundle-only
+          python scripts/mercari_collect.py || echo "메루카리 수집 실패 (기존 데이터 유지)"
           python scripts/price_pipeline.py --selftest
           python scripts/price_pipeline.py --daily || echo "시세 갱신 실패 (마지막 정상 데이터 유지)"
           python scripts/update.py --bundle-only   # 방금 반영한 판매완료 매물로 일일 순위 다시 계산

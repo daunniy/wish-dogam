@@ -1201,8 +1201,7 @@ def main():
         except Exception as e: print("발매일 확정 실패 (기존 값 유지)",e)
         save("extra.json",extra)
         save("catalog.json",catalog);save("added.json",added)
-    # 메루카리 자동 수집은 하지 않음 (공식 허용 수단 미확인 · 비공식 서명 호출은 제거함). 시세는 scripts/price_pipeline.py 가 수동 등록분을 처리해.
-    print("메루카리 자동 수집 안 함 — 수동 등록분은 price_pipeline.py 참고")
+    # 메루카리 판매완료 수집은 scripts/mercari_collect.py 가 따로 함 (Actions 에서 이 다음 단계) → price_pipeline.py 가 정리
     try: update_restock(catalog["items"]+added+extra)
     except Exception as e: print("재입고 갱신 실패",e)
     try:
