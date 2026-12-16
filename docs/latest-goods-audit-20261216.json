@@ -1,6 +1,6 @@
 {
   "checkedAt": "2026-12-17",
-  "status": "official_metadata_verified_image_fetch_pending",
+  "status": "catalog_patch_committed_pending_validation",
   "scope": "Compared names in catalog.json, added.json and extra.json; exact product image and identifier reconciliation pending",
   "candidates": [
     {
@@ -87,9 +87,26 @@
       "link": "https://www.sho-bionlinestore.jp/c/character/charaChiikawa/chiikawa_series/CW_MilkyFur/CW02094",
       "jan": "4550726020944",
       "img": "https://cocobeaumo.itembox.cloud/product/068/000000006898/000000006898-03.jpg?size=xxl&t=20261201140639&w=MTYwMA",
-      "review": "Official JAN, price and labelled image URL confirmed; image bytes and non-JAN duplicate review pending",
+      "review": "Exact product ID absent in parsed main catalog, added and extra; added to branch extra.json; official market and manufacturer cross-checked; image URL from official market, image bytes unverified.",
       "id": "jp-4550726020944",
-      "existingJanFiles": []
+      "existingJanFiles": [],
+      "mercariObserved": [
+        {
+          "lid": "m51100877611",
+          "url": "https://jp.mercari.com/item/m51100877611",
+          "price": 3650,
+          "status": "active",
+          "checkedAt": "2026-12-17"
+        },
+        {
+          "lid": "m32881139828",
+          "url": "https://jp.mercari.com/item/m32881139828",
+          "price": 3888,
+          "status": "active",
+          "checkedAt": "2026-12-17",
+          "review": "title does not explicitly distinguish character beyond franchise name"
+        }
+      ]
     },
     {
       "name": "치이카와 밀키 퍼 미니 파우치 (하치와레)",
@@ -426,6 +443,9 @@
       }
     ],
     "nonJanDuplicateReview": "pending",
-    "imageDownload": "web fetch unavailable"
+    "imageDownload": "web fetch unavailable",
+    "newProductIds": [
+      "jp-4550726020944"
+    ]
   }
 }
