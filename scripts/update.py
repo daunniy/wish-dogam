@@ -169,38 +169,63 @@ def apply_official_names(lists,maps):
 # ---------- 발매일 확정 · 판매 예정 정리 ----------
 # 일본 공식몰 상품의 published_at 은 '등록일'이지 발매일이 아니라서, 공식몰 컬렉션(YYYYMMDD 발매 / preYYYYMMDD 예약)의 날짜로 확정한다.
 # 확정할 수 없는 판매 예정 상품은 임의 날짜를 넣지 않고 released="" (출시일 미정) 으로 두고 등록일은 regAt 에 보관한다.
-def release_map(base="https://chiikawamarket.jp"):
-    m={};hs=[];page=1
-    lim=time.strftime("%Y%m%d",time.gmtime(time.time()+9*3600-90*86400))
+def release_map(base="https://chiikawamarket.jp",since="20200101"):
+    """공식몰 발매일 컬렉션 전체를 읽어 상품별 (첫 발매일, 종류, 그 뒤에 다시 올라온 날짜들) 을 돌려준다.
+       예전엔 최근 90일 컬렉션만 보고 가장 늦은 날짜가 덮어써서, 재판·재입고 날짜가 발매일로 들어가는 경우가 있었음.
+       이제 일반 발매 컬렉션 중 가장 이른 날짜 = 첫 발매, 그 뒤 날짜 = 재판매(재입고)로 따로 보관한다."""
+    hs=[];page=1
     while True:
         d=get_json(f"{base}/collections.json?limit=250&page={page}")
         cs=d.get("collections",[])
         if not cs: break
         for c in cs:
             x=re.fullmatch(r"(pre)?(\d{8})",c["handle"])
-            if x and x.group(2)>=lim: hs.append((c["handle"],bool(x.group(1)),x.group(2)))
+            if x and x.group(2)>=since: hs.append((c["handle"],bool(x.group(1)),x.group(2)))
         page+=1;time.sleep(.3)
-    for h,pre,dt in sorted(hs,key=lambda z:(z[1],z[2])):   # 일반 발매가 예약보다 우선
-        try: dt2=f"{dt[:4]}.{dt[4:6]}.{dt[6:]}";pg=1
-        except Exception: continue
+    G={};P={}
+    for h,pre,dt in hs:
+        dt2=f"{dt[:4]}.{dt[4:6]}.{dt[6:]}";pg=1
         while True:
-            ps=get_json(f"{base}/collections/{h}/products.json?limit=250&page={pg}").get("products",[])
+            try: ps=get_json(f"{base}/collections/{h}/products.json?limit=250&page={pg}").get("products",[])
+            except Exception: break
             if not ps: break
-            for x in ps:
-                if not pre: m[x["handle"]]=(dt2,"발매")
-                else: m.setdefault(x["handle"],(dt2,"예약"))
+            for x in ps: (P if pre else G).setdefault(x["handle"],set()).add(dt2)
             pg+=1;time.sleep(.3)
+    m={}
+    for hd in set(G)|set(P):
+        g=sorted(G.get(hd,()));p=sorted(P.get(hd,()))
+        m[hd]=(g[0],"발매",g[1:]) if g else (p[0],"예약",[])   # 일반 발매가 예약보다 우선
     return m
+FULL=re.compile(r"\d{4}\.\d{2}\.\d{2}")
+def _d(s):
+    try: return datetime.date(*map(int,s.split("."))) if FULL.fullmatch(s or "") else None
+    except Exception: return None
+def add_restocks(it,days):
+    """재입고·재판매로 다시 올라온 날짜를 상품에 쌓아 둔다 (첫 발매일과 같거나 이른 날짜는 넣지 않음)"""
+    r=it.get("released") or "";old=set(it.get("restocks") or []);cur=set(old)
+    for x in days:
+        if FULL.fullmatch(x or "") and x!=r and (not FULL.fullmatch(r) or x>r): cur.add(x)
+    if cur!=old: it["restocks"]=sorted(cur)[-12:];return True
+    return False
 def apply_release(lists,rmap):
     n=a=0
     for L in lists:
         for it in L:
             iid=it["id"];shop=iid[:3] in ("jp-","ng-","pk-")
             if iid.startswith("jp-") and iid[3:] in rmap:
-                d,k=rmap[iid[3:]]
+                d,k,later=rmap[iid[3:]]
+                # 공식몰에 남은 발매 컬렉션이 재판매 때 것뿐이면(첫 발매 컬렉션이 없는 경우), 이미 아는 훨씬 이른 날짜를 첫 발매로 둔다
+                old=it.get("regAt") if it.get("relSrc")=="market" else it.get("released")
+                if not it.get("upcoming") and _d(old) and _d(d) and (_d(d)-_d(old)).days>90:
+                    if it.get("released")!=old: it["released"]=old;it.pop("relSrc",None)
+                    add_restocks(it,[d]+later);continue
                 if it.get("released")!=d or it.get("relSrc")!="market":
                     if it.get("regAt") is None and it.get("released") and it.get("relSrc")!="market": it["regAt"]=it["released"]
                     it["released"]=d;it["relSrc"]="market";n+=1
+                rs=[x for x in (it.get("restocks") or []) if x>d]
+                if rs: it["restocks"]=rs
+                else: it.pop("restocks",None)
+                add_restocks(it,later)
                 it["preorder"]=(k=="예약")
                 if d>TODAY: it["upcoming"]=True
                 elif it.get("upcoming"): it["upcoming"]=False;a+=1
@@ -213,6 +238,45 @@ def apply_release(lists,rmap):
             elif re.fullmatch(r"\d{4}\.\d{2}\.\d{2}",r) and r<=TODAY: it["upcoming"]=False;a+=1
             elif re.fullmatch(r"\d{4}\.\d{2}",r) and r<TODAY[:7]: it["upcoming"]=False;a+=1
     print("발매일 확정·정리",n,"개 · 판매 예정에서 내림",a,"개")
+
+def _line_ja(i):
+    n=re.sub(r"【[^】]*】","",i.get("nameJa") or "")
+    return re.sub(r"[（(][^（()）]*[）)]\s*$","",n).strip()
+def fix_line_dates(lists,gap=12):
+    """일본 공식몰 상품 중 공식 발매일 컬렉션에 없는 것은 released 가 공식몰 공개일(published_at)인데,
+       재입고 때 다시 공개되면 그 날짜가 들어가 '같은 라인업인데 한 캐릭터만 몇 달 늦게 발매'처럼 보였음.
+       같은 라인업(일본어 이름에서 끝의 (캐릭터) 만 다름)이고 JAN 번호가 바로 옆(±gap)인 형제 상품이 더 이른 날짜면
+       같이 처음 나온 것으로 보고 그 날짜를 첫 발매일(relSrc="line", 추정)로, 늦은 날짜는 재입고(restocks)로 옮긴다."""
+    A=[i for L in lists for i in L if re.fullmatch(r"jp-\d{13}",i["id"]) and FULL.fullmatch(i.get("released") or "")]
+    G={}
+    for i in A:
+        k=_line_ja(i)
+        if k: G.setdefault(k,[]).append(i)
+    n=0
+    for g in G.values():
+        if len(g)<2: continue
+        base={id(s):s["released"] for s in g};src0={id(s):s.get("relSrc") for s in g}   # 이번 실행에서 바뀌기 전 값끼리만 비교
+        for i in g:
+            if i.get("relSrc") in ("market","line") or i.get("upcoming"): continue
+            j=int(i["id"][3:])
+            sib=[base[id(s)] for s in g if s is not i and src0[id(s)]!="line" and abs(int(s["id"][3:])-j)<=gap and base[id(s)]<i["released"]]   # 추정으로 고친 날짜를 다시 근거로 쓰지 않음
+            if not sib: continue
+            old=i["released"];i["released"]=min(sib);i["relSrc"]="line"
+            if i.get("regAt") is None: i["regAt"]=old
+            add_restocks(i,[old]);n+=1
+    print("같은 라인업 기준 첫 발매일 정정",n,"개")
+    return n
+def log_restocks(lists,restock):
+    """재입고 목록(최근 30일만 남음)의 날짜를 상품에도 남겨서, 첫 발매와 재입고를 나눠 보여 줌"""
+    by={}
+    for x in (restock or {}).get("items",[]):
+        d=(x.get("at") or "")[:10].replace("-",".")
+        for k in x.get("ids") or []: by.setdefault(k,set()).add(d)
+    n=0
+    for L in lists:
+        for it in L:
+            if it["id"] in by and add_restocks(it,by[it["id"]]): n+=1
+    print("재입고 날짜 기록",n,"개")
 
 # ---------- 쇼핑몰 상품 불러오기 ----------
 def all_products(base):
@@ -1097,7 +1161,10 @@ def main():
     if "--bundle-only" in sys.argv: return bundle()
     catalog=load("catalog.json",{"items":[]});extra=load("extra.json",[]);added=load("added.json",[]);market=load("market.json",{})
     if "--restock" in sys.argv:
-        update_restock(catalog["items"]+added+extra);return bundle()
+        update_restock(catalog["items"]+added+extra)
+        log_restocks([catalog["items"],added,extra],load("restock.json",{}))
+        save("extra.json",extra);save("catalog.json",catalog);save("added.json",added)
+        return bundle()
     n=0
     if not os.environ.get("SKIP_SHOP"):
         n,official=update_shops(catalog,extra,added)
@@ -1115,6 +1182,11 @@ def main():
     print("메루카리 자동 수집 안 함 — 수동 등록분은 price_pipeline.py 참고")
     try: update_restock(catalog["items"]+added+extra)
     except Exception as e: print("재입고 갱신 실패",e)
+    try:
+        fix_line_dates([catalog["items"],added,extra])
+        log_restocks([catalog["items"],added,extra],load("restock.json",{}))
+        save("extra.json",extra);save("catalog.json",catalog);save("added.json",added)
+    except Exception as e: print("첫 발매일·재입고 정리 실패",e)
     try: update_feed()
     except Exception as e: print("소식 피드 실패",e)
     save("sync.json",{"lastRun":TODAY,"added":n})
