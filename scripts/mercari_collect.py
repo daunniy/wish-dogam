@@ -16,6 +16,7 @@ import update as U
 
 LIMIT=int(os.environ.get("MERCARI_LIMIT","800"))
 DELAY=float(os.environ.get("MERCARI_DELAY","1.2"))
+MAX_MIN=float(os.environ.get("MERCARI_MAX_MIN","25"))   # 이 시간(분)이 지나면 남은 건 다음 날로 넘기고 지금까지 모은 것만 저장
 KEEP=35          # 이보다 오래전에 팔린 매물은 넣지 않음 (일일 순위·30일 시세에 충분 · 데이터 크기 줄이려고)
 PAGE=120
 KST=datetime.timezone(datetime.timedelta(hours=9))
@@ -116,7 +117,9 @@ def main():
         return
     search=_client();now=time.time()
     inbox=U.load("price_inbox.json",[]);ok=fail=got=0;streak=0
+    t0=time.time()
     for _,_,it,P in todo:
+        if time.time()-t0>MAX_MIN*60: print(f"  {MAX_MIN:g}분이 지나서 여기까지만 (남은 건 다음 실행 때)");break
         d=None
         for a in range(2):
             try: d=search(P["kw"][:80]);break
