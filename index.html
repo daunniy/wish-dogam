@@ -2347,6 +2347,68 @@ html[data-theme="light"] .toolbar .tb-btns .iconbtn::after,html[data-theme="ligh
 #form.simple .shead h2{grid-column:2;grid-row:1}
 #form.simple #fLinks{grid-template-columns:1fr 1fr}
 #form.simple .sbody{padding-bottom:20px}
+/* ───── 소식: X 타임라인 스타일 ───── */
+.nww{max-width:640px;width:100%;min-width:0;margin:0 auto}
+.xtl .nwi .nwh em{background:none!important;padding:0!important;color:inherit!important}
+@media (max-width:600px){.nwlist.xtl{border-radius:0;border-left:0;border-right:0;margin:0 -16px}.xp{padding:12px 16px}}
+.nwlist.xtl{display:block!important;background:#fff;border:1px solid var(--edge);border-radius:20px;overflow:hidden}
+.xp{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid var(--edge);transition:background-color .2s var(--ease,ease)}
+.xp:last-child{border-bottom:0}
+@media (hover:hover){.xp:hover{background:#f7f9f9}}
+.xav{flex:none;width:42px;height:42px;border-radius:50%;overflow:hidden;background:#191f28;display:grid;place-items:center}
+.xav img{width:100%;height:100%;object-fit:cover;background:#fff}.xav span{color:#fff;font-weight:700;font-size:17px}
+.xbd{min-width:0;flex:1}
+.xhd{display:flex;align-items:center;gap:4px;font-size:15px;line-height:1.3;white-space:nowrap;overflow:hidden}
+.xhd b{font-weight:700;color:var(--label);overflow:hidden;text-overflow:ellipsis}
+.xvf{flex:none;width:17px;height:17px;fill:#191f28}
+.xinfo{flex:none;font-size:11px;font-weight:600;color:var(--label2);background:var(--fill);padding:1px 6px;border-radius:6px}
+.xh{color:#8b95a1;font-size:14.5px;overflow:hidden;text-overflow:ellipsis}
+/* 원래 카드 → 트윗 본문처럼 */
+.xtl .nwi{display:flex!important;flex-direction:column;gap:6px;min-height:0!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;transform:none!important;overflow:visible}
+.xtl .nwi > *:not(.nwimg){margin-left:0!important;margin-right:0!important}
+.xtl .nwi h4{order:1;margin:2px 0 0!important;font-size:15.5px!important;font-weight:400!important;line-height:1.5!important;color:var(--label);-webkit-line-clamp:4!important}
+.xtl .nwi p{order:2;margin:0!important;font-size:15px!important;line-height:1.5!important;color:var(--label)!important;-webkit-line-clamp:4!important}
+.xtl .nwi .nwja{order:2;color:var(--label2)!important;font-size:14px!important}
+.xtl .nwi .nwimg,.xtl .nwi .nwimg.sq,.xtl .nwi .nwimg.wide{order:3;margin:8px 0 0!important;height:auto!important;max-height:420px;aspect-ratio:16/10!important;border-radius:16px!important;border:1px solid var(--edge);overflow:hidden;background:#f2f4f6}
+.xtl .nwi .nwimg.sq{aspect-ratio:1/1!important;max-width:420px}
+.xtl .nwi .nwimg img{width:100%;height:100%;object-fit:cover!important}
+.xtl .nwi .nwimg.noimg{display:none!important}
+.xtl .nwi .nwh{order:4;display:flex;gap:6px;flex-wrap:wrap!important;margin-top:6px!important;min-height:0}
+.xtl .nwi .nwh > *{font-size:12.5px!important;border-radius:999px!important;padding:3px 10px!important;background:var(--fill)!important;color:var(--label2)!important;font-weight:600!important}
+.xtl .nwi .nwh .today,.xtl .nwi .nwh .up{background:#191f28!important;color:#fff!important}
+.xtl .nwi .nwh em{font-style:normal;margin-left:4px;opacity:.7}
+.xtl .nwi .nws{display:none!important}
+.xtl .nwi .nwml{order:5;margin-top:8px!important}
+.xtl .nwi .play{position:absolute}
+/* 위쪽 분류: X 탭처럼 밑줄 */
+.nww .nwtabs{gap:0!important;border-bottom:1px solid var(--edge);margin-bottom:0!important}
+.nww .nwtabs button,html[data-theme="light"] .nww .nwtabs button[aria-pressed="true"]{flex:none;height:48px!important;padding:0 16px!important;border:0!important;border-radius:0!important;background:none!important;color:var(--label2)!important;font-weight:600!important;position:relative;box-shadow:none!important}
+.nww .nwtabs button[aria-pressed="true"],html[data-theme="light"] .nww .nwtabs button[aria-pressed="true"]{color:var(--label)!important;font-weight:700!important}
+.nww .nwtabs button[aria-pressed="true"]::after{content:"";position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:calc(100% - 24px);min-width:28px;height:4px;border-radius:2px;background:#191f28}
+.nww .nwsort{justify-content:flex-end;margin:10px 0!important}
+.xhd b{flex:0 1 auto;min-width:0}.xh{flex:1 1 0;min-width:0}
+/* 사진 위에 올리면 살짝 확대 (도감 카드 · 일정 카드 · 소식 사진) */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .card .ph img,.evc .evimg img,.xtl .nwimg img,.ycg .ycav img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .card:hover .ph img,.evc:hover .evimg img,.xp:hover .nwimg img{transform:scale(1.04)}
+  .ycg:hover .ycav img{transform:scale(1.08)}
+  .card .ph,.evc .evimg{overflow:hidden}
+}
+html[data-theme="light"] .evc{border:1px solid var(--edge)!important;box-shadow:none!important;border-radius:20px!important;overflow:hidden;transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
+@media (hover:hover){html[data-theme="light"] .evc:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(0,0,0,.08)!important}}
+/* 굿즈 개수 표시 빼기 */
+.fpos{display:none!important}
+/* PC: 굿즈 정보 창 크게 (사진 왼쪽 · 정보 오른쪽) */
+@media (min-width:900px){
+  html[data-theme="light"] #overlay #form.simple{max-width:980px!important;width:calc(100vw - 80px)}
+  #form.simple .sbody{display:grid!important;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:36px;row-gap:20px;align-items:start;padding:8px 32px 28px}
+  #form.simple #fHero{grid-column:1;grid-row:1 / span 4;width:100%!important;height:auto!important;aspect-ratio:1/1;margin:0!important;max-width:none!important}
+  #form.simple #fHero img{width:100%;height:100%;object-fit:contain}
+  #form.simple #fHead,#form.simple #fLinks{grid-column:2}
+  #form.simple #fHead{padding-top:12px}
+  #form.simple #fHead .dn2{font-size:26px!important;line-height:1.35}
+  #form.simple #fLinks{grid-template-columns:1fr 1fr}
+}
 </style>
 </head>
 <body>
@@ -3228,7 +3290,7 @@ function renderTop(){
   const t=TABS.find(x=>x[0]===state.status);
   const v=visible();
   $("title").textContent=(MINE.includes(state.status)?"내 굿즈":t[1])+(state.cat!=="all"?` · ${state.cat}`:"");
-  updSubtitle=()=>{const v=visible();$("subtitle").innerHTML=state.status==="home"?`신상 · 재입고 · 내 취향 추천`:state.status==="me"?`토벌 레벨 · 수집 성향 · 진열장 · 토벌 일지`:state.status==="news"?`공식 사이트에 올라온 치이카와 최신 소식 · 공식 계정·사이트 바로가기`:state.status==="events"?`팝업·예약·발매 일정 한눈에`:VIEW==="dex"?`${v.length}개${state.status==="all"?` · 토벌 ${v.filter(i=>i.status==="bought").length}개`:""}`:`${v.length}개 · 합계 <b>${fmt(sum(v))}원</b>`};updSubtitle();
+  updSubtitle=()=>{const v=visible();$("subtitle").innerHTML=state.status==="home"?`신상 · 재입고 · 내 취향 추천`:state.status==="me"?`토벌 레벨 · 수집 성향 · 진열장 · 토벌 일지`:state.status==="news"?`공식 사이트에 올라온 치이카와 최신 소식 · 공식 계정·사이트 바로가기`:state.status==="events"?`팝업·예약·발매 일정 한눈에`:VIEW==="dex"?``:`${v.length}개 · 합계 <b>${fmt(sum(v))}원</b>`};updSubtitle();
   if(MINE.includes(state.status))MINE_LAST=state.status;
   {const sn=$("subNav"),on=FEED.includes(state.status);sn.hidden=!on;sn.innerHTML=on?[["news","소식"],["events","일정"]].map(([k,l])=>`<button type="button" role="tab" data-s="${k}" aria-selected="${state.status===k}">${l}</button>`).join(""):""}
   $("tabs").innerHTML=NAVT.map(([k,l,icn])=>`<button type="button" class="tab" data-s="${k}" ${navOn(k)?'aria-current="page"':""}>${ic(icn)}${l}</button>`).join("");
@@ -3526,6 +3588,22 @@ function newsEntries(){
   const key=e=>e.sp&&e.sp.when?new Date(e.sp.when+"T00:00"):e.d;
   return out.sort((a,b)=>{const ka=key(a),kb=key(b),fa=ka>=now,fb=kb>=now;if(fa!==fb)return fa?-1:1;return fa?ka-kb:kb-ka});
 }
+/* 소식: X 타임라인처럼 (프로필 사진 · 이름 · @계정 · 시간 → 본문 → 사진) */
+function xwho(e){
+  if(e.sp){const p=e.sp;return {n:p.n,h:"@"+p.a,off:p.c!=="info",info:p.c==="info"}}
+  if(e.yt)return {n:"애니메이션 치이카와",h:"YouTube",off:true};
+  if(e.ngm||e.ngi)return {n:"나가노 마켓",h:"nagano-market.jp",off:true};
+  if(e.mk)return {n:e.mk.src||"공식 사이트",h:"공식 사이트",off:true};
+  if(e.gp)return {n:"반다이 가샤폰",h:"gashapon.jp",off:true};
+  if(e.kuji)return {n:"일번쿠지",h:"1kuji.com",off:true};
+  if(e.c==="manga")return {n:"나가노",h:"@ngnchiikawa",off:true};
+  const x=e.nw||{};return {n:x.src||"공식 소식",h:"",off:true}}
+function xago(d){if(!(d instanceof Date)||isNaN(d))return "";const ms=Date.now()-d.getTime(),h=ms/36e5;
+  if(ms<0)return `${d.getMonth()+1}월 ${d.getDate()}일`;if(h<1)return Math.max(1,Math.round(ms/6e4))+"분";if(h<24)return Math.round(h)+"시간";if(h<24*7)return Math.round(h/24)+"일";return `${d.getMonth()+1}월 ${d.getDate()}일`}
+function xwrap(e,html){const w=xwho(e);const chi=/치이카와|ちいかわ|chiikawa|나가노|ngn|anime/i.test(w.n+w.h);
+  const av=chi&&AV["치이카와"]?`<img src="${AV["치이카와"]}" alt="">`:`<span>${esc((w.n||"·").trim().charAt(0))}</span>`;
+  const badge=w.off?`<svg class="xvf" viewBox="0 0 24 24" aria-label="공식"><path d="M12 2.5l2.2 1.6 2.7-.2 1 2.5 2.4 1.3-.5 2.7 1.2 2.4-1.9 1.9-.1 2.7-2.6.7-1.4 2.3-2.6-.8-2.4 1.3-2.1-1.7-2.7-.1-.7-2.6-2.3-1.5.8-2.6-1.2-2.4 1.9-1.9.2-2.7 2.6-.6 1.5-2.3 2.6.8z"/><path d="M8.5 12.2l2.3 2.3 4.7-4.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`:w.info?`<span class="xinfo">정보 계정</span>`:"";
+  return `<article class="xp"><div class="xav">${av}</div><div class="xbd"><div class="xhd"><b>${esc(w.n)}</b>${badge}<span class="xh">${w.h?esc(w.h)+" · ":""}${xago(e.d)}</span></div>${html}</div></article>`}
 function renderNews(){
   const N=window.DOGAM_NEWS||{accounts:[]},now=new Date();now.setHours(0,0,0,0);
   if(!NWCAT.some(c=>c[0]===NWC))NWC="all";const all=newsEntries(),list=all.filter(e=>NWC==="all"||(e.tg||[]).includes(NWC));
@@ -3558,7 +3636,7 @@ function renderNews(){
     <div class="nwtabs">${NWCAT.filter(([k])=>k==="all"||k===NWC||cnt(k)).map(([k,l])=>`<button type="button" data-nwc="${k}" aria-pressed="${NWC===k}">${l}<span>${cnt(k)}</span></button>`).join("")}</div>
     <div class="nwsort"><span>정렬</span>${[["soon","일정 가까운 순"],["recent","최근 올라온 순"]].map(([k,l])=>`<button type="button" data-nwsort="${k}" aria-pressed="${NWSORT===k}">${l}</button>`).join("")}</div>
     ${NWC==="manga"?`<section class="nwq slim"><b>만화 보러가기</b><div class="nwqfav">${[["나가노 원본 (공식)","https://x.com/ngnchiikawa/media","𝕏"],["한국어 번역 · 신책방","https://x.com/lwlwlwchj/media","𝕏"],["지난 만화 아카이브","https://chiikawa.itblog.jp/ko/","🔗"]].map(([n,u,t])=>`<a href="${esc(u)}" target="_blank" rel="noopener"><i>${t}</i>${esc(n)}</a>`).join("")}</div></section>`:""}
-    <div class="nwlist">${list.map(card).join("")||`<p class="evnone">${NWC==="manga"?"아직 정리된 연재가 없어요 · 위 링크에서 최신 만화를 볼 수 있어요":"일주일 안에 올라온 소식이 없어요"}</p>`}</div>
+    <div class="nwlist xtl">${list.map(e=>xwrap(e,card(e))).join("")||`<p class="evnone">${NWC==="manga"?"아직 정리된 연재가 없어요 · 위 링크에서 최신 만화를 볼 수 있어요":"일주일 안에 올라온 소식이 없어요"}</p>`}</div>
     <p class="evfoot">${NWSORT==="recent"?"최근 올라온 순":"다가오는 발매·마감이 가까운 순으로 먼저, 지난 소식은 최근 순"} · 최근 일주일 소식과 발매 예정만 · 공식 = 공식 계정·공식 사이트, 정보 계정 = 공식 자료를 정리한 팬 계정 · 매일 자동 갱신${((window.DOGAM_DATA||{}).feed||{}).at?` (${(window.DOGAM_DATA||{}).feed.at})`:""}</p></div>`;
 }
 /* 옆으로 넘기는 분류 줄: 다시 그려도 스크롤 위치 유지 + 고른 버튼이 보이게 */
