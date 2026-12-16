@@ -31,6 +31,8 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # 줄 서 있는 동안 앞 작업이 데이터를 올렸을 수 있어서, 시작할 때의 최신 main 으로 (예전 커밋에서 시작하면 데이터 합치다 충돌)
 
       - uses: actions/setup-python@v5
         with:
