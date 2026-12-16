@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f5f5f7">
+<meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light only">
 <!-- iOS Safari용 -->
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -2409,6 +2410,45 @@ html[data-theme="light"] .evc{border:1px solid var(--edge)!important;box-shadow:
   #form.simple #fHead .dn2{font-size:26px!important;line-height:1.35}
   #form.simple #fLinks{grid-template-columns:1fr 1fr}
 }
+
+/* ===== 3차 정리 ===== */
+/* 옆으로 밀리는 것 막기 */
+html,body{overflow-x:clip!important;overscroll-behavior-x:none}
+html[data-theme="light"] #overlay .sheet,#overlay .sheet,#overlay #form{overflow-x:hidden!important}
+.ownseg{flex:0 1 auto!important;min-width:0;overflow-x:auto;scrollbar-width:none}.ownseg::-webkit-scrollbar{display:none}
+.friends .skn,.fr .skn{display:none!important}
+/* 방어 관련 화면 빼기 */
+.widget .saved,.hb.pb,.cbt.pass,.cbig.pass{display:none!important}
+.widget{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+/* 오른쪽 위 메뉴 버튼 빼기 */
+.tbmore{display:none!important}
+/* 굿즈 정보 제목 빼기 */
+#form.simple .shead h2{visibility:hidden}
+/* 도감: 토벌한 굿즈는 은은한 테두리 */
+html[data-theme="light"] .grid .card.own{box-shadow:none!important;outline:1.5px solid #a7b0ba;outline-offset:-1.5px;opacity:1}
+html[data-theme="light"] .grid .card.own .ph{box-shadow:none!important}
+/* 메뉴 글자 잘 보이게 */
+html[data-theme="light"] .kchip:not([aria-pressed="true"]){background:#fff!important;color:#333d4b!important;box-shadow:inset 0 0 0 1px #e5e8eb!important}
+html[data-theme="light"] .kchip:not([aria-pressed="true"]):hover{box-shadow:inset 0 0 0 1px #b0b8c1!important;color:#191f28!important}
+html[data-theme="light"] .pmode{background:#e9ebee!important}
+html[data-theme="light"] .pmode button{color:#4e5968!important}
+html[data-theme="light"] .pmode button[aria-selected="true"]{background:#fff!important;color:#191f28!important;box-shadow:0 1px 2px rgba(0,0,0,.08)!important}
+html[data-theme="light"] .ownseg button{color:#4e5968!important}
+html[data-theme="light"] .ownseg button[aria-pressed="true"]{color:#fff!important}
+/* 홈 캐릭터 카드: 호버 은은하게 */
+.ycg{transition:background-color .2s var(--ease,ease),border-color .2s var(--ease,ease)!important}
+.ycg:hover{transform:none!important;box-shadow:none!important;border-color:#d1d6db!important;background:#fafafa!important}
+@media (hover:hover){.ycg:hover .ycav img{transform:none!important}}
+/* 나의 수집 성향: 효과 빼고 단순하게 */
+.ms2{background:#fff!important}
+.ms2 .mstype b{background:none!important;-webkit-background-clip:initial!important;background-clip:initial!important;color:#191f28!important}
+.msbox{background:#f7f8fa!important;border:0!important;box-shadow:none!important}
+.msbox h4{color:#4e5968!important}
+.msdonut svg{filter:none!important}
+.msdonut .arc,.mbt i{animation:none!important}
+.mbt i{background:#d1d6db!important;box-shadow:none!important}
+.mbt i.top{background:#191f28!important;box-shadow:none!important}
+.mslg li{color:#333d4b}
 </style>
 </head>
 <body>
@@ -2817,7 +2857,7 @@ function profUi(){const src=avatarSrc(),p=prof();
     <input type="file" id="uPic" accept="image/*" hidden>
     <label class="unick"><span>닉네임</span><input id="uNick" type="text" maxlength="12" placeholder="${esc(nickDef())}" value="${esc(p.nick||"")}" autocomplete="off"></label><div class="upicacts"><button type="button" class="ulink" id="uPicPick">사진 바꾸기</button>${p.pic?`<button type="button" class="ulink" id="uPicReset">기본으로</button>`:""}</div></div>`}
 function favUi(){if(typeof SKINS==="undefined")return "";const cur=prof().fav||document.documentElement.dataset.skin;
-  return `<div class="ufav"><b>최애 캐릭터</b><p>고른 친구 색과 무늬로 도감이 꾸며져요</p><div class="ufavs">${Object.entries(SKINS).map(([id,[n,c]])=>`<button type="button" class="ufv" data-fav="${id}" aria-pressed="${id===cur}" style="--sw:${c}"><span>${typeof AV!=="undefined"&&AV[n]?`<img src="${AV[n]}" alt="">`:""}</span>${esc(n)}</button>`).join("")}</div></div>`}
+  return `<div class="ufav"><b>최애 캐릭터</b><p>고른 친구 굿즈가 도감에 먼저 보여요</p><div class="ufavs">${Object.entries(SKINS).map(([id,[n,c]])=>`<button type="button" class="ufv" data-fav="${id}" aria-pressed="${id===cur}" style="--sw:${c}"><span>${typeof AV!=="undefined"&&AV[n]?`<img src="${AV[n]}" alt="">`:""}</span>${esc(n)}</button>`).join("")}</div></div>`}
 function userUi(){
   const b=$u("userBtn");if(b)b.classList.toggle("on",!!session);
   const B=$u("uBody");if(!B||$u("uOverlay").hidden)return;
@@ -2845,7 +2885,7 @@ document.addEventListener("click",async e=>{
   if(t.closest("#userBtn"))return openUser();
   if(t.closest("#uPicBtn")||t.closest("#uPicPick")){const f=$u("uPic");if(f)f.click();return}
   if(t.closest("#uPicReset")){setProfile({pic:""});return}
-  {const fv=t.closest("[data-fav]");if(fv){setSkin(fv.dataset.fav);setProfile({fav:fv.dataset.fav});try{localStorage.setItem("wishdogam-fav-chosen","1")}catch(_){}return}}
+  {const fv=t.closest("[data-fav]");if(fv){setSkin(fv.dataset.fav);setProfile({fav:fv.dataset.fav});try{favToDex()}catch(_){}try{localStorage.setItem("wishdogam-fav-chosen","1")}catch(_){}return}}
   if(t.closest("#uGoogle")){const {error}=await sb.auth.signInWithOAuth({provider:"google",options:{redirectTo:location.origin+location.pathname}});if(error)toastSafe("구글 로그인을 시작하지 못했어요: "+error.message);return}
   if(t.closest("#uKakao")){const {error}=await sb.auth.signInWithOAuth({provider:"kakao",options:{redirectTo:location.origin+location.pathname,scopes:"profile_nickname profile_image"}});if(error)toastSafe("카카오 로그인을 시작하지 못했어요: "+error.message);return}
   if(t.closest("#uLater")){$u("uOverlay").hidden=true;try{sessionStorage.setItem("dogam-later","1")}catch(_){}return}
@@ -2884,12 +2924,12 @@ const CHARS=["치이카와","하치와레","우사기","검은별","모몽가","
 const CATS=["마스코트","누이","피규어","키링","문구","생활","의류","기타"];
 const CAT_ALIAS={"인형·마스코트":"마스코트","누이·인형":"누이","키링·뱃지":"키링","생활·잡화":"생활","의류·가방":"의류","식품·과자":"기타","가챠·쿠지":"기타","쿠지·랜덤":"기타"};
 const COLORS=[["핑크","#ff9ec0"],["레드","#ff3b30"],["오렌지","#ff9500"],["옐로","#ffcc00"],["그린","#34c759"],["블루","#5ac8fa"],["네이비","#1d3a8a"],["퍼플","#af52de"],["베이지·브라운","#c9a27c"],["화이트","#ffffff"],["블랙·그레이","#8e8e93"]];
-const TABS=[["home","홈","home"],["all","도감","grid"],["events","일정","cal"],["news","소식","bell"],["wish","위시","heart"],["bought","토벌","spear"],["pass","방어","shield"],["me","프로필","user"]];
+const TABS=[["home","홈","home"],["all","도감","grid"],["events","일정","cal"],["news","소식","bell"],["wish","위시","heart"],["bought","토벌","spear"],["me","프로필","user"]];
 /* 아래·위 탭바는 4개: 위시·토벌·방어는 '내 굿즈' 하나로 묶고 안에서 고르기 */
 /* 메뉴: 홈은 로고로, 일정·소식은 '소식' 하나로 묶고 안에서 서브 메뉴로 */
 const NAVT=[["all","도감","grid"],["feed","소식","bell"],["mine","내 굿즈","heart"],["me","프로필","user"]];
 const FEED=["news","events"];let FEED_LAST="news";
-const MINE=["wish","bought","pass"];let MINE_LAST="wish";
+const MINE=["wish","bought"];let MINE_LAST="wish";
 const navOn=k=>k==="mine"?MINE.includes(state.status):k==="feed"?FEED.includes(state.status):state.status===k;
 /* 인기순: 이번 주 메루카리 판매완료 '관측' 건수 (data/bundle.js 의 rank7 · 순위에 든 상품만, 추정치를 만들어 넣지 않음) */
 let RANK7=null,RANK7M=new Map();
@@ -3133,6 +3173,8 @@ function serRecHTML(){const P=recProfile();if(P.n<2)return "";
 document.addEventListener("click",e=>{const b=e.target.closest("[data-sergo]");if(!b)return;["cat","color","char","shop"].forEach(x=>state[x]="all");state.q="";const q=$("q");if(q)q.value="";state.series=b.dataset.sergo;state.own="all";setStatus("all")});
 /* ───── 홈: 재입고 · 곧 나와요 · 새로 나온 굿즈 · 최애 신상 · 내 취향 추천 ───── */
 const HSK={chiikawa:"치이카와",hachiware:"하치와레",usagi:"우사기",momonga:"모몽가",kurimanju:"쿠리만쥬",shisa:"시사",rakko:"랏코"};
+const favFirst=a=>{const f=favChar();return f&&a.includes(f)?[f].concat(a.filter(x=>x!==f)):a};
+function favToDex(){const f=favChar();if(!f||typeof state==="undefined")return;state.char=f;try{saveUi();render()}catch(_){}}
 const favChar=()=>{let f="";try{f=(store&&store.profile&&store.profile.fav)||""}catch(e){}return HSK[f||document.documentElement.dataset.skin]||""};
 const daysAgo=n=>new Date(Date.now()+9*36e5-n*864e5).toISOString().slice(0,10).replace(/-/g,".");
 const relD=i=>{const m=String(i.released||"").match(/(\d{4})\.(\d{1,2})\.(\d{1,2})/);return m?`${m[1]}.${m[2].padStart(2,"0")}.${m[3].padStart(2,"0")}`:""};   // 월·기간만 공개된 건 정확한 날짜로 바꾸지 않음
@@ -3290,11 +3332,11 @@ function renderTop(){
   const t=TABS.find(x=>x[0]===state.status);
   const v=visible();
   $("title").textContent=(MINE.includes(state.status)?"내 굿즈":t[1])+(state.cat!=="all"?` · ${state.cat}`:"");
-  updSubtitle=()=>{const v=visible();$("subtitle").innerHTML=state.status==="home"?`신상 · 재입고 · 내 취향 추천`:state.status==="me"?`토벌 레벨 · 수집 성향 · 진열장 · 토벌 일지`:state.status==="news"?`공식 사이트에 올라온 치이카와 최신 소식 · 공식 계정·사이트 바로가기`:state.status==="events"?`팝업·예약·발매 일정 한눈에`:VIEW==="dex"?``:`${v.length}개 · 합계 <b>${fmt(sum(v))}원</b>`};updSubtitle();
+  updSubtitle=()=>{const v=visible();$("subtitle").innerHTML=state.status==="home"?`신상 · 재입고 · 내 취향 추천`:state.status==="me"?`토벌 레벨 · 수집 성향 · 토벌 일지`:state.status==="news"?`공식 사이트에 올라온 치이카와 최신 소식 · 공식 계정·사이트 바로가기`:state.status==="events"?`팝업·예약·발매 일정 한눈에`:VIEW==="dex"?``:`${v.length}개 · 합계 <b>${fmt(sum(v))}원</b>`};updSubtitle();
   if(MINE.includes(state.status))MINE_LAST=state.status;
   {const sn=$("subNav"),on=FEED.includes(state.status);sn.hidden=!on;sn.innerHTML=on?[["news","소식"],["events","일정"]].map(([k,l])=>`<button type="button" role="tab" data-s="${k}" aria-selected="${state.status===k}">${l}</button>`).join(""):""}
   $("tabs").innerHTML=NAVT.map(([k,l,icn])=>`<button type="button" class="tab" data-s="${k}" ${navOn(k)?'aria-current="page"':""}>${ic(icn)}${l}</button>`).join("");
-  $("sideTabs").innerHTML=NAVT.map(([k,l,icn])=>`<button type="button" class="sitem" data-s="${k}" aria-current="${navOn(k)}">${ic(icn)}${l}${k==="all"?`<span class="n">${fmt(state.items.length)}</span>`:k==="mine"?`<span class="n">${byStatus("wish").length+byStatus("bought").length+byStatus("pass").length}</span>`:k==="me"?`<span class="n">Lv.${levelOf().lv}</span>`:""}</button>`).join("");
+  $("sideTabs").innerHTML=NAVT.map(([k,l,icn])=>`<button type="button" class="sitem" data-s="${k}" aria-current="${navOn(k)}">${ic(icn)}${l}${k==="all"?`<span class="n">${fmt(state.items.length)}</span>`:k==="mine"?`<span class="n">${byStatus("wish").length+byStatus("bought").length}</span>`:k==="me"?`<span class="n">Lv.${levelOf().lv}</span>`:""}</button>`).join("");
   $("sideFoot").innerHTML=`<div><span>위시</span><b>${fmt(sum(w))}원</b></div><div><span>토벌</span><b>${fmt(sum(b))}원</b></div><div><span>아낀 돈</span><b style="color:var(--green)">${fmt(sum(p))}원</b></div>`;
   const nf=[state.cat,state.series,state.color,state.shop].filter(v=>v!=="all").length;
   $("filterBtn").innerHTML=ic("filter")+`<span>필터</span>`+(nf?`<em class="mdot">${nf}</em>`:"");$("moreBtn").classList.toggle("has",!!nf);
@@ -3324,7 +3366,7 @@ function renderFilters(){applyAccent();
   const ch=cnt("char",(i,v)=>hasChar(i,v));
   const prog=n=>{const a=n==="all"?state.items:state.items.filter(i=>hasChar(i,n));const b=a.filter(i=>i.status==="bought").length;return [b,a.length]};
   const pct=(b,t)=>t?(b/t*100<1&&b?(b/t*100).toFixed(1):Math.round(b/t*100)):0;
-  $("charSeg").innerHTML=["all"].concat(CHARS).filter(n=>n==="all"||ch(n)||state.char===n).map((n,k)=>{const [b,t]=prog(n);return `<button type="button" class="fr sk" data-v="${n}" aria-pressed="${state.char===n}" style="--cc:${CH_COLOR[n]||"var(--tint)"};--r:${[-3,2,-1.5,3,-2,1.5][k%6]}deg" title="${n==="all"?"전체":n} ${t}종 중 ${b}종 토벌"><span class="skf">${AV[n]?`<img src="${AV[n]}" alt="">`:`<i>${n==="all"?"♡":n==="모두 함께"?"♥":esc(n.slice(0,1))}</i>`}</span><span class="nm">${n==="all"?"모두":n}</span>${b?`<span class="skn">${b}</span>`:""}</button>`}).join("");
+  $("charSeg").innerHTML=["all"].concat(favFirst(CHARS)).filter(n=>n==="all"||ch(n)||state.char===n).map((n,k)=>{const [b,t]=prog(n);return `<button type="button" class="fr sk" data-v="${n}" aria-pressed="${state.char===n}" style="--cc:${CH_COLOR[n]||"var(--tint)"};--r:${[-3,2,-1.5,3,-2,1.5][k%6]}deg" title="${n==="all"?"전체":n} ${t}종 중 ${b}종 토벌"><span class="skf">${AV[n]?`<img src="${AV[n]}" alt="">`:`<i>${n==="all"?"♡":n==="모두 함께"?"♥":esc(n.slice(0,1))}</i>`}</span><span class="nm">${n==="all"?"모두":n}</span>${b?`<span class="skn">${b}</span>`:""}</button>`}).join("");
   const SECN={series:"시리즈",color:"색",shop:"판매처"};
   const act=Object.keys(SECN).filter(k=>state[k]!=="all");
   $("fbar").innerHTML=Object.keys(SECN).map(k=>state[k]!=="all"?`<button type="button" class="fchip on" data-sec="${k}">${esc(state[k])}<span class="x" data-clr="${k}" aria-label="${SECN[k]} 해제">✕</span></button>`:`<button type="button" class="fchip" data-sec="${k}">${SECN[k]}<svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>`).join("")+(act.length>1?`<button type="button" class="fchip rs" data-clr="all">모두 해제</button>`:"");
@@ -3351,7 +3393,7 @@ function renderFilters(){applyAccent();
 const heartBtn=i=>readOnly||!(i.status==="cand"||i.status==="wish")?"":`<button type="button" class="hb" data-act="heart" aria-pressed="${i.status==="wish"}" aria-label="${i.status==="wish"?"위시에서 빼기":"위시에 담기"}">${ic("heart")}</button>`;
 const soldTag=i=>i.available===false&&i.status==="cand"?(i.upcoming?` · <span class="so" style="color:var(--b,#6f9bd1)">판매 예정 · ${(()=>{const d=relD(i);return d?(evDD(d.replace(/\./g,"-"))||"출시일 확인"):(/^\d{4}\.\d{1,2}$/.test(i.released||"")?i.released+" 중 (날짜 미정)":"출시일 미정")})()}</span>`:""):"";
 const ownBtn=i=>readOnly||i.status==="pass"?"":`<button type="button" class="ob" data-act="own" aria-pressed="${i.status==="bought"}" aria-label="${i.status==="bought"?"토벌 취소":"토벌 완료로 표시"}">${ic("spear")}</button>`;
-const passBtn=i=>readOnly?"":i.status==="pass"?`<button type="button" class="hb pb" data-act="undo" aria-pressed="true" aria-label="방어 취소" title="방어 취소">${ic("shield")}</button>`:(i.status==="wish"&&state.status==="wish")?`<button type="button" class="hb pb" data-act="pass" aria-pressed="false" aria-label="방어" title="방어">${ic("shield")}</button>`:(i.status==="bought"&&state.status==="bought")?`<button type="button" class="hb pb sell" data-act="pass" aria-pressed="false" aria-label="팔았어요 (방어로 옮기기)" title="팔았어요 (방어로 옮기기)">${ic("shield")}</button>`:"";
+const passBtn=i=>"";const passBtnOld=i=>readOnly?"":i.status==="pass"?`<button type="button" class="hb pb" data-act="undo" aria-pressed="true" aria-label="방어 취소" title="방어 취소">${ic("shield")}</button>`:(i.status==="wish"&&state.status==="wish")?`<button type="button" class="hb pb" data-act="pass" aria-pressed="false" aria-label="방어" title="방어">${ic("shield")}</button>`:(i.status==="bought"&&state.status==="bought")?`<button type="button" class="hb pb sell" data-act="pass" aria-pressed="false" aria-label="팔았어요 (방어로 옮기기)" title="팔았어요 (방어로 옮기기)">${ic("shield")}</button>`:"";
 const mkLinks=i=>{const lh=i.link&&safeUrl(i.link);const jq=mqOf(i);
   const a=lh?`<a class="ab go" href="${esc(lh)}" target="_blank" rel="noopener">공식</a>`:"";
   const sh=!!lh&&!!jq,bj=`<a class="ab go mk" href="https://m.bunjang.co.kr/search/products?q=${encodeURIComponent(bunjangQ(i))}" target="_blank" rel="noopener">${sh?"번장":"번개장터"}</a>`;const m=jq?`<a class="ab go mk" href="https://jp.mercari.com/search?keyword=${encodeURIComponent(jq)}" target="_blank" rel="noopener">${sh?"메루":"메루카리"}</a>`+bj:bj;
@@ -3402,7 +3444,7 @@ function listRow(i){
   let q="";
   if(!readOnly){
     if(i.status==="cand")q=`<button type="button" class="qb spear" data-act="bought" aria-label="토벌">${ic("spear","i")}</button><button type="button" class="qb hb" data-act="heart" aria-pressed="false" aria-label="위시에 담기">${ic("heart","i")}</button>`;
-    else if(i.status==="wish")q=`<button type="button" class="qb cartq" data-act="cart" aria-pressed="${!!i.cart}" aria-label="장바구니">${ic("cart","i")}</button><button type="button" class="qb spear" data-act="bought" aria-label="토벌">${ic("spear","i")}</button>${state.status==="wish"?`<button type="button" class="qb shield" data-act="pass" aria-label="방어">${ic("shield","i")}</button>`:""}<button type="button" class="qb hb" data-act="heart" aria-pressed="true" aria-label="위시에서 빼기">${ic("heart","i")}</button>`;
+    else if(i.status==="wish")q=`<button type="button" class="qb cartq" data-act="cart" aria-pressed="${!!i.cart}" aria-label="장바구니">${ic("cart","i")}</button><button type="button" class="qb spear" data-act="bought" aria-label="토벌">${ic("spear","i")}</button><button type="button" class="qb hb" data-act="heart" aria-pressed="true" aria-label="위시에서 빼기">${ic("heart","i")}</button>`;
     else q=`<button type="button" class="qb" data-act="undo" aria-label="${i.status==="bought"?"토벌 취소":"방어 취소"}">${ic("undo","i")}</button>`;
   }
   const meta=[i.released,i.shop].filter(Boolean).join(" · ")+soldTag(i);
@@ -3825,22 +3867,17 @@ function badgesOf(){
   const week=p.some(i=>((i.decidedAt||0)-(i.wishedAt||i.createdAt||0))>=7*864e5);
   return [
     ["첫 토벌","처음으로 굿즈를 토벌했어요","spear",b.length>=1],
-    ["방어 새싹","처음으로 구매를 방어했어요","shield",p.length>=1],
-    ["일주일 버티기","위시에 7일 넘게 두고 방어했어요","shield",week],
-    ["방어 장인","구매를 10번 방어했어요","shield",p.length>=10],
-    ["아낀 돈 10만원","방어해서 10만원을 지켰어요","shield",saved>=100000],
     ["토벌 10개","굿즈 10개를 토벌했어요","spear",b.length>=10],
     ["수집왕","굿즈 50개를 토벌했어요","spear",b.length>=50],
     ["3총사","치이카와·하치와레·우사기를 모두 토벌했어요","heart",has("치이카와")&&has("하치와레")&&has("우사기")],
     ["검은별 사랑","검은별 굿즈를 토벌했어요","spark",has("검은별")],
     ["핑크 러버","핑크 굿즈를 5개 토벌했어요","heart",pink>=5],
     ["라인업 완성","한 라인업을 전부 모았어요","grid",fullLine],
-    ["방어 우세","토벌보다 방어한 게 더 많아요 (5개 이상)","shield",p.length>=5&&p.length>=b.length],
   ];
 }
 function levelOf(){
   const b=byStatus("bought").length,p=byStatus("pass").length,bd=badgesOf().filter(x=>x[3]).length;
-  const xp=b*20+p*10+bd*20;let lv=0;while(lv<LV.length-1&&xp>=LV[lv+1])lv++;
+  const xp=b*20+bd*20;let lv=0;while(lv<LV.length-1&&xp>=LV[lv+1])lv++;
   const max=lv>=LV.length-1;const next=max?LV[lv]:LV[lv+1];
   const k=Math.min(lv,LV_NAME.length-1),k2=Math.min(lv+1,LV_NAME.length-1);
   return {b,p,bd,xp,lv:lv+1,name:LV_NAME[k],ch:LV_CH[k],nextName:LV_NAME[k2],nextCh:LV_CH[k2],cur:LV[lv],next,max};
@@ -3848,12 +3885,12 @@ function levelOf(){
 function meLevel(){
   const L=levelOf();const pct=L.max?100:(L.xp-L.cur)/(L.next-L.cur)*100;
   const bs=badgesOf();
-  const left=L.next-L.xp,needB=Math.ceil(left/20),needP=Math.ceil(left/10);
+  const left=L.next-L.xp,needB=Math.ceil(left/20);
   const av=n=>AV[n]?`<img src="${AV[n]}" alt="${esc(n)}">`:"";
   return `<section class="mecard lvcard lv2"><div class="lvhead"><span class="lvav">${av(L.ch)}</span><div class="lvt"><span class="lvn">Lv.${L.lv} · ${esc(L.ch)}</span><h2>${esc(L.name)}</h2></div></div>
   <div class="xpbar"><i style="width:${Math.max(pct,2)}%"></i></div>
-  <p class="lvnext">${L.max?"최고 레벨이에요! 랏코처럼 토벌 랭킹 1위":`다음은 <b>${esc(L.nextCh)} · ${esc(L.nextName)}</b> · 토벌 ${needB}개 또는 방어 ${needP}개 더`}</p>
-  <div class="lvstats"><div><b>${L.b}<small>개</small></b><span>토벌</span></div><div><b>${fmt(Math.round(sum(byStatus("pass"))/10000*10)/10)}<small>만원</small></b><span>아낀 돈</span></div><div><b>${L.bd}<small>/${bs.length}</small></b><span>배지</span></div></div>
+  <p class="lvnext">${L.max?"최고 레벨이에요! 랏코처럼 토벌 랭킹 1위":`다음은 <b>${esc(L.nextCh)} · ${esc(L.nextName)}</b> · 토벌 ${needB}개 더`}</p>
+  <div class="lvstats"><div><b>${L.b}<small>개</small></b><span>토벌</span></div><div><b>${byStatus("wish").length}<small>개</small></b><span>위시</span></div><div><b>${L.bd}<small>/${bs.length}</small></b><span>배지</span></div></div>
   <details class="mefold"><summary>배지 보기</summary><div class="badges">${bs.map(([n,d,icn,on])=>`<div class="bdg ${on?"on":""}" title="${esc(d)}"><span class="bi">${ic(icn)}</span><b>${esc(n)}</b><small>${esc(d)}</small></div>`).join("")}</div></details></section>`;
 }
 function shelfItems(){return byStatus("bought").slice().sort((x,y)=>((x.shelf??1e9)-(y.shelf??1e9))||((x.decidedAt||0)-(y.decidedAt||0)))}
@@ -3880,7 +3917,7 @@ function meDiary(){
   const sel=ME.day&&by[ME.day]?`<div class="daylist"><b>${m+1}월 ${ME.day}일에 토벌한 굿즈</b>${by[ME.day].map(i=>`<div class="dl" data-id="${esc(i.id)}" role="button" tabindex="0"><span class="th">${imgHtml(i)}</span><span class="dt">${esc(i.name)}</span><span class="dp">${fmt(krw(i))}원</span></div>`).join("")}</div>`:"";
   const sumBox=b.length||p.length?`<div class="msum"><div><span>이달의 토벌</span><b>${b.length}개 · ${fmt(b.reduce((s,i)=>s+buyTotal(i),0))}원</b></div><div><span>이달 방어한 돈</span><b class="g">${p.length}개 · ${fmt(sum(p))}원</b></div><div><span>가장 많이 모은 친구</span><b>${tc[0]?`${esc(tc[0][0])} (${tc[0][1]}개)`:"-"}</b></div><div><span>가장 많이 모은 종류</span><b>${tk[0]?`${esc(tk[0][0])} (${tk[0][1]}개)`:"-"}</b></div></div>`:`<p class="xphint">이 달에는 아직 토벌 기록이 없어요</p>`;
   return `<section class="mecard"><div class="mehead"><h3>월간 토벌 일지</h3><div class="mnav"><button type="button" data-me="mon" data-v="-1" aria-label="이전 달">‹</button><b>${y}년 ${m+1}월</b><button type="button" data-me="mon" data-v="1" aria-label="다음 달">›</button></div></div>
-  <div class="cal"><div class="wk">${["일","월","화","수","목","금","토"].map(w=>`<span>${w}</span>`).join("")}</div><div class="cg">${cells}</div></div>${sel}${sumBox}</section>`;
+  <div class="cal"><div class="wk">${["일","월","화","수","목","금","토"].map(w=>`<span>${w}</span>`).join("")}</div><div class="cg">${cells}</div></div>${sel}</section>`;
 }
 function meStyle(){
   let a=byStatus("bought"),basis="토벌한 굿즈";
@@ -3919,7 +3956,7 @@ function meStyle(){
     <div class="msbox"><h4>최애 친구</h4><div class="msdw">${donut}${legend}</div></div>
     <div class="msbox"><h4>많이 모은 종류</h4>${bars}</div>
   </div>
-  <div class="msgrid">
+  <div class="msgrid" hidden>
     <div class="msbox"><h4>취향 지수</h4>${gauge(pink,"핑크 굿즈",1)}${gauge(masP,"말랑파 (마스코트·누이)",2)}${gauge(fav?pc(tc[0][1]):0,(fav||"최애")+" 집중도",3)}</div>
     <div class="msbox"><h4>좋아하는 색</h4>${colors||`<p class="msno">색 정보가 있는 굿즈가 아직 없어요</p>`}</div>
   </div></section>`;
@@ -3935,7 +3972,7 @@ function meValue(){const B=state.items.filter(i=>i.status==="bought");
   <p class="pxnote">시세 확인 ${priced.length}개 기준 합계예요. <b>시세 미확인 ${unk.length}개</b>는 0원으로 계산하지 않고 합계에서 뺐어요.</p>
   <div class="mtop"><div><h4>시세 상승 TOP 5</h4><ol>${rows(up)}</ol></div><div><h4>시세 하락 TOP 5</h4><ol>${rows(dn)}</ol></div></div>
   <h4>캐릭터별 소장 가치</h4><ul class="mchv">${Object.entries(byC).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<li><span>${esc(c)}</span><b>${fmt(v)}원</b></li>`).join("")||`<li class="pxn">시세가 확인된 소장 상품이 없어요</li>`}</ul></section>`}
-function renderMe(){return `<div class="me">${meLevel()}${meValue()}${meStyle()}${meShelf()}${meDiary()}</div>`}
+function renderMe(){return `<div class="me">${meLevel()}${meStyle()}${meDiary()}</div>`}
 
 /* 진열장 이미지 저장: 캔버스에 직접 그림 (외부 이미지는 CORS 되는 프록시로) */
 function loadImg(src){return new Promise(res=>{if(!src)return res(null);const im=new Image();im.crossOrigin="anonymous";im.onload=()=>res(im);im.onerror=()=>res(null);im.src=src})}
@@ -4164,10 +4201,10 @@ function renderCart(){
   const days=i=>Math.max(0,Math.floor((Date.now()-(i.cartAt||Date.now()))/86400000));
   B.innerHTML=Object.entries(shops).map(([sh,arr])=>`<div class="cshop"><div class="csh"><b>${esc(sh)}</b><span>${arr.length}개 · <em>${fmt(arr.reduce((s,i)=>s+effKrw(i),0))}원</em></span></div>
     ${arr.map(i=>`<div class="crow" data-cid="${esc(i.id)}"><div class="cth"><div class="art">${imgHtml(i)}</div></div><div class="ct"><span class="cn">${esc(i.name)}</span><span class="cp">${priceHtml(i)}</span><span class="cm">담은 지 ${days(i)}일${i.available===false?` · <span class="so">${i.upcoming?"판매 예정":"품절"}</span>`:""}</span>
-      ${readOnly?"":`<div class="cacts"><button type="button" class="cbt pass" data-cact="pass" title="안 사기로 (방어)">${ic("shield","i sm")}방어</button><button type="button" class="cbt own" data-cact="bought" title="샀어요 (토벌)">${ic("spear","i sm")}토벌</button></div>`}</div>${readOnly?"":`<button type="button" class="cbt rm" data-cact="rm" title="빼기" aria-label="장바구니에서 빼기">✕</button>`}</div>`).join("")}</div>`).join("")+
+      ${readOnly?"":`<div class="cacts"><button type="button" class="cbt own" data-cact="bought" title="샀어요 (토벌)">${ic("spear","i sm")}토벌</button></div>`}</div>${readOnly?"":`<button type="button" class="cbt rm" data-cact="rm" title="빼기" aria-label="장바구니에서 빼기">✕</button>`}</div>`).join("")}</div>`).join("")+
   `<div class="csum"><div class="cline"><span>상품 ${n}개</span><b>${fmt(tot)}원</b></div>
-   <p class="chint">전부 방어하면 <b>${fmt(tot)}원</b>을 아낄 수 있어요</p>
-   ${readOnly?"":`<div class="cbtns"><button type="button" class="cbig pass" data-call="pass">전부 방어</button><button type="button" class="cbig own" data-call="bought">전부 토벌 완료</button></div>`}</div>`;
+   
+   ${readOnly?"":`<div class="cbtns"><button type="button" class="cbig own" data-call="bought">전부 토벌 완료</button></div>`}</div>`;
 }
 $("cartBtn").onclick=()=>{$("cOverlay").hidden=false;renderCart()};
 $("cClose").onclick=()=>{$("cOverlay").hidden=true};
@@ -4244,7 +4281,7 @@ document.addEventListener("click",async e=>{
 });
 function openForm(it){
   editing=it||null;pendingPhoto=null;clearPhoto=false;
-  $("formTitle").textContent=it?"굿즈 정보":"새 굿즈";
+  $("formTitle").textContent=it?"":"새 굿즈";
   $("fSave").textContent=it?"완료":"추가";$("fSave").hidden=readOnly;
   $("fName").value=it?.name||"";
   $("fPrice").value=it?.price??"";
@@ -4452,7 +4489,7 @@ function ccCalc(){
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").catch(()=>{})});
 
 
-function mineSeg(){const L=[["wish","위시","heart",""],["bought","토벌","spear",""],["pass","방어","shield","아낌"]];
+function mineSeg(){const L=[["wish","위시","heart",""],["bought","토벌","spear",""]].filter(Boolean);
   return `<div class="mseg" role="tablist">${L.map(([k,l,icn,suf])=>{const a=byStatus(k);return `<button type="button" role="tab" data-mine="${k}" aria-selected="${state.status===k}">${ic(icn)}<span class="ml"><b>${l} <em>${a.length}</em></b><small>${fmt(sum(a))}원${suf?" "+suf:""}</small></span></button>`}).join("")}</div>`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-mine]");if(b&&b.dataset.mine!==state.status){setStatus(b.dataset.mine)}});
 /* PC: 위쪽 버튼은 맨 위 헤더 오른쪽으로 */
