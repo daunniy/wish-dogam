@@ -2357,6 +2357,24 @@ html[data-theme="light"] .toolbar .tb-btns .iconbtn::after,html[data-theme="ligh
 #form.own:not(.deal) #dealGroup{display:none!important}
 /* 필터 창: 칩 옆 개수 숨김 */
 #fOverlay .n{display:none!important}
+/* 적용된 필터 칩 */
+.afchips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}
+.afchips[hidden]{display:none}
+.afc{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px 0 12px;border-radius:999px;border:0;background:#191f28;color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
+.afc span{font-size:11px;opacity:.7}
+.afc.rs{background:transparent;color:var(--label2,#6b7684);text-decoration:underline;padding:0 6px}
+.fchip .fcn{font-style:normal;font-size:11px;font-weight:800;min-width:18px;height:18px;border-radius:9px;display:inline-grid;place-items:center;background:#191f28;color:#fff;margin-left:4px;padding:0 5px}
+.fchip svg.i.sm{width:14px;height:14px;margin-right:4px}
+#fOverlay.one .group[data-sec~="place"] .glab{display:block}
+#charSeg .fr[data-v="all"] .nm{max-width:none}
+#fOverlay .group.empty{display:none!important}
+@media (max-width:600px){
+  #fbar{gap:6px!important;flex-wrap:wrap!important;overflow:visible!important}
+  #fbar .fchip{padding:0 8px 0 10px!important;font-size:13px!important}
+  #fbar .fchip .cv{width:12px;height:12px}
+  #fbar .fchip[data-sec="all"] .fl{display:none}
+  #fbar .fchip[data-sec="all"] svg.i.sm{margin-right:0}
+}
 .mact{display:flex;flex-direction:column;gap:6px;justify-content:center}
 .mact button{display:flex;align-items:center;gap:6px;justify-content:center;padding:8px 10px;border-radius:12px;border:1.5px solid var(--edge,#e5e8eb);background:#fff;font:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
 .mact button svg.i{width:16px;height:16px}
@@ -2597,6 +2615,7 @@ button,a,[role="button"],input,select,label{touch-action:manipulation}
     <div class="charbar"><button type="button" class="carr l" aria-label="앞 캐릭터" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button><div class="friends" id="charSeg"></div><button type="button" class="carr r" aria-label="다음 캐릭터" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></div>
     <div class="srow2"><label class="searchbar psearch"><svg class="i sm"><use href="#i-search"/></svg><input id="q" type="search" placeholder="굿즈 검색 (예: 인어섬, 마법, 가챠)" aria-label="굿즈 검색"></label>
     <div class="ownseg" id="ownSeg" role="group" aria-label="토벌·위시로 보기"></div></div>
+    <div class="afchips" id="fChips" hidden aria-label="적용된 필터"></div>
     <div class="qsug" id="qSug" hidden></div>
     <div class="viewbar"><div class="pmode" role="tablist" aria-label="가격 보기"><button type="button" role="tab" data-view="dex">도감</button><button type="button" role="tab" data-view="price">가격·시세</button></div><div class="fbar" id="fbar"></div><select id="sortSel" aria-label="정렬" hidden></select><div class="sortpick"><button type="button" id="sortBtn" class="sortbtn" aria-haspopup="menu" aria-expanded="false"><svg class="i sm"><use href="#i-sort"/></svg><span id="sortLab"></span><svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button><div class="sortpop" id="sortPop" role="menu" hidden></div></div><div class="seg vseg" id="viewSeg" role="group" aria-label="보기 방식"></div></div>
     <section id="list" aria-live="polite"></section>
@@ -2660,7 +2679,11 @@ button,a,[role="button"],input,select,label{touch-action:manipulation}
     <div class="grab"></div>
     <div class="shead"><button type="button" class="l" id="fReset">초기화</button><h2 id="fTitle">필터</h2><button type="button" class="r" id="fDone">완료</button></div>
     <div class="sbody">
-      <div class="group" data-sec="cat"><span class="glab">종류</span><div class="pgrid" id="catPills"></div></div>
+      <div class="group" data-sec="type"><span class="glab">상품 유형</span><div class="pgrid" data-mfbox="type"></div></div>
+      <div class="group" data-sec="acq"><span class="glab">획득 방식</span><div class="pgrid" data-mfbox="acq"></div></div>
+      <div class="group" data-sec="region place"><span class="glab">판매 지역</span><div class="pgrid" data-mfbox="region"></div></div>
+      <div class="group" data-sec="limit place"><span class="glab">한정</span><div class="pgrid" data-mfbox="limit"></div></div>
+      <div class="group" data-sec="coll"><span class="glab">컬렉션</span><div class="pgrid" data-mfbox="coll"></div></div>
       <div class="group" data-sec="series"><span class="glab">시리즈</span><div class="pgrid" id="serSeg"></div></div>
       <div class="group" data-sec="shop"><span class="glab">판매처</span><div class="pgrid" id="shopSeg"></div></div>
       <div class="group" data-sec="color"><span class="glab">색</span><div class="list"><div class="chips" id="colorChips"></div></div></div>
@@ -3023,10 +3046,10 @@ const ic=(n,c="i")=>`<svg class="${c}"><use href="#i-${n}"/></svg>`;
 const state={items:[],own:"all",status:"home",cat:"all",color:"all",char:"all",shop:"all",series:"all",q:"",sort:"rel_new",view:"card",limit:120,loaded:false,error:""};
 let db=null,assets=null,editing=null,pendingPhoto=null,clearPhoto=false,readOnly=false,formColors=[],formStatus="wish";
 
-try{const s=JSON.parse(localStorage.getItem("wishdogam-ui6")||"{}");for(const k of ["own","cat","color","char","sort","shop","series","view"])if(s[k])state[k]=s[k]}catch(e){}
+try{const s=JSON.parse(localStorage.getItem("wishdogam-ui6")||"{}");for(const k of ["own","cat","color","char","sort","shop","series","view","mf"])if(s[k])state[k]=s[k]}catch(e){}
 const KEEP=new Set(),FROZEN=new Map();
 const nk=i=>FROZEN.has(i.id)?FROZEN.get(i.id):(i.decidedAt||i.wishedAt||i.createdAt||0);
-function saveUi(){state.limit=120;KEEP.clear();FROZEN.clear();try{localStorage.setItem("wishdogam-ui6",JSON.stringify({own:state.own,status:state.status,cat:state.cat,color:state.color,char:state.char,sort:state.sort,shop:state.shop,series:state.series,view:state.view}))}catch(e){}}
+function saveUi(){state.limit=120;KEEP.clear();FROZEN.clear();try{localStorage.setItem("wishdogam-ui6",JSON.stringify({own:state.own,status:state.status,cat:state.cat,color:state.color,char:state.char,sort:state.sort,shop:state.shop,series:state.series,view:state.view,mf:state.mf}))}catch(e){}}
 if(!TABS.some(t=>t[0]===state.status))state.status="all";
 if(!SORTS.some(t=>t[0]===state.sort))state.sort="rel_new";
 const MAIN_CHARS=["치이카와","하치와레","우사기"];
@@ -3142,6 +3165,30 @@ const catOf=it=>{const c=CAT_ALIAS[it.category]||it.category;return CATS.include
 /* 도감 분류: 토벌수첩처럼 마스코트·누이·경품·가챠·피규어·지역 한정·나라별 한정… (업데이트가 kind 로 미리 계산, 직접 추가한 건 종류 그대로) */
 const KINDS=["마스코트","누이","경품","가챠","피규어","지역 한정","지역 플레이트","한국 한정","중국 한정","대만 한정","홍콩 한정","키링","문구","생활","의류","특전","기타"];
 const kindOf=it=>it.kind&&KINDS.includes(it.kind)?it.kind:catOf(it);
+/* ===== 분류 (서로 독립): 상품 유형 · 획득 방식 · 판매 지역 · 한정 · 컬렉션 (+ 시리즈·캐릭터·판매처·색)
+   예전 kind 한 칸(마스코트·가챠·한국 한정·지역 플레이트…가 섞여 있던 것)에서 계산만 함 — 데이터·상품 ID·저장된 기록은 그대로 */
+const shopRaw=i=>i.shop0||i.shop||"";
+const acqOf=i=>{const k=i.kind,s=shopRaw(i);if(k==="가챠"||s==="가챠")return "가챠";if(k==="경품"||/경품/.test(s))return "경품";if(/쿠지/.test(s))return "쿠지";if(k==="특전"||/특전/.test(s))return "특전";return "일반 판매"};
+const regionOf=i=>{const k=i.kind,s=shopRaw(i);if(k==="한국 한정"||/한국|대원/.test(s))return "한국";if(k==="중국 한정"||/중국|티몰|미니소/.test(s))return "중국";if(k==="대만 한정"||/대만/.test(s))return "대만";if(k==="홍콩 한정"||/홍콩/.test(s))return "홍콩";return {KRW:"한국",CNY:"중국",TWD:"대만"}[i.currency]||"일본"};
+const limitOf=i=>{const k=i.kind,s=shopRaw(i);if(k==="지역 한정"||k==="지역 플레이트"||s==="일본 지역 한정")return "일본 지역 한정";for(const c of ["한국","중국","대만","홍콩"])if(k===c+" 한정"||s===c+" 한정")return c+" 한정";return ""};
+const collOf=i=>i.kind==="지역 플레이트"||/지역 플레이트|ご当地プレート/.test((i.name||"")+(i.nameJa||""))?"지역 플레이트":"";
+/* 상품 유형: 예전 kind 가 마스코트·누이 같은 유형이면 그 값, 아니면 category */
+const typeOf=i=>CATS.includes(i.kind)?i.kind:catOf(i);
+const FX={type:typeOf,acq:acqOf,region:regionOf,limit:limitOf,coll:collOf};
+const FN={type:"상품 유형",acq:"획득 방식",region:"판매 지역",limit:"한정",coll:"컬렉션"};
+const FV={type:CATS,acq:["일반 판매","가챠","경품","쿠지","특전"],region:["일본","한국","중국","대만","홍콩"],limit:["일본 지역 한정","한국 한정","중국 한정","대만 한정","홍콩 한정"],coll:["지역 플레이트"]};
+const mfClean=o=>{const r={};for(const f in FX)r[f]=Array.isArray(o&&o[f])?o[f].filter(v=>FV[f].includes(v)):[];return r};
+state.mf=mfClean(state.mf);
+const mfOn=()=>Object.values(state.mf).some(a=>a.length);
+/* 예전 '종류' 값(kind) → 새 분류로 옮기기 (저장된 화면 상태·예전 링크용) */
+function applyKind(v){state.cat="all";if(!v||v==="all")return;
+  if(CATS.includes(v))state.mf.type=[v];else if(["가챠","경품","특전"].includes(v))state.mf.acq=[v];
+  else if(v==="지역 한정")state.mf.limit=["일본 지역 한정"];else if(v==="지역 플레이트")state.mf.coll=["지역 플레이트"];
+  else if(/한정$/.test(v))state.mf.limit=[v]}
+if(state.cat!=="all"){applyKind(state.cat)}
+const mfToggle=(f,v)=>{if(v==="all"){state.mf[f]=[];return}const a=state.mf[f];state.mf[f]=a.includes(v)?a.filter(x=>x!==v):a.concat(v)};
+/* 화면에 보이는 캐릭터 이름 (저장 값은 그대로 '모두 함께') */
+const charLabel=n=>n==="all"?"전체 캐릭터":n==="모두 함께"?"단체 굿즈":n;
 const daysSince=t=>t?Math.max(0,Math.floor((Date.now()-t)/86400000)):0;
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function toast(msg,icon){const t=$("toast");t.innerHTML=(icon?ic(icon,"i sm"):"")+`<span>${esc(msg)}</span>`;t.hidden=false;clearTimeout(toast._t);toast._t=setTimeout(()=>t.hidden=true,2000)}
@@ -3211,6 +3258,7 @@ function match(i,skip){
   if(skip!=="shop"&&state.shop!=="all"&&(i.shop||"직접 추가")!==state.shop)return false;
   if(skip!=="series"&&state.series!=="all"&&seriesOf(i)!==state.series)return false;
   if(skip!=="cat"&&state.cat!=="all"&&kindOf(i)!==state.cat)return false;
+  for(const f in FX){const a=state.mf[f];if(a.length&&skip!=="mf:"+f&&!a.includes(FX[f](i)))return false}
   if(skip!=="color"&&state.color!=="all"&&!(i.colors||[]).includes(state.color))return false;
   if(skip!=="char"&&state.char!=="all"&&!hasChar(i,state.char))return false;
   if(state.q){if(QN.raw!==state.q){QN.raw=state.q;QN.v=state.q.trim().split(/\s+/).map(qnorm).filter(Boolean).map(qexp)}const hv=hayOf(i);if(!QN.v.every(alts=>alts.some(t=>hv.includes(t))))return false}
@@ -3434,7 +3482,7 @@ function renderTop(){
   $("tabs").innerHTML=NAVT.map(([k,l,icn])=>`<button type="button" class="tab" data-s="${k}" ${navOn(k)?'aria-current="page"':""}>${ic(icn)}${l}</button>`).join("");
   $("sideTabs").innerHTML=NAVT.map(([k,l,icn])=>`<button type="button" class="sitem" data-s="${k}" aria-current="${navOn(k)}">${ic(icn)}${l}${k==="all"?`<span class="n">${fmt(state.items.length)}</span>`:k==="mine"?`<span class="n">${byStatus("wish").length+byStatus("bought").length}</span>`:k==="me"?`<span class="n">Lv.${levelOf().lv}</span>`:""}</button>`).join("");
   $("sideFoot").innerHTML=`<div><span>위시</span><b>${fmt(sum(w))}원</b></div><div><span>토벌</span><b>${fmt(sum(b))}원</b></div><div><span>아낀 돈</span><b style="color:var(--green)">${fmt(sum(p))}원</b></div>`;
-  const nf=[state.cat,state.series,state.color,state.shop].filter(v=>v!=="all").length;
+  const nf=[state.series,state.color,state.shop].filter(v=>v!=="all").length+Object.values(state.mf).reduce((n,a)=>n+a.length,0);
   $("filterBtn").innerHTML=ic("filter")+`<span>필터</span>`+(nf?`<em class="mdot">${nf}</em>`:"");$("moreBtn").classList.toggle("has",!!nf);
 }
 
@@ -3446,26 +3494,40 @@ function applyAccent(){const r=document.documentElement.style;const sk=document.
   const p=PAL["치이카와"];   // 캐릭터를 눌러도 색은 그대로 (테마에서만 바뀜)
   r.setProperty("--pink",p[0]);r.setProperty("--tint",p[1]);r.setProperty("--pink2",p[2]);r.setProperty("--pink3",p[3]);
   const m=document.querySelector('meta[name="theme-color"]');if(m)m.content="#f5f5f7"}
+const nfAll=()=>[state.series,state.color,state.shop].filter(v=>v!=="all").length+Object.values(state.mf).reduce((n,a)=>n+a.length,0);
+/* 검색창 아래: 지금 적용된 필터를 칩으로 (하나씩 ✕, 전체 초기화) */
+function renderFChips(){const el=$("fChips");if(!el)return;const L=[];
+  if(state.char!=="all")L.push(["char","",charLabel(state.char)]);
+  if(state.status==="all"&&state.own!=="all")L.push(["own","",{bought:"토벌 완료",not:"아직 없음",wish:"위시"}[state.own]||state.own]);
+  for(const f in FX)state.mf[f].forEach(v=>L.push(["mf",f+"|"+v,v]));
+  if(state.series!=="all")L.push(["series","",state.series]);if(state.shop!=="all")L.push(["shop","",state.shop]);if(state.color!=="all")L.push(["color","",state.color]);
+  if(!L.length){el.hidden=true;el.innerHTML="";return}
+  el.hidden=false;el.innerHTML=L.map(([k,x,l])=>`<button type="button" class="afc" data-unset="${k}" data-x="${esc(x)}" aria-label="${esc(l)} 해제">${esc(l)}<span aria-hidden="true">✕</span></button>`).join("")+(L.length>1?`<button type="button" class="afc rs" data-unset="all">전체 초기화</button>`:"")}
+function clearFilters(){state.mf=mfClean({});Object.assign(state,{cat:"all",series:"all",color:"all",shop:"all",char:"all",own:"all"})}
 function renderFilters(){applyAccent();
   const BASE={};const cnt=(key,fn)=>{const base=BASE[key]||(BASE[key]=state.items.filter(i=>match(i,key)));const memo=new Map();return v=>{if(v==="all")return base.length;if(!memo.has(v))memo.set(v,base.reduce((n,i)=>n+(fn(i,v)?1:0),0));return memo.get(v)}};
-  const cc=cnt("cat",(i,v)=>kindOf(i)===v);
-  const cats=["all"].concat(KINDS).filter(v=>v==="all"||cc(v)||state.cat===v);
+  const cc=cnt("mf:type",(i,v)=>typeOf(i)===v);
+  const cats=["all"].concat(CATS).filter(v=>v==="all"||cc(v)||state.mf.type.includes(v));
+  const tOn=v=>v==="all"?!state.mf.type.length:state.mf.type.includes(v);
   {const os=$("ownSeg");os.hidden=state.status!=="all";
    os.innerHTML=[["all","전체"],["bought","토벌 완료"],["not","아직 없음"],["wish","위시"]].map(([v,l])=>`<button type="button" data-own="${v}" aria-pressed="${state.own===v}">${l}</button>`).join("")}
-  $("kindRow").innerHTML=cats.map(v=>`<button type="button" class="kchip" data-v="${esc(v)}" aria-pressed="${state.cat===v}">${v==="all"?"전체":esc(v)}<span class="n">${cc(v)}</span></button>`).join("");
-  if(state.cat==="all"){const r0=$("kindRow");r0.style.scrollBehavior="auto";r0.scrollLeft=0;r0.style.scrollBehavior=""}setTimeout(()=>{kindArrows();try{charArrows()}catch(_){}},80);
+  $("kindRow").innerHTML=cats.map(v=>`<button type="button" class="kchip" data-v="${esc(v)}" aria-pressed="${tOn(v)}">${v==="all"?"전체":esc(v)}<span class="n">${cc(v)}</span></button>`).join("");
+  if(!state.mf.type.length){const r0=$("kindRow");r0.style.scrollBehavior="auto";r0.scrollLeft=0;r0.style.scrollBehavior=""}setTimeout(()=>{kindArrows();try{charArrows()}catch(_){}},80);
   requestAnimationFrame(()=>{kindArrows();const r=$("kindRow"),on=r.querySelector('[aria-pressed="true"]');if(on&&on===r.firstElementChild){r.style.scrollBehavior="auto";r.scrollLeft=0;r.style.scrollBehavior="";kindArrows()}else if(on&&(on.offsetLeft<r.scrollLeft||on.offsetLeft+on.offsetWidth>r.scrollLeft+r.clientWidth)){r.style.scrollBehavior="auto";r.scrollLeft=on.offsetLeft-r.clientWidth/2+on.offsetWidth/2;r.style.scrollBehavior=""}});
-  $("catPills").innerHTML=cats.map(v=>`<button type="button" class="pill" data-v="${esc(v)}" aria-pressed="${state.cat===v}">${v==="all"?"전체":esc(v)}<span class="n">${cc(v)}</span></button>`).join("");
-  $("sideCats").innerHTML=cats.map(v=>`<button type="button" class="sitem" data-v="${esc(v)}" aria-current="${state.cat===v}">${v==="all"?ic("grid"):`<span class="bullet">·</span>`}${v==="all"?"전체":esc(v)}<span class="n">${cc(v)}</span></button>`).join("");
+  for(const f in FX){const el=document.querySelector(`#fOverlay [data-mfbox="${f}"]`);if(!el)continue;const c=cnt("mf:"+f,(i,v)=>FX[f](i)===v),a=state.mf[f];
+    const vs=FV[f].filter(v=>c(v)||a.includes(v));el.closest(".group").classList.toggle("empty",!vs.length);
+    el.innerHTML=`<button type="button" class="pill" data-mf="${f}" data-mv="all" aria-pressed="${!a.length}">전체</button>`+vs.map(v=>`<button type="button" class="pill" data-mf="${f}" data-mv="${esc(v)}" aria-pressed="${a.includes(v)}">${esc(v)}<span class="n">${c(v)}</span></button>`).join("")}
+  $("sideCats").innerHTML=cats.map(v=>`<button type="button" class="sitem" data-v="${esc(v)}" aria-current="${tOn(v)}">${v==="all"?ic("grid"):`<span class="bullet">·</span>`}${v==="all"?"전체":esc(v)}<span class="n">${cc(v)}</span></button>`).join("");
   const co=cnt("color",(i,v)=>(i.colors||[]).includes(v));
   $("colorChips").innerHTML=[["all",""]].concat(COLORS).map(([n,h])=>`<button type="button" class="chip" data-v="${n}" aria-pressed="${state.color===n}">${h?`<span class="sw" style="background:${h}"></span>`:""}${n==="all"?"전체":n} <span style="opacity:.55;font-size:12px">${co(n)}</span></button>`).join("");
   const ch=cnt("char",(i,v)=>hasChar(i,v));
   const prog=n=>{const a=n==="all"?state.items:state.items.filter(i=>hasChar(i,n));const b=a.filter(i=>i.status==="bought").length;return [b,a.length]};
   const pct=(b,t)=>t?(b/t*100<1&&b?(b/t*100).toFixed(1):Math.round(b/t*100)):0;
-  $("charSeg").innerHTML=["all"].concat(favFirst(CHARS)).filter(n=>n==="all"||ch(n)||state.char===n).map((n,k)=>{const [b,t]=prog(n);return `<button type="button" class="fr sk" data-v="${n}" aria-pressed="${state.char===n}" style="--cc:${CH_COLOR[n]||"var(--tint)"};--r:${[-3,2,-1.5,3,-2,1.5][k%6]}deg" title="${n==="all"?"전체":n} ${t}종 중 ${b}종 토벌"><span class="skf">${AV[n]?`<img src="${AV[n]}" alt="">`:`<i>${n==="all"?"♡":n==="모두 함께"?"♥":esc(n.slice(0,1))}</i>`}</span><span class="nm">${n==="all"?"모두":n}</span>${b?`<span class="skn">${b}</span>`:""}</button>`}).join("");
-  const SECN={series:"시리즈",color:"색",shop:"판매처"};
-  const act=Object.keys(SECN).filter(k=>state[k]!=="all");
-  $("fbar").innerHTML=Object.keys(SECN).map(k=>state[k]!=="all"?`<button type="button" class="fchip on" data-sec="${k}">${esc(state[k])}<span class="x" data-clr="${k}" aria-label="${SECN[k]} 해제">✕</span></button>`:`<button type="button" class="fchip" data-sec="${k}">${SECN[k]}<svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>`).join("")+(act.length>1?`<button type="button" class="fchip rs" data-clr="all">모두 해제</button>`:"");
+  $("charSeg").innerHTML=["all"].concat(favFirst(CHARS)).filter(n=>n==="all"||ch(n)||state.char===n).map((n,k)=>{const [b,t]=prog(n);return `<button type="button" class="fr sk" data-v="${n}" aria-pressed="${state.char===n}" style="--cc:${CH_COLOR[n]||"var(--tint)"};--r:${[-3,2,-1.5,3,-2,1.5][k%6]}deg" title="${esc(charLabel(n))} ${t}종 중 ${b}종 토벌"><span class="skf">${AV[n]?`<img src="${AV[n]}" alt="">`:`<i>${n==="all"?"♡":n==="모두 함께"?"♥":esc(n.slice(0,1))}</i>`}</span><span class="nm">${esc(charLabel(n))}</span>${b?`<span class="skn">${b}</span>`:""}</button>`}).join("");
+  const SECN={all:"필터",acq:"획득 방식",place:"지역·한정",series:"시리즈"};
+  const secOn={all:nfAll(),acq:state.mf.acq.length,place:state.mf.region.length+state.mf.limit.length,series:state.series!=="all"?1:0};
+  $("fbar").innerHTML=Object.keys(SECN).map(k=>`<button type="button" class="fchip${secOn[k]?" on":""}" data-sec="${k}">${k==="all"?ic("filter","i sm"):""}<span class="fl">${SECN[k]}</span>${secOn[k]?`<em class="fcn">${secOn[k]}</em>`:`<svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`}</button>`).join("");
+  renderFChips();
   const sc=cnt("shop",(i,v)=>(i.shop||"직접 추가")===v);
   {const all=[...new Set(state.items.map(i=>i.shop).filter(Boolean))];const pb=x=>`<button type="button" class="pill" data-v="${esc(x)}" aria-pressed="${state.shop===x}">${esc(x)}<span class="n">${sc(x)}</span></button>`;const used=new Set();let h=`<button type="button" class="pill" data-v="all" aria-pressed="${state.shop==="all"}">전체</button>`;
    SHOP_GROUPS.forEach(([g,list])=>{const a=list.filter(x=>all.includes(x)&&(sc(x)>0||state.shop===x));a.forEach(x=>used.add(x));if(a.length)h+=`<div class="pgh">${g}</div>`+a.map(pb).join("")});
@@ -3582,7 +3644,7 @@ function _render(){
   if(!state.loaded){L.innerHTML=`<div class="empty"><h3>${state.error?esc(state.error):"불러오는 중…"}</h3></div>`;return}
   const v=visible();
   if(!v.length){
-    const filtered=state.q||state.own!=="all"||state.cat!=="all"||state.color!=="all"||state.char!=="all"||state.series!=="all"||state.shop!=="all";
+    const filtered=state.q||mfOn()||state.own!=="all"||state.cat!=="all"||state.color!=="all"||state.char!=="all"||state.series!=="all"||state.shop!=="all";
     const t=TABS.find(x=>x[0]===state.status);
     const msg=filtered?["검색 결과 없음","검색어나 필터를 바꿔 보세요."]
       :state.status==="wish"?["아직 위시가 없어요","전체에서 진짜 갖고 싶은 것만 하트를 눌러 담아요."]
@@ -3595,7 +3657,7 @@ function _render(){
     return}
   const own=a=>a.filter(i=>i.status==="bought").length;
   const box=a=>state.view==="dex"?`<div class="dexgrid">${a.map(dexCell).join("")}</div>`:state.view==="list"?`<div class="listv">${a.map(listRow).join("")}</div>`:`<div class="grid">${a.map((x,k)=>card(x,k)).join("")}</div>`;
-  const noF=!state.q&&state.own==="all"&&state.cat==="all"&&state.color==="all"&&state.char==="all"&&state.series==="all"&&state.shop==="all";
+  const noF=!state.q&&!mfOn()&&state.own==="all"&&state.cat==="all"&&state.color==="all"&&state.char==="all"&&state.series==="all"&&state.shop==="all";
   const head=(state.status==="bought"?pgCard():"");{const mt=$("mineTop");if(mt)mt.innerHTML=MINE.includes(state.status)?mineSeg():""}
   dexNo=new Map(v.map((x,k)=>[x.id,k+1]));
   const shown=v.slice(0,state.limit);
@@ -4232,23 +4294,26 @@ function charArrows(){const r=$("charSeg");if(!r)return;const b=r.parentNode;con
 $("charSeg").addEventListener("scroll",charArrows,{passive:true});window.addEventListener("resize",charArrows);
 document.querySelector(".charbar").addEventListener("click",e=>{const a=e.target.closest(".carr");if(!a)return;e.stopPropagation();const r=$("charSeg");r.scrollBy({left:(a.classList.contains("r")?1:-1)*r.clientWidth*.7,behavior:"smooth"})});
 document.querySelector(".kindbar").addEventListener("click",e=>{const a=e.target.closest(".karr");if(a){const r=$("kindRow");r.scrollBy({left:(a.classList.contains("r")?1:-1)*r.clientWidth*.7});return}
-  const b=e.target.closest(".kchip");if(!b)return;const v=b.dataset.v;state.cat=state.cat===v&&v!=="all"?"all":v;saveUi();render()});
+  const b=e.target.closest(".kchip");if(!b)return;const v=b.dataset.v;mfToggle("type",v);saveUi();render()});
 {const os=$("ownSeg"),row=document.querySelector(".srow2"),mq=matchMedia("(max-width:700px)");const place=()=>{if(mq.matches){if(os.parentNode===row){row.after(os);os.classList.add("out")}}else if(os.parentNode!==row){row.appendChild(os);os.classList.remove("out")}};place();mq.addEventListener("change",place)}
 $("ownSeg").addEventListener("click",e=>{const b=e.target.closest("[data-own]");if(!b)return;state.own=b.dataset.own;saveUi();render()});
 {const r=document.querySelector(".srow2");let q=false,on=false;window.addEventListener("scroll",()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;const v=window.scrollY>320;if(v!==on){on=v;r.classList.toggle("stuck",v)}})},{passive:true})}
-const pickCat=e=>{const b=e.target.closest("[data-v]");if(!b)return;state.cat=b.dataset.v;saveUi();render()};
-$("catPills").addEventListener("click",pickCat);$("sideCats").addEventListener("click",pickCat);
+const pickCat=e=>{const b=e.target.closest("[data-v]");if(!b)return;mfToggle("type",b.dataset.v);saveUi();render()};
+$("sideCats").addEventListener("click",pickCat);
+$("fOverlay").addEventListener("click",e=>{const b=e.target.closest("[data-mf]");if(!b)return;mfToggle(b.dataset.mf,b.dataset.mv);saveUi();render()});
+$("fChips").addEventListener("click",e=>{const b=e.target.closest("[data-unset]");if(!b)return;const k=b.dataset.unset;
+  if(k==="all")clearFilters();else if(k==="mf"){const [f,v]=b.dataset.x.split("|");state.mf[f]=state.mf[f].filter(x=>x!==v)}else state[k]="all";saveUi();render()});
 let qt;$("q").addEventListener("input",e=>{clearTimeout(qt);qt=setTimeout(()=>{state.q=e.target.value.trim();state.limit=120;render();renderQSug()},150)});
 $("qSug").addEventListener("click",e=>{const b=e.target.closest("[data-qs]");if(!b)return;const t=b.dataset.qs,v=b.dataset.v;
   if(t==="q"){$("q").value=v;state.q=v}else{state[t]=v;state.q="";$("q").value=""}state.limit=120;saveUi();render();renderQSug()});
 let pickSec=null;
-function openPick(sec){pickSec=sec||null;$("fOverlay").querySelectorAll(".sbody > [data-sec]").forEach(g=>g.hidden=!!pickSec&&g.dataset.sec!==pickSec);$("fTitle").textContent=pickSec?{cat:"종류",series:"시리즈",color:"색",shop:"판매처"}[pickSec]:"필터";$("fOverlay").classList.toggle("one",!!pickSec);$("fOverlay").hidden=false}
+function openPick(sec){pickSec=sec&&sec!=="all"?sec:null;$("fOverlay").querySelectorAll(".sbody > [data-sec]").forEach(g=>g.hidden=!!pickSec&&!g.dataset.sec.split(" ").includes(pickSec));$("fTitle").textContent=pickSec?{type:"상품 유형",acq:"획득 방식",place:"판매 지역 · 한정",series:"시리즈",color:"색",shop:"판매처",coll:"컬렉션"}[pickSec]:"필터";$("fOverlay").classList.toggle("one",!!pickSec);$("fOverlay").hidden=false}
 $("filterBtn").onclick=()=>openPick(null);
-$("fbar").addEventListener("click",e=>{const x=e.target.closest("[data-clr]");if(x){const k=x.dataset.clr;(k==="all"?["cat","series","color","shop"]:[k]).forEach(k=>state[k]="all");saveUi();render();return}const b=e.target.closest("[data-sec]");if(b)openPick(b.dataset.sec)});
+$("fbar").addEventListener("click",e=>{const x=e.target.closest("[data-clr]");if(x){const k=x.dataset.clr;if(k==="all")clearFilters();else state[k]="all";saveUi();render();return}const b=e.target.closest("[data-sec]");if(b)openPick(b.dataset.sec)});
 $("fOverlay").querySelector(".sbody").addEventListener("click",e=>{if(pickSec&&e.target.closest("[data-v]"))setTimeout(()=>{$("fOverlay").hidden=true},140)});
 $("fDone").onclick=()=>{$("fOverlay").hidden=true};
 $("fOverlay").addEventListener("click",e=>{if(e.target.id==="fOverlay")$("fOverlay").hidden=true});
-$("fReset").onclick=()=>{Object.assign(state,{cat:"all",series:"all",color:"all",shop:"all"});saveUi();render()};
+$("fReset").onclick=()=>{state.mf=mfClean({});Object.assign(state,{cat:"all",series:"all",color:"all",shop:"all"});saveUi();render()};
 $("serSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.more){SER_ALL=!SER_ALL;renderFilters();return}state.series=b.dataset.v;if(b.dataset.v!=="all"){serSort();state.q="";const q=$("q");if(q)q.value=""}saveUi();render()});
 $("shopSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;state.shop=b.dataset.v;saveUi();render()});
 $("sortSel").innerHTML=SORTS.map(([k,l])=>`<option value="${k}">${l}</option>`).join("");
@@ -4268,7 +4333,7 @@ $("charSeg").addEventListener("click",e=>{const b=e.target.closest("button");if(
 
 $("list").addEventListener("click",async e=>{
   if(e.target.closest("a"))return;
-  const mb=e.target.closest(".more");if(mb){state.cat=mb.dataset.cat;saveUi();render();try{document.querySelector(".main").scrollTo({top:0});window.scrollTo({top:0})}catch(_){}return}
+  const mb=e.target.closest(".more");if(mb){state.mf=mfClean({});applyKind(mb.dataset.cat);saveUi();render();try{document.querySelector(".main").scrollTo({top:0});window.scrollTo({top:0})}catch(_){}return}
   const c=e.target.closest("[data-id]");if(!c)return;
   const it=state.items.find(x=>x.id===c.dataset.id);if(!it)return;
   const b=e.target.closest("button[data-act]");
@@ -4336,7 +4401,7 @@ $("list").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.ta
 
 /* 시트 */
 $("fCat").innerHTML=CATS.map(c=>`<option>${c}</option>`).join("");
-$("fChar").innerHTML=CHARS.map(c=>`<option>${c}</option>`).join("");
+$("fChar").innerHTML=CHARS.map(c=>`<option value="${c}">${charLabel(c)}</option>`).join("");
 function syncForm(){
   const canPass=editing&&(editing.status==="wish"||editing.status==="pass"||editing.status==="bought");
   $("fStatus").innerHTML=[["cand","없음"]].concat(TABS.filter(t=>t[0]!=="all"&&t[0]!=="me"&&t[0]!=="home"&&t[0]!=="events"&&t[0]!=="news"&&(t[0]!=="pass"||canPass))).map(([k,l])=>`<button type="button" data-v="${k}" aria-pressed="${formStatus===k}">${l}</button>`).join("");
@@ -4397,7 +4462,7 @@ function openForm(it){
   $("fName").value=it?.name||"";
   $("fPrice").value=it?.price??"";
   $("fCur").value=it?.currency||"KRW";
-  $("fCat").value=it?catOf(it):(CATS.includes(state.cat)?state.cat:"마스코트");
+  $("fCat").value=it?catOf(it):(state.mf.type.length===1?state.mf.type[0]:"마스코트");
   $("fChar").value=it?.character||"치이카와";
   $("fLink").value=it?.link||"";
   $("fMemo").value=it?.memo||"";
