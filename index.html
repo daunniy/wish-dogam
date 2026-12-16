@@ -2476,6 +2476,17 @@ html[data-theme="light"] .ownseg button[aria-pressed="true"]{color:#fff!importan
   .cday .cdt .hst{display:none}
 }
 .rhot{display:block;font-size:12px;color:#6b7684;margin-top:2px}
+
+/* 굿즈 정보: 사진 위 위시·토벌 아이콘 */
+#fHero{position:relative}
+.fqa{position:absolute;top:12px;right:12px;display:flex;gap:8px;z-index:2}
+.fqa button{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);box-shadow:0 1px 4px rgba(0,0,0,.12);display:grid;place-items:center;color:#8b95a1;cursor:pointer;transition:transform .2s var(--ease,ease),background-color .2s,color .2s;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.fqa button svg{width:20px;height:20px}
+.fqa button:active{transform:scale(.9)}
+.fqa button[aria-pressed="true"]{background:#191f28;color:#fff}
+.fqa button[data-fq="wish"][aria-pressed="true"] svg{fill:currentColor}
+.fqa button.pop{animation:fqpop .35s var(--spring,cubic-bezier(.3,1.5,.5,1))}
+@keyframes fqpop{0%{transform:scale(.7)}100%{transform:scale(1)}}
 </style>
 </head>
 <body>
@@ -4325,7 +4336,7 @@ function openForm(it){
   $("statusGroup").hidden=!it;
   syncForm();
   try{renderSplit(it)}catch(_){}
-  $("fHero").innerHTML=(it&&imgHtml(it))||`<span class="mono">사진 없음</span>`;$("fPhotoClear").hidden=!(it&&imgOf(it))||!assets;
+  $("fHero").innerHTML=(it&&imgHtml(it))||`<span class="mono">사진 없음</span>`;if(it)$("fHero").insertAdjacentHTML("beforeend",fqaHtml(it));$("fPhotoClear").hidden=!(it&&imgOf(it))||!assets;
   const lh=it?.link&&safeUrl(it.link);
   $("fLinks").innerHTML=(it?.nameJa?`<p class="ja">${esc(it.nameJa)}</p>`:"")+(lh?`<a href="${esc(lh)}" target="_blank" rel="noopener">판매 페이지 열기</a>`:"");
   const jq=it?mqOf(it):"";
@@ -4373,6 +4384,17 @@ async function navGo(d){if(!editing||!NAV)return;const k=NAV.indexOf(editing.id)
 $("fNav").addEventListener("click",e=>{const b=e.target.closest("[data-nav]");if(b)navGo(+b.dataset.nav)});
 document.addEventListener("keydown",e=>{if($("overlay").hidden||!editing||e.altKey||e.metaKey||e.ctrlKey)return;const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
   if(e.key==="ArrowLeft"){e.preventDefault();navGo(-1)}else if(e.key==="ArrowRight"){e.preventDefault();navGo(1)}});
+
+/* 굿즈 정보: 사진 오른쪽 위 하트(위시) · 창(토벌) 아이콘, 사진 두 번 누르면 위시 */
+function fqaHtml(it){if(readOnly)return "";return `<div class="fqa" data-fid="${esc(it.id)}"><button type="button" data-fq="wish" aria-pressed="${it.status==="wish"}" aria-label="${it.status==="wish"?"위시에서 빼기":"위시에 담기"}" title="위시">${ic("heart")}</button><button type="button" data-fq="bought" aria-pressed="${it.status==="bought"}" aria-label="${it.status==="bought"?"토벌 취소":"토벌 완료"}" title="토벌">${ic("spear")}</button></div>`}
+async function fqToggle(it,k){if(!db||!it)return;const prev=it.status;let ch;
+  if(k==="wish"){const on=prev!=="wish";ch=on?{status:"wish",wishedAt:Date.now(),decidedAt:null}:{status:"cand",decidedAt:null};toast(on?"위시에 담았어요":"위시에서 뺐어요","heart")}
+  else{const on=prev!=="bought";ch=on?{status:"bought",decidedAt:Date.now(),from:prev,cart:false}:{status:it.from==="wish"?"wish":"cand",decidedAt:null};toast(on?"토벌 완료!":"토벌 취소","spear")}
+  KEEP.add(it.id);Object.assign(it,ch);const box=document.querySelector(".fqa");if(box){box.outerHTML=fqaHtml(it);const nb=document.querySelector(`.fqa [data-fq="${k}"]`);if(nb){nb.classList.add("pop")}}
+  try{quick(it)}catch(_){}QUIET++;QUIET_UNTIL=Date.now()+2500;
+  try{await writeItem({...it,status:prev},ch)}catch(err){it.status=prev;toast("저장하지 못했어요. 다시 눌러 주세요.");const b2=document.querySelector(".fqa");if(b2)b2.outerHTML=fqaHtml(it)}}
+document.addEventListener("click",e=>{const b=e.target.closest(".fqa [data-fq]");if(!b)return;e.preventDefault();e.stopPropagation();fqToggle(editing,b.dataset.fq)},true);
+document.addEventListener("dblclick",e=>{if(!e.target.closest("#fHero")||e.target.closest(".fqa")||!editing||editing.status==="wish"||editing.status==="bought")return;fqToggle(editing,"wish")});
 function closeForm(){$("overlay").hidden=true;editing=null;pendingPhoto=null;NAV=null}
 $("fCancel").onclick=closeForm;
 $("overlay").addEventListener("click",e=>{if(e.target.id==="overlay")closeForm()});
