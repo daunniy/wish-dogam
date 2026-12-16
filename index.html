@@ -2368,6 +2368,27 @@ html[data-theme="light"] .toolbar .tb-btns .iconbtn::after,html[data-theme="ligh
 #fOverlay.one .group[data-sec~="place"] .glab{display:block}
 #charSeg .fr[data-v="all"] .nm{max-width:none}
 #fOverlay .group.empty{display:none!important}
+/* 누르거나 마우스를 올렸을 때 생기던 테두리 없애기 (테두리는 토벌 완료 카드만) · 키보드로 움직일 때만 포커스 표시 */
+:root[data-view="dex"] #list .card:hover{box-shadow:none!important}
+#list .card:focus:not(:focus-visible),#list [role="button"]:focus:not(:focus-visible),#list button:focus:not(:focus-visible){outline:none!important}
+html[data-theme="light"] #list .grid .card:not(.own):focus:not(:focus-visible){outline:none!important}
+/* ===== 시세 탭 ===== */
+.pxpage{display:flex;flex-direction:column;gap:12px}
+.pxlead{font-size:13px;color:var(--label2,#6b7684);margin:0}
+.pxtools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pxtools .searchbar{flex:1;min-width:220px}
+.pxr{background:#fff;border-radius:16px;box-shadow:0 0 0 1px var(--edge,#e5e8eb)}
+.pxh{display:grid;grid-template-columns:52px minmax(0,1fr) auto auto;gap:12px;align-items:center;width:100%;padding:10px 14px 10px 10px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.pxt{position:relative;width:52px;height:52px;border-radius:12px;overflow:hidden;background:#f2f4f6;display:grid;place-items:center}.pxt img{width:100%;height:100%;object-fit:contain}.pxt .spr{position:absolute;inset:0}
+.pxn{display:flex;flex-direction:column;min-width:0}.pxn b{font-size:14px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.pxn small{font-size:12px;color:var(--label2,#8b95a1)}
+.pxv{display:flex;flex-direction:column;align-items:flex-end;white-space:nowrap}.pxv b{font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}.pxv small{font-size:11.5px;color:var(--label2,#8b95a1)}.pxv .pxc{font-size:11px;font-style:normal;background:none!important;padding:0!important}
+.pxsp{color:#8b95a1}.pxsp.up{color:#e5484d}.pxsp.dn{color:#3182f6}
+.pxbody{padding:0 16px 16px;display:flex;flex-direction:column;gap:10px}
+.pxch{width:100%;max-width:480px;height:auto;font-size:12px;align-self:flex-start}.pxch .n{font-size:11px}.pxch .g{stroke:#eef0f3}.pxch text{fill:#8b95a1}.pxch .ln{fill:none;stroke:#191f28;stroke-width:2}.pxch circle{fill:#191f28}.pxch .v{fill:#191f28;font-weight:700}.pxch .rt{stroke:#b0b8c1;stroke-dasharray:4 4}.pxch .rtl{fill:#8b95a1}
+.pxwait{margin:0;padding:14px;border-radius:12px;background:#f5f6f8;font-size:13px;color:#4e5968;display:flex;flex-direction:column;gap:2px}.pxwait b{color:#191f28}
+.pxnote{margin:0;font-size:12px;color:var(--label2,#8b95a1)}
+.pxbtn{display:flex;gap:8px;flex-wrap:wrap}.pxbtn .plain-btn{display:inline-flex;align-items:center;gap:4px}
+.pxmore{align-self:center}
+@media (max-width:640px){.pxh{grid-template-columns:44px minmax(0,1fr) auto;gap:10px}.pxt{width:44px;height:44px}.pxh .pxsp{display:none}}
 /* ===== 도감 카드 (가격·시세 보기): 사진 정사각형 · 이름 2줄 · 가격 1줄 · 메루카리 1줄 · 날짜 1줄, 버튼 줄 없음 (링크·장바구니는 상세에서) ===== */
 #list .grid{align-items:stretch}
 #list .grid .card{display:flex!important;flex-direction:column;height:100%}
@@ -2601,6 +2622,7 @@ html .yrank .rknote{margin-top:10px;font-size:11.5px;color:#a0a7b1}
   <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
   <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"/></symbol>
   <symbol id="i-logo" viewBox="0 0 40 40"><rect x="7" y="4" width="27" height="32" rx="6" fill="var(--pink,#ff5c8a)"/><rect x="7" y="4" width="7" height="32" rx="3.5" fill="#1c2038" opacity=".16"/><rect x="11" y="4" width="2" height="32" fill="#fff" opacity=".35"/><path d="M23.5 25.2s-6.3-3.9-6.3-8.2a3.4 3.4 0 0 1 6.3-1.8 3.4 3.4 0 0 1 6.3 1.8c0 4.3-6.3 8.2-6.3 8.2z" fill="#fff"/><rect x="18" y="29" width="11" height="2.4" rx="1.2" fill="#fff" opacity=".75"/><circle cx="33.5" cy="7.5" r="3.2" fill="#ffd43b" stroke="#fff" stroke-width="1.6"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5h16"/><path d="m5 15 4.5-5 4 3.2L19 6.5"/></symbol>
   <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
 </svg>
 
@@ -3058,13 +3080,14 @@ const CHARS=["치이카와","하치와레","우사기","검은별","모몽가","
 const CATS=["마스코트","누이","피규어","키링","문구","생활","의류","기타"];
 const CAT_ALIAS={"인형·마스코트":"마스코트","누이·인형":"누이","키링·뱃지":"키링","생활·잡화":"생활","의류·가방":"의류","식품·과자":"기타","가챠·쿠지":"기타","쿠지·랜덤":"기타"};
 const COLORS=[["핑크","#ff9ec0"],["레드","#ff3b30"],["오렌지","#ff9500"],["옐로","#ffcc00"],["그린","#34c759"],["블루","#5ac8fa"],["네이비","#1d3a8a"],["퍼플","#af52de"],["베이지·브라운","#c9a27c"],["화이트","#ffffff"],["블랙·그레이","#8e8e93"]];
-const TABS=[["home","홈","home"],["all","도감","grid"],["events","일정","cal"],["news","소식","bell"],["wish","위시","heart"],["bought","토벌","spear"],["me","프로필","user"]];
+const TABS=[["home","홈","home"],["all","도감","grid"],["price","시세","chart"],["events","일정","cal"],["news","소식","bell"],["wish","위시","heart"],["bought","토벌","spear"],["me","프로필","user"]];
 /* 아래·위 탭바는 4개: 위시·토벌·방어는 '내 굿즈' 하나로 묶고 안에서 고르기 */
 /* 메뉴: 홈은 로고로, 일정·소식은 '소식' 하나로 묶고 안에서 서브 메뉴로 */
-const NAVT=[["all","도감","grid"],["feed","소식","bell"],["mine","내 굿즈","heart"],["me","프로필","user"]];
-const FEED=["news","events"];let FEED_LAST="news";
+const NAVT=[["home","홈","home"],["all","도감","grid"],["price","시세","chart"],["feed","일정","cal"],["mine","보관함","heart"]];
+/* 일정 = 일정 | 소식, 보관함 = 내 굿즈(위시·토벌) | 프로필 */
+const FEED=["events","news"];let FEED_LAST="events";
 const MINE=["wish","bought"];let MINE_LAST="wish";
-const navOn=k=>k==="mine"?MINE.includes(state.status):k==="feed"?FEED.includes(state.status):state.status===k;
+const navOn=k=>k==="mine"?(MINE.includes(state.status)||state.status==="me"):k==="feed"?FEED.includes(state.status):state.status===k;
 /* 인기순: 어제 하루 메루카리 거래량(판매완료 건수) (data/bundle.js 의 rankDay · 순위에 든 상품만, 추정치를 만들어 넣지 않음) */
 let RANKD=null,RANKDM=new Map();
 const volOf=i=>{const r=RANKDM.get(i.id);return r?r.n:0};
@@ -3248,14 +3271,14 @@ const dShort=d=>d?String(d).slice(5).replace("-","."):"";
 const pxCard=i=>{const x=PX(i);if(!x)return "";
   if(x.med30==null)return `<span class="mrow"><span class="mp pxn" title="판매 완료 표본이 ${PX_MIN}건 미만이라 시세를 계산하지 않았어요">시세 데이터 부족</span></span>`;
   const ch=x.chg30!=null?x.chg30:x.chg7!=null?x.chg7:x.chg90;
-  return `<span class="mrow"><span class="mp" title="메루카리 최근 30일 판매 완료 중앙값 약 ${fmt(x.med30*RATES.JPY)}원 · 표본 ${x.n30}건 · ${x.src==="mine"?"직접 등록":"갱신"} ${esc(x.at||"")}">메루카리 ¥${fmt(x.med30)}</span><small class="mpm">${x.n30}건 · ${dShort(x.at)}</small>${chgTag(ch)}</span>`};
+  return `<span class="mrow"><span class="mp" title="메루카리 최근 30일 판매 완료 중앙값 약 ${fmt(x.med30*RATES.JPY)}원 · 표본 ${x.n30}건 · ${x.src==="mine"?"직접 등록":"갱신"} ${esc(x.at||"")}">시세 ¥${fmt(x.med30)}</span><small class="mpm">${x.n30}건 · ${dShort(x.at)}</small>${chgTag(ch)}</span>`};
 const soldOut=i=>i.available===false&&!i.upcoming;
 /* 시세가 정가보다 말이 안 되게 높으면(다른 상품·묶음 판매가 섞인 것) 숨김: 싼 상품(¥1,000 이하)은 3배, 나머지는 10배까지 */
 const mktOdd=i=>{const m=MKT[i.id];if(!m||i.currency!=="JPY"||!(+i.price>0))return false;const r=m.p/i.price;return r>(+i.price<=1000?3:10)};
 const mkt=i=>soldOut(i)&&MKT[i.id]&&MKT[i.id].p&&!MKT[i.id].chk&&!mktOdd(i)?MKT[i.id]:null;   // chk: 같은 라인업보다 너무 비싸서 확인이 필요한 값
 const premOf=i=>{const m=MKT[i.id];if(!m||!m.p||m.chk||mktOdd(i)||!(m.n>=3)||i.currency!=="JPY"||!(+i.price>0))return 0;return m.p/i.price};
 const premTag=i=>{const r=premOf(i);return r>=1.1?`<span class="prem" title="메루카리 판매완료 시세 ¥${fmt(MKT[i.id].p)} (정가 대비)">플미 +${Math.round((r-1)*100)}%</span>`:""};
-const mktHtml=i=>{const pc=pxCard(i);if(pc)return pc;const m=mkt(i);if(!m)return `<span class="mrow nomk"></span>`;return `<span class="mrow"><span class="mp${m.old?" old":""}" title="${m.r?(m.old?"최근 30일 판매가 적어서 예전 판매까지 포함한 시세":"메루카리 최근 30일 판매 기준"):"메루카리 판매완료 "+m.n+"건 기준"} · 약 ${fmt(m.p*RATES.JPY)}원 (${m.at})">메루카리 ¥${fmt(m.p)}</span><small class="mpm">${m.n?m.n+"건 · ":""}${esc(String(m.at||"").slice(5))}</small></span>`};
+const mktHtml=i=>{const pc=pxCard(i);if(pc)return pc;const m=mkt(i);if(!m)return `<span class="mrow nomk"></span>`;return `<span class="mrow"><span class="mp${m.old?" old":""}" title="${m.r?(m.old?"최근 30일 판매가 적어서 예전 판매까지 포함한 시세":"메루카리 최근 30일 판매 기준"):"메루카리 판매완료 "+m.n+"건 기준"} · 약 ${fmt(m.p*RATES.JPY)}원 (${m.at})">시세 ¥${fmt(m.p)}</span><small class="mpm">${m.n?m.n+"건 · ":""}${esc(String(m.at||"").slice(5))}</small></span>`};
 const priceHtml=i=>{if(i.noPrice)return `<span class="np">${/경품|특전/.test(i.shop||"")?"정가 없음":"가격 정보 없음"}</span>`;if(i.priceEst){const k=i.estKind,sym=i.currency==="CNY"?`${(+i.price||0).toLocaleString("ko-KR",{maximumFractionDigits:2})}위안`:i.currency==="KRW"?`${fmt(i.price)}원`:`¥${fmt(i.price)}`;const lab=k==="online"?"온라인가":k==="sib"?"시리즈 정가":k==="avg"?"추정":"시세",tt=k==="online"?"공식 정가가 아직 확인되지 않아서 온라인 판매가로 표시했어요":k==="sib"?"이 상품 정가를 못 찾아서 같은 시리즈 다른 캐릭터의 정가로 넣었어요":k==="avg"?"정가·시세를 못 찾아서 같은 곳에서 파는 같은 종류 상품의 보통 가격으로 추정했어요":"정가를 못 찾아서 메루카리 실거래 시세(중간값)로 표시했어요";return `<b class="won">${fmt(krw(i))}<em>원</em></b><span class="est" title="${tt}">${lab} ${sym}</span>`}if(i.currency==="KRW"||!i.currency)return `<b class="won">${fmt(i.price||0)}<em>원</em></b>`;
   const o=i.currency==="CNY"?`${(+i.price||0).toLocaleString("ko-KR",{maximumFractionDigits:2})}위안`:i.currency==="TWD"?`NT$${fmt(i.price||0)}`:`¥${fmt(i.price||0)}`;
   return `<b class="won">${fmt(krw(i))}<em>원</em></b><span class="orig">${o}</span>${isBlind(i)?`<span class="unit">랜덤 1개</span>`:""}`};
@@ -3505,10 +3528,12 @@ function renderTop(){
   const dec=p.length+b.length;$("sSavedSub").innerHTML=`${pSold?`판 가격 ${pSold}개 + 정가`:"정가"} · ${p.length}개`+(dec?` · 성공률 ${Math.round(p.length/dec*100)}%`:"")+mline(p,"시세")+(()=>{const sl=state.items.filter(i=>i.sold!=null&&+i.sold>0);if(!sl.length)return "";const sv=sl.reduce((s,i)=>s+(+i.sold),0),pv=sl.reduce((s,i)=>s+(i.paid!=null?+i.paid:krw(i)),0),gain=sv-pv;return `<span class="mkl">판 돈 <b>${fmt(Math.round(sv))}원</b><i class="${gain>=0?"up":"dn"}">${gain>=0?"+":""}${fmt(Math.round(gain))}원</i></span>`})();
   const t=TABS.find(x=>x[0]===state.status);
   const v=visible();
-  $("title").textContent=(MINE.includes(state.status)?"내 굿즈":t[1])+(state.cat!=="all"?` · ${state.cat}`:"");
+  $("title").textContent=(MINE.includes(state.status)?"보관함":t[1])+(state.cat!=="all"?` · ${state.cat}`:"");
   updSubtitle=()=>{const v=visible();$("subtitle").innerHTML=state.status==="home"?`신상 · 재입고 · 내 취향 추천`:state.status==="me"?`토벌 레벨 · 수집 성향 · 토벌 일지`:state.status==="news"?`공식 사이트에 올라온 치이카와 최신 소식 · 공식 계정·사이트 바로가기`:state.status==="events"?`팝업·이벤트 일정 한눈에`:VIEW==="dex"?``:`${v.length}개 · 합계 <b>${fmt(sum(v))}원</b>`};updSubtitle();
   if(MINE.includes(state.status))MINE_LAST=state.status;
-  {const sn=$("subNav"),on=FEED.includes(state.status);sn.hidden=!on;sn.innerHTML=on?[["news","소식"],["events","일정"]].map(([k,l])=>`<button type="button" role="tab" data-s="${k}" aria-selected="${state.status===k}">${l}</button>`).join(""):""}
+  {const sn=$("subNav"),fd=FEED.includes(state.status),mn=MINE.includes(state.status)||state.status==="me";sn.hidden=!(fd||mn);
+   const L=fd?[["events","일정",state.status==="events"],["news","소식",state.status==="news"]]:mn?[["mine","내 굿즈",MINE.includes(state.status)],["me","프로필",state.status==="me"]]:[];
+   sn.setAttribute("aria-label",fd?"일정 메뉴":"보관함 메뉴");sn.innerHTML=L.map(([k,l,on])=>`<button type="button" role="tab" data-s="${k}" aria-selected="${on}">${l}</button>`).join("")}
   $("tabs").innerHTML=NAVT.map(([k,l,icn])=>`<button type="button" class="tab" data-s="${k}" ${navOn(k)?'aria-current="page"':""}>${ic(icn)}${l}</button>`).join("");
   $("sideTabs").innerHTML=NAVT.map(([k,l,icn])=>`<button type="button" class="sitem" data-s="${k}" aria-current="${navOn(k)}">${ic(icn)}${l}${k==="all"?`<span class="n">${fmt(state.items.length)}</span>`:k==="mine"?`<span class="n">${byStatus("wish").length+byStatus("bought").length}</span>`:k==="me"?`<span class="n">Lv.${levelOf().lv}</span>`:""}</button>`).join("");
   $("sideFoot").innerHTML=`<div><span>위시</span><b>${fmt(sum(w))}원</b></div><div><span>토벌</span><b>${fmt(sum(b))}원</b></div><div><span>아낀 돈</span><b style="color:var(--green)">${fmt(sum(p))}원</b></div>`;
@@ -3666,11 +3691,12 @@ function _render0(){REC_TICK++;try{renderQSug()}catch(_){}document.querySelector
 function _render(){
   renderTop();renderFilters();{const mt=$("mineTop");if(mt)mt.innerHTML=state.loaded&&MINE.includes(state.status)?mineSeg():""}
   const L=$("list");
-  document.body.classList.toggle("me-mode",state.status==="me"||state.status==="home"||state.status==="events"||state.status==="news");document.body.classList.toggle("home-mode",state.status==="home");
+  document.body.classList.toggle("me-mode",state.status==="me"||state.status==="home"||state.status==="events"||state.status==="news"||state.status==="price");document.body.classList.toggle("home-mode",state.status==="home");
   if(state.loaded&&state.status==="home"){L.innerHTML=renderHome();return}
   if(state.loaded&&state.status==="me"){L.innerHTML=renderMe();return}
   if(state.status==="events"){L.innerHTML=renderEvents();return}
   if(state.status==="news"){L.innerHTML=renderNews();return}
+  if(state.loaded&&state.status==="price"){L.innerHTML=renderPrice();return}
   if(!state.loaded){L.innerHTML=`<div class="empty"><h3>${state.error?esc(state.error):"불러오는 중…"}</h3></div>`;return}
   const v=visible();
   if(!v.length){
@@ -4313,9 +4339,49 @@ function quick(it){VISC=null;
   const pg=document.querySelector("#list .stampcard");if(pg){const t=document.createElement("template");t.innerHTML=pgCard().trim();if(t.content.firstElementChild)pg.replaceWith(t.content.firstElementChild)}
   requestAnimationFrame(()=>{try{renderTop();renderCart()}catch(e){}})}
 /* 이벤트 */
+/* ===== 시세 탭: 메루카리 판매완료 (자동 수집 · 제외 규칙 통과한 것만) =====
+   · 목록: 최근 30일 중앙값 · 표본 수 · 갱신일 (data/price.json)
+   · 그래프: 주별 판매완료 중앙값 + 건수 (data/price_listings.json → bundle priceSeries) · 기록이 없는 주는 그리지 않음 */
+let PXQ="",PXF="all",PXOPEN=null,PXLIM=60;
+const PSER=()=>((window.DOGAM_DATA||{}).priceSeries)||{};
+const retailJpy=i=>i&&i.currency==="JPY"&&priceKnown(i)?+i.price:0;
+function sparkSvg(s){if(!s||s.length<2)return "";const v=s.map(x=>x[1]),lo=Math.min(...v),hi=Math.max(...v),W=72,H=24,r=hi-lo||1;
+  const pt=s.map((x,k)=>`${(k/(s.length-1)*(W-4)+2).toFixed(1)},${(H-3-(x[1]-lo)/r*(H-6)).toFixed(1)}`).join(" ");
+  const up=v[v.length-1]>=v[0];return `<svg class="pxsp ${up?"up":"dn"}" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" aria-hidden="true"><polyline points="${pt}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>`}
+function chartSvg(s,retail){const W=400,H=190,pl=14,pr=14,pt=26,pb=40;const v=s.map(x=>x[1]).concat(retail?[retail]:[]);let lo=Math.min(...v),hi=Math.max(...v);if(hi===lo){hi+=1;lo=Math.max(0,lo-1)}const pad=(hi-lo)*.12;lo=Math.max(0,lo-pad);hi+=pad;
+  const n=s.length,X=k=>pl+(n<2?(W-pl-pr)/2:k/(n-1)*(W-pl-pr)),Y=p=>pt+(1-(p-lo)/(hi-lo))*(H-pt-pb),an=k=>n<2?"middle":k===0?"start":k===n-1?"end":"middle";
+  const grid=[0,.5,1].map(f=>`<line x1="${pl}" x2="${W-pr}" y1="${(pt+f*(H-pt-pb)).toFixed(1)}" y2="${(pt+f*(H-pt-pb)).toFixed(1)}" class="g"/>`).join("");
+  const line=n>1?`<polyline class="ln" points="${s.map((x,k)=>X(k).toFixed(1)+","+Y(x[1]).toFixed(1)).join(" ")}"/>`:"";
+  const dots=s.map((x,k)=>`<circle cx="${X(k).toFixed(1)}" cy="${Y(x[1]).toFixed(1)}" r="3.5"/><text class="v" x="${X(k).toFixed(1)}" y="${(Y(x[1])-9).toFixed(1)}" text-anchor="${an(k)}">¥${fmt(x[1])}</text><text class="d" x="${X(k).toFixed(1)}" y="${H-22}" text-anchor="${an(k)}">${x[0].slice(5).replace("-",".")}주</text><text class="d n" x="${X(k).toFixed(1)}" y="${H-7}" text-anchor="${an(k)}">${x[2]}건</text>`).join("");
+  const rt=retail?`<line class="rt" x1="${pl}" x2="${W-pr}" y1="${Y(retail).toFixed(1)}" y2="${Y(retail).toFixed(1)}"/><text class="rtl" x="${W-pr}" y="${(Y(retail)+14).toFixed(1)}" text-anchor="end">정가 ¥${fmt(retail)}</text>`:"";
+  return `<svg class="pxch" viewBox="0 0 ${W} ${H}" role="img" aria-label="주별 시세 중앙값">${grid}${rt}${line}${dots}</svg>`}
+function pxRowsHtml(){const S=PSER(),IM=new Map(state.items.map(i=>[i.id,i]));
+  const toks=PXQ.trim()?PXQ.trim().split(/\s+/).map(qnorm).filter(Boolean).map(qexp):null;
+  let a=Object.keys(PRICE).map(id=>[IM.get(id),PRICE[id]]).filter(([i,p])=>i&&p&&p.med30!=null);
+  if(PXF!=="all")a=a.filter(([i])=>i.status===PXF);
+  if(toks)a=a.filter(([i])=>{const h=hayOf(i);return toks.every(al=>al.some(t=>h.includes(t)))});
+  a.sort((x,y)=>(y[1].n30||0)-(x[1].n30||0)||String(x[0].name).localeCompare(String(y[0].name)));
+  if(!a.length)return `<div class="empty"><h3>${Object.keys(PRICE).length?"맞는 상품이 없어요":"아직 시세 데이터가 없어요"}</h3><p>${Object.keys(PRICE).length?"검색어나 보기를 바꿔 보세요.":"메루카리 거래 기록이 모이면 여기에 나와요."}</p></div>`;
+  return a.slice(0,PXLIM).map(([i,p])=>{const s=S[i.id]||[],rj=retailJpy(i),open=PXOPEN===i.id;const ch=p.chg30!=null?p.chg30:p.chg7;
+    return `<div class="pxr${open?" open":""}"><button type="button" class="pxh" data-pxid="${esc(i.id)}" aria-expanded="${open}"><span class="pxt">${imgHtml(i)}</span><span class="pxn"><b>${esc(i.name)}</b><small>${rj?`정가 ¥${fmt(rj)} · `:""}${p.n30}건 · ${esc(dShort(p.at))} 갱신</small></span><span class="pxv"><b>¥${fmt(p.med30)}</b><small>약 ${fmt(p.med30*RATES.JPY)}원</small>${chgTag(ch)}</span>${sparkSvg(s)}</button>
+    ${open?`<div class="pxbody">${s.length>=2?chartSvg(s,rj):`<p class="pxwait"><b>아직 데이터가 부족해요</b>주별 기록이 2주 이상 쌓이면 그래프가 그려져요.${s.length?` 지금은 ${esc(s[0][0].slice(5).replace("-","."))}주 ${s[0][2]}건 · 중앙값 ¥${fmt(s[0][1])}만 있어요.`:""}</p>`}
+      <p class="pxnote">주별 중앙값이에요 (묶음·가품·파손 제외). 아래 숫자는 그 주에 팔린 건수예요.</p>
+      <div class="pxbtn"><button type="button" class="plain-btn" data-pxinfo="${esc(i.id)}">상품 정보</button>${p.link&&p.link.sold&&mqOf(i)?`<a class="plain-btn" href="${esc(p.link.sold+encodeURIComponent(mqOf(i)))}" target="_blank" rel="noopener">메루카리에서 보기 ${ic("go","i sm")}</a>`:""}</div></div>`:""}</div>`}).join("")+(a.length>PXLIM?`<button type="button" class="plain-btn pxmore" data-pxmore="1">더 보기</button>`:"")}
+function renderPrice(){const at=Object.values(PRICE).map(p=>p.at||"").sort().pop()||"";
+  return `<div class="pxpage"><p class="pxlead">메루카리 시세 · 30일 중앙값${at?` · ${esc(at.replace(/-/g,"."))} 갱신`:""}</p>
+  <div class="pxtools"><label class="searchbar pxsearch"><svg class="i sm"><use href="#i-search"/></svg><input id="pxq" type="search" placeholder="시세 검색 (예: 마스코트, 하치와레)" value="${esc(PXQ)}" aria-label="시세 검색"></label>
+  <div class="ownseg pxseg" role="group" aria-label="보기">${[["all","전체"],["wish","내 위시"],["bought","내 토벌"]].map(([k,l])=>`<button type="button" data-pxf="${k}" aria-pressed="${PXF===k}">${l}</button>`).join("")}</div></div>
+  <div id="pxRows">${pxRowsHtml()}</div></div>`}
+const pxRefresh=()=>{const r=$("pxRows");if(r)r.innerHTML=pxRowsHtml()};
+document.addEventListener("click",e=>{if(state.status!=="price")return;
+  const h=e.target.closest("[data-pxid]");if(h){PXOPEN=PXOPEN===h.dataset.pxid?null:h.dataset.pxid;pxRefresh();return}
+  const f=e.target.closest("[data-pxf]");if(f){PXF=f.dataset.pxf;PXLIM=60;document.querySelectorAll("[data-pxf]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pxf===PXF));pxRefresh();return}
+  const m=e.target.closest("[data-pxmore]");if(m){PXLIM+=60;pxRefresh();return}
+  const o=e.target.closest("[data-pxinfo]");if(o){const it=state.items.find(x=>x.id===o.dataset.pxinfo);if(it)openForm(it)}});
+let pxT;document.addEventListener("input",e=>{if(e.target.id!=="pxq")return;clearTimeout(pxT);pxT=setTimeout(()=>{PXQ=e.target.value;PXLIM=60;pxRefresh()},150)});
 function setStatus(s){if(s==="mine")s=MINE_LAST||"wish";if(s==="feed")s=FEED_LAST||"news";if(FEED.includes(s))FEED_LAST=s;state.status=s;saveUi();render();try{document.querySelector(".main").scrollTo({top:0});window.scrollTo({top:0})}catch(e){}}
 $("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)setStatus(b.dataset.s)});
-$("subNav").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b&&b.dataset.s!==state.status)setStatus(b.dataset.s)});
+$("subNav").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b&&b.getAttribute("aria-selected")!=="true")setStatus(b.dataset.s)});
 $("sideTabs").addEventListener("click",e=>{const b=e.target.closest(".sitem");if(b)setStatus(b.dataset.s)});
 document.querySelector(".widget").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setStatus(b.dataset.s)});
 function kindArrows(){const r=$("kindRow");if(!r)return;if(r.scrollWidth<=r.clientWidth+4&&r.scrollLeft){r.style.scrollBehavior="auto";r.scrollLeft=0;r.style.scrollBehavior=""}const b=r.parentNode;b.querySelector(".karr.l").hidden=r.scrollLeft<4;b.querySelector(".karr.r").hidden=r.scrollLeft+r.clientWidth>=r.scrollWidth-4}

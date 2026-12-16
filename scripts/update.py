@@ -783,6 +783,29 @@ def build_rank(items):
       "min":DAY_MIN,"observed":seen,"held":held,"ambiguous":amb,"unreleased":unrel,
       "real":real,"rising":{"status":"미집계","reason":"좋아요 수·신규 출품 수를 수집하지 않아 산정하지 않음"},"upcoming":up[:12]}
 
+# ---------- 상품별 시세 그래프 (주 단위) ----------
+#  · data/price_listings.json 의 판매완료 매물 중 제외 규칙을 통과한 'ok'만, 판매일(soldAt)이 있는 것만
+#  · 같은 매물이 두 상품에 걸리면 어느 쪽인지 몰라서 양쪽 모두에서 뺌
+#  · 월요일 시작 주마다 [주 시작일, 중앙값(엔), 건수] · 없는 주는 만들지 않음 (값을 채워 넣지 않음)
+def build_price_series(L):
+    import datetime as _dt
+    owner={}
+    for iid,bag in L.items():
+        for lid,l in bag.items():
+            if l.get("status")=="sold" and l.get("cls")=="ok" and l.get("soldAt"): owner.setdefault(lid,set()).add(iid)
+    out={}
+    for iid,bag in L.items():
+        W={}
+        for lid,l in bag.items():
+            if lid not in owner or len(owner[lid])>1 or iid not in owner[lid]: continue
+            try: d=_dt.date.fromisoformat(l["soldAt"][:10])
+            except Exception: continue
+            if not l.get("price"): continue
+            wk=(d-_dt.timedelta(days=d.weekday())).isoformat()
+            W.setdefault(wk,[]).append(l["price"])
+        if W: out[iid]=[[wk,int(statistics.median(ps)),len(ps)] for wk,ps in sorted(W.items())]
+    return out
+
 def update_market(catalog,added,extra,market,limit):
     items=[dict(i) for i in catalog["items"]+added+extra]
     _FY=load("fix_yaha.json",{})   # 야하에서 가져온 일본어 이름도 검색어로
@@ -1092,7 +1115,7 @@ def bundle():
         i["series"]=official_series(i)   # 시리즈는 치이카와샵 공식 시리즈만
     try: RK=build_rank(c["items"]+ex)
     except Exception as e: print("일일 순위 실패",e);RK=None
-    data={"catalog":c,"rankDay":RK,"market":load("market.json",{}),"price":load("price.json",{}),"priceHist":load("price_history.json",{}),"mergeMeta":load("merge_meta.json",{}),"extra":ex,"restock":load("restock.json",{"items":[]}),"hidden":[h for h in load("hidden.json",[]) if not h.startswith(("tbx-","tm-"))],"dup":load("dup.json",{}),"updated":load("sync.json",{}).get("lastRun",""),"feed":load("feed.json",{})}
+    data={"catalog":c,"rankDay":RK,"market":load("market.json",{}),"price":load("price.json",{}),"priceHist":load("price_history.json",{}),"priceSeries":build_price_series(load("price_listings.json",{})),"mergeMeta":load("merge_meta.json",{}),"extra":ex,"restock":load("restock.json",{"items":[]}),"hidden":[h for h in load("hidden.json",[]) if not h.startswith(("tbx-","tm-"))],"dup":load("dup.json",{}),"updated":load("sync.json",{}).get("lastRun",""),"feed":load("feed.json",{})}
     with open(D("bundle.js.tmp"),"w",encoding="utf-8") as f: f.write("window.DOGAM_DATA="+json.dumps(data,ensure_ascii=False,separators=(",",":"))+";\n")
     os.replace(D("bundle.js.tmp"),D("bundle.js"))
     print("bundle.js 작성",os.path.getsize(D("bundle.js"))//1024,"KB")
