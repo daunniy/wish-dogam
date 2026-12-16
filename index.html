@@ -2278,7 +2278,7 @@ html:root[data-theme="light"],html:root[data-theme="light"][data-skin]{
   --mint:#f2f4f6;--lemon:#f2f4f6;--lav:#f2f4f6;
   --edge:#e5e8eb;--line:#e5e8eb;--sep:#e5e8eb;--win-edge:rgba(0,0,0,.08);--gridc:transparent;--dot:transparent;--pat:none;
   --label:#191f28;--label2:#6b7684;--label3:#8b95a1;--brown:#191f28;--ink:#191f28;--sub:#6b7684;
-  --pink:#191f28!important;--tint:#8a6d3b!important;--on-tint:#fff;
+  --pink:#191f28!important;--tint:#191f28!important;--on-tint:#fff;
   --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 20px rgba(0,0,0,.04);
   --ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.32,.72,0,1);
 }
@@ -2291,7 +2291,7 @@ html[data-theme="light"] .sitem[aria-current="true"]{background:#191f28!importan
 html[data-theme="light"] :is(.kchip,.fchip,.pill,.ownseg button,.seg button,.evtabs button,.nwtabs button,.pmode button)[aria-pressed="true"],html[data-theme="light"] #fStatus button[aria-pressed="true"]{background:#191f28!important;border-color:#191f28!important;color:#fff!important;box-shadow:none!important}
 html[data-theme="light"] :is(.kchip,.fchip,.pill,.ownseg button,.seg button,.evtabs button,.nwtabs button,.pmode button)[aria-pressed="true"] *,html[data-theme="light"] #fStatus button[aria-pressed="true"] *{color:inherit!important}
 html[data-theme="light"] .dbtn.main,html[data-theme="light"] #fLinks a.dbtn.main{background:#191f28!important;border-color:#191f28!important;color:#fff!important}
-html[data-theme="light"] .card .hb:not(.pb)[aria-pressed="true"]{color:#8a6d3b!important}
+html[data-theme="light"] .card .hb:not(.pb)[aria-pressed="true"]{color:#191f28!important}
 html[data-theme="light"] .card .ob[aria-pressed="true"]{background:#191f28!important;color:#fff!important;box-shadow:none!important}
 html[data-theme="light"] .xpbar i{background:#191f28!important}
 html[data-theme="light"] .kbtn{background:#FEE500!important;color:#191919!important}
@@ -2319,6 +2319,18 @@ html[data-theme="light"] .fnav{background:rgba(255,255,255,.9);-webkit-backdrop-
 html[data-theme="light"] :is(#cartBtn,#userBtn,#moreBtn),html[data-theme="light"] .toolbar .tb-btns > .iconbtn,html[data-theme="light"] .toolbar .tb-btns .tbmore > .iconbtn,html[data-theme="light"] .iconbtn{background:#f2f4f6!important;color:#191f28!important;box-shadow:none!important;border:0!important}
 html[data-theme="light"] .iconbtn *,html[data-theme="light"] :is(#cartBtn,#userBtn,#moreBtn) *{color:inherit!important}
 html[data-theme="light"] .hello{border:1px solid var(--edge)!important;box-shadow:none!important}
+/* 레벨 카드: 단순하게, 레벨마다 치이카와 친구 */
+.lv2 .lvhead{display:flex;align-items:center;gap:14px}
+.lv2 .lvav{flex:none;width:60px;height:60px;border-radius:50%;overflow:hidden;background:var(--fill);box-shadow:0 0 0 1px var(--edge)}
+.lv2 .lvav img{width:100%;height:100%;object-fit:cover;display:block}
+.lv2 .lvt{min-width:0}.lv2 .lvn{font-size:13px;font-weight:600;color:var(--label2)}
+.lv2 h2{margin:2px 0 0;font-size:24px;font-weight:800;letter-spacing:-.4px;color:var(--label)}
+.lv2 .xpbar{height:8px;margin:18px 0 10px}
+.lv2 .lvnext{margin:0;font-size:13.5px;color:var(--label2)}.lv2 .lvnext b{color:var(--label);font-weight:700}
+.lv2 .lvstats b{color:var(--label)!important}
+.lvcard.lv2{background:var(--card)!important}
+/* 모바일 창 위 손잡이 모양 빼기 */
+.grab{display:none!important}
 </style>
 </head>
 <body>
@@ -3703,7 +3715,9 @@ const SHELF_MAX=12;   // 진열장에 처음 보이는 개수 (더보기 누르�
 let shelfBg="white";try{shelfBg=localStorage.getItem("wishdogam-shelfbg")||"white"}catch(e){}if(shelfBg==="pink")shelfBg="theme";
 const SHELF_BGS=[["white","화이트"],["theme","테마색"],["wood","우드"],["night","밤하늘"]];
 const LV=[0,50,150,300,500,800,1200,1700,2300,3000,4000];
-const LV_NAME=["새싹 토벌가","풀뽑기 견습생","풀뽑기 검정 5급","꼬마 토벌가","토벌 검정 3급","씩씩한 토벌가","토벌 검정 1급","베테랑 토벌가","토벌 마스터","전설의 토벌가"];
+/* 레벨마다 치이카와 친구 한 명 + 칭호 */
+const LV_NAME=["풀뽑기 새내기","풀뽑기 검정 5급","풀뽑기 검정 3급","꼬마 토벌대","토벌대 신입","열혈 토벌대원","든든한 토벌대원","토벌 장비 장인","최강 토벌대","토벌 랭킹 1위"];
+const LV_CH=["치이카와","하치와레","우사기","모몽가","쿠리만쥬","시사","카니","갑옷씨","장수풍뎅이","랏코"];
 const dayKey=t=>{const d=new Date(t);return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
 const topOf=(a,f)=>{const c={};a.forEach(i=>{const k=f(i);if(k)c[k]=(c[k]||0)+1});return Object.entries(c).sort((x,y)=>y[1]-x[1])};
 function badgesOf(){
@@ -3732,17 +3746,19 @@ function levelOf(){
   const b=byStatus("bought").length,p=byStatus("pass").length,bd=badgesOf().filter(x=>x[3]).length;
   const xp=b*20+p*10+bd*20;let lv=0;while(lv<LV.length-1&&xp>=LV[lv+1])lv++;
   const max=lv>=LV.length-1;const next=max?LV[lv]:LV[lv+1];
-  return {b,p,bd,xp,lv:lv+1,name:LV_NAME[Math.min(lv,LV_NAME.length-1)],cur:LV[lv],next,max};
+  const k=Math.min(lv,LV_NAME.length-1),k2=Math.min(lv+1,LV_NAME.length-1);
+  return {b,p,bd,xp,lv:lv+1,name:LV_NAME[k],ch:LV_CH[k],nextName:LV_NAME[k2],nextCh:LV_CH[k2],cur:LV[lv],next,max};
 }
 function meLevel(){
   const L=levelOf();const pct=L.max?100:(L.xp-L.cur)/(L.next-L.cur)*100;
   const bs=badgesOf();
-  return `<section class="mecard lvcard"><div class="lvtop"><div><span class="mk">나의 토벌 레벨</span><h2>Lv. ${L.lv} <span>${L.name}</span></h2></div><span class="lvic">${ic("spear")}</span></div>
+  const left=L.next-L.xp,needB=Math.ceil(left/20),needP=Math.ceil(left/10);
+  const av=n=>AV[n]?`<img src="${AV[n]}" alt="${esc(n)}">`:"";
+  return `<section class="mecard lvcard lv2"><div class="lvhead"><span class="lvav">${av(L.ch)}</span><div class="lvt"><span class="lvn">Lv.${L.lv} · ${esc(L.ch)}</span><h2>${esc(L.name)}</h2></div></div>
   <div class="xpbar"><i style="width:${Math.max(pct,2)}%"></i></div>
-  <div class="xprow"><b>${fmt(L.xp)} / ${fmt(L.next)} XP</b><span>${L.max?"최고 레벨이에요!":`다음 레벨까지 ${fmt(L.next-L.xp)} XP`}</span></div>
+  <p class="lvnext">${L.max?"최고 레벨이에요! 랏코처럼 토벌 랭킹 1위":`다음은 <b>${esc(L.nextCh)} · ${esc(L.nextName)}</b> · 토벌 ${needB}개 또는 방어 ${needP}개 더`}</p>
   <div class="lvstats"><div><b>${L.b}<small>개</small></b><span>토벌</span></div><div><b>${fmt(Math.round(sum(byStatus("pass"))/10000*10)/10)}<small>만원</small></b><span>아낀 돈</span></div><div><b>${L.bd}<small>/${bs.length}</small></b><span>배지</span></div></div>
-  ${(()=>{const m=meStyle().match(/<h2>([^<]+)<\/h2>/);return m?`<p class="mytype">나는 <b>${m[1]}</b></p>`:""})()}
-  <details class="mefold"><summary>배지 ${L.bd}/${bs.length}</summary><div class="badges">${bs.map(([n,d,icn,on])=>`<div class="bdg ${on?"on":""}" title="${esc(d)}"><span class="bi">${ic(icn)}</span><b>${esc(n)}</b><small>${esc(d)}</small></div>`).join("")}</div></details></section>`;
+  <details class="mefold"><summary>배지 보기</summary><div class="badges">${bs.map(([n,d,icn,on])=>`<div class="bdg ${on?"on":""}" title="${esc(d)}"><span class="bi">${ic(icn)}</span><b>${esc(n)}</b><small>${esc(d)}</small></div>`).join("")}</div></details></section>`;
 }
 function shelfItems(){return byStatus("bought").slice().sort((x,y)=>((x.shelf??1e9)-(y.shelf??1e9))||((x.decidedAt||0)-(y.decidedAt||0)))}
 function meShelf(){
