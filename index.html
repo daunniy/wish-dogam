@@ -2508,6 +2508,17 @@ button,a,[role="button"],input,select,label{touch-action:manipulation}
   .toolbar .tb-btns{position:relative;z-index:5}
 }
 .ufv[aria-pressed="true"]{background:#fff!important;border-color:#191f28!important;box-shadow:inset 0 0 0 1px #191f28!important}
+
+/* 도감 카드: 하트·토벌·분류는 마우스 올렸을 때만 (눌러 둔 건 계속 보임) */
+@media (hover:hover){
+  .grid .card .hb:not([aria-pressed="true"]),.grid .card .ob:not([aria-pressed="true"]),.grid .card .ph .cat{opacity:0;transition:opacity .2s ease}
+  .grid .card:hover .hb,.grid .card:hover .ob,.grid .card:hover .ph .cat,.grid .card:focus-within .hb,.grid .card:focus-within .ob{opacity:1}
+}
+/* 도감 좌우 여백 넉넉하게 */
+@media (min-width:900px){html[data-theme="light"] .main{padding-left:64px!important;padding-right:64px!important}}
+@media (min-width:1400px){html[data-theme="light"] .main{padding-left:96px!important;padding-right:96px!important}}
+@media (max-width:899px){html[data-theme="light"] .main{padding-left:20px!important;padding-right:20px!important}}
+.evbadge2.on{background:#191f28!important;color:#fff!important}
 </style>
 </head>
 <body>
@@ -3310,7 +3321,6 @@ function runGacha(){const pool=(recProfile().n>=2?recPicks(80):state.items.filte
 function renderHome(){clearInterval(HERO_T);const all=state.items;const today=daysAgo(0),d45=daysAgo(45),d120=daysAgo(120);
   const fresh=all.filter(i=>{const r=relD(i);return r&&r<=today&&r>=d45&&!i.upcoming}).sort((a,b)=>relD(b).localeCompare(relD(a)));
   const fav=favChar();const favNew=fav?all.filter(i=>hasChar(i,fav)&&relD(i)>=d120&&relD(i)<=today).sort((a,b)=>relD(b).localeCompare(relD(a))):[];
-  const P=recProfile();const recAll=recPicks(60);
   const W=byStatus("wish"),B=byStatus("bought"),S=byStatus("pass");
   let h=`<div class="home">`;
 
@@ -3320,7 +3330,8 @@ function renderHome(){clearInterval(HERO_T);const all=state.items;const today=da
   const IM=new Map(all.map(i=>[i.id,i]));const rk=((RANKD&&RANKD.real)||[]).map(r=>[r,IM.get(r.id)]).filter(x=>x[1]).slice(0,6);
   h+=`<div id="rsSlot">${state.loaded?restockHTML():""}</div>`;
   h+=`<div class="ysplit">`;
-  if(RANKD)h+=`<section class="hsec yrank"><div class="yhh"><h3>일일 순위</h3><span>메루카리 거래량 · ${esc(RANKD.day)}</span><button type="button" class="hmore" data-rankd="1">자세히 ›</button></div>
+  if(!RANKD)h+=`<section class="hsec yrank"><div class="yhh"><h3>일일 순위</h3><span>메루카리 거래량</span></div><p class="rkhold"><b>순위 준비 중</b>거래 기록이 모이면 여기에 순위가 나와요.</p></section>`;
+  else h+=`<section class="hsec yrank"><div class="yhh"><h3>일일 순위</h3><span>메루카리 거래량 · ${esc(RANKD.day)}</span><button type="button" class="hmore" data-rankd="1">자세히 ›</button></div>
     ${rk.length?`<ol class="yrl">${rk.map(([r,x])=>`<li class="yr recc${r.rank<=3?" top":""}" data-rid="${esc(x.id)}" role="button" tabindex="0"><span class="yrn">${r.rank}</span><span class="yrt">${imgHtml(x)}</span><span class="yrb"><b>${esc(x.name)}</b><small>${rkChg(r)} · 중앙값 ¥${fmt(r.med)}</small></span><span class="yvol"><b>${fmt(r.n)}</b><small>건 거래</small></span></li>`).join("")}</ol><p class="rknote">어제 하루 판매완료 건수 기준이에요</p>`:`<p class="rkhold"><b>순위 보류</b>${esc(RANKD.day)}에 ${RANKD.min}건 이상 거래된 상품이 아직 없어요.</p>`}</section>`;
   const fr=uniqLine(fresh,40);
   if(fr.length){const per=6,pages=Math.ceil(fr.length/per);NEWPG=Math.min(NEWPG,pages-1);const pg=fr.slice(NEWPG*per,NEWPG*per+per);
@@ -3328,10 +3339,6 @@ function renderHome(){clearInterval(HERO_T);const all=state.items;const today=da
     <div class="ynl">${pg.map(x=>`<div class="yn recc" data-rid="${esc(x.id)}" role="button" tabindex="0"><span class="yrt">${imgHtml(x)}</span><span class="yrb"><span class="ytag${soldOut(x)?" so":""}">${soldOut(x)?"품절":"신상품"}</span><b>${esc(x.name)}</b><small>${md(relD(x))} 발매</small></span><span class="yrp ynp">${x.price?(x.currency==="JPY"?`<b>¥${fmt(x.price)}</b><small>약 ${fmt(krw(x))}원</small>`:x.currency==="CNY"?`<b>CN¥${fmt(x.price)}</b><small>약 ${fmt(krw(x))}원</small>`:`<b>${fmt(krw(x))}원</b>`):""}</span></div>`).join("")}</div>
     <div class="ynf"><span>매일 자동으로 새로 고쳐져요</span><button type="button" class="hmore" data-hmore="new">신상품 전체 보기 ›</button></div></section>`}
   h+=`</div>`;
-  if(recAll.length||wishHot(1).length){const n=6,pages=Math.max(1,Math.floor(recAll.length/n)),off=(REC_OFF%pages)*n;const hot=wishHot(2),hs=new Set(hot.map(i=>i.id));const rec=hot.concat(recAll.filter(i=>!hs.has(i.id)).slice(off,off+n)).slice(0,n);
-    h+=`<section class="hsec hrec"><div class="hh"><h3>${ic("spark")}내 취향 추천</h3><button type="button" class="hmore" data-hmore="rec">더 보기 ›</button></div>
-    <div class="rgrid">${rec.map((x,k)=>tile(x,"rt",`<span class="cn">${esc(x.name)}</span>${hs.has(x.id)?`<span class="rhot">메루카리 거래 많아요</span>`:""}`).replace('class="rt recc"',`class="rt recc" style="--d:${k*60}ms"`)).join("")}</div></section>`}
-  else h+=`<section class="hsec hempty"><div class="hh"><h3>내 취향 추천</h3></div><p>위시나 토벌을 2개 이상 담으면, 좋아하는 캐릭터·시리즈를 보고 굿즈를 골라 드려요.</p><button type="button" class="hmore" data-hmore="all">도감 보러 가기 ›</button></section>`;
   h+=calHTML();
 
   requestAnimationFrame(homeFx);
@@ -3403,7 +3410,7 @@ function renderTop(){
   const t=TABS.find(x=>x[0]===state.status);
   const v=visible();
   $("title").textContent=(MINE.includes(state.status)?"내 굿즈":t[1])+(state.cat!=="all"?` · ${state.cat}`:"");
-  updSubtitle=()=>{const v=visible();$("subtitle").innerHTML=state.status==="home"?`신상 · 재입고 · 내 취향 추천`:state.status==="me"?`토벌 레벨 · 수집 성향 · 토벌 일지`:state.status==="news"?`공식 사이트에 올라온 치이카와 최신 소식 · 공식 계정·사이트 바로가기`:state.status==="events"?`팝업·예약·발매 일정 한눈에`:VIEW==="dex"?``:`${v.length}개 · 합계 <b>${fmt(sum(v))}원</b>`};updSubtitle();
+  updSubtitle=()=>{const v=visible();$("subtitle").innerHTML=state.status==="home"?`신상 · 재입고 · 내 취향 추천`:state.status==="me"?`토벌 레벨 · 수집 성향 · 토벌 일지`:state.status==="news"?`공식 사이트에 올라온 치이카와 최신 소식 · 공식 계정·사이트 바로가기`:state.status==="events"?`팝업·이벤트 일정 한눈에`:VIEW==="dex"?``:`${v.length}개 · 합계 <b>${fmt(sum(v))}원</b>`};updSubtitle();
   if(MINE.includes(state.status))MINE_LAST=state.status;
   {const sn=$("subNav"),on=FEED.includes(state.status);sn.hidden=!on;sn.innerHTML=on?[["news","소식"],["events","일정"]].map(([k,l])=>`<button type="button" role="tab" data-s="${k}" aria-selected="${state.status===k}">${l}</button>`).join(""):""}
   $("tabs").innerHTML=NAVT.map(([k,l,icn])=>`<button type="button" class="tab" data-s="${k}" ${navOn(k)?'aria-current="page"':""}>${ic(icn)}${l}</button>`).join("");
@@ -3860,25 +3867,28 @@ const dayN=x=>{const t=String(x).slice(0,10).split("-");return Date.UTC(+t[0],+t
 const evDD=x=>{const n=dayN(x)-dayN(kstDay());return n===0?"D-DAY":n>0?`D-${n}`:""};
 const evPast=at=>at.length>10?at<=kstMin():at<kstDay();   // 날짜만 있는 일정은 당일까지 진행 중으로 봄
 const EVKIND={open:"신청·오픈",close:"신청 마감",result:"당첨 발표"};
-const evCat=e=>/쿠지|くじ/.test(e.title)?"kuji":e.t==="발매"?"new":e.t==="예약"?"pre":"event";
-const EVFIL=[["all","전체"],["new","신상품"],["pre","예약판매"],["restock","재입고"],["up","출시 예정"],["event","이벤트"],["kuji","쿠지"]];
+/* 일정 탭에는 직접 가는 일정만: 팝업·매장 오픈, 입장 예약, 오프라인 이벤트(그리팅·워크숍 등). 굿즈 발매·온라인 판매·특전·SNS 캠페인은 뺌 */
+const evKeep=e=>e.t==="팝업"||(e.t==="예약"&&/입장|정리권|입점/.test(e.title))||(e.t==="이벤트"&&!/특전|캠페인|스탬프|티켓|X /.test(e.title));
+const evCat=e=>e.t==="이벤트"?"event":"popup";
+const EVFIL=[["all","전체"],["popup","팝업·매장"],["event","이벤트"]];
 const evSrc=u=>/(^|\.)x\.com|twitter\.com/.test(u)?"공식 SNS 공지":"공식 출처";
 function renderEvents(){
+  if(!EVFIL.some(f=>f[0]===EVF))EVF="all";
   const E=(window.DOGAM_EVENTS||{items:[]}),today=kstDay();
   const D=x=>new Date(x+(x.length===10?"T00:00":""));
   const md=x=>{const d=D(x);return `${d.getMonth()+1}.${d.getDate()}(${"일월화수목금토"[d.getDay()]})`};
   const hm=x=>x.length>10?` ${x.slice(11,16)}`:"";
   const st=e=>today<e.s?"soon":today>e.e?"end":"on";
   const R=[["kr","한국"],["jp","일본"],["tw","대만·중국"]];
-  const live=e=>st(e)!=="end";
+  const live=e=>st(e)!=="end"&&evKeep(e);
   const cnt=r=>E.items.filter(e=>e.r===r&&live(e)).length;
   const inReg=E.items.filter(e=>e.r===EVR&&live(e));
   const upItems=()=>state.items.filter(i=>i.upcoming&&!i.hidden&&(!relD(i)||relD(i).replace(/\./g,"-")>=today)).sort((a,b)=>(relD(a)||"9999").localeCompare(relD(b)||"9999")||String(a.series||"").localeCompare(String(b.series||"")));
   const fc=k=>k==="up"?upItems().length:k==="all"?inReg.length:k==="restock"?(EVR==="jp"?restockRows().length:0):inReg.filter(e=>evCat(e)===k).length;
   const list=inReg.filter(e=>EVF==="all"||evCat(e)===EVF).sort((a,b)=>a.s.localeCompare(b.s)||a.e.localeCompare(b.e));   // 날짜 오름차순
-  const ups=E.items.flatMap(e=>(e.bk||[]).map(b=>({e,b}))).filter(x=>(x.b.k||"open")==="open"&&!evPast(x.b.at)).sort((a,b)=>a.b.at.localeCompare(b.b.at)).slice(0,3);
+  const ups=E.items.filter(evKeep).flatMap(e=>(e.bk||[]).map(b=>({e,b}))).filter(x=>(x.b.k||"open")==="open"&&!evPast(x.b.at)).sort((a,b)=>a.b.at.localeCompare(b.b.at)).slice(0,3);
   const when=x=>{const dd=evDD(x);return dd==="D-1"?"내일":dd};
-  const upH=ups.length?`<section class="evup2"><h3>⏰ 다가오는 예약 오픈</h3><ul>${ups.map(({e,b})=>{const d=D(b.at);const w=when(b.at.slice(0,10))||"진행 중";return `<li><a href="${esc(e.vl||e.link||"#")}" target="_blank" rel="noopener"><span class="eud"><b>${d.getMonth()+1}.${d.getDate()}</b><small>${"일월화수목금토"[d.getDay()]}${hm(b.at)}</small></span><span class="eut"><b>${esc(e.title)}</b><small>${esc(b.l)}${e.via?` · ${esc(e.via)}`:""}</small></span><em class="${w==="D-DAY"||w==="내일"?"hot":""}">${w}</em></a></li>`}).join("")}</ul></section>`:"";
+  const upH=ups.length?`<section class="evup2"><h3>다가오는 예약 오픈</h3><ul>${ups.map(({e,b})=>{const d=D(b.at);const w=when(b.at.slice(0,10))||"진행 중";return `<li><a href="${esc(e.vl||e.link||"#")}" target="_blank" rel="noopener"><span class="eud"><b>${d.getMonth()+1}.${d.getDate()}</b><small>${"일월화수목금토"[d.getDay()]}${hm(b.at)}</small></span><span class="eut"><b>${esc(e.title)}</b><small>${esc(b.l)}${e.via?` · ${esc(e.via)}`:""}</small></span><em class="${w==="D-DAY"||w==="내일"?"hot":""}">${w}</em></a></li>`}).join("")}</ul></section>`:"";
   const card=e=>{const s=st(e);const one=e.s===e.e;
     const sel=["kr","jp","tw"].indexOf(e.r);const ph=e.img?`<div class="evimg"><img src="${esc(e.img)}" alt="" loading="lazy" style="object-position:${e.pos||"50% 40%"}"></div>`:`<div class="evimg ph p${sel}">${["치이카와","하치와레","우사기"].map(n=>AV[n]?`<img src="${AV[n]}" alt="">`:"").join("")}</div>`;
     const bk=e.bk||[],nx=bk.find(x=>!evPast(x.at)),idx=E.items.indexOf(e);
