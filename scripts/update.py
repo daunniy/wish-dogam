@@ -670,7 +670,7 @@ def mkt_job(it):
         "m":[[t[2],t[3],t[1],day(t[0])] for t in top]}   # 계산에 쓴 메루카리 매물 (화면에서 직접 확인용)
 
 
-# ---------- 메루카리 주간 순위 (관측 기반) ----------
+# ---------- 메루카리 관측 기록 (예전 주간 순위용 · 메루카리 자동 수집이 꺼져 있어 지금은 쓰지 않음) ----------
 #  · 집계 주: 월요일 00:00 ~ 일요일 24:00 (한국·일본 시간)
 #  · 시세 조회 때 걸러낸 '판매완료' 매물의 ID·시각·가격을 이번 주 것만 모아 둠 (data/rank_obs.json)
 #  · 시각은 메루카리의 updated 값 → 판매완료 시각으로 확정할 수 없어서 '관측 기반 추정'
@@ -721,31 +721,53 @@ def rank_table(obs_items,ws,we,I):
         if len(ps)!=prevn: r=k+1;prevn=len(ps)
         out.append((r,iid,ps,e))
     return out,held,len(amb),unrel
+# ---------- 메루카리 일일 순위 (거래량 기준) ----------
+#  · 집계일: 어제 하루 (한국·일본 시간 00:00~24:00) · 오늘은 아직 끝나지 않아서 확정된 어제로 셈
+#  · 거래량 = 그날 판매완료된 매물 수 (data/price_listings.json · 사람이 직접 확인해 넣은 매물 중 제외 규칙을 통과한 'ok'만, 판매일이 있는 것만)
+#  · 같은 매물이 두 상품에 걸리면 어느 쪽인지 알 수 없어 양쪽 모두에서 뺌 · 출시 전 상품 제외
+#  · 거래량이 DAY_MIN건 미만이면 순위에 넣지 않음 · 변동은 그 전날 순위와 비교
+DAY_MIN=2
+def day_table(L,day,I):
+    owner={}
+    for iid,bag in L.items():
+        for lid,l in bag.items():
+            if l.get("status")=="sold" and l.get("cls")=="ok" and l.get("soldAt")==day: owner.setdefault(lid,set()).add(iid)
+    amb={lid for lid,o in owner.items() if len(o)>1}
+    rows=[];held=0;unrel=0;seen=0
+    for iid,bag in L.items():
+        it=I.get(iid)
+        if not it: continue
+        ps=[l["price"] for lid,l in bag.items() if lid in owner and lid not in amb and iid in owner[lid]]
+        if not ps: continue
+        seen+=1
+        if not _released(it): unrel+=1;continue
+        if len(ps)<DAY_MIN: held+=1;continue
+        rows.append((iid,ps))
+    rows.sort(key=lambda x:(-len(x[1]),-statistics.median(x[1]),x[0]))   # 거래량 많은 순 · 같으면 거래가 높은 순
+    out=[];prevn=None;r=0
+    for k,(iid,ps) in enumerate(rows):
+        if len(ps)!=prevn: r=k+1;prevn=len(ps)
+        out.append((r,iid,ps))
+    return out,held,len(amb),unrel,seen
 def build_rank(items):
     I={i["id"]:i for i in items}
-    RO=load("rank_obs.json",{});H=load("rank_hist.json",{})
-    pv=RO.get("prev")
-    if pv and pv.get("week") and pv["week"] not in H:   # 지난주 최종 순위 저장 (전주 대비 변동용)
-        t,_,_,_=rank_table(pv["items"],pv["start"],pv["start"]+7*86400,I)
-        H[pv["week"]]={"rank":{iid:r for r,iid,_,_ in t},"at":kday(time.time(),"%Y.%m.%d %H:%M")}
-        save("rank_hist.json",H)
-    ws=week_start();we=ws+7*86400
-    if RO.get("start")!=ws: RO={"items":{}}
-    prev_week=kday(ws-7*86400);PH=(H.get(prev_week) or {}).get("rank")
-    t,held,amb,unrel=rank_table(RO.get("items",{}),ws,we,I)
+    L=load("price_listings.json",{})
+    now=time.time();day=kday(now-86400,"%Y-%m-%d");pday=kday(now-2*86400,"%Y-%m-%d")
+    t,held,amb,unrel,seen=day_table(L,day,I)
+    pt,_,_,_,pseen=day_table(L,pday,I)
+    PH={iid:r for r,iid,_ in pt} if pseen else None   # 전날 거래 기록이 아예 없으면 변동 비교 안 함
     real=[]
-    for r,iid,ps,e in t[:30]:
+    for r,iid,ps in t[:30]:
         it=I[iid];med=int(statistics.median(ps))
         retail=float(it.get("price") or 0) if (it.get("currency")=="JPY" and not it.get("priceEst") and not it.get("noPrice")) else 0
         P=mk_plan(it)
         real.append({"id":iid,"rank":r,"prev":(PH.get(iid) if PH else None),
           "change":(None if PH is None else (PH[iid]-r if iid in PH else "new")),
-          "n":len(ps),"cap":bool(e.get("cap")),"newList":None,"med":med,"lo":min(ps),"hi":max(ps),
+          "n":len(ps),"med":med,"lo":min(ps),"hi":max(ps),
           "retail":int(retail) if retail else None,"cur":"JPY" if retail else None,
           "prem":round(med/retail-1,3) if retail else None,
           "link":("https://jp.mercari.com/search?status=sold_out&keyword="+urllib.parse.quote(P["kw"])) if P else None,
-          "seen":e.get("seen",[]),
-          "rel":"낮음" if (e.get("cap") or len(ps)<5) else "보통"})
+          "rel":"낮음" if len(ps)<5 else "보통"})
     G={}
     for i in items:
         r=(i.get("released") or "")[:10]
@@ -756,8 +778,9 @@ def build_rank(items):
         g=G.setdefault(key,{"id":i["id"],"released":r,"name":key[1],"count":0})
         g["count"]+=1
     up=sorted(G.values(),key=lambda x:(x["released"],-x["count"],x["name"]))
-    return {"period":[kday(ws),kday(we-1)],"updated":kday(time.time(),"%Y.%m.%d %H:%M"),"basis":"메루카리 판매완료 매물 관측 (시각은 매물 수정 시각 기준 · 판매완료 시각 미확인 → 추정치)",
-      "min":RANK_MIN,"observed":len(RO.get("items",{})),"held":held,"ambiguous":amb,"unreleased":unrel,"prevWeek":prev_week if PH else None,
+    return {"day":day.replace("-","."),"prevDay":pday.replace("-",".") if PH is not None else None,"updated":kday(now,"%Y.%m.%d %H:%M"),
+      "basis":"메루카리 판매완료 매물 중 직접 확인해 등록한 것 (판매일 기준 · 묶음·가품·파손 매물 제외)",
+      "min":DAY_MIN,"observed":seen,"held":held,"ambiguous":amb,"unreleased":unrel,
       "real":real,"rising":{"status":"미집계","reason":"좋아요 수·신규 출품 수를 수집하지 않아 산정하지 않음"},"upcoming":up[:12]}
 
 def update_market(catalog,added,extra,market,limit):
@@ -1068,8 +1091,8 @@ def bundle():
         i["kind"]=kind_of(i,tt)
         i["series"]=official_series(i)   # 시리즈는 치이카와샵 공식 시리즈만
     try: RK=build_rank(c["items"]+ex)
-    except Exception as e: print("주간 순위 실패",e);RK=None
-    data={"catalog":c,"rank7":RK,"market":load("market.json",{}),"price":load("price.json",{}),"priceHist":load("price_history.json",{}),"mergeMeta":load("merge_meta.json",{}),"extra":ex,"restock":load("restock.json",{"items":[]}),"hidden":[h for h in load("hidden.json",[]) if not h.startswith(("tbx-","tm-"))],"dup":load("dup.json",{}),"updated":load("sync.json",{}).get("lastRun",""),"feed":load("feed.json",{})}
+    except Exception as e: print("일일 순위 실패",e);RK=None
+    data={"catalog":c,"rankDay":RK,"market":load("market.json",{}),"price":load("price.json",{}),"priceHist":load("price_history.json",{}),"mergeMeta":load("merge_meta.json",{}),"extra":ex,"restock":load("restock.json",{"items":[]}),"hidden":[h for h in load("hidden.json",[]) if not h.startswith(("tbx-","tm-"))],"dup":load("dup.json",{}),"updated":load("sync.json",{}).get("lastRun",""),"feed":load("feed.json",{})}
     with open(D("bundle.js.tmp"),"w",encoding="utf-8") as f: f.write("window.DOGAM_DATA="+json.dumps(data,ensure_ascii=False,separators=(",",":"))+";\n")
     os.replace(D("bundle.js.tmp"),D("bundle.js"))
     print("bundle.js 작성",os.path.getsize(D("bundle.js"))//1024,"KB")
