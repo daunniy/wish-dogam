@@ -1,0 +1,451 @@
+{
+  "checkedAt": "2026-12-17",
+  "status": "catalog_patch_committed_pending_validation",
+  "scope": "Compared names in catalog.json, added.json and extra.json; exact product image and identifier reconciliation pending",
+  "candidates": [
+    {
+      "name": "치이카와 밀키 퍼 복주머니 파우치 (치이카와)",
+      "nameJa": "ちいかわ ミルキーファーシリーズ 巾着ポーチ（ちいかわ）",
+      "character": "치이카와",
+      "series": "밀키 퍼",
+      "price": 2640,
+      "currency": "JPY",
+      "released": "2026.12.11",
+      "upcoming": false,
+      "link": "https://www.sho-bionlinestore.jp/c/character/charaChiikawa/chiikawa_series/CW_MilkyFur/CW02090",
+      "jan": "4550726020906",
+      "img": "https://cocobeaumo.itembox.cloud/product/068/000000006897/000000006897-03.jpg?size=xxl&t=20261201134051&w=MTYwMA",
+      "review": "JAN already present; do not import",
+      "id": "jp-4550726020906",
+      "existingJanFiles": [
+        "added"
+      ]
+    },
+    {
+      "name": "치이카와 밀키 퍼 복주머니 파우치 (하치와레)",
+      "nameJa": "ちいかわ ミルキーファーシリーズ 巾着ポーチ（ハチワレ）",
+      "character": "하치와레",
+      "series": "밀키 퍼",
+      "price": 2640,
+      "currency": "JPY",
+      "released": "2026.12.11",
+      "upcoming": false,
+      "link": "https://www.sho-bionlinestore.jp/c/character/charaChiikawa/chiikawa_series/CW_MilkyFur/CW02090",
+      "jan": "4550726020913",
+      "img": "https://cocobeaumo.itembox.cloud/product/068/000000006897/000000006897-05.jpg?size=xxl&t=20261201134051&w=MTYwMA",
+      "review": "JAN already present; do not import",
+      "id": "jp-4550726020913",
+      "existingJanFiles": [
+        "added"
+      ]
+    },
+    {
+      "name": "치이카와 밀키 퍼 복주머니 파우치 (우사기)",
+      "nameJa": "ちいかわ ミルキーファーシリーズ 巾着ポーチ（うさぎ）",
+      "character": "우사기",
+      "series": "밀키 퍼",
+      "price": 2640,
+      "currency": "JPY",
+      "released": "2026.12.11",
+      "upcoming": false,
+      "link": "https://www.sho-bionlinestore.jp/c/character/charaChiikawa/chiikawa_series/CW_MilkyFur/CW02090",
+      "jan": "4550726020920",
+      "img": "https://cocobeaumo.itembox.cloud/product/068/000000006897/000000006897-07.jpg?size=xxl&t=20261201134051&w=MTYwMA",
+      "review": "JAN already present; do not import",
+      "id": "jp-4550726020920",
+      "existingJanFiles": [
+        "added"
+      ]
+    },
+    {
+      "name": "치이카와 밀키 퍼 복주머니 파우치 (모몽가)",
+      "nameJa": "ちいかわ ミルキーファーシリーズ 巾着ポーチ（モモンガ）",
+      "character": "모몽가",
+      "series": "밀키 퍼",
+      "price": 2640,
+      "currency": "JPY",
+      "released": "2026.12.11",
+      "upcoming": false,
+      "link": "https://www.sho-bionlinestore.jp/c/character/charaChiikawa/chiikawa_series/CW_MilkyFur/CW02090",
+      "jan": "4550726020937",
+      "img": "https://cocobeaumo.itembox.cloud/product/068/000000006897/000000006897-09.jpg?size=xxl&t=20261201134051&w=MTYwMA",
+      "review": "JAN already present; do not import",
+      "id": "jp-4550726020937",
+      "existingJanFiles": [
+        "added"
+      ]
+    },
+    {
+      "name": "치이카와 밀키 퍼 미니 파우치 (치이카와)",
+      "nameJa": "ちいかわ ミルキーファーシリーズ ミニポーチ（ちいかわ）",
+      "character": "치이카와",
+      "series": "밀키 퍼",
+      "price": 2530,
+      "currency": "JPY",
+      "released": "2026.12.11",
+      "upcoming": false,
+      "link": "https://www.sho-bionlinestore.jp/c/character/charaChiikawa/chiikawa_series/CW_MilkyFur/CW02094",
+      "jan": "4550726020944",
+      "img": "https://cocobeaumo.itembox.cloud/product/068/000000006898/000000006898-03.jpg?size=xxl&t=20261201140639&w=MTYwMA",
+      "review": "Exact product ID absent in parsed main catalog, added and extra; added to branch extra.json; official market and manufacturer cross-checked; image URL from official market, image bytes unverified.",
+      "id": "jp-4550726020944",
+      "existingJanFiles": [],
+      "mercariObserved": [
+        {
+          "lid": "m51100877611",
+          "url": "https://jp.mercari.com/item/m51100877611",
+          "price": 3650,
+          "status": "active",
+          "checkedAt": "2026-12-17"
+        },
+        {
+          "lid": "m32881139828",
+          "url": "https://jp.mercari.com/item/m32881139828",
+          "price": 3888,
+          "status": "active",
+          "checkedAt": "2026-12-17",
+          "review": "title does not explicitly distinguish character beyond franchise name"
+        }
+      ]
+    },
+    {
+      "name": "치이카와 밀키 퍼 미니 파우치 (하치와레)",
+      "nameJa": "ちいかわ ミルキーファーシリーズ ミニポーチ（ハチワレ）",
+      "character": "하치와레",
+      "series": "밀키 퍼",
+      "price": 2530,
+      "currency": "JPY",
+      "released": "2026.12.11",
+      "upcoming": false,
+      "link": "https://www.sho-bionlinestore.jp/c/character/charaChiikawa/chiikawa_series/CW_MilkyFur/CW02094",
+      "jan": "4550726020951",
+      "img": "https://cocobeaumo.itembox.cloud/product/068/000000006898/000000006898-05.jpg?size=xxl&t=20261201140639&w=MTYwMA",
+      "review": "JAN already present; do not import",
+      "id": "jp-4550726020951",
+      "existingJanFiles": [
+        "added"
+      ]
+    },
+    {
+      "name": "치이카와 밀키 퍼 미니 파우치 (우사기)",
+      "nameJa": "ちいかわ ミルキーファーシリーズ ミニポーチ（うさぎ）",
+      "character": "우사기",
+      "series": "밀키 퍼",
+      "price": 2530,
+      "currency": "JPY",
+      "released": "2026.12.11",
+      "upcoming": false,
+      "link": "https://www.sho-bionlinestore.jp/c/character/charaChiikawa/chiikawa_series/CW_MilkyFur/CW02094",
+      "jan": "4550726020968",
+      "img": "https://cocobeaumo.itembox.cloud/product/068/000000006898/000000006898-07.jpg?size=xxl&t=20261201140639&w=MTYwMA",
+      "review": "JAN already present; do not import",
+      "id": "jp-4550726020968",
+      "existingJanFiles": [
+        "added"
+      ]
+    },
+    {
+      "name": "치이카와 밀키 퍼 미니 파우치 (모몽가)",
+      "nameJa": "ちいかわ ミルキーファーシリーズ ミニポーチ（モモンガ）",
+      "character": "모몽가",
+      "series": "밀키 퍼",
+      "price": 2530,
+      "currency": "JPY",
+      "released": "2026.12.11",
+      "upcoming": false,
+      "link": "https://www.sho-bionlinestore.jp/c/character/charaChiikawa/chiikawa_series/CW_MilkyFur/CW02094",
+      "jan": "4550726020975",
+      "img": "https://cocobeaumo.itembox.cloud/product/068/000000006898/000000006898-09.jpg?size=xxl&t=20261201140639&w=MTYwMA",
+      "review": "JAN already present; do not import",
+      "id": "jp-4550726020975",
+      "existingJanFiles": [
+        "added"
+      ]
+    },
+    {
+      "name": "치이카와 밀키 퍼 화장품 파우치 (치이카와)",
+      "nameJa": "ちいかわ ミルキーファーシリーズ コスメポーチ（ちいかわ）",
+      "character": "치이카와",
+      "series": "밀키 퍼",
+      "price": 3850,
+      "currency": "JPY",
+      "released": "2026.12.11",
+      "upcoming": false,
+      "link": "https://www.sho-bionlinestore.jp/c/character/charaChiikawa/chiikawa_series/CW_MilkyFur/CW02098",
+      "jan": "4550726020982",
+      "img": "https://cocobeaumo.itembox.cloud/product/068/000000006899/000000006899-03.jpg?size=xxl&t=20261201142014&w=MTYwMA",
+      "review": "JAN already present; do not import",
+      "id": "jp-4550726020982",
+      "existingJanFiles": [
+        "added"
+      ]
+    },
+    {
+      "name": "치이카와 밀키 퍼 화장품 파우치 (하치와레)",
+      "nameJa": "ちいかわ ミルキーファーシリーズ コスメポーチ（ハチワレ）",
+      "character": "하치와레",
+      "series": "밀키 퍼",
+      "price": 3850,
+      "currency": "JPY",
+      "released": "2026.12.11",
+      "upcoming": false,
+      "link": "https://www.sho-bionlinestore.jp/c/character/charaChiikawa/chiikawa_series/CW_MilkyFur/CW02098",
+      "jan": "4550726020999",
+      "img": "https://cocobeaumo.itembox.cloud/product/068/000000006899/000000006899-05.jpg?size=xxl&t=20261201142014&w=MTYwMA",
+      "review": "JAN already present; do not import",
+      "id": "jp-4550726020999",
+      "existingJanFiles": [
+        "added"
+      ]
+    },
+    {
+      "name": "치이카와 밀키 퍼 화장품 파우치 (우사기)",
+      "nameJa": "ちいかわ ミルキーファーシリーズ コスメポーチ（うさぎ）",
+      "character": "우사기",
+      "series": "밀키 퍼",
+      "price": 3850,
+      "currency": "JPY",
+      "released": "2026.12.11",
+      "upcoming": false,
+      "link": "https://www.sho-bionlinestore.jp/c/character/charaChiikawa/chiikawa_series/CW_MilkyFur/CW02098",
+      "jan": "4550726021002",
+      "img": "https://cocobeaumo.itembox.cloud/product/068/000000006899/000000006899-07.jpg?size=xxl&t=20261201142014&w=MTYwMA",
+      "review": "JAN already present; do not import",
+      "id": "jp-4550726021002",
+      "existingJanFiles": [
+        "added"
+      ]
+    },
+    {
+      "name": "치이카와 밀키 퍼 화장품 파우치 (모몽가)",
+      "nameJa": "ちいかわ ミルキーファーシリーズ コスメポーチ（モモンガ）",
+      "character": "모몽가",
+      "series": "밀키 퍼",
+      "price": 3850,
+      "currency": "JPY",
+      "released": "2026.12.11",
+      "upcoming": false,
+      "link": "https://www.sho-bionlinestore.jp/c/character/charaChiikawa/chiikawa_series/CW_MilkyFur/CW02098",
+      "jan": "4550726021019",
+      "img": "https://cocobeaumo.itembox.cloud/product/068/000000006899/000000006899-09.jpg?size=xxl&t=20261201142014&w=MTYwMA",
+      "review": "JAN already present; do not import",
+      "id": "jp-4550726021019",
+      "existingJanFiles": [
+        "added"
+      ]
+    },
+    {
+      "name": "치이카와 밀키 퍼 미니 토트백 (치이카와)",
+      "nameJa": "ちいかわ ミルキーファーシリーズ ミニトートバッグ（ちいかわ）",
+      "character": "치이카와",
+      "series": "밀키 퍼",
+      "price": 3630,
+      "currency": "JPY",
+      "released": "2026.12.11",
+      "upcoming": false,
+      "link": "https://www.sho-bionlinestore.jp/c/character/charaChiikawa/chiikawa_series/CW_MilkyFur/CW02102",
+      "jan": "4550726021026",
+      "img": "https://cocobeaumo.itembox.cloud/product/069/000000006900/000000006900-03.jpg?size=xxl&t=20261201173441&w=MTYwMA",
+      "review": "JAN already present; do not import",
+      "id": "jp-4550726021026",
+      "existingJanFiles": [
+        "added"
+      ]
+    },
+    {
+      "name": "치이카와 밀키 퍼 미니 토트백 (하치와레)",
+      "nameJa": "ちいかわ ミルキーファーシリーズ ミニトートバッグ（ハチワレ）",
+      "character": "하치와레",
+      "series": "밀키 퍼",
+      "price": 3630,
+      "currency": "JPY",
+      "released": "2026.12.11",
+      "upcoming": false,
+      "link": "https://www.sho-bionlinestore.jp/c/character/charaChiikawa/chiikawa_series/CW_MilkyFur/CW02102",
+      "jan": "4550726021033",
+      "img": "https://cocobeaumo.itembox.cloud/product/069/000000006900/000000006900-05.jpg?size=xxl&t=20261201173441&w=MTYwMA",
+      "review": "JAN already present; do not import",
+      "id": "jp-4550726021033",
+      "existingJanFiles": [
+        "added"
+      ]
+    },
+    {
+      "name": "치이카와 밀키 퍼 미니 토트백 (우사기)",
+      "nameJa": "ちいかわ ミルキーファーシリーズ ミニトートバッグ（うさぎ）",
+      "character": "우사기",
+      "series": "밀키 퍼",
+      "price": 3630,
+      "currency": "JPY",
+      "released": "2026.12.11",
+      "upcoming": false,
+      "link": "https://www.sho-bionlinestore.jp/c/character/charaChiikawa/chiikawa_series/CW_MilkyFur/CW02102",
+      "jan": "4550726021040",
+      "img": "https://cocobeaumo.itembox.cloud/product/069/000000006900/000000006900-07.jpg?size=xxl&t=20261201173441&w=MTYwMA",
+      "review": "JAN already present; do not import",
+      "id": "jp-4550726021040",
+      "existingJanFiles": [
+        "added"
+      ]
+    },
+    {
+      "name": "치이카와 밀키 퍼 미니 토트백 (모몽가)",
+      "nameJa": "ちいかわ ミルキーファーシリーズ ミニトートバッグ（モモンガ）",
+      "character": "모몽가",
+      "series": "밀키 퍼",
+      "price": 3630,
+      "currency": "JPY",
+      "released": "2026.12.11",
+      "upcoming": false,
+      "link": "https://www.sho-bionlinestore.jp/c/character/charaChiikawa/chiikawa_series/CW_MilkyFur/CW02102",
+      "jan": "4550726021057",
+      "img": "https://cocobeaumo.itembox.cloud/product/069/000000006900/000000006900-09.jpg?size=xxl&t=20261201173441&w=MTYwMA",
+      "review": "JAN already present; do not import",
+      "id": "jp-4550726021057",
+      "existingJanFiles": [
+        "added"
+      ]
+    }
+  ],
+  "releaseCorrections": [
+    {
+      "id": "jp-4571609412267",
+      "reservation": "2026.12.18",
+      "release": "2026.12.25",
+      "source": "https://chiikawamarket.jp/collections/comingsoon"
+    },
+    {
+      "id": "jp-4571609412274",
+      "reservation": "2026.12.18",
+      "release": "2026.12.25",
+      "source": "https://chiikawamarket.jp/collections/comingsoon/products/4571609412274"
+    }
+  ],
+  "queue": [
+    {
+      "name": "발레 슈즈",
+      "release": "2026.12.08",
+      "source": "https://prtimes.jp/main/html/rd/p/000000472.000057928.html"
+    },
+    {
+      "name": "셰닐 손수건 신상",
+      "release": "2026.12.18",
+      "source": "https://www.sotwe.com/chiikawa_kouhou"
+    },
+    {
+      "name": "치이카와 포켓 5탄",
+      "release": "2026.12.19",
+      "source": "https://www.applibot.co.jp/news/202612071308234872/"
+    },
+    {
+      "name": "모구모구 가마쿠라",
+      "release": "2026.12.21",
+      "source": "https://www.chiikawamogumogu.jp/stores/kamakura/"
+    }
+  ],
+  "catalogScan": {
+    "ref": "main",
+    "files": [
+      "data/catalog.json",
+      "data/added.json",
+      "data/extra.json"
+    ],
+    "exactJanHits": [
+      {
+        "id": "jp-4550726020906",
+        "matches": [
+          "added"
+        ]
+      },
+      {
+        "id": "jp-4550726020913",
+        "matches": [
+          "added"
+        ]
+      },
+      {
+        "id": "jp-4550726020920",
+        "matches": [
+          "added"
+        ]
+      },
+      {
+        "id": "jp-4550726020937",
+        "matches": [
+          "added"
+        ]
+      },
+      {
+        "id": "jp-4550726020951",
+        "matches": [
+          "added"
+        ]
+      },
+      {
+        "id": "jp-4550726020968",
+        "matches": [
+          "added"
+        ]
+      },
+      {
+        "id": "jp-4550726020975",
+        "matches": [
+          "added"
+        ]
+      },
+      {
+        "id": "jp-4550726020982",
+        "matches": [
+          "added"
+        ]
+      },
+      {
+        "id": "jp-4550726020999",
+        "matches": [
+          "added"
+        ]
+      },
+      {
+        "id": "jp-4550726021002",
+        "matches": [
+          "added"
+        ]
+      },
+      {
+        "id": "jp-4550726021019",
+        "matches": [
+          "added"
+        ]
+      },
+      {
+        "id": "jp-4550726021026",
+        "matches": [
+          "added"
+        ]
+      },
+      {
+        "id": "jp-4550726021033",
+        "matches": [
+          "added"
+        ]
+      },
+      {
+        "id": "jp-4550726021040",
+        "matches": [
+          "added"
+        ]
+      },
+      {
+        "id": "jp-4550726021057",
+        "matches": [
+          "added"
+        ]
+      }
+    ],
+    "nonJanDuplicateReview": "pending",
+    "imageDownload": "web fetch unavailable",
+    "newProductIds": [
+      "jp-4550726020944"
+    ]
+  }
+}
