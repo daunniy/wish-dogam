@@ -2530,6 +2530,19 @@ button,a,[role="button"],input,select,label{touch-action:manipulation}
 @media (min-width:1400px){html[data-theme="light"] .main{padding-left:96px!important;padding-right:96px!important}}
 @media (max-width:899px){html[data-theme="light"] .main{padding-left:20px!important;padding-right:20px!important}}
 .evbadge2.on{background:#191f28!important;color:#fff!important}
+/* 일일 순위: 작은 행으로 조용하게 (테두리·큰 숫자·강조 행 없이) */
+html .yrank .yrl{column-gap:32px}
+html .yrank .yr{gap:12px!important;padding:9px 2px!important;border:0!important;border-bottom:1px solid #f0f1f3!important;border-radius:0!important;background:none!important;box-shadow:none!important;outline:none!important}
+html .yrank .yr:hover,html .yrank .yr:focus-visible{background:none!important}
+html .yrank .yr:hover .yrb b,html .yrank .yr:focus-visible .yrb b{text-decoration:underline;text-underline-offset:3px}
+html .yrank .yrn{width:18px!important;font-size:13px!important;font-weight:600!important;color:#8b95a1!important;text-align:left!important}
+html .yrank .yrt{width:44px!important;height:44px!important;border:0!important;border-radius:10px!important;background:#f5f5f7!important;box-shadow:none!important}
+html .yrank .yrt img{max-width:84%;max-height:84%}
+html .yrank .yrb{gap:2px}
+html .yrank .yrb b{font-size:14px!important;font-weight:600!important;line-height:1.35}
+html .yrank .yrb small{font-size:12px!important;color:#8b95a1!important}
+html .yrank .yhh{min-width:0}html .yrank .yhh h3,html .yrank .yhh .hmore{white-space:nowrap;flex:none}html .yrank .yhh span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html .yrank .rknote{margin-top:10px;font-size:11.5px;color:#a0a7b1}
 </style>
 </head>
 <body>
@@ -3349,8 +3362,8 @@ function renderHome(){clearInterval(HERO_T);const all=state.items;const today=da
   h+=`<div id="rsSlot">${state.loaded?restockHTML():""}</div>`;
   h+=`<div class="ysplit">`;
   if(!RANKD)h+=`<section class="hsec yrank"><div class="yhh"><h3>일일 순위</h3><span>메루카리 거래량</span></div><p class="rkhold"><b>순위 준비 중</b>거래 기록이 모이면 여기에 순위가 나와요.</p></section>`;
-  else h+=`<section class="hsec yrank"><div class="yhh"><h3>일일 순위</h3><span>메루카리 거래량 · ${esc(RANKD.day)}</span><button type="button" class="hmore" data-rankd="1">자세히 ›</button></div>
-    ${rk.length?`<ol class="yrl">${rk.map(([r,x])=>`<li class="yr recc${r.rank<=3?" top":""}" data-rid="${esc(x.id)}" role="button" tabindex="0"><span class="yrn">${r.rank}</span><span class="yrt">${imgHtml(x)}</span><span class="yrb"><b>${esc(x.name)}</b><small>${rkChg(r)} · 중앙값 ¥${fmt(r.med)}</small></span><span class="yvol"><b>${fmt(r.n)}</b><small>건 거래</small></span></li>`).join("")}</ol><p class="rknote">어제 하루 판매완료 건수 기준이에요</p>`:`<p class="rkhold"><b>순위 보류</b>${esc(RANKD.day)}에 ${RANKD.min}건 이상 거래된 상품이 아직 없어요.</p>`}</section>`;
+  else h+=`<section class="hsec yrank"><div class="yhh"><h3>일일 순위</h3><span>${esc(RANKD.day.slice(5))} 메루카리 거래량</span><button type="button" class="hmore" data-rankd="1">자세히 ›</button></div>
+    ${rk.length?`<ol class="yrl">${rk.map(([r,x])=>`<li class="yr recc" data-rid="${esc(x.id)}" role="button" tabindex="0"><span class="yrn">${r.rank}</span><span class="yrt">${imgHtml(x)}</span><span class="yrb"><b>${esc(x.name)}</b><small>${fmt(r.n)}건 거래${r.change==null?"":` · ${rkChg(r)}`}</small></span></li>`).join("")}</ol><p class="rknote">어제 하루 판매완료 건수 기준이에요</p>`:`<p class="rkhold"><b>순위 보류</b>${esc(RANKD.day)}에 ${RANKD.min}건 이상 거래된 상품이 아직 없어요.</p>`}</section>`;
   const fr=uniqLine(fresh,40);
   if(fr.length){const per=6,pages=Math.ceil(fr.length/per);NEWPG=Math.min(NEWPG,pages-1);const pg=fr.slice(NEWPG*per,NEWPG*per+per);
     h+=`<section class="hsec ynew"><div class="yhh"><h3>신상품</h3><span>최근 45일 · ${fr.length}종</span><span class="ynav"><button type="button" data-npg="-1" aria-label="이전" ${NEWPG?"":"disabled"}><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button><b>${NEWPG+1} / ${pages}</b><button type="button" data-npg="1" aria-label="다음" ${NEWPG<pages-1?"":"disabled"}><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></span></div>
