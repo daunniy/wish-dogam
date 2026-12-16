@@ -1,0 +1,220 @@
+{
+  "source": "Mercari public sold listing pages, manually checked",
+  "checkedAt": "2026-12-16",
+  "currency": "JPY",
+  "coverage": "nonexhaustive; sale dates unknown; not December transaction counts; titles are normalized product descriptions, authenticity not independently verified",
+  "items": {
+    "jp-4571609408697": {
+      "listings": [
+        {
+          "lid": "m19983273273",
+          "url": "https://jp.mercari.com/item/m19983273273",
+          "title": "ちいかわクリニック ナースなちいかわ マスコット",
+          "price": 2650,
+          "status": "sold",
+          "soldAt": null,
+          "seenAt": "2026-12-16"
+        },
+        {
+          "lid": "m23023867467",
+          "url": "https://jp.mercari.com/item/m23023867467",
+          "title": "ちいかわクリニック ナースなちいかわ マスコット",
+          "price": 2599,
+          "status": "sold",
+          "soldAt": null,
+          "seenAt": "2026-12-16"
+        },
+        {
+          "lid": "m27054905932",
+          "url": "https://jp.mercari.com/item/m27054905932",
+          "title": "ちいかわクリニック ナースなちいかわ マスコット",
+          "price": 2390,
+          "status": "sold",
+          "soldAt": null,
+          "seenAt": "2026-12-16"
+        },
+        {
+          "lid": "m50324234052",
+          "url": "https://jp.mercari.com/item/m50324234052",
+          "title": "ちいかわクリニック ナースなちいかわ マスコット",
+          "price": 2499,
+          "status": "sold",
+          "soldAt": null,
+          "seenAt": "2026-12-16"
+        },
+        {
+          "lid": "m11356103931",
+          "url": "https://jp.mercari.com/item/m11356103931",
+          "title": "ちいかわクリニック ナースなちいかわ マスコット",
+          "price": 2666,
+          "status": "sold",
+          "soldAt": null,
+          "seenAt": "2026-12-16"
+        },
+        {
+          "lid": "m95155395862",
+          "url": "https://jp.mercari.com/item/m95155395862",
+          "title": "ちいかわクリニック ナースなちいかわ マスコット",
+          "price": 2200,
+          "status": "sold",
+          "soldAt": null,
+          "seenAt": "2026-12-16"
+        }
+      ]
+    },
+    "jp-4571609408703": {
+      "listings": [
+        {
+          "lid": "m71893723698",
+          "url": "https://jp.mercari.com/item/m71893723698",
+          "title": "ちいかわクリニック ナースなハチワレ マスコット",
+          "price": 2499,
+          "status": "sold",
+          "soldAt": null,
+          "seenAt": "2026-12-16"
+        },
+        {
+          "lid": "m12211573177",
+          "url": "https://jp.mercari.com/item/m12211573177",
+          "title": "ちいかわクリニック ナースなハチワレ マスコット",
+          "price": 2444,
+          "status": "sold",
+          "soldAt": null,
+          "seenAt": "2026-12-16"
+        }
+      ]
+    },
+    "jp-4571609408819": {
+      "listings": [
+        {
+          "lid": "m95857288918",
+          "url": "https://jp.mercari.com/item/m95857288918",
+          "title": "ちいかわクリニック ドクターなうさぎ マスコット",
+          "price": 2599,
+          "status": "sold",
+          "soldAt": null,
+          "seenAt": "2026-12-16"
+        }
+      ]
+    },
+    "jp-4571609408598": {
+      "listings": [
+        {
+          "lid": "m41756900957",
+          "url": "https://jp.mercari.com/item/m41756900957",
+          "title": "ちいかわクリニック 歯なみんなのマスコット ちいかわ",
+          "price": 2099,
+          "status": "sold",
+          "soldAt": null,
+          "seenAt": "2026-12-16"
+        },
+        {
+          "lid": "m10889100219",
+          "url": "https://jp.mercari.com/item/m10889100219",
+          "title": "ちいかわクリニック 歯なみんなのマスコット ちいかわ",
+          "price": 2199,
+          "status": "sold",
+          "soldAt": null,
+          "seenAt": "2026-12-16"
+        },
+        {
+          "lid": "m35726515142",
+          "url": "https://jp.mercari.com/item/m35726515142",
+          "title": "ちいかわクリニック 歯なみんなのマスコット ちいかわ",
+          "price": 2000,
+          "status": "sold",
+          "soldAt": null,
+          "seenAt": "2026-12-16"
+        }
+      ]
+    },
+    "jp-4571609408666": {
+      "listings": [
+        {
+          "lid": "m73082476520",
+          "url": "https://jp.mercari.com/item/m73082476520",
+          "title": "ちいかわクリニック 歯なみんなのマスコット 古本屋",
+          "price": 1950,
+          "status": "sold",
+          "soldAt": null,
+          "seenAt": "2026-12-16"
+        },
+        {
+          "lid": "m16426258050",
+          "url": "https://jp.mercari.com/item/m16426258050",
+          "title": "ちいかわクリニック 歯なみんなのマスコット 古本屋",
+          "price": 2000,
+          "status": "sold",
+          "soldAt": null,
+          "seenAt": "2026-12-16"
+        }
+      ]
+    },
+    "yh-8384": {
+      "listings": [
+        {
+          "lid": "m59474436569",
+          "url": "https://jp.mercari.com/item/m59474436569",
+          "title": "9090 ちいかわ ギャル マスコット",
+          "price": 22000,
+          "status": "sold",
+          "soldAt": null,
+          "seenAt": "2026-12-16"
+        },
+        {
+          "lid": "m49033707544",
+          "url": "https://jp.mercari.com/item/m49033707544",
+          "title": "9090 ちいかわ ギャル マスコット",
+          "price": 8000,
+          "status": "sold",
+          "soldAt": null,
+          "seenAt": "2026-12-16"
+        },
+        {
+          "lid": "m27138713858",
+          "url": "https://jp.mercari.com/item/m27138713858",
+          "title": "9090 ちいかわ ギャル マスコット",
+          "price": 7200,
+          "status": "sold",
+          "soldAt": null,
+          "seenAt": "2026-12-16"
+        }
+      ]
+    },
+    "yh-8386": {
+      "listings": [
+        {
+          "lid": "m35437444800",
+          "url": "https://jp.mercari.com/item/m35437444800",
+          "title": "9090 ハチワレ ギャル マスコット",
+          "price": 11000,
+          "status": "sold",
+          "soldAt": null,
+          "seenAt": "2026-12-16"
+        },
+        {
+          "lid": "m79495864521",
+          "url": "https://jp.mercari.com/item/m79495864521",
+          "title": "9090 ハチワレ ギャル マスコット",
+          "price": 6499,
+          "status": "sold",
+          "soldAt": null,
+          "seenAt": "2026-12-16"
+        }
+      ]
+    },
+    "yh-8385": {
+      "listings": [
+        {
+          "lid": "m98821392778",
+          "url": "https://jp.mercari.com/item/m98821392778",
+          "title": "9090 うさぎ ギャル マスコット",
+          "price": 9000,
+          "status": "sold",
+          "soldAt": null,
+          "seenAt": "2026-12-16"
+        }
+      ]
+    }
+  }
+}
