@@ -16265,7 +16265,8 @@
    "reply": false,
    "kind": "official",
    "src": "ngngoods_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2132840556103708785",
@@ -16281,7 +16282,8 @@
    "reply": false,
    "kind": "info",
    "src": "rakkodoidoi",
-   "status": "new"
+   "status": "skip",
+   "note": "개인 친구 모집 글"
   },
   {
    "id": "2132822827736994227",
@@ -16302,7 +16304,8 @@
    "reply": false,
    "kind": "info",
    "src": "rakkodoidoi",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2132762597321503078",
@@ -16318,7 +16321,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2132811616530145339",
@@ -16334,7 +16338,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 당일 재고 안내"
   },
   {
    "id": "2132810062624395350",
@@ -16350,7 +16355,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 당일 재고 안내"
   },
   {
    "id": "2132809868155433166",
@@ -16366,7 +16372,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 당일 재고 안내"
   },
   {
    "id": "2132805866009379030",
@@ -16382,7 +16389,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 당일 재고 안내"
   },
   {
    "id": "2132800478576853376",
@@ -16398,7 +16406,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 당일 재고 안내"
   },
   {
    "id": "2132794837493809535",
@@ -16414,7 +16423,141 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 당일 재고 안내"
+  },
+  {
+   "id": "2133004882357670159",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2133004882357670159",
+   "at": "2026-12-16T10:02",
+   "text": "#ちいかわらんど札幌パルコ店\n\n🍈新商品入荷のお知らせ🍈\n\n💓ミルキーファーシリーズ\n\n・巾着ポーチ（全4種）\n・ミニポーチ（全4種）\n・コスメポーチ（全4種）\n・ミニトートバッグ（全4種）\n\n入荷いたしました✨️\n\nご来店の際はぜひチェックしてくださいね👀🌟\n※少量入荷のためお品切れの場合はご容赦ください。",
+   "media": [
+    "https://pbs.twimg.com/media/HZn0oOHbcAAlQp_.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "치이카와 밀키 퍼 시리즈 소식에 연결"
+  },
+  {
+   "id": "2133003785975079270",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2133003785975079270",
+   "at": "2026-12-16T09:58",
+   "text": "#ちいかわらんど池袋パルコ店\n\n【ちいかわクリニック第二弾コーナー入場整理券配布のお知らせ】\n\n本日も多くのお客様にご来店いただき誠にありがとうございます。\nちいかわクリニック第二弾コーナーの入場整理券をただいまより配布させていただきます。\n\n※整理券は無くなり次第終了となります。  \n※整理券のお時間はお選びいただけません。\n※入場整理券は、商品の購入をお約束するものではございません。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장 당일 정리권 안내"
+  },
+  {
+   "id": "2132992393515548782",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2132992393515548782",
+   "at": "2026-12-16T09:13",
+   "text": "#ちいかわらんど大阪梅田店\n\n『ちいかわクリニック第2弾』12/16 開店前　在庫状況\n\n詳細は画像をご確認いただきますようお願いいたします。\n\n※ご来店時の在庫をお約束するものではございません。 \n※お品切れとなった商品の再入荷は未定です。",
+   "media": [
+    "https://pbs.twimg.com/media/HZnpRr_aMAA1Fkx.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장 당일 재고 안내"
+  },
+  {
+   "id": "2133008210680561698",
+   "a": "rakkodoidoi",
+   "n": "도이",
+   "url": "https://x.com/rakkodoidoi/status/2133008210680561698",
+   "at": "2026-12-16T10:16",
+   "text": "맥도날드 치이카와 콜라보 2차 판매 가시는 분들\n해당 공지 참고하시기",
+   "media": [
+    "https://pbs.twimg.com/media/HZn3hVTb0AA5iRj.png"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "info",
+   "src": "rakkodoidoi",
+   "status": "done",
+   "note": "한국 맥도날드 해피밀 소식에 연결"
+  },
+  {
+   "id": "2133007154487697551",
+   "a": "rakkodoidoi",
+   "n": "도이",
+   "url": "https://x.com/rakkodoidoi/status/2133007154487697551",
+   "at": "2026-12-16T10:11",
+   "text": "에버랜드 X 치이카와 콜라보 한정 굿즈 떴으니 참고하시기 !!\n\n🔗공지 링크: https://www.everland.com/everland/event/etc/EVT-8818F052-8CA0-4DBF-B575-CE531B4C02DE?app=true",
+   "media": [
+    "https://pbs.twimg.com/media/HZn2LstaEAAGAGP.jpg",
+    "https://pbs.twimg.com/media/HZn2QBTbYAA6ht6.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "info",
+   "src": "rakkodoidoi",
+   "status": "done",
+   "note": "에버랜드 겨울축제 소식에 연결"
+  },
+  {
+   "id": "2132884749165146327",
+   "a": "GKIDSfilms",
+   "n": "GKIDS Films",
+   "url": "https://x.com/GKIDSfilms/status/2132884749165146327",
+   "at": "2026-12-16T02:05",
+   "text": "Chiikawa and friends are embarking on their biggest adventure yet. 🚢\n\nCHIIKAWA THE MOVIE: THE SECRET OF THE MERMAID ISLAND, based on the globally beloved webcomic by Nagano, sets sail for North American theatres starting April 9.\n\n🏝️ Stay tuned for more!\nhttps://brnw.ch/21x7wUh",
+   "media": [
+    "https://pbs.twimg.com/media/HZhS7UCW4AA8LA4.jpg"
+   ],
+   "via": "rakkodoidoi",
+   "reply": false,
+   "kind": "info",
+   "src": "rakkodoidoi",
+   "status": "done",
+   "note": "신규 등록"
+  },
+  {
+   "id": "2132996813020082531",
+   "a": "chiikawa_parkjp",
+   "n": "ちいかわパーク【公式】",
+   "url": "https://x.com/chiikawa_parkjp/status/2132996813020082531",
+   "at": "2026-12-16T09:30",
+   "text": "／\n#ちいかわパーク\nグッズ再入荷のお知らせ🛍️\n＼\n\n・ちいかわパーク まめまめフィギュア（ハチワレ/ノーマル,ハチワレ/ドヤ,うさぎ/ノーマル,モモンガ/ノーマル,モモンガ/ぶりっこ,ラッコ,古本屋,星,あのこ）\n\n上記の商品が再入荷いたしました✨\n\n#ちいかわ #ちいかわパーク #Chiikawapark",
+   "media": [
+    "https://pbs.twimg.com/media/HZntS8lagAAdCLM.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_parkjp",
+   "status": "done",
+   "note": "신규 등록"
+  },
+  {
+   "id": "2132996757579837665",
+   "a": "chiikawa_parkjp",
+   "n": "ちいかわパーク【公式】",
+   "url": "https://x.com/chiikawa_parkjp/status/2132996757579837665",
+   "at": "2026-12-16T09:30",
+   "text": "【グッズ品切れのお知らせ】\n\n・ちいかわパーク スクエアメモ（Chiikawa's story）\n・ちいかわパーク マフラー ちいかわのマフラー\n・ちいかわパーク 蓄光Tシャツ 光るうさぎ ブラック XL\n・ちいかわパーク ぬいぐるみカチューシャ （三ツ星）\n・ちいかわパーク 抱っこぬいぐるみクッション（カブトムシ）\n・ちいかわパーク ファーハット あのこ\n\n上記の商品が欠品しております。\n再入荷の際は、改めてお知らせいたします。\n\n#ちいかわ #ちいかわパーク #Chiikawapark",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_parkjp",
+   "status": "skip",
+   "note": "품절 안내"
   }
  ],
  "seen": []
