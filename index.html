@@ -2487,6 +2487,15 @@ html[data-theme="light"] .ownseg button[aria-pressed="true"]{color:#fff!importan
 .fqa button[data-fq="wish"][aria-pressed="true"] svg{fill:currentColor}
 .fqa button.pop{animation:fqpop .35s var(--spring,cubic-bezier(.3,1.5,.5,1))}
 @keyframes fqpop{0%{transform:scale(.7)}100%{transform:scale(1)}}
+
+/* 모바일: 로고가 오른쪽 버튼(My)을 덮지 않게, 두 번 탭 확대 막기 */
+html{touch-action:manipulation}
+button,a,[role="button"],input,select,label{touch-action:manipulation}
+@media (max-width:899px){
+  .tb-title .mbrand{right:auto!important;width:max-content!important;max-width:60vw}
+  .toolbar .tb-btns{position:relative;z-index:5}
+}
+.ufv[aria-pressed="true"]{background:#fff!important;border-color:#191f28!important;box-shadow:inset 0 0 0 1px #191f28!important}
 </style>
 </head>
 <body>
