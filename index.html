@@ -2508,6 +2508,16 @@ button,a,[role="button"],input,select,label{touch-action:manipulation}
   .toolbar .tb-btns{position:relative;z-index:5}
 }
 .ufv[aria-pressed="true"]{background:#fff!important;border-color:#191f28!important;box-shadow:inset 0 0 0 1px #191f28!important}
+
+/* 도감 카드: 하트·토벌·분류는 마우스 올렸을 때만 (눌러 둔 건 계속 보임) */
+@media (hover:hover){
+  .grid .card .hb:not([aria-pressed="true"]),.grid .card .ob:not([aria-pressed="true"]),.grid .card .ph .cat{opacity:0;transition:opacity .2s ease}
+  .grid .card:hover .hb,.grid .card:hover .ob,.grid .card:hover .ph .cat,.grid .card:focus-within .hb,.grid .card:focus-within .ob{opacity:1}
+}
+/* 도감 좌우 여백 넉넉하게 */
+@media (min-width:900px){html[data-theme="light"] .main{padding-left:64px!important;padding-right:64px!important}}
+@media (min-width:1400px){html[data-theme="light"] .main{padding-left:96px!important;padding-right:96px!important}}
+@media (max-width:899px){html[data-theme="light"] .main{padding-left:20px!important;padding-right:20px!important}}
 </style>
 </head>
 <body>
@@ -3310,7 +3320,6 @@ function runGacha(){const pool=(recProfile().n>=2?recPicks(80):state.items.filte
 function renderHome(){clearInterval(HERO_T);const all=state.items;const today=daysAgo(0),d45=daysAgo(45),d120=daysAgo(120);
   const fresh=all.filter(i=>{const r=relD(i);return r&&r<=today&&r>=d45&&!i.upcoming}).sort((a,b)=>relD(b).localeCompare(relD(a)));
   const fav=favChar();const favNew=fav?all.filter(i=>hasChar(i,fav)&&relD(i)>=d120&&relD(i)<=today).sort((a,b)=>relD(b).localeCompare(relD(a))):[];
-  const P=recProfile();const recAll=recPicks(60);
   const W=byStatus("wish"),B=byStatus("bought"),S=byStatus("pass");
   let h=`<div class="home">`;
 
@@ -3320,7 +3329,8 @@ function renderHome(){clearInterval(HERO_T);const all=state.items;const today=da
   const IM=new Map(all.map(i=>[i.id,i]));const rk=((RANKD&&RANKD.real)||[]).map(r=>[r,IM.get(r.id)]).filter(x=>x[1]).slice(0,6);
   h+=`<div id="rsSlot">${state.loaded?restockHTML():""}</div>`;
   h+=`<div class="ysplit">`;
-  if(RANKD)h+=`<section class="hsec yrank"><div class="yhh"><h3>일일 순위</h3><span>메루카리 거래량 · ${esc(RANKD.day)}</span><button type="button" class="hmore" data-rankd="1">자세히 ›</button></div>
+  if(!RANKD)h+=`<section class="hsec yrank"><div class="yhh"><h3>일일 순위</h3><span>메루카리 거래량</span></div><p class="rkhold"><b>순위 준비 중</b>거래 기록이 모이면 여기에 순위가 나와요.</p></section>`;
+  else h+=`<section class="hsec yrank"><div class="yhh"><h3>일일 순위</h3><span>메루카리 거래량 · ${esc(RANKD.day)}</span><button type="button" class="hmore" data-rankd="1">자세히 ›</button></div>
     ${rk.length?`<ol class="yrl">${rk.map(([r,x])=>`<li class="yr recc${r.rank<=3?" top":""}" data-rid="${esc(x.id)}" role="button" tabindex="0"><span class="yrn">${r.rank}</span><span class="yrt">${imgHtml(x)}</span><span class="yrb"><b>${esc(x.name)}</b><small>${rkChg(r)} · 중앙값 ¥${fmt(r.med)}</small></span><span class="yvol"><b>${fmt(r.n)}</b><small>건 거래</small></span></li>`).join("")}</ol><p class="rknote">어제 하루 판매완료 건수 기준이에요</p>`:`<p class="rkhold"><b>순위 보류</b>${esc(RANKD.day)}에 ${RANKD.min}건 이상 거래된 상품이 아직 없어요.</p>`}</section>`;
   const fr=uniqLine(fresh,40);
   if(fr.length){const per=6,pages=Math.ceil(fr.length/per);NEWPG=Math.min(NEWPG,pages-1);const pg=fr.slice(NEWPG*per,NEWPG*per+per);
@@ -3328,10 +3338,6 @@ function renderHome(){clearInterval(HERO_T);const all=state.items;const today=da
     <div class="ynl">${pg.map(x=>`<div class="yn recc" data-rid="${esc(x.id)}" role="button" tabindex="0"><span class="yrt">${imgHtml(x)}</span><span class="yrb"><span class="ytag${soldOut(x)?" so":""}">${soldOut(x)?"품절":"신상품"}</span><b>${esc(x.name)}</b><small>${md(relD(x))} 발매</small></span><span class="yrp ynp">${x.price?(x.currency==="JPY"?`<b>¥${fmt(x.price)}</b><small>약 ${fmt(krw(x))}원</small>`:x.currency==="CNY"?`<b>CN¥${fmt(x.price)}</b><small>약 ${fmt(krw(x))}원</small>`:`<b>${fmt(krw(x))}원</b>`):""}</span></div>`).join("")}</div>
     <div class="ynf"><span>매일 자동으로 새로 고쳐져요</span><button type="button" class="hmore" data-hmore="new">신상품 전체 보기 ›</button></div></section>`}
   h+=`</div>`;
-  if(recAll.length||wishHot(1).length){const n=6,pages=Math.max(1,Math.floor(recAll.length/n)),off=(REC_OFF%pages)*n;const hot=wishHot(2),hs=new Set(hot.map(i=>i.id));const rec=hot.concat(recAll.filter(i=>!hs.has(i.id)).slice(off,off+n)).slice(0,n);
-    h+=`<section class="hsec hrec"><div class="hh"><h3>${ic("spark")}내 취향 추천</h3><button type="button" class="hmore" data-hmore="rec">더 보기 ›</button></div>
-    <div class="rgrid">${rec.map((x,k)=>tile(x,"rt",`<span class="cn">${esc(x.name)}</span>${hs.has(x.id)?`<span class="rhot">메루카리 거래 많아요</span>`:""}`).replace('class="rt recc"',`class="rt recc" style="--d:${k*60}ms"`)).join("")}</div></section>`}
-  else h+=`<section class="hsec hempty"><div class="hh"><h3>내 취향 추천</h3></div><p>위시나 토벌을 2개 이상 담으면, 좋아하는 캐릭터·시리즈를 보고 굿즈를 골라 드려요.</p><button type="button" class="hmore" data-hmore="all">도감 보러 가기 ›</button></section>`;
   h+=calHTML();
 
   requestAnimationFrame(homeFx);
