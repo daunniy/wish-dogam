@@ -2331,6 +2331,15 @@ html[data-theme="light"] .hello{border:1px solid var(--edge)!important;box-shado
 .lvcard.lv2{background:var(--card)!important}
 /* 모바일 창 위 손잡이 모양 빼기 */
 .grab{display:none!important}
+/* 소식 안 서브 메뉴 (소식 · 일정) */
+.subnav{display:inline-flex;gap:2px;padding:3px;margin:4px 0 14px;border-radius:12px;background:var(--fill2,#e9ecef)}
+.subnav[hidden]{display:none}
+.subnav button{height:34px;padding:0 18px;border-radius:9px;font-size:14.5px;font-weight:600;color:var(--label2);transition:background-color .2s var(--ease,ease),color .2s var(--ease,ease),box-shadow .2s var(--ease,ease)}
+.subnav button[aria-selected="true"]{background:#fff;color:var(--label);box-shadow:0 1px 3px rgba(0,0,0,.08),0 1px 1px rgba(0,0,0,.04)}
+.subnav{width:max-content;justify-self:start;align-self:start}
+@media (max-width:899px){html[data-theme="light"] .tb-title .mbrand{display:flex!important;cursor:pointer}}
+html[data-theme="light"] .toolbar .tb-btns .iconbtn::after,html[data-theme="light"] .tb-btns.intop .iconbtn::after{color:var(--label2)!important}
+.mbrand .mlogo{height:30px;width:auto;display:block}
 </style>
 </head>
 <body>
@@ -2382,8 +2391,9 @@ html[data-theme="light"] .hello{border:1px solid var(--edge)!important;box-shado
             <button class="mi" id="addBtn" type="button" role="menuitem"><svg class="i"><use href="#i-plus"/></svg><span>굿즈 직접 추가</span></button>
           </div></div>
       </div>
-      <div class="tb-title"><button type="button" class="hello2" data-hello aria-label="내 계정"><span class="hav" data-hav></span><span class="ht">안녕하세요! <b data-hnick>토벌대원</b>님</span></button><div class="mbrand"><span class="logo"><svg class="lg2" viewBox="0 0 40 40"><use href="#i-logo"/></svg></span></div><h1 id="title">전체</h1><p class="subtitle" id="subtitle"></p></div>
+      <div class="tb-title"><button type="button" class="hello2" data-hello aria-label="내 계정"><span class="hav" data-hav></span><span class="ht">안녕하세요! <b data-hnick>토벌대원</b>님</span></button><div class="mbrand" aria-label="홈으로"><img class="mlogo" src="img/logo.png?v=3" alt="Wish List" width="619" height="150"></div><h1 id="title">전체</h1><p class="subtitle" id="subtitle"></p></div>
     </div>
+    <div class="subnav" id="subNav" hidden role="tablist" aria-label="소식 메뉴"></div>
 
     <div id="rsTop"></div>
 
@@ -2807,9 +2817,11 @@ const CAT_ALIAS={"인형·마스코트":"마스코트","누이·인형":"누이"
 const COLORS=[["핑크","#ff9ec0"],["레드","#ff3b30"],["오렌지","#ff9500"],["옐로","#ffcc00"],["그린","#34c759"],["블루","#5ac8fa"],["네이비","#1d3a8a"],["퍼플","#af52de"],["베이지·브라운","#c9a27c"],["화이트","#ffffff"],["블랙·그레이","#8e8e93"]];
 const TABS=[["home","홈","home"],["all","도감","grid"],["events","일정","cal"],["news","소식","bell"],["wish","위시","heart"],["bought","토벌","spear"],["pass","방어","shield"],["me","프로필","user"]];
 /* 아래·위 탭바는 4개: 위시·토벌·방어는 '내 굿즈' 하나로 묶고 안에서 고르기 */
-const NAVT=[["home","홈","home"],["all","도감","grid"],["events","일정","cal"],["news","소식","bell"],["mine","내 굿즈","heart"],["me","프로필","user"]];
+/* 메뉴: 홈은 로고로, 일정·소식은 '소식' 하나로 묶고 안에서 서브 메뉴로 */
+const NAVT=[["all","도감","grid"],["feed","소식","bell"],["mine","내 굿즈","heart"],["me","프로필","user"]];
+const FEED=["news","events"];let FEED_LAST="news";
 const MINE=["wish","bought","pass"];let MINE_LAST="wish";
-const navOn=k=>k==="mine"?MINE.includes(state.status):state.status===k;
+const navOn=k=>k==="mine"?MINE.includes(state.status):k==="feed"?FEED.includes(state.status):state.status===k;
 /* 인기순: 이번 주 메루카리 판매완료 '관측' 건수 (data/bundle.js 의 rank7 · 순위에 든 상품만, 추정치를 만들어 넣지 않음) */
 let RANK7=null,RANK7M=new Map();
 const volOf=i=>{const r=RANK7M.get(i.id);return r?r.n:0};
@@ -3213,6 +3225,7 @@ function renderTop(){
   $("title").textContent=(MINE.includes(state.status)?"내 굿즈":t[1])+(state.cat!=="all"?` · ${state.cat}`:"");
   updSubtitle=()=>{const v=visible();$("subtitle").innerHTML=state.status==="home"?`신상 · 재입고 · 내 취향 추천`:state.status==="me"?`토벌 레벨 · 수집 성향 · 진열장 · 토벌 일지`:state.status==="news"?`공식 사이트에 올라온 치이카와 최신 소식 · 공식 계정·사이트 바로가기`:state.status==="events"?`팝업·예약·발매 일정 한눈에`:VIEW==="dex"?`${v.length}개${state.status==="all"?` · 토벌 ${v.filter(i=>i.status==="bought").length}개`:""}`:`${v.length}개 · 합계 <b>${fmt(sum(v))}원</b>`};updSubtitle();
   if(MINE.includes(state.status))MINE_LAST=state.status;
+  {const sn=$("subNav"),on=FEED.includes(state.status);sn.hidden=!on;sn.innerHTML=on?[["news","소식"],["events","일정"]].map(([k,l])=>`<button type="button" role="tab" data-s="${k}" aria-selected="${state.status===k}">${l}</button>`).join(""):""}
   $("tabs").innerHTML=NAVT.map(([k,l,icn])=>`<button type="button" class="tab" data-s="${k}" ${navOn(k)?'aria-current="page"':""}>${ic(icn)}${l}</button>`).join("");
   $("sideTabs").innerHTML=NAVT.map(([k,l,icn])=>`<button type="button" class="sitem" data-s="${k}" aria-current="${navOn(k)}">${ic(icn)}${l}${k==="all"?`<span class="n">${fmt(state.items.length)}</span>`:k==="mine"?`<span class="n">${byStatus("wish").length+byStatus("bought").length+byStatus("pass").length}</span>`:k==="me"?`<span class="n">Lv.${levelOf().lv}</span>`:""}</button>`).join("");
   $("sideFoot").innerHTML=`<div><span>위시</span><b>${fmt(sum(w))}원</b></div><div><span>토벌</span><b>${fmt(sum(b))}원</b></div><div><span>아낀 돈</span><b style="color:var(--green)">${fmt(sum(p))}원</b></div>`;
@@ -3979,8 +3992,9 @@ function quick(it){VISC=null;
   const pg=document.querySelector("#list .stampcard");if(pg){const t=document.createElement("template");t.innerHTML=pgCard().trim();if(t.content.firstElementChild)pg.replaceWith(t.content.firstElementChild)}
   requestAnimationFrame(()=>{try{renderTop();renderCart()}catch(e){}})}
 /* 이벤트 */
-function setStatus(s){if(s==="mine")s=MINE_LAST||"wish";state.status=s;saveUi();render();try{document.querySelector(".main").scrollTo({top:0});window.scrollTo({top:0})}catch(e){}}
+function setStatus(s){if(s==="mine")s=MINE_LAST||"wish";if(s==="feed")s=FEED_LAST||"news";if(FEED.includes(s))FEED_LAST=s;state.status=s;saveUi();render();try{document.querySelector(".main").scrollTo({top:0});window.scrollTo({top:0})}catch(e){}}
 $("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)setStatus(b.dataset.s)});
+$("subNav").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b&&b.dataset.s!==state.status)setStatus(b.dataset.s)});
 $("sideTabs").addEventListener("click",e=>{const b=e.target.closest(".sitem");if(b)setStatus(b.dataset.s)});
 document.querySelector(".widget").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setStatus(b.dataset.s)});
 function kindArrows(){const r=$("kindRow");if(!r)return;if(r.scrollWidth<=r.clientWidth+4&&r.scrollLeft){r.style.scrollBehavior="auto";r.scrollLeft=0;r.style.scrollBehavior=""}const b=r.parentNode;b.querySelector(".karr.l").hidden=r.scrollLeft<4;b.querySelector(".karr.r").hidden=r.scrollLeft+r.clientWidth>=r.scrollWidth-4}
