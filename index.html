@@ -3074,6 +3074,33 @@ html body .kindbar .kinds,html body .nww .nwtabs{margin:0 -12px!important;paddin
 html body #subNavRow .subnav,html body .kindbar .kinds{height:43px;box-sizing:border-box}
 html body .nww .nwtabs{margin-bottom:12px!important}
 </style>
+<style>
+/* 홈 박스·발매 캘린더 통일 */
+html body .hsec{margin:0!important;padding:14px!important;border-radius:var(--box-r,12px)!important;border:1px solid var(--edge)!important;box-shadow:none!important;background:var(--card,#fff)!important;overflow:visible}
+html body .hsec .hh{margin:0 0 12px!important;align-items:center}
+html body .hsec .hh h3{font-size:16px!important;font-weight:700!important}
+html body .hcal2 .calnav button{width:30px;height:30px;border-radius:8px!important;border:1px solid var(--edge)!important;background:var(--card,#fff)!important}
+html body .hcal2 .calnav b{font-size:14px;font-weight:600;min-width:84px}
+html body .hcal2 .cal2{display:block!important}
+html body .hcal2 .cwk,html body .hcal2 .cgrid{gap:4px!important}
+html body .hcal2 .cwk span{font-size:12px!important;font-weight:600!important;color:var(--label2)!important;padding:0 0 6px!important}
+html body .hcal2 .kd{border-radius:8px!important;background:transparent!important;border:0!important;box-shadow:none!important;transform:none!important}
+html body .hcal2 .kd.has{background:var(--card,#fff)!important;box-shadow:inset 0 0 0 1px var(--edge)!important}
+html body .hcal2 .kd.sel,html body .hcal2 .kd.has.sel{box-shadow:inset 0 0 0 1.5px var(--label)!important}
+html body .hcal2 .kd.td:not(.has){box-shadow:inset 0 0 0 1px var(--edge)!important}
+html body .hcal2 .kd .kdn{left:0!important;right:0!important;top:4px!important;text-align:center!important;transform:none!important;font-size:12px!important;font-weight:600!important;color:var(--label3,#aeb3bb)!important;background:none!important;padding:0!important;line-height:1.2}
+html body .hcal2 .kd.has .kdn{color:var(--label)!important}
+html body .hcal2 .kd.td .kdn{left:50%!important;right:auto!important;transform:translateX(-50%)!important;background:var(--label)!important;color:var(--card,#fff)!important;border-radius:6px;padding:1px 6px!important;top:3px!important}
+html body .hcal2 .kd .dt{inset:20px 4px 4px!important}
+html body .hcal2 .clg{margin:10px 0 0}
+html body .hcal2 .cday{background:none!important;padding:0!important;border-radius:0!important;margin-top:14px;padding-top:14px!important;border-top:1px solid var(--edge);contain:none!important;min-height:0!important}
+html body .hcal2 .cdh{margin:0 0 10px}
+html body .hcal2 .cdh b{font-size:15px!important;font-weight:700}
+html body .hcal2 .cdl{margin:0 -14px!important;padding:0 14px 2px!important;gap:8px!important;-webkit-mask-image:none!important;mask-image:none!important}
+html body .hcal2 .cdl .calnotice{flex:0 0 240px;border-radius:var(--box-r,12px);padding:10px;gap:10px;align-self:stretch}
+html body .hcal2 .calmonth{margin:14px 0 0;padding:0;border:0;border-top:1px solid var(--edge);border-radius:0}
+html body .hcal2 .calmonth summary{padding:12px 0 0;font-size:14px;font-weight:600;color:var(--label2)}
+</style>
 </head>
 <body>
 
@@ -3935,7 +3962,7 @@ function calHTML(){const today=daysAgo(0);const by=calData(),ann=calAnnouncement
   <div class="cal2"><div class="calg2"><div class="cwk">${"일월화수목금토".split("").map((x,k)=>`<span class="${k%6===0?"we":""}">${x}</span>`).join("")}</div><div class="cgrid">${cells}</div>
     <div class="clg"><span><i class="lg f"></i>발매 예정</span><span><i class="lg h">${ic("heart")}</i>내가 담은 굿즈</span><span class="cms">이번 달 상품 ${mTotal}개</span></div></div>
   <div class="cday">${sel.length||notices.length?`<div class="cdh"><b>${+HCAL.sel.slice(5,7)}월 ${+HCAL.sel.slice(8,10)}일 (${wk(HCAL.sel)})</b><span class="${fut?"fu":""}">${fut?"발매 예정":"발매"} · 상품 ${sel.length}개${notices.length?` · 공지 ${notices.length}건`:""}</span></div>
-    <div class="cdl">${notices.map(({e,idx})=>`<button type="button" class="calnotice" data-cal-event="${idx}">${e.img?`<img src="${esc(e.img)}" alt="" loading="lazy">`:""}<span class="calnt"><small>${/재입고|판매 재개/.test(e.title)?"재입고 공지":"공식 발매 공지"}</small><b>${esc(e.title)}</b></span></button>`).join("")}${su.map(i=>tile(i,"cdt",`<span class="cn">${esc(i.name)}</span>`)).join("")}</div>`:`<div class="cdempty">이 달에는 날짜가 정해진 발매가 없어요</div>`}</div></div>${previewHTML(previews,true)}${monthOnly.length?`<details class="calmonth"><summary>날짜 미정·추정 · ${monthOnly.length}개</summary><div class="cdl">${monthOnly.map(i=>tile(i,"cdt",`<span class="cn">${esc(i.name)}</span>`)).join("")}</div></details>`:""}</section>`}
+    <div class="cdl">${notices.map(({e,idx})=>`<button type="button" class="calnotice" data-cal-event="${idx}">${e.img?`<img src="${esc(e.img)}" alt="" loading="lazy">`:""}<span class="calnt"><small>${/재입고|판매 재개/.test(e.title)?"재입고 공지":"공식 발매 공지"}</small><b>${esc(e.title)}</b></span></button>`).join("")}${su.map(i=>tile(i,"cdt",`<span class="cn">${esc(i.name)}</span>`)).join("")}</div>`:`<div class="cdempty">이 달에는 날짜가 정해진 발매가 없어요</div>`}</div></div>${previewHTML(previews,true)}${monthOnly.length?`<details class="calmonth"><summary>날짜 미정 · ${monthOnly.length}개</summary><div class="cdl">${monthOnly.map(i=>tile(i,"cdt",`<span class="cn">${esc(i.name)}</span>`)).join("")}</div></details>`:""}</section>`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-cal-event]");if(b)openEv(+b.dataset.calEvent)});
 function swapCal(){const el=document.getElementById("hcal");if(el)el.outerHTML=calHTML()}
 function shiftCalendar(d){if(!HCAL)return;const n=new Date(Date.UTC(HCAL.y,HCAL.m-1+d,1));HCAL={y:n.getUTCFullYear(),m:n.getUTCMonth()+1,sel:null};swapCal()}
