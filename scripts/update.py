@@ -1055,26 +1055,20 @@ def bundle():
         if f:
             i.update(f)
             if f.get("priceEst") is False:i.pop("estKind",None)
-    for i in c["items"]+ex:   # 영화관 입장 특전은 따로 파는 게 아니라 관람권을 사면 받는 거라, 일본 영화관 일반 관람료(2,000엔)를 정가로
-        if i.get("shop")=="영화관 입장 특전":
-            i.update(price=2000,currency="JPY",priceEst=False,noPrice=False);i.pop("estKind",None)
-            if "관람권" not in (i.get("memo") or ""):i["memo"]=" · ".join(x for x in [i.get("memo"),"영화관 일반 관람권 정가(2,000엔)"] if x)
-        # 한국 개봉 특전(인어섬의 비밀 등)은 한국 영화관 일반 관람료(멀티플렉스 2D 성인 15,000원)를 정가로
-        #  (한국에 나온 인어섬 굿즈는 거의 다 관람 특전이라 '특전'이 이름에 없어도 같이)
-        elif i.get("shop")=="한국 한정" and ("인어섬" in (i.get("name") or "") or ("특전" in (i.get("name") or "") and re.search(r"영화|극장판",i.get("name") or ""))):
-            i.update(price=15000,currency="KRW",priceEst=False,noPrice=False);i.pop("estKind",None)
-            if "관람권" not in (i.get("memo") or ""):i["memo"]=" · ".join(x for x in [i.get("memo"),"한국 영화관 일반 관람권 정가(15,000원)"] if x)
-    # 영화 관람 특전 정리표(movie_bonus.json): 일본·한국 둘 다 나온 건 한국 관람료, 일본에서만 나온 건 일본 관람료
-    #  이름에 'N주차'가 들어간 한국 주차별 특전도 한국 관람료로
+    # 영화 관람권 또는 구매 금액은 특전의 정가가 아니다. 명확한 영화 특전만 표시.
     _MB=load("movie_bonus.json",{})
     for i in c["items"]+ex:
         m=_MB.get(i["id"])
-        if not m and re.search(r"\d+\s*주차",i.get("name") or "") and "특전" in (i.get("name") or ""):m={"to":"kr","note":""}
+        name=i.get("name") or ""
+        if not m and re.search(r"\d+\s*주차",name) and "특전" in name:m={"to":"kr","note":""}
+        if not m and i.get("shop")=="영화관 입장 특전":m={"to":"kr" if i.get("currency")=="KRW" else "jp","note":""}
+        if not m and i.get("shop")=="한국 한정" and "특전" in name and re.search(r"영화|극장판|인어섬",name) and not re.search(r"특전\s*(포함|증정|대상\s*외)",name):m={"to":"kr","note":""}
         if not m:continue
         kr=m["to"]=="kr"
-        i.update(price=15000 if kr else 2000,currency="KRW" if kr else "JPY",priceEst=False,noPrice=False);i.pop("estKind",None)
+        i.update(price=0,currency="KRW" if kr else "JPY",priceEst=False,noPrice=True,acquisition="특전");i.pop("estKind",None)
         if i.get("shop") in ("기타 콜라보·이벤트","특전","경품(프라이즈)"):i["shop"]="영화관 입장 특전"
-        i["memo"]=" · ".join(x for x in [m.get("note"),"한국 영화관 일반 관람권 정가(15,000원)" if kr else "영화관 일반 관람권 정가(2,000엔)"] if x)
+        i["bonusCondition"]=" · ".join(x for x in [m.get("note"),"한국 영화 관람 특전" if kr else "일본 영화 관람 특전"] if x)
+        if i.get("memo"):i["memo"]=re.sub(r"(?:한국 )?영화관 일반 관람권 정가\([^)]*\)","",i["memo"]).strip(" ·")
     HIDE|=set(load("hide_kr.json",[]))   # 한국 상품 중복(같은 상품이 대원·네이버·토벌수첩에 따로 있던 것)
     c["items"]=[i for i in c["items"] if i["id"] not in HIDE];ex=[i for i in ex if i["id"] not in HIDE]
     import sys as _s;_s.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__))))
@@ -1107,7 +1101,7 @@ def bundle():
         if i["character"] not in cs:cs.insert(0,i["character"])
         i["chars"]=cs
     # 별도 수집한 특전: 기존 번들 전체와 교차 확인하며 기존 ID 유지
-    from bonus_catalog import merge_bonus_catalog
+    from bonus_catalog import merge_bonus_catalog, _is_bonus
     nbonus, nmatched = merge_bonus_catalog(c["items"], ex, load("bonus_catalog.json", []), HIDE | set(load("dup.json", {})))
     print("특전 도감", nbonus, "개 추가 /", nmatched, "기존 상품 연결")
     tt=load("tobtype.json",{})
@@ -1117,6 +1111,9 @@ def bundle():
     for i in c["items"]+ex:
         i["kind"]=kind_of(i,tt)
         i["series"]=official_series(i)   # 시리즈는 치이카와샵 공식 시리즈만
+        if _is_bonus(i):
+            i.update(acquisition="특전",price=0,noPrice=True,priceEst=False)
+            i.pop("estKind",None)
     try: RK=build_rank(c["items"]+ex)
     except Exception as e: print("일일 순위 실패",e);RK=None
     from latest_sales import latest_sales
