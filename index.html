@@ -2659,6 +2659,7 @@ body.pxlock{overflow:hidden}
 .pxcardmeta{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;margin-top:auto;padding-top:9px;border-top:1px solid #f0f1f3;font-size:10.5px;color:#6b7684}
 .pxcardbody:not(:has(.pxcardretail)){padding-bottom:26px}.pxcardretail{font-size:11px;color:#8b95a1;line-height:1.4}
 #pxRows .pxmore{align-self:center;margin-block:4px 16px}
+.pxdobserved{margin-top:20px;padding:14px;border:1px solid #e5e8eb;border-radius:14px}.pxdobserved .pxdsection{margin-bottom:8px}.pxdobserved .pxdsection>span{font-size:12px;color:#6b7684}.pxdsources{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:8px;margin-top:12px}.pxdsources a{display:flex;align-items:center;gap:6px;padding:10px;border-radius:9px;border:1px solid #e5e8eb;color:#191f28;text-decoration:none;font-size:12px}.pxdsources a:hover{background:#f5f6f8}.pxdsources b{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}
 .pxdnav{flex:none;display:grid;grid-template-columns:minmax(0,1fr) 104px minmax(0,1fr);gap:12px;align-items:center;border-top:1px solid #e5e8eb;padding:12px 24px;background:#fff}
 .pxdnav button{min-width:0;border:1px solid #dfe3e8;background:#fff;color:#191f28;display:grid;grid-template-columns:20px minmax(0,1fr) 20px;align-items:center;column-gap:4px;border-radius:12px;min-height:44px;padding:0 10px;font:inherit;font-size:13px;font-weight:650;white-space:nowrap;cursor:pointer}
 .pxdnav button:hover:not(:disabled){background:#f5f6f8}.pxdnav button:disabled{color:#b2b8c0;background:#f7f8f9;border-color:#edf0f2;cursor:default}
@@ -4448,17 +4449,20 @@ function pxDialog(){let d=document.getElementById("pxDialog");if(d)return d;
     const current=PXACTIVE&&document.querySelector(`[data-pxid="${CSS.escape(PXACTIVE)}"]`),b=current||PXRETURN;PXRETURN=null;PXACTIVE=null;PXSEQ=[];if(b&&b.isConnected)b.focus()});
 
   document.body.appendChild(d);return d}
+// An undated observation is display-only and never used by the user's valuations or dated sale chart.
+const pxDisplay=p=>p?.latest?p:p?.observed?{...p,latest:p.observed}:p;
 function openPriceDetail(id,button){
-  const i=state.items.find(x=>x.id===id),p=PRICE[id];if(!i||!p?.latest)return;
+  const i=state.items.find(x=>x.id===id),p=pxDisplay(PRICE[id]);if(!i||!p?.latest)return;
   const s=(PSER()[id]||[]).filter(x=>Array.isArray(x)&&Number.isFinite(+x[1])&&Number.isFinite(Date.parse(x[0]+"T00:00:00Z"))).sort((a,b)=>a[0].localeCompare(b[0])),rj=retailJpy(i),d=pxDialog();
   if(!d.open){PXRETURN=button;PXSEQ=PXORDER.slice();if(!PXSEQ.includes(id))PXSEQ=[id]}
   PXACTIVE=id;
   const pi=PXSEQ.indexOf(id);
   d.innerHTML=`<div class="pxdshell"><header class="pxdhead"><div><p>시세 상세</p><h2 id="pxDialogTitle">${esc(i.name)}</h2></div><button type="button" class="pxdclose" data-pxclose aria-label="닫기" autofocus>×</button></header>
-  <div class="pxdcontent"><section class="pxdsummary"><span class="pxdphoto">${imgHtml(i)}</span><div class="pxdvalue"><span>최근 판매 완료 가격</span><strong>${saleText(p)}</strong><small>약 ${saleWon(p)} · ${esc(p.latest.date||"거래일 미확인")}${p.latest.ambiguous?" (당일 가격 범위)":""}</small></div><div class="pxdstat"><span>공식 정가</span><b>${rj?"¥"+fmt(rj):"—"}</b><small>${rj?"일본 판매가":"정가 미확인 또는 비매품"}</small></div></section>
+  <div class="pxdcontent"><section class="pxdsummary"><span class="pxdphoto">${imgHtml(i)}</span><div class="pxdvalue"><span>${p.latest.undated?"판매 완료 확인가":"최근 판매 완료 가격"}</span><strong>${saleText(p)}</strong><small>약 ${saleWon(p)} · ${p.latest.undated?"거래일 미확인":esc(p.latest.date||"거래일 미확인")}${p.latest.ambiguous?(p.latest.undated?" (확인 범위)":" (당일 가격 범위)"):""}</small></div><div class="pxdstat"><span>공식 정가</span><b>${rj?"¥"+fmt(rj):"—"}</b><small>${rj?"일본 판매가":"정가 미확인 또는 비매품"}</small></div></section>
   <section class="pxdchart"><div class="pxdsection"><h3>주별 시세 추이</h3><span class="pxdlegend"><i></i> 주별 중앙값${rj?`<i class="retail"></i> 정가 ¥${fmt(rj)}`:""}</span></div>
   ${s.length?`<div class="pxdplot">${chartSvg(s,rj)}</div><p class="pxnote">${s.length===1?"현재 확인된 거래 주가 1주라 점으로 표시했어요. ":""}거래가 없는 주는 건너뛰며, 위 최근 거래가와는 별도의 통계입니다.</p>
-  <div class="pxdtablewrap"><table class="pxdtable"><thead><tr><th scope="col">거래 주</th><th scope="col">중앙값</th><th scope="col">판매 건수</th></tr></thead><tbody>${s.slice().reverse().map(x=>`<tr><td>${esc(x[0].replace(/-/g,"."))}주</td><td>¥${fmt(x[1])}</td><td>${fmt(x[2])}건</td></tr>`).join("")}</tbody></table></div>`:`<p class="pxwait">주별 거래 기록이 아직 부족해요. 최근 판매 가격은 위에서 확인할 수 있어요.</p>`}</section>
+  <div class="pxdtablewrap"><table class="pxdtable"><thead><tr><th scope="col">거래 주</th><th scope="col">중앙값</th><th scope="col">판매 건수</th></tr></thead><tbody>${s.slice().reverse().map(x=>`<tr><td>${esc(x[0].replace(/-/g,"."))}주</td><td>¥${fmt(x[1])}</td><td>${fmt(x[2])}건</td></tr>`).join("")}</tbody></table></div>`:`<p class="pxwait">거래일이 있는 판매 기록이 아직 부족해요.</p>`}</section>
+  ${p.observed?.sources?.length?`<section class="pxdobserved"><div class="pxdsection"><h3>직접 확인한 판매 완료 매물</h3><span>${fmt(p.observed.count)}건</span></div><p class="pxnote">거래일 미확인 · ${esc(p.observed.checkedAt)} 조회. 최신가·주별 추이·거래량에 포함하지 않습니다.</p><div class="pxdsources">${p.observed.sources.map((v,j)=>`<a href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener"><span>매물 ${j+1}</span><b>¥${fmt(v.price)}</b>${ic("go","i sm")}</a>`).join("")}</div></section>`:""}
   <div class="pxdbtns"><button type="button" class="plain-btn" data-pxinfo="${esc(i.id)}">상품 정보</button>${p.link&&p.link.sold&&mqOf(i)?`<a class="plain-btn" href="${esc(p.link.sold+encodeURIComponent(mqOf(i)))}" target="_blank" rel="noopener">메루카리 판매 완료 매물 ${ic("go","i sm")}</a>`:""}</div></div>
   <footer class="pxdnav" aria-label="상품 이동"><button type="button" data-pxnav="-1" ${pi<=0?"disabled":""}><svg class="pxdchevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><span class="pxdnavlabel">이전 상품</span></button><span class="pxdposition" aria-live="polite">${fmt(pi+1)} / ${fmt(PXSEQ.length)}</span><button type="button" data-pxnav="1" ${pi<0||pi>=PXSEQ.length-1?"disabled":""}><span class="pxdnavlabel">다음 상품</span><svg class="pxdchevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></footer></div>`;
   if(!d.open){d.showModal();document.body.classList.add("pxlock")}d.querySelector(".pxdcontent").scrollTop=0;
@@ -4473,7 +4477,7 @@ const pxVolume=p=>Math.max(0,Number(p.n30)||0);
 const pxSaleDate=p=>String(p?.latest?.date||"").replace(/\./g,"-");
 function pxMatches(){
   const IM=new Map(state.items.map(i=>[i.id,i])),toks=PXQ.trim()?PXQ.trim().split(/\s+/).map(qnorm).filter(Boolean).map(qexp):null;
-  let a=Object.keys(PRICE).map(id=>[IM.get(id),PRICE[id]]).filter(([i,p])=>i&&p?.latest);
+  let a=Object.keys(PRICE).map(id=>[IM.get(id),pxDisplay(PRICE[id])]).filter(([i,p])=>i&&p?.latest);
   if(PXF!=="all")a=a.filter(([i])=>i.status===PXF);
   if(toks)a=a.filter(([i])=>{const h=hayOf(i);return toks.every(al=>al.some(t=>h.includes(t)))});
   const byPop=(x,y)=>pxVolume(y[1])-pxVolume(x[1]),byDate=(x,y)=>pxSaleDate(y[1]).localeCompare(pxSaleDate(x[1]));
@@ -4488,7 +4492,7 @@ function pxMatches(){
 }
 function pxRowsHtml(){
   const S=PSER(),a=pxMatches();PXORDER=a.map(([i])=>i.id);
-  let reason=PXSORT==="new"?"최근 판매 완료 거래일 기준":PXSORT==="rec"?(recProfile().n?"내 위시·토벌 취향 기준":"위시·토벌 기록이 없어 거래량 기준"):"최근 30일 수집된 판매량 기준";
+  let reason=PXSORT==="new"?"최근 판매 완료 거래일 기준 · 거래일 미확인은 뒤에":PXSORT==="rec"?(recProfile().n?"내 위시·토벌 취향 기준":"위시·토벌 기록이 없어 거래량 기준"):"최근 30일 수집된 판매량 기준";
   const result=`<div class="pxresult"><strong>${fmt(a.length)}개 상품</strong><span>${reason}</span></div>`;
   if(!a.length)return result+`<div class="empty"><h3>${Object.keys(PRICE).length?"맞는 상품이 없어요":"아직 시세 데이터가 없어요"}</h3><p>${Object.keys(PRICE).length?"검색어나 보기를 바꿔 보세요.":"메루카리 거래 기록이 모이면 여기에 나와요."}</p></div>`;
   return result+`<div class="pxgrid">${a.slice(0,PXLIM).map(([i,p])=>{
@@ -4497,12 +4501,12 @@ function pxRowsHtml(){
       <span class="pxcardphoto">${imgHtml(i)}</span>
       <span class="pxcardbody"><b class="pxcardname">${esc(i.name)}</b>
       <span class="pxcardprice"><strong>${saleText(p).replace("~","~<wbr>")}</strong>${p.latest.ambiguous?"":sparkSvg(s)}</span><small class="pxcardwon">약 ${saleWon(p)}</small>
-      <span class="pxcardmeta"><span>${esc(dShort(p.latest.date))} 거래${p.latest.ambiguous?" · 당일 범위":""}</span>${count>0?`<span>${fmt(count)}건/30일</span>`:""}</span>
+      <span class="pxcardmeta"><span>${p.latest.undated?"거래일 미확인 · 확인가":`${esc(dShort(p.latest.date))} 거래${p.latest.ambiguous?" · 당일 범위":""}`}</span>${count>0?`<span>${fmt(count)}건/30일</span>`:""}</span>
       ${rj?`<span class="pxcardretail">정가 ¥${fmt(rj)}</span>`:""}</span></button>`
   }).join("")}</div>`+(a.length>PXLIM?`<button type="button" class="plain-btn pxmore" data-pxmore="1">더 보기 (${fmt(Math.min(PXLIM,a.length))} / ${fmt(a.length)})</button>`:"")
 }
 function renderPrice(){const at=Object.values(PRICE).map(p=>p.at||"").sort().pop()||"";
-  return `<div class="pxpage"><p class="pxlead">메루카리 시세 · 최근 판매 완료 가격${at?` · ${esc(at.replace(/-/g,"."))} 갱신`:""}</p>
+  return `<div class="pxpage"><p class="pxlead">메루카리 시세 · 최근 판매 완료 가격 (거래일 미확인 별도 표기)${at?` · ${esc(at.replace(/-/g,"."))} 갱신`:""}</p>
   <div class="pxtools"><label class="searchbar pxsearch"><svg class="i sm"><use href="#i-search"/></svg><input id="pxq" type="search" placeholder="시세 검색 (예: 마스코트, 하치와레)" value="${esc(PXQ)}" aria-label="시세 검색"></label>
   <div class="ownseg pxseg" role="group" aria-label="보기">${[["all","전체"],["wish","내 위시"],["bought","내 토벌"]].map(([k,l])=>`<button type="button" data-pxf="${k}" aria-pressed="${PXF===k}">${l}</button>`).join("")}</div></div>
   <div class="pxsortbar" role="group" aria-label="시세 정렬">${pxSorts.map(([k,l])=>`<button type="button" data-pxsort="${k}" aria-pressed="${PXSORT===k}">${l}</button>`).join("")}</div>
