@@ -1106,6 +1106,10 @@ def bundle():
             if n not in cs:cs.append(n)
         if i["character"] not in cs:cs.insert(0,i["character"])
         i["chars"]=cs
+    # 별도 수집한 특전: 기존 번들 전체와 교차 확인하며 기존 ID 유지
+    from bonus_catalog import merge_bonus_catalog
+    nbonus, nmatched = merge_bonus_catalog(c["items"], ex, load("bonus_catalog.json", []), HIDE | set(load("dup.json", {})))
+    print("특전 도감", nbonus, "개 추가 /", nmatched, "기존 상품 연결")
     tt=load("tobtype.json",{})
     for i in c["items"]+ex:   # 예약판매·발송 안내 문구 지우기 (【予約】…【…発送予定…】, (…순차 발송 예정…) 등)
         for k in ("name","nameJa"):
