@@ -70,6 +70,20 @@ def pick(it,P,raw,now):
     return out
 
 # ---------- 조회 대상 · 순서 ----------
+def prioritize_stale(pool,last,today,limit):
+    now=datetime.date.fromisoformat(today)
+    stale=[]
+    for x in pool:
+        s=last.get(x[2]["id"],{}).get("date")
+        try: days=(now-datetime.date.fromisoformat(s)).days
+        except (TypeError,ValueError):continue
+        if days>=30:stale.append((days,x))
+    # Oldest last sale first; usual popularity/overdue weight breaks ties.
+    stale.sort(key=lambda t:(-t[0],-t[1][0],-t[1][1],t[1][2]["id"]))
+    chosen=[x for _,x in stale[:limit//4]]
+    ids={x[2]["id"] for x in chosen}
+    return chosen+[x for x in pool if x[2]["id"] not in ids][:max(0,limit-len(chosen))]
+
 def targets(today):
     catalog=U.load("catalog.json",{"items":[]});added=U.load("added.json",[]);extra=U.load("extra.json",[])
     items=[dict(i) for i in catalog["items"]+added+extra]
@@ -104,7 +118,11 @@ def targets(today):
         if b is None or (U.OFF_PREFIX.match(x[2]["id"]) and not U.OFF_PREFIX.match(b[2]["id"])): best[k]=x
     pool=list(best.values())
     pool.sort(key=lambda x:(-min(x[0],50),-x[1]))
-    return pool[:LIMIT],len(pool),S
+    # Reserve a share of the existing daily budget for stale dated prices (no increase in calls).
+    from latest_sales import latest_sales
+    last=latest_sales(U.load("price_listings.json",{}),market=old)
+    return prioritize_stale(pool,last,today,LIMIT),len(pool),S
+
 
 def main():
     if os.environ.get("SKIP_MERCARI"): print("메루카리 수집 꺼짐 (SKIP_MERCARI)");return

@@ -1129,6 +1129,9 @@ def bundle():
     from verified_sales import attach_observed_sales
     observed_count=attach_observed_sales(prices,load("verified_sales.json",{}),{i["id"] for i in c["items"]+ex})
     print("VERIFIED_UNDATED_SALES",observed_count,"개")
+    from relative_sales import attach_relative_sales
+    rel_rows, rel_changed=attach_relative_sales(prices,load("relative_sales.json",{}),{i["id"] for i in c["items"]+ex},datetime.date.fromisoformat(TODAY.replace(".","-")))
+    print("RELATIVE_SALE_EVIDENCE",rel_rows,"건 / 갱신",rel_changed,"상품")
     audit=audit_and_recover(c["items"]+ex,load("dup.json",{}),load("image_verified.json",{}))
     save("image_audit_report.json",audit)
     data={"catalog":c,"rankDay":RK,"market":market,"price":prices,"priceHist":load("price_history.json",{}),"priceSeries":build_price_series(listings),"mergeMeta":load("merge_meta.json",{}),"extra":ex,"restock":load("restock.json",{"items":[]}),"hidden":[h for h in load("hidden.json",[]) if not h.startswith(("tbx-","tm-"))],"dup":load("dup.json",{}),"updated":load("sync.json",{}).get("lastRun",""),"feed":load("feed.json",{})}
