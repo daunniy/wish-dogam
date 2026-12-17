@@ -66,7 +66,7 @@ def pick(it,P,raw,now):
         if not t or t<cut: continue
         lid=str(x.get("id") or "")
         if not lid: continue
-        out.append({"lid":lid,"title":nm[:60],"price":p,"status":"sold","soldAt":datetime.datetime.fromtimestamp(t,KST).strftime("%Y-%m-%d")})
+        out.append({"lid":lid,"title":nm[:60],"price":p,"status":"sold","soldAt":datetime.datetime.fromtimestamp(t,KST).strftime("%Y-%m-%d"),"soldAtTs":t})
     return out
 
 # ---------- 조회 대상 · 순서 ----------
