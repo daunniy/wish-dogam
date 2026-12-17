@@ -17079,7 +17079,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2133124991940173985",
@@ -17095,7 +17096,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "베이커리 mini 소식에 연결"
   },
   {
    "id": "2133124985153519642",
@@ -17114,7 +17116,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2133138000511115440",
@@ -17128,7 +17131,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "skip",
+   "note": "예약 상품 발송 시작 안내"
   },
   {
    "id": "2133136348412621031",
@@ -17142,7 +17146,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "skip",
+   "note": "예약 상품 발송 시작 안내"
   },
   {
    "id": "2133135868047307070",
@@ -17159,7 +17164,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "심플 시리즈 소식에 연결"
   },
   {
    "id": "2133135983432663054",
@@ -17178,7 +17184,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "심플 시리즈 소식에 연결"
   },
   {
    "id": "2133136050646372630",
@@ -17196,7 +17203,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "심플 시리즈 소식에 연결"
   },
   {
    "id": "2133135976017092881",
@@ -17212,7 +17220,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2133135472058921299",
@@ -17230,7 +17239,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "B6 코믹 먼슬리 다이어리 소식에 연결"
   },
   {
    "id": "2133129023148769556",
@@ -17247,7 +17257,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "셔닐 직조 손수건 소식에 연결"
   },
   {
    "id": "2133128800129126809",
@@ -17263,7 +17274,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2133169649961611651",
@@ -17279,7 +17291,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 재고 안내"
   },
   {
    "id": "2133164953532260524",
@@ -17295,7 +17308,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 재고 안내"
   },
   {
    "id": "2133159144165376405",
@@ -17311,7 +17325,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 재고 안내"
   },
   {
    "id": "2133158209531879602",
@@ -17325,7 +17340,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 입장 안내"
   },
   {
    "id": "2133158988187619724",
@@ -17339,7 +17355,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_xmas",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 품절 공지"
   },
   {
    "id": "2133181921995940350",
@@ -17355,7 +17372,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 재고 안내"
   },
   {
    "id": "2133181087505629194",
@@ -17371,7 +17389,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 재고 안내"
   },
   {
    "id": "2133176276014051553",
@@ -17387,7 +17406,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 재고 안내"
   },
   {
    "id": "2133174555082625187",
@@ -17403,7 +17423,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 재고 안내"
   },
   {
    "id": "2133173252877087183",
@@ -17419,7 +17440,229 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 재고 안내"
+  },
+  {
+   "id": "2133359017325900222",
+   "a": "chiikawa_parkjp",
+   "n": "ちいかわパーク【公式】",
+   "url": "https://x.com/chiikawa_parkjp/status/2133359017325900222",
+   "at": "2026-12-17T09:30",
+   "text": "【グッズ品切れのお知らせ】\n\n・ちいかわパーク スクエアメモ（Hachiware's story）\n・ちいかわパーク Tシャツ ビッグキャラクター ハチワレ グレー M\n・ちいかわパーク ストライプ フェイスタオル イエロー\n・ちいかわパーク ミニマスコットキーリング（くりまんじゅう）\n\n上記の商品が欠品しております。\n再入荷の際は、改めてお知らせいたします。\n\n#ちいかわ #ちいかわパーク #Chiikawapark",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_parkjp",
+   "status": "skip",
+   "note": "당일 품절 공지"
+  },
+  {
+   "id": "2133370173956767853",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2133370173956767853",
+   "at": "2026-12-17T10:14",
+   "text": "#ちいかわらんど広島パルコ店\n\n⭐️新商品入荷のお知らせ⭐️\n\n・ウエットティッシュケース（全3種）\n・ウエットティッシュのふた（全3種）\n・ステップアップ箸\n\nが入荷致しました‼️\n\nご来店の際は是非チェックしてみてください👀✨",
+   "media": [
+    "https://pbs.twimg.com/media/HZtA3PSbYAAdJhZ.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "물티슈 케이스·뚜껑·젓가락 소식에 연결"
+  },
+  {
+   "id": "2133369730866221079",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2133369730866221079",
+   "at": "2026-12-17T10:12",
+   "text": "#ちいかわらんど大阪梅田店　\n\n＼✨新商品入荷のお知らせ✨／\n\n『ウエットティシュケース』\n『ウエットティシュのフタ』\n『ステップアップ箸』\nが入荷致しました❗️\n\nぜひチェックしてくださいね👀",
+   "media": [
+    "https://pbs.twimg.com/media/HZtAde4aEAIJkUK.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "물티슈 케이스·뚜껑·젓가락 소식에 연결"
+  },
+  {
+   "id": "2133369522640056337",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2133369522640056337",
+   "at": "2026-12-17T10:11",
+   "text": "#ちいかわらんど名古屋パルコ店\n\n🫧新商品入荷のお知らせ🫧\n\nアニメちいかわ\n『ステップアップ箸』\n『ウェットティッシュのフタ』\n『ウェットティッシュケース』\n\nが入荷致しました💫\n\nご来店の際はぜひチェックしてみてくださいね👀🎶",
+   "media": [
+    "https://pbs.twimg.com/media/HZtAQjWbEAAxoH-.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "물티슈 케이스·뚜껑·젓가락 소식에 연결"
+  },
+  {
+   "id": "2133369514230493320",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2133369514230493320",
+   "at": "2026-12-17T10:11",
+   "text": "#ちいかわらんど大阪梅田店　\n\n＼✨新商品入荷のお知らせ✨／\n\n『アニメちいかわ クリアシール』\n『アニメちいかわ NEW！SPよくできましたシールセット』\n『アニメちいかわ 80P』\nが入荷致しました❗️\n\nぜひチェックしてくださいね👀",
+   "media": [
+    "https://pbs.twimg.com/media/HZtAQzXbMAAYv46.jpg",
+    "https://pbs.twimg.com/media/HZtAQzdaYAAm-a7.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "80피스 퍼즐·씰 소식에 연결"
+  },
+  {
+   "id": "2133369396466991139",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2133369396466991139",
+   "at": "2026-12-17T10:11",
+   "text": "#ちいかわらんど越谷レイクタウン店\n\n💫新商品入荷のお知らせ💫\n\n・ウエットティッシュケース（全3種）\n\nが入荷いたしました🌟\n\nご来店の際はぜひチェックしてみてください👀✨",
+   "media": [
+    "https://pbs.twimg.com/media/HZtAKGla0AAwvsd.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "물티슈 케이스·뚜껑·젓가락 소식에 연결"
+  },
+  {
+   "id": "2133368969067450852",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2133368969067450852",
+   "at": "2026-12-17T10:09",
+   "text": "#ちいかわらんど越谷レイクタウン店\n\n🎶新商品入荷のお知らせ🎶\n\n・mitamemoカップコースター\n\nが入荷いたしました🩵\n\n※1会計8個（1BOX）までの個数制限がございます。\n\nご来店の際はぜひチェックしてみてください👀✨",
+   "media": [
+    "https://pbs.twimg.com/media/HZs_xH9aMAA4me2.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "mitamemo 컵 코스터 소식에 연결"
+  },
+  {
+   "id": "2133368804390691169",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2133368804390691169",
+   "at": "2026-12-17T10:08",
+   "text": "#ちいかわらんど横浜店\n\n🌟新商品入荷のお知らせ🌟\n\n・ウエットティッシュケース\n・ウエットティッシュのふた\n・ステップアップ箸\n\nが入荷いたしました❣️\n\nぜひ、チェックしてください👀✨",
+   "media": [
+    "https://pbs.twimg.com/media/HZs_nlSbEAAOjdU.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "물티슈 케이스·뚜껑·젓가락 소식에 연결"
+  },
+  {
+   "id": "2133368462139613452",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2133368462139613452",
+   "at": "2026-12-17T10:07",
+   "text": "#ちいかわらんど仙台パルコ店\n\n🌟新商品入荷のお知らせ🌟\n\n『アニメちいかわ』の、\n・ウエットティッシュケース（ちいかわ/ハチワレ/うさぎ）\n・ウエットティッシュのフタ（ちいかわ/ハチワレ/うさぎ）\n・ステップアップ箸\n\nが入荷致しました❗️\n\nご来店の際はぜひチェックしてくださいね✨",
+   "media": [
+    "https://pbs.twimg.com/media/HZs_TojacAADAZ_.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "물티슈 케이스·뚜껑·젓가락 소식에 연결"
+  },
+  {
+   "id": "2133367774781276393",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2133367774781276393",
+   "at": "2026-12-17T10:04",
+   "text": "#ちいかわらんどTOKYO_Station\n\n⭐️新商品入荷のお知らせ⭐️\n\n・ウエットティッシュケース（全3種）\n・ウエットティッシュのフタ（全3種）\n・ステップアップ箸\n\nが入荷いたしました‼️\n\nご来店の際はぜひチェックしてみてください👀✨\n\n＃ちいかわ",
+   "media": [
+    "https://pbs.twimg.com/media/HZs6_0dbQAAyjDe.jpg",
+    "https://pbs.twimg.com/media/HZs7HbvbkAANNQT.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "물티슈 케이스·뚜껑·젓가락 소식에 연결"
+  },
+  {
+   "id": "2133367496329871494",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2133367496329871494",
+   "at": "2026-12-17T10:03",
+   "text": "#ちいかわらんどTOKYO_Station\n\n✨新商品入荷のお知らせ✨\n\n・mitamemoカップコースター\n\nが入荷いたしました🌟\n\n※1会計8個（1BOX）までの個数制限がございます。\n\nご来店の際はぜひチェックしてみてくださいね👀✨\n\n＃ちいかわ",
+   "media": [
+    "https://pbs.twimg.com/media/HZs6zs8aYAEG54d.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "mitamemo 컵 코스터 소식에 연결"
+  },
+  {
+   "id": "2133367308223717498",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2133367308223717498",
+   "at": "2026-12-17T10:02",
+   "text": "#ちいかわらんど金沢フォーラス店\n\n🍀新商品入荷のお知らせ🍀\n\n・ウエットティッシュケース（全3種）\n・ウエットティッシュのふた（全3種）\n・ステップアップ箸\n\nが入荷いたしました🩵\n\nご来店の際はぜひチェックしてみてくださいね👀✨",
+   "media": [
+    "https://pbs.twimg.com/media/HZs-QXna8AATZyO.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "물티슈 케이스·뚜껑·젓가락 소식에 연결"
+  },
+  {
+   "id": "2133356610915611125",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2133356610915611125",
+   "at": "2026-12-17T09:20",
+   "text": "#ちいかわらんど越谷レイクタウン店\n\n『ちいかわクリニック第2弾』12/17 開店前　在庫状況\n\n詳細は画像をご確認いただきますようお願いいたします。\n\n※ご来店時の在庫をお約束するものではございません。 \n※お品切れとなった商品の再入荷は未定です。",
+   "media": [
+    "https://pbs.twimg.com/media/HZs0h3abYAAJvi_.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장별 당일 재고 안내"
   }
  ],
  "seen": []
