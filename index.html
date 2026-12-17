@@ -3128,6 +3128,19 @@ html body .hcal2 .cdl .calnotice{grid-column:1/-1;flex:none!important;width:auto
 html body .hcal2 .cdl .cdt{width:auto!important;min-width:0}
 html body .hcal2 .cdl .cdt .cn{font-size:12px!important;font-weight:600!important;-webkit-line-clamp:2;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;white-space:normal!important}
 </style>
+<style>
+/* 시세 상세 팝업 간단히 */
+html body .pxdsummary{grid-template-columns:72px minmax(0,1fr)!important;gap:14px!important}
+html body .pxdvalue strong{font-size:24px!important;font-weight:700!important}
+html body .pxdcontent{gap:14px!important}
+html body .pxdsection h3{font-size:15px!important;font-weight:700!important}
+html body .pxdlegend{font-size:11px!important}
+html body .pxdtable{font-size:13px}
+html body .pxdsummary,html body .pxdialog .pxdwait,html body .pxwait,html body .pxdbtns .plain-btn{border-radius:12px!important}
+html body .pxdialog{border-radius:16px!important}
+html body .pxdhead{padding:18px 18px 14px!important}
+html body .pxdhead h2{font-size:17px!important}
+</style>
 </head>
 <body>
 
@@ -5007,12 +5020,12 @@ function openPriceDetail(id,button){
   PXACTIVE=id;
   const pi=PXSEQ.indexOf(id);
   d.innerHTML=`<div class="pxdshell"><header class="pxdhead"><div><p>시세 상세</p><h2 id="pxDialogTitle">${esc(i.name)}</h2></div><button type="button" class="pxdclose" data-pxclose aria-label="닫기" autofocus>×</button></header>
-  <div class="pxdcontent"><section class="pxdsummary"><span class="pxdphoto">${imgHtml(i)}</span><div class="pxdvalue"><span>${p.latest.undated?"판매 완료 확인가":"최근 판매 완료 가격"}</span><strong>${saleText(p)}</strong><small>약 ${saleWon(p)} · ${esc(saleDateFull(p.latest))}${p.latest.ambiguous?" (확인 범위)":""}</small></div><div class="pxdstat"><span>공식 정가</span><b>${rj?"¥"+fmt(rj):"—"}</b><small>${rj?"일본 판매가":"정가 미확인 또는 비매품"}</small></div></section>
+  <div class="pxdcontent"><section class="pxdsummary"><span class="pxdphoto">${imgHtml(i)}</span><div class="pxdvalue"><span>${p.latest.undated?"판매 완료 확인가":"최근 판매 완료 가격"}</span><strong>${saleText(p)}</strong><small>약 ${saleWon(p)}${p.latest.undated?"":" · "+esc(saleDateFull(p.latest))}</small></div></section>
   <section class="pxdchart"><div class="pxdsection"><h3>일별 시세 추이</h3><span class="pxdlegend"><i></i> 일별 중앙값${rj?`<i class="retail"></i> 정가 ¥${fmt(rj)}`:""}</span></div>
-  ${s.length?`<div class="pxdplot">${chartSvg(s,rj)}</div><p class="pxnote">${s.length===1?"현재 확인된 거래일이 하루라 점으로 표시했어요. ":""}${s.some(a=>a[3]>0||a.length<4)?"매물 갱신일을 판매일로 추정한 기록이 포함돼요. ":""}기록 없는 날은 표시하지 않습니다.</p>
-  <div class="pxdtablewrap"><table class="pxdtable"><thead><tr><th scope="col">기록일</th><th scope="col">중앙값</th><th scope="col">판매 건수</th></tr></thead><tbody>${s.slice().reverse().map(x=>`<tr><td>${esc(x[0].replace(/-/g,"."))}</td><td>¥${fmt(x[1])}</td><td>${fmt(x[2])}건${x[3]>0?" · "+fmt(x[3])+"건 추정":""}</td></tr>`).join("")}</tbody></table></div>`:`<p class="pxwait">거래일이 있는 판매 기록이 아직 부족해요.</p>`}</section>
-  ${relative.length?`<section class="pxdobserved"><div class="pxdsection"><h3>판매 완료 매물</h3><span>${fmt(relative.length)}건</span></div><p class="pxnote">메루카리 공개 상대시간(${esc(relative[0].checkedAt)} 조회) 기준. 실제 결제일은 미확인으로, 그래프·거래량에는 사용하지 않습니다.</p><div class="pxdsources">${relative.map(v=>`<a href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener"><span>${esc(saleDateShort({...v,relative:true,date:v.dateTo}))} 추정</span><b>¥${fmt(v.price)}</b>${ic("go","i sm")}</a>`).join("")}</div></section>`:""}
-  ${observed.length?`<section class="pxdobserved"><div class="pxdsection"><h3>거래일 미확인 판매 완료 매물</h3><span>${fmt(observed.length)}건</span></div><p class="pxnote">${esc(p.observed.checkedAt)} 조회. 최신가·일별 추이·거래량에 포함하지 않습니다.</p><div class="pxdsources">${observed.map((v,j)=>`<a href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener"><span>매물 ${j+1}</span><b>¥${fmt(v.price)}</b>${ic("go","i sm")}</a>`).join("")}</div></section>`:""}
+  ${s.length?`<div class="pxdplot">${chartSvg(s,rj)}</div>
+  <div class="pxdtablewrap"><table class="pxdtable"><thead><tr><th scope="col">기록일</th><th scope="col">중앙값</th><th scope="col">판매 건수</th></tr></thead><tbody>${s.slice().reverse().slice(0,14).map(x=>`<tr><td>${esc(x[0].replace(/-/g,"."))}</td><td>¥${fmt(x[1])}</td><td>${fmt(x[2])}건</td></tr>`).join("")}</tbody></table></div>`:`<p class="pxwait">거래일이 있는 판매 기록이 아직 부족해요.</p>`}</section>
+  ${false?`<section class="pxdobserved"><div class="pxdsection"><h3>판매 완료 매물</h3><span>${fmt(relative.length)}건</span></div><p class="pxnote">메루카리 공개 상대시간(${esc(relative[0].checkedAt)} 조회) 기준. 실제 결제일은 미확인으로, 그래프·거래량에는 사용하지 않습니다.</p><div class="pxdsources">${relative.map(v=>`<a href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener"><span>${esc(saleDateShort({...v,relative:true,date:v.dateTo}))} 추정</span><b>¥${fmt(v.price)}</b>${ic("go","i sm")}</a>`).join("")}</div></section>`:""}
+  ${false?`<section class="pxdobserved"><div class="pxdsection"><h3>거래일 미확인 판매 완료 매물</h3><span>${fmt(observed.length)}건</span></div><p class="pxnote">${esc(p.observed.checkedAt)} 조회. 최신가·일별 추이·거래량에 포함하지 않습니다.</p><div class="pxdsources">${observed.map((v,j)=>`<a href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener"><span>매물 ${j+1}</span><b>¥${fmt(v.price)}</b>${ic("go","i sm")}</a>`).join("")}</div></section>`:""}
   <div class="pxdbtns"><button type="button" class="plain-btn" data-pxinfo="${esc(i.id)}">상품 정보</button>${p.link&&p.link.sold&&mqOf(i)?`<a class="plain-btn" href="${esc(p.link.sold+encodeURIComponent(mqOf(i)))}" target="_blank" rel="noopener">메루카리 판매 완료 매물 ${ic("go","i sm")}</a>`:""}</div></div>
   <footer class="pxdnav" aria-label="상품 이동"><button type="button" data-pxnav="-1" ${pi<=0?"disabled":""}><svg class="pxdchevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><span class="pxdnavlabel">이전 상품</span></button><span class="pxdposition" aria-live="polite">${fmt(pi+1)} / ${fmt(PXSEQ.length)}</span><button type="button" data-pxnav="1" ${pi<0||pi>=PXSEQ.length-1?"disabled":""}><span class="pxdnavlabel">다음 상품</span><svg class="pxdchevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></footer></div>`;
   if(!d.open){d.showModal();document.body.classList.add("pxlock")}d.querySelector(".pxdcontent").scrollTop=0;
