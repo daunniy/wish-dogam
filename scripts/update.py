@@ -785,12 +785,13 @@ def build_rank(items):
       "min":DAY_MIN,"observed":seen,"held":held,"ambiguous":amb,"unreleased":unrel,
       "real":real,"rising":{"status":"미집계","reason":"좋아요 수·신규 출품 수를 수집하지 않아 산정하지 않음"},"upcoming":up[:12]}
 
-# ---------- 상품별 시세 그래프 (주 단위) ----------
+# ---------- 상품별 시세 그래프 (일별 + 구버전 주별 호환용) ----------
 #  · data/price_listings.json 의 판매완료 매물 중 제외 규칙을 통과한 'ok'만, 판매일(soldAt)이 있는 것만
 #  · 같은 매물이 두 상품에 걸리면 어느 쪽인지 몰라서 양쪽 모두에서 뺌
-#  · 월요일 시작 주마다 [주 시작일, 중앙값(엔), 건수] · 없는 주는 만들지 않음 (값을 채워 넣지 않음)
-def build_price_series(L):
+#  · [실제 판매일, 중앙값(엔), 건수] · 없는 날짜는 만들지 않음. 구버전 UI에는 주별 집계 유지.
+def build_price_series(L, items=None, daily=False):
     import datetime as _dt
+    I={i['id']:i for i in items} if items is not None else None
     owner={}
     for iid,bag in L.items():
         for lid,l in bag.items():
@@ -799,12 +800,13 @@ def build_price_series(L):
     for iid,bag in L.items():
         W={}
         for lid,l in bag.items():
-            if lid not in owner or len(owner[lid])>1 or iid not in owner[lid]: continue
+            if l.get("status")!="sold" or l.get("cls")!="ok" or lid not in owner or len(owner[lid])>1 or iid not in owner[lid]: continue
             try: d=_dt.date.fromisoformat(l["soldAt"][:10])
             except Exception: continue
-            if not l.get("price"): continue
-            wk=(d-_dt.timedelta(days=d.weekday())).isoformat()
-            W.setdefault(wk,[]).append(l["price"])
+            if not isinstance(l.get("price"), (int,float)) or l["price"]<=0: continue
+            if daily and (d.isoformat()>TODAY.replace(".","-") or (I is not None and (iid not in I or not _released(I[iid],d.isoformat())))): continue
+            period=d.isoformat() if daily else (d-_dt.timedelta(days=d.weekday())).isoformat()
+            W.setdefault(period,[]).append(l["price"])
         if W: out[iid]=[[wk,int(statistics.median(ps)),len(ps)] for wk,ps in sorted(W.items())]
     return out
 
@@ -1150,7 +1152,7 @@ def bundle():
     print("RELATIVE_SALE_EVIDENCE",rel_rows,"건 / 갱신",rel_changed,"상품")
     audit=audit_and_recover(c["items"]+ex,load("dup.json",{}),load("image_verified.json",{}))
     save("image_audit_report.json",audit)
-    data={"catalog":c,"rankDay":RK,"market":market,"price":prices,"priceHist":load("price_history.json",{}),"priceSeries":build_price_series(listings),"mergeMeta":load("merge_meta.json",{}),"extra":ex,"restock":load("restock.json",{"items":[]}),"hidden":[h for h in load("hidden.json",[]) if not h.startswith(("tbx-","tm-"))],"dup":load("dup.json",{}),"updated":load("sync.json",{}).get("lastRun",""),"feed":load("feed.json",{})}
+    data={"catalog":c,"rankDay":RK,"market":market,"price":prices,"priceHist":load("price_history.json",{}),"priceSeries":build_price_series(listings),"priceSeriesDaily":build_price_series(listings,c["items"]+ex,daily=True),"mergeMeta":load("merge_meta.json",{}),"extra":ex,"restock":load("restock.json",{"items":[]}),"hidden":[h for h in load("hidden.json",[]) if not h.startswith(("tbx-","tm-"))],"dup":load("dup.json",{}),"updated":load("sync.json",{}).get("lastRun",""),"feed":load("feed.json",{})}
     with open(D("bundle.js.tmp"),"w",encoding="utf-8") as f: f.write("window.DOGAM_DATA="+json.dumps(data,ensure_ascii=False,separators=(",",":"))+";\n")
     os.replace(D("bundle.js.tmp"),D("bundle.js"))
     print("bundle.js 작성",os.path.getsize(D("bundle.js"))//1024,"KB")
