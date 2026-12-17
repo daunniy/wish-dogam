@@ -3043,6 +3043,18 @@ html body .searchbar input{background:none!important;font-size:15px!important}
 :root[data-theme="dark"] .searchbar{background:linear-gradient(180deg,rgba(90,90,98,.6),rgba(60,60,66,.45))!important;border-color:rgba(255,255,255,.16)!important}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .searchbar{background:linear-gradient(180deg,rgba(90,90,98,.6),rgba(60,60,66,.45))!important;border-color:rgba(255,255,255,.16)!important}}
 </style>
+<style>
+/* 검색창 위 고정: 스크롤하면 카드가 뒤로 비치는 유리창 */
+html body .srow2,html body .srow2.stuck{position:sticky!important;top:calc(env(safe-area-inset-top,0px) + 6px)!important;z-index:20;display:block!important;margin:0 0 10px!important;padding:0!important;background:none!important;border-radius:0!important;box-shadow:none!important}
+html body .srow2 .searchbar.psearch{margin:0!important;position:relative!important;top:auto!important}
+html body .srow2::before,html body .srow2::after{display:none!important}
+@media (min-width:900px){html body .srow2{top:76px!important}}
+html body .srow2.stuck .searchbar.psearch{background:linear-gradient(180deg,rgba(255,255,255,.6),rgba(255,255,255,.38))!important}
+
+/* 카드: 캐릭터 이름 표시 */
+.cardkind .cdot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:1px;background:var(--cc,#c7c7cc)}
+.cardkind b{font-weight:700;color:var(--label)}
+</style>
 </head>
 <body>
 
@@ -4098,12 +4110,13 @@ const dealTag=i=>{if(i.status==="bought"&&Array.isArray(i.extraBuys)&&i.extraBuy
   const bt=i.status==="bought",base=Math.round(krw(i)||0),d=Math.round(+v)-base;
   const cmp=base>0?(Math.abs(d)<Math.max(100,base*0.01)?`<small class="eq">정가</small>`:d>0?`<small class="up">플미 +${fmt(d)}원</small>`:`<small class="dn">정가보다 −${fmt(-d)}원</small>`):"";
   return `<span class="cdeal ${bt?"paid":"sold"}"><em>${bt?"내가 산 가격":"내가 판 가격"}</em><span class="dl"><b>${fmt(Math.round(+v))}<i>원</i></b>${cmp}</span></span>`};
+const charTag=i=>{const cs=(i.chars&&i.chars.length?i.chars:[i.character]).filter(Boolean);if(!cs.length)return "";const c=cs[0],col=(typeof PAL!=="undefined"&&PAL[c])?PAL[c][0]:"#c7c7cc";return `<i class="cdot" style="--cc:${col}"></i><b>${esc(c)}${cs.length>1&&c!=="모두 함께"?" 외":""}</b> · `};
 function card(i,k){
   const img=imgHtml(i);
   const meta=releaseBadge(i),trade=PX(i)?.latest,showTrade=trade&&!trade.undated;
   return `<article class="card ${i.status==="pass"?"dim":""} ${i.status==="bought"?"own":""}" data-id="${esc(i.id)}" tabindex="0" role="button" aria-label="${esc(i.name)} 자세히 보기">
     <div class="ph"><span class="mono">${esc((i.character||"?").slice(0,1))}</span>${img}</div>
-    <div class="cardbar"><span class="cardtags"><span class="cardkind">${esc(typeOf(i))}</span>${meta}</span><span class="cardactions">${heartBtn(i)||'<span class="card-action-empty"></span>'}${ownBtn(i)||'<span class="card-action-empty"></span>'}</span></div>
+    <div class="cardbar"><span class="cardtags"><span class="cardkind">${charTag(i)}${esc(typeOf(i))}</span>${meta}</span><span class="cardactions">${heartBtn(i)||'<span class="card-action-empty"></span>'}${ownBtn(i)||'<span class="card-action-empty"></span>'}</span></div>
     <div class="cb"><span class="cn">${esc(i.name)}</span>${showTrade?`<div class="cardtrade"><small>최근 거래${trade.estimated?" (추정)":""}</small><b>${saleWon({latest:trade})}</b><small>${saleText({latest:trade})}</small></div>${priceKnown(i)?`<span class="cp retail-small"><span>정가</span> ${priceHtml(i)}</span>`:""}`:`<span class="cp">${priceHtml(i)}</span>`}${dealTag(i)}</div></article>`;
 }
 
