@@ -1,0 +1,31 @@
+name: Catalog remote image health
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - scripts/image_health.py
+      - .github/workflows/image-health.yml
+permissions:
+  contents: read
+concurrency:
+  group: catalog-image-health
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Build current published catalog
+        run: python scripts/update.py --bundle-only
+      - name: Check remote image links
+        run: python scripts/image_health.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: catalog-image-health
+          path: image-health.json
