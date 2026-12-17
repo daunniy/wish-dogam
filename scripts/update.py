@@ -1125,6 +1125,10 @@ def bundle():
     for iid,sale in latest_sales(listings,market=market).items():
         prices.setdefault(iid,{"at":market.get(iid,{}).get("at","").replace(".","-"),"n30":0,"nA":0})["latest"]=sale
     print("LATEST_SALES",sum("latest" in p for p in prices.values()),"상품")
+    # Manual observations are not transactions with a known date; never replace latest or add to the trend.
+    from verified_sales import attach_observed_sales
+    observed_count=attach_observed_sales(prices,load("verified_sales.json",{}),{i["id"] for i in c["items"]+ex})
+    print("VERIFIED_UNDATED_SALES",observed_count,"개")
     audit=audit_and_recover(c["items"]+ex,load("dup.json",{}),load("image_verified.json",{}))
     save("image_audit_report.json",audit)
     data={"catalog":c,"rankDay":RK,"market":market,"price":prices,"priceHist":load("price_history.json",{}),"priceSeries":build_price_series(listings),"mergeMeta":load("merge_meta.json",{}),"extra":ex,"restock":load("restock.json",{"items":[]}),"hidden":[h for h in load("hidden.json",[]) if not h.startswith(("tbx-","tm-"))],"dup":load("dup.json",{}),"updated":load("sync.json",{}).get("lastRun",""),"feed":load("feed.json",{})}
