@@ -2947,6 +2947,17 @@ h1{font-size:28px!important}
 .toast{background:rgba(40,40,44,.72)!important;-webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.14)}
 .totop{background:var(--glass-bg)!important;-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border:1px solid var(--glass-edge)!important;box-shadow:var(--glass-shadow)!important}
 </style>
+<style>
+/* 크림 스타일 메뉴: 글씨만 있는 가로 탭 + 선택된 탭 밑줄 */
+html body .kindbar .kinds,html body .nwtabs,html body #subNavRow .subnav{gap:0!important;padding:0 16px!important;margin:0 -16px 10px!important;border-radius:0!important;background:none!important;border:0!important;box-shadow:inset 0 -1px 0 var(--sep,rgba(60,60,67,.18))!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;width:auto!important;max-width:none!important}
+html body #subNavRow .subnav{display:flex;width:100%!important;margin:0!important}
+html body #subNavRow{margin:4px -16px 8px!important;padding:0 16px}
+html body .kindbar .kinds .kchip,html body .nwtabs button,html body #subNavRow .subnav button{height:42px!important;padding:0 12px!important;border-radius:0!important;border:0!important;background:none!important;box-shadow:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;color:var(--label2)!important;font-size:14px!important;font-weight:500!important;position:relative;flex:none;white-space:nowrap}
+html body .kindbar .kinds .kchip:hover{color:var(--label)!important}
+html body .kindbar .kinds .kchip[aria-pressed="true"],html body .nwtabs button[aria-pressed="true"],html body #subNavRow .subnav button[aria-selected="true"]{background:none!important;color:var(--label)!important;font-weight:700!important;box-shadow:none!important}
+html body .kindbar .kinds .kchip[aria-pressed="true"]::after,html body .nwtabs button[aria-pressed="true"]::after,html body #subNavRow .subnav button[aria-selected="true"]::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:2px;background:var(--label);border-radius:2px}
+html body .kindbar .kinds .kchip:active,html body .nwtabs button:active{transform:none!important}
+</style>
 </head>
 <body>
 
