@@ -28,9 +28,11 @@ def audit_and_recover(items,dup,fix):
         before=i.get("img") or ""
         # Independent, human-verified corrections take priority.
         manual=fix.get(iid)
-        same=[manual, i.get("imageUrl"), "photos/"+iid+".jpg", "photos/"+iid+".webp", "photos/"+iid+".png"]
+        same=[manual, i.get("imageUrl"), before if manual else None, i.get("photo") if manual else None, "photos/"+iid+".jpg", "photos/"+iid+".webp", "photos/"+iid+".png"]
         candidates=[v for v in same if valid(v)]
-        if manual and valid(manual):i["img"]=manual
+        if manual and valid(manual):
+            i["img"]=manual
+            i.pop("photo",None)
         if not valid(i.get("img")):
             if candidates:i["img"]=candidates[0]
             else:i.pop("img",None)
