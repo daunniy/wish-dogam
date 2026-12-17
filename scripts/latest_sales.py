@@ -2,7 +2,7 @@
 from datetime import date, datetime, timezone, timedelta
 KST=timezone(timedelta(hours=9))
 
-def latest_sales(listings, today=None):
+def latest_sales(listings, today=None, market=None):
     today=today or datetime.now(KST).date()
     owner={}
     for iid,bag in listings.items():
@@ -33,6 +33,19 @@ def latest_sales(listings, today=None):
         out[iid]={"date":d.isoformat(),"low":lo,"high":hi,"price":lo if lo==hi else None,
                   "count":len(day),"ambiguous":lo!=hi,"estimated":any(x[4] for x in chosen)}
         if len(chosen)==1:out[iid]["url"]="https://jp.mercari.com/item/"+chosen[0][3]
+    # Earlier official-name collector already retained the very first (time-sorted)
+    # sale and its date. Reuse that observation, never its three-sale median.
+    for iid,m in (market or {}).items():
+        try:
+            if m.get("chk"):continue
+            p=int(m["last"][0]);d=date.fromisoformat(m["last"][1].replace(".","-"))
+            if p<=0 or d>today or iid in out and out[iid]["date"]>=d.isoformat():continue
+        except (KeyError,ValueError,TypeError,IndexError):continue
+        x={"date":d.isoformat(),"low":p,"high":p,"price":p,"count":1,"ambiguous":False,"estimated":True,"legacy":True}
+        rows=m.get("m") or []
+        if rows and len(rows[0])>=4 and rows[0][2]==p and rows[0][3].replace(".","-")==d.isoformat():
+            x["url"]="https://jp.mercari.com/item/"+str(rows[0][0])
+        out[iid]=x
     return out
 
 def selftest():
