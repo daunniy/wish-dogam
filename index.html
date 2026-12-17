@@ -17,6 +17,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <script src="config.js"></script>
 <script src="data/events.js?v=57"></script>
+<script src="data/release_previews.js?v=1"></script>
 <script src="data/news.js?v=14"></script>
 <script src="data/manga.js?v=37"></script>
 <script src="data/status.js?v=38"></script>
@@ -2781,6 +2782,7 @@ body:has(.pxpage) #fChips{display:none!important}
 }
 </style>
 <style>.calmonth{margin:12px 0 0;padding:12px;border:1px solid var(--line,#e1e3e6);border-radius:12px}.calmonth summary{font-size:14px;font-weight:700;cursor:pointer}.calmonth .cdl{margin-top:10px;max-height:360px;overflow:auto}.calmonth .cdt{min-width:0}</style>
+<style>.release-preview{background:var(--card,#fff);border:1px solid var(--line,#e1e3e6);border-radius:16px;padding:14px;margin:0 0 16px;min-width:0;width:100%;box-sizing:border-box}.cal-preview{margin:14px 0 0}.rp-heading{margin:0 0 12px}.rp-heading h3{font-size:16px;margin:0 0 4px}.rp-heading p{font-size:12px;color:var(--muted,#707783);margin:0}.rp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:10px}.rp-card{color:inherit;text-decoration:none;border:1px solid var(--line,#e1e3e6);border-radius:12px;overflow:hidden;min-width:0;display:flex;flex-direction:column;background:#fff}.rp-img{aspect-ratio:1.15;display:grid;place-items:center;background:#fff;overflow:hidden}.rp-img img{width:100%;height:100%;object-fit:contain}.rp-img span{font-size:12px;color:#777;padding:8px;text-align:center}.rp-copy{display:flex;flex-direction:column;gap:5px;padding:9px;color:#20252c}.rp-copy small{font-size:11px;color:#727984}.rp-copy b{font-size:13px;line-height:1.35}.rp-copy span{font-size:12px;font-weight:600}.rp-card:focus-visible{outline:2px solid currentColor;outline-offset:2px}@media(max-width:420px){.rp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.release-preview{padding:10px}}</style>
 </head>
 <body>
 
@@ -3449,7 +3451,7 @@ function mineStats(i){const L=Array.isArray(i.mp)?i.mp:[];if(!L.length)return nu
   if(sold.length){const d=sold.map(e=>e.d).sort().pop(),a=sold.filter(e=>e.d===d),lo=Math.min(...a.map(e=>e.p)),hi=Math.max(...a.map(e=>e.p));o.latest={date:d,low:lo,high:hi,price:lo===hi?lo:null,count:a.length,ambiguous:lo!==hi,estimated:false}}
   o.status=o.latest?"ok":"insufficient";return o}
 // Exact launch dates only; inferred dates are not evidence.
-function releaseFloor(i){if(!i||relEst(i))return "";const explicit=[...String(i.nameJa||"").matchAll(/(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日\s*(?:一般)?発売/g)].pop();if(explicit)return explicit[1]+"-"+explicit[2].padStart(2,"0")+"-"+explicit[3].padStart(2,"0");const r=relFull(i);return /^\d{4}\.\d{2}\.\d{2}$/.test(r)?r.replace(/\./g,"-"):""}
+function releaseFloor(i){if(!i)return "";if(/^\d{4}\.\d{2}\.\d{2}$/.test(i.officialRelease||""))return i.officialRelease.replace(/\./g,"-");if(relEst(i))return "";const explicit=[...String(i.nameJa||"").matchAll(/(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日\s*(?:一般)?発売/g)].pop();if(explicit)return explicit[1]+"-"+explicit[2].padStart(2,"0")+"-"+explicit[3].padStart(2,"0");const r=relFull(i);return /^\d{4}\.\d{2}\.\d{2}$/.test(r)?r.replace(/\./g,"-"):""}
 function releasedBy(i,date){const floor=releaseFloor(i),d=String(date||"").replace(/\./g,"-").slice(0,10);return !floor||(!d?floor<=daysAgo(0).replace(/\./g,"-"):d>=floor)}
 function guardedPrice(i,p){if(!i||!p||!releasedBy(i))return null;const latest=p.latest||p.observed;return latest&&!releasedBy(i,latest.dateTo||latest.date)?null:p}
 function repoStats(i){const r=guardedPrice(i,PRICE[i.id]);if(!r)return null;const H=PHIST[i.id]||[];
@@ -3604,6 +3606,12 @@ const nav=k=>`<span class="hnav"><button type="button" data-hs="${k}" data-dir="
 /* 발매 캘린더: 한 달 칸에 그날 나온 굿즈 사진·개수, 날짜를 누르면 아래에 그날 굿즈 */
 function calData(){const by=new Map();state.items.forEach(i=>{const d=dayOf(i);if(!d)return;(by.get(d)||by.set(d,[]).get(d)).push(i)});return by}
 function calAnnouncements(){const by=new Map();(window.DOGAM_EVENTS?.items||[]).forEach((e,idx)=>{if(e.t!=="발매")return;const dates=new Set([e.s,...(e.bk||[]).filter(b=>/발매|판매 시작|수주판매/.test(b.l||"")&&!/마감/.test(b.l||"")).map(b=>b.at)]);dates.forEach(raw=>{const d=String(raw||"").slice(0,10).replace(/-/g,".");if(!/^\d{4}\.\d{2}\.\d{2}$/.test(d))return;const a=by.get(d)||[];if(!a.some(x=>x.idx===idx))a.push({e,idx});by.set(d,a)})});return by}
+function releasePreviews(date){const rows=window.DOGAM_RELEASE_PREVIEWS||[];return rows.filter(p=>{if(date&&p.date!==date)return false;const name=qnorm(p.nameJa);const candidates=state.items.filter(i=>/^pk-/.test(i.id)&&qnorm(i.nameJa||"").includes(name));return candidates.length<(p.box?2:p.variants||1)})}
+function searchPreviews(){if(state.status!=="all"||!state.q.trim()||state.own!=="all"||state.series!=="all"||state.shop!=="all"||state.color!=="all")return [];
+  if(state.mf.acq.length&&!state.mf.acq.includes("일반 판매")||state.mf.region.length&&!state.mf.region.includes("일본")||state.mf.limit.length||state.mf.coll.length)return [];
+  const toks=state.q.trim().split(/\s+/).map(qnorm).filter(Boolean).map(qexp);
+  return releasePreviews().filter(p=>{if(state.mf.type.length&&!state.mf.type.includes(p.category))return false;if(state.char!=="all"&&!(p.characters||[]).includes(state.char))return false;const hv=qnorm([p.name,p.nameJa,p.category,"일본 치이포케 치이포켓 포켓 굿즈",...(p.characters||[])].join(" "));return toks.every(al=>al.some(t=>hv.includes(t)))})}
+function previewHTML(rows,calendar=false){if(!rows.length)return "";return `<section class="release-preview${calendar?" cal-preview":""}"><div class="rp-heading"><h3>공식 발매 라인업 · ${rows.length}개 품목군</h3><p>개별 상품 등록 전 · 공식 발표 사진과 정가 · 위시·토벌 집계 제외</p></div><div class="rp-grid">${rows.map(p=>`<a class="rp-card" href="${esc(p.source)}" target="_blank" rel="noopener"><div class="rp-img"><img src="${esc(p.img)}" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>공식 공지에서 사진 확인</span></div><div class="rp-copy"><small>${esc(p.date)} ${esc(p.releaseAt||"")} 발매 · ${esc(p.category)}</small><b>${esc(p.name)}</b><span>${p.box?"랜덤 1개 ":p.variants>1?"각 ":""}¥${fmt(p.price)}${p.box?" / BOX ¥"+fmt(p.box):""}${p.variants>1?" · 전 "+p.variants+"종":""}</span></div></a>`).join("")}</div></section>`}
 function calHTML(){const today=daysAgo(0);const by=calData(),ann=calAnnouncements();
   if(!HCAL){const t=today.split(".");HCAL={y:+t[0],m:+t[1],sel:null}}
   const {y,m}=HCAL;const pre=`${y}.${String(m).padStart(2,"0")}.`;
@@ -3614,12 +3622,12 @@ function calHTML(){const today=daysAgo(0);const by=calData(),ann=calAnnouncement
   for(let d=1;d<=n;d++){const ds=pre+String(d).padStart(2,"0");const a=uniqLine(by.get(ds)||[],99),notices=ann.get(ds)||[];const all=by.get(ds)||[];mTotal+=all.length;const w=all.some(i=>i.status==="wish"||i.status==="bought");if(w)mWish++;
     const cls=["kd",(a.length||notices.length)?"has":"",ds===today?"td":"",ds>today?"fu":"",ds===HCAL.sel?"sel":"",(new Date(Date.UTC(y,m-1,d)).getUTCDay()%6===0)?"we":""].join(" ");
     cells+=`<button type="button" class="${cls}" data-day="${ds}" ${a.length||notices.length?"":"disabled"} aria-label="${d}일 · 상품 ${all.length}개 · 발매 공지 ${notices.length}건"><span class="kdn">${d}</span>${a.length?`<span class="dt">${imgHtml(a.find(i=>imgOf(i)||i.spr)||a[0])}</span>`:notices.length?`<span class="dt">${notices[0].e.img?`<img src="${esc(notices[0].e.img)}" alt="" loading="lazy">`:`<span class="calplaceholder">발매 공지</span>`}</span>`:""}${notices.length?`<span class="calnote" aria-hidden="true"></span>`:""}</button>`}
-  const sel=by.get(HCAL.sel)||[],notices=ann.get(HCAL.sel)||[];const su=sel;const fut=HCAL.sel>today;
+  const sel=by.get(HCAL.sel)||[],notices=ann.get(HCAL.sel)||[],previews=releasePreviews(HCAL.sel);const su=sel;const fut=HCAL.sel>today;
   return `<section class="hsec hcal2" id="hcal"><div class="hh"><h3>발매 캘린더</h3><span class="calnav"><button type="button" data-cm="-1" aria-label="지난달"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button><b>${y}년 ${m}월</b><button type="button" data-cm="1" aria-label="다음달"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></span></div>
   <div class="cal2"><div class="calg2"><div class="cwk">${"일월화수목금토".split("").map((x,k)=>`<span class="${k%6===0?"we":""}">${x}</span>`).join("")}</div><div class="cgrid">${cells}</div>
     <div class="clg"><span><i class="lg f"></i>발매 예정</span><span><i class="lg h">${ic("heart")}</i>내가 담은 굿즈</span><span class="cms">이번 달 상품 ${mTotal}개</span></div></div>
   <div class="cday">${sel.length||notices.length?`<div class="cdh"><b>${+HCAL.sel.slice(5,7)}월 ${+HCAL.sel.slice(8,10)}일 (${wk(HCAL.sel)})</b><span class="${fut?"fu":""}">${fut?"발매 예정":"발매"} · 상품 ${sel.length}개${notices.length?` · 공지 ${notices.length}건`:""}</span></div>
-    <div class="cdl">${notices.map(({e,idx})=>`<button type="button" class="calnotice" data-cal-event="${idx}">${e.img?`<img src="${esc(e.img)}" alt="" loading="lazy">`:""}<span class="calnt"><small>${/재입고|판매 재개/.test(e.title)?"재입고 공지":"공식 발매 공지"}</small><b>${esc(e.title)}</b></span></button>`).join("")}${su.map(i=>tile(i,"cdt",`<span class="cn">${esc(i.name)}</span>`)).join("")}</div>`:`<div class="cdempty">이 달에는 날짜가 정해진 발매가 없어요</div>`}</div></div>${monthOnly.length?`<details class="calmonth"><summary>일자 미정 · ${monthOnly.length}개 상품</summary><div class="cdl">${monthOnly.map(i=>tile(i,"cdt",`<span class="cn">${esc(i.name)}</span>`)).join("")}</div></details>`:""}</section>`}
+    <div class="cdl">${notices.map(({e,idx})=>`<button type="button" class="calnotice" data-cal-event="${idx}">${e.img?`<img src="${esc(e.img)}" alt="" loading="lazy">`:""}<span class="calnt"><small>${/재입고|판매 재개/.test(e.title)?"재입고 공지":"공식 발매 공지"}</small><b>${esc(e.title)}</b></span></button>`).join("")}${su.map(i=>tile(i,"cdt",`<span class="cn">${esc(i.name)}</span>`)).join("")}</div>`:`<div class="cdempty">이 달에는 날짜가 정해진 발매가 없어요</div>`}</div></div>${previewHTML(previews,true)}${monthOnly.length?`<details class="calmonth"><summary>일자 미정 · ${monthOnly.length}개 상품</summary><div class="cdl">${monthOnly.map(i=>tile(i,"cdt",`<span class="cn">${esc(i.name)}</span>`)).join("")}</div></details>`:""}</section>`}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-cal-event]");if(b)openEv(+b.dataset.calEvent)});
 function swapCal(){const el=document.getElementById("hcal");if(el)el.outerHTML=calHTML()}
 /* 오늘의 굿즈 뽑기 */
@@ -3893,8 +3901,9 @@ function _render(){
   if(state.status==="news"){L.innerHTML=renderNews();return}
   if(state.loaded&&state.status==="price"){L.innerHTML=renderPrice();return}
   if(!state.loaded){L.innerHTML=`<div class="empty"><h3>${state.error?esc(state.error):"불러오는 중…"}</h3></div>`;return}
-  const v=visible();
+  const v=visible(),previews=searchPreviews();
   if(!v.length){
+    if(previews.length){L.innerHTML=previewHTML(previews);return}
     const filtered=state.q||mfOn()||state.own!=="all"||state.cat!=="all"||state.color!=="all"||state.char!=="all"||state.series!=="all"||state.shop!=="all";
     const t=TABS.find(x=>x[0]===state.status);
     const msg=filtered?["검색 결과 없음","검색어나 필터를 바꿔 보세요."]
@@ -3912,7 +3921,7 @@ function _render(){
   const head=(state.status==="bought"?pgCard():"");{const mt=$("mineTop");if(mt)mt.innerHTML=MINE.includes(state.status)?mineSeg():""}
   dexNo=new Map(v.map((x,k)=>[x.id,k+1]));
   const shown=v.slice(0,state.limit);
-  L.innerHTML=head+box(shown)+(v.length>shown.length?`<div id="moreSentinel" style="height:40px;align-self:stretch"></div>`:"");
+  L.innerHTML=head+previewHTML(previews)+box(shown)+(v.length>shown.length?`<div id="moreSentinel" style="height:40px;align-self:stretch"></div>`:"");
   armMore();
 }
 
@@ -4584,7 +4593,7 @@ const pxDisplay=p=>p?.latest?p:p?.observed?{...p,latest:p.observed}:p;
 function openPriceDetail(id,button){
   const i=state.items.find(x=>x.id===id),p=pxDisplay(guardedPrice(i,PRICE[id]));if(!i||!p?.latest)return;
   const relative=p.relativeSales||[],relativeUrls=new Set(relative.map(r=>r.url)),observed=(p.observed?.sources||[]).filter(r=>!relativeUrls.has(r.url));
-  const s=(PSER()[id]||[]).filter(x=>Array.isArray(x)&&Number.isFinite(+x[1])&&Number.isFinite(Date.parse(x[0]+"T00:00:00Z"))&&releasedBy(i,x[0])).sort((a,b)=>a[0].localeCompare(b[0])),rj=retailJpy(i),d=pxDialog();
+  const s=(PSER()[id]||[]).filter(x=>Array.isArray(x)&&Number.isFinite(+x[1])&&Number.isFinite(Date.parse(x[0]+"T00:00:00Z"))&&releasedBy(i,new Date(Date.parse(x[0]+"T00:00:00Z")+6*864e5).toISOString().slice(0,10))).sort((a,b)=>a[0].localeCompare(b[0])),rj=retailJpy(i),d=pxDialog();
   if(!d.open){PXRETURN=button;PXSEQ=PXORDER.slice();if(!PXSEQ.includes(id))PXSEQ=[id]}
   PXACTIVE=id;
   const pi=PXSEQ.indexOf(id);
