@@ -3101,6 +3101,33 @@ html body .hcal2 .cdl .calnotice{flex:0 0 240px;border-radius:var(--box-r,12px);
 html body .hcal2 .calmonth{margin:14px 0 0;padding:0;border:0;border-top:1px solid var(--edge);border-radius:0}
 html body .hcal2 .calmonth summary{padding:12px 0 0;font-size:14px;font-weight:600;color:var(--label2)}
 </style>
+<style>
+html body .yhero{display:none!important}
+/* 스크롤 고정 해제 */
+html body .srow2,html body .srow2.stuck{position:static!important;top:auto!important}
+html body .srow2{margin:0 0 10px!important}
+/* 입력창 확대 방지: iOS는 16px 미만이면 확대됨 */
+html body input,html body select,html body textarea,html body .searchbar input,html body .row input,html body .row select,html body .row textarea{font-size:16px!important}
+/* 메뉴 밑줄 끝까지 통일 */
+html body #subNavRow{margin:12px -12px 12px!important;padding:0 12px!important;box-shadow:inset 0 -1px 0 var(--sep,rgba(60,60,67,.18))!important;align-items:stretch!important}
+html body #subNavRow .subnav{box-shadow:none!important;width:auto!important;margin:0!important;padding:0!important}
+/* 시세 보기 간단히 */
+html body #fPx .market-stats,html body #fPx .pxbtn{display:none!important}
+html body #fPx{gap:10px}
+html body #fPx .market-value>strong{font-size:24px}
+html body #fPx .market-plot{margin:8px 0 2px}
+html body #fPx .pxrel .pxl{padding:6px 0;font-size:13px;border-top:1px solid var(--edge)}
+html body #fPx .pxrel .pxl b{font-weight:600}
+/* 발매 캘린더: 날짜 칸 크게, 목록은 세로로 */
+html body .hcal2 .cwk span{font-size:13px!important}
+html body .hcal2 .kd .kdn{font-size:13px!important}
+html body .hcal2 .cgrid{gap:5px!important}
+html body .hcal2 .kd{aspect-ratio:1/1.05}
+html body .hcal2 .cdl{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;margin:0!important;padding:0!important;overflow:visible!important;gap:10px!important;max-height:none!important}
+html body .hcal2 .cdl .calnotice{grid-column:1/-1;flex:none!important;width:auto!important}
+html body .hcal2 .cdl .cdt{width:auto!important;min-width:0}
+html body .hcal2 .cdl .cdt .cn{font-size:12px!important;font-weight:600!important;-webkit-line-clamp:2;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;white-space:normal!important}
+</style>
 </head>
 <body>
 
@@ -3982,9 +4009,8 @@ function renderHome(){clearInterval(HERO_T);const all=state.items.filter(i=>!dro
   const W=byStatus("wish"),B=byStatus("bought"),S=byStatus("pass");
   let h=`<div class="home">`;
 
-  h+=`<section class="yhero"><h2>${esc(window.dogamNick?window.dogamNick():"나")}의 치이카와 도감</h2><form class="ysearch" id="ySearch" role="search"><svg class="i"><use href="#i-search"/></svg><input id="yq" type="search" placeholder="굿즈 검색" aria-label="굿즈 검색" autocomplete="off"><button type="submit">검색</button></form></section>`;
+  h+=`<section class="yhero"><h2>${esc(window.dogamNick?window.dogamNick():"나")}의 치이카와 도감</h2></section>`;
   const CHS=["치이카와","하치와레","우사기","모몽가","쿠리만쥬","시사","랏코","카니"];
-  h+=`<section class="ychars"><div class="yhh"><h3>캐릭터 도감</h3><button type="button" class="hmore" data-hmore="all">전체 도감 보기 ›</button></div><div class="ycgrid">${CHS.map(c=>{const n=all.filter(i=>hasChar(i,c)).length,b=all.filter(i=>hasChar(i,c)&&i.status==="bought").length;return `<button type="button" class="ycg" data-ych="${esc(c)}" style="--cc:${CH_COLOR[c]||"#ccc"}"><span class="ycav">${AV[c]?`<img src="${AV[c]}" alt="">`:""}</span><b>${esc(c)}</b><small>${b?`<em>${b}</em> / `:""}${fmt(n)}</small></button>`}).join("")}</div></section>`;
   const IM=new Map(all.map(i=>[i.id,i]));const rk=((RANKD&&RANKD.real)||[]).map(r=>[r,IM.get(r.id)]).filter(x=>x[1]&&releasedBy(x[1],RANKD.day)).slice(0,6);
   h+=`<div id="rsSlot">${state.loaded?restockHTML():""}</div>`;
   h+=`<div class="ysplit">`;
@@ -4152,7 +4178,7 @@ const mkLinks=i=>{const lh=i.link&&safeUrl(i.link);const jq=mqOf(i);
   const c=readOnly||i.status==="bought"||i.status==="pass"?"":`<button type="button" class="ab cb2" data-act="cart" aria-pressed="${!!i.cart}" aria-label="${i.cart?"장바구니에서 빼기":"장바구니에 담기"}" title="${i.cart?"장바구니에서 빼기":"장바구니에 담기"}">${ic("cart","i sm")}</button>`;
   return a+m+c};
 /* 내 도감: 토벌은 내가 산 가격, 방어는 내가 판 가격 (상품 정보 → 내 거래 기록에 적은 값) */
-const dealTag=i=>{if(i.status==="bought"&&Array.isArray(i.extraBuys)&&i.extraBuys.length){const t=buyTotal(i);return `<span class="cdeal paid"><em>내가 산 가격 (구매 ${1+i.extraBuys.length}건)</em><span class="dl"><b>${fmt(Math.round(t))}<i>원</i></b></span></span>`}const v=i.status==="bought"?i.paid:i.status==="pass"?i.sold:null;if(v==null||v===""||!(+v>0))return "";
+const dealTag=i=>{return "";if(i.status==="bought"&&Array.isArray(i.extraBuys)&&i.extraBuys.length){const t=buyTotal(i);return `<span class="cdeal paid"><em>내가 산 가격 (구매 ${1+i.extraBuys.length}건)</em><span class="dl"><b>${fmt(Math.round(t))}<i>원</i></b></span></span>`}const v=i.status==="bought"?i.paid:i.status==="pass"?i.sold:null;if(v==null||v===""||!(+v>0))return "";
   const bt=i.status==="bought",base=Math.round(krw(i)||0),d=Math.round(+v)-base;
   const cmp=base>0?(Math.abs(d)<Math.max(100,base*0.01)?`<small class="eq">정가</small>`:d>0?`<small class="up">플미 +${fmt(d)}원</small>`:`<small class="dn">정가보다 −${fmt(-d)}원</small>`):"";
   return `<span class="cdeal ${bt?"paid":"sold"}"><em>${bt?"내가 산 가격":"내가 판 가격"}</em><span class="dl"><b>${fmt(Math.round(+v))}<i>원</i></b>${cmp}</span></span>`};
@@ -5218,14 +5244,14 @@ function renderPx(it){const box=$("fPx");if(!box)return;box.hidden=!it;box.inner
   let h=`<div class="pxh"><b>시세</b><em>메루카리${x?.src==="mine"?" · 내 등록":""}</em></div>`;
   if(latest){const p={latest};h+=`<div class="market-value"><span>${latest.undated?"판매 확인가 · 거래일 미확인":"최근 판매 완료"}</span><strong>${saleWon(p)}</strong><div><b>${saleText(p)}</b><small>${esc(latest.undated?"":saleDateFull(latest))}</small></div></div>`}
   else h+=`<p class="pxnote">확인된 거래가 없음</p>`;
-  if(x?.lo!=null||x?.n30>0)h+=`<div class="market-stats">${x.lo!=null?`<div><span>판매 중 최저가</span><b>¥${fmt(x.lo)}</b></div>`:""}${x.n30>0?`<div><span>30일 거래 표본</span><b>${fmt(x.n30)}건</b></div>`:""}</div>`;
+  if(false)h+=`<div class="market-stats">${x.lo!=null?`<div><span>판매 중 최저가</span><b>¥${fmt(x.lo)}</b></div>`:""}${x.n30>0?`<div><span>30일 거래 표본</span><b>${fmt(x.n30)}건</b></div>`:""}</div>`;
   if(q)h+=`<div class="pxbtn"><a class="dbtn" href="https://jp.mercari.com/search?keyword=${enc}&status=on_sale" target="_blank" rel="noopener">판매 중${ic("go","i sm")}</a><a class="dbtn" href="https://jp.mercari.com/search?keyword=${enc}&status=sold_out" target="_blank" rel="noopener">판매 완료${ic("go","i sm")}</a></div>`;
   const relative=repo?.relativeSales||[], observed=repo?.observed?.sources||[];
-  if(relative.length||observed.length||latest?.url)h+=`<details class="pxrel"><summary>거래 출처</summary>${latest?.url?`<a href="${esc(safeUrl(latest.url))}" target="_blank" rel="noopener">최근 거래 보기</a>`:""}${[...relative,...observed].filter((v,j,a)=>v.url&&a.findIndex(z=>z.url===v.url)===j).map(v=>`<div class="pxl"><span>¥${fmt(v.price)} · ${v.dateTo?"갱신일 추정":"일자 미확인"}</span><a href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener">매물</a></div>`).join("")}</details>`;
+  if(false)h+=`<details class="pxrel"><summary>거래 출처</summary>${latest?.url?`<a href="${esc(safeUrl(latest.url))}" target="_blank" rel="noopener">최근 거래 보기</a>`:""}${[...relative,...observed].filter((v,j,a)=>v.url&&a.findIndex(z=>z.url===v.url)===j).map(v=>`<div class="pxl"><span>¥${fmt(v.price)} · ${v.dateTo?"갱신일 추정":"일자 미확인"}</span><a href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener">매물</a></div>`).join("")}</details>`;
   const L=Array.isArray(it.mp)?it.mp:[];
   h+=`<details class="pxadd"><summary>시세 직접 등록 ${L.length?`(${L.length}건)`:""}</summary><div class="pxform"><select id="pxK"><option value="sold">판매 완료</option><option value="active">판매 중</option></select><input id="pxP" type="number" min="1" inputmode="numeric" placeholder="엔(¥)"><input id="pxD" type="date" aria-label="판매 완료일"><input id="pxU" type="url" placeholder="매물 링크 (선택)"><button type="button" class="dbtn main" data-pxadd>등록</button></div><p class="pxnote">거래일 미확인 매물은 그래프에서 제외.</p>${L.map((e,k)=>`<div class="pxl"><span>${e.k==="sold"?"판매 완료":"판매 중"} ¥${fmt(e.p)}${e.d?" · "+esc(e.d):""}</span>${e.u?`<a href="${esc(safeUrl(e.u))}" target="_blank" rel="noopener">링크</a>`:""}<button type="button" data-pxdel="${k}" aria-label="삭제">삭제</button></div>`).join("")}</details>`;
   if(rel.length>1)h+=`<details class="pxrel"><summary>발매·재입고 이력 ${rel.length}건</summary>${rel.map(r=>`<div class="pxl"><span>${esc(String(r.kind||"").replace(/^(첫 발매|예약 발매)/,"발매일"))} · ${esc(r.date||"날짜 미정")}${r.shop?" · "+esc(r.shop):""}${r.price?` · ${r.currency==="JPY"?"¥":r.currency==="CNY"?"CN¥":""}${fmt(r.price)}${r.currency==="KRW"?"원":""}`:""}</span>${r.link&&safeUrl(r.link)?`<a href="${esc(safeUrl(r.link))}" target="_blank" rel="noopener">링크</a>`:""}</div>`).join("")}</details>`;
-  if(daily.length){h+=`<section class="market-chart"><div class="market-charthead"><h3>시세 추이</h3><div class="pxtabs">${[7,30,90].map(n=>`<button type="button" data-pxr="${n}" aria-pressed="${PXR===n}">${n}일</button>`).join("")}</div></div>${pts.length?`<div class="market-plot">${chartSvg(pts,retailJpy(it))}</div><p class="pxnote">일별 중앙값${pts.some(a=>a[3]>0||a.length<4&&x?.src!=="mine")?" · 갱신일 추정 포함":x?.src==="mine"?" · 직접 기록":" · 판매일 확인"}${retailJpy(it)?" · 점선: 정가":""}</p><details class="pxrel"><summary>일별 기록 (${pts.length}일)</summary>${pts.slice().reverse().map(a=>`<div class="pxl"><span>${esc(a[0].replace(/-/g,"."))}</span><b>¥${fmt(a[1])}</b><span>${fmt(a[2])}건${a[3]>0?" · "+fmt(a[3])+"건 날짜 추정":""}</span></div>`).join("")}</details>`:`<p class="pxnote">선택 기간 거래 기록 없음</p>`}</section>`}
+  if(daily.length){h+=`<section class="market-chart"><div class="market-charthead"><h3>시세 추이</h3><div class="pxtabs">${[7,30,90].map(n=>`<button type="button" data-pxr="${n}" aria-pressed="${PXR===n}">${n}일</button>`).join("")}</div></div>${pts.length?`<div class="market-plot">${chartSvg(pts,retailJpy(it))}</div><p class="pxnote">일별 중앙값${retailJpy(it)?" · 점선: 정가":""}</p><details class="pxrel" open><summary>일별 기록 (${pts.length}일)</summary>${pts.slice().reverse().map(a=>`<div class="pxl"><span>${esc(a[0].replace(/-/g,"."))}</span><b>¥${fmt(a[1])}</b><span>${fmt(a[2])}건</span></div>`).join("")}</details>`:`<p class="pxnote">선택 기간 거래 기록 없음</p>`}</section>`}
   box.innerHTML=h}
 document.addEventListener("click",async e=>{
   const r=e.target.closest("[data-pxr]");if(r&&editing){PXR=+r.dataset.pxr;renderPx(editing);return}
