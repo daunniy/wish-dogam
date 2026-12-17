@@ -3055,6 +3055,17 @@ html body .srow2.stuck .searchbar.psearch{background:linear-gradient(180deg,rgba
 .cardkind .cdot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:4px;vertical-align:1px;background:var(--cc,#c7c7cc)}
 .cardkind b{font-weight:700;color:var(--label)}
 </style>
+<style>
+/* 카드 글씨 크기 통일: 이름 13 · 가격 15 · 보조 11~12 */
+html body #list .grid .card .cn{font-size:13px!important;font-weight:600!important}
+html body #list .grid .card .cardtrade>small,html body #list .grid .card .cardtrade>small:first-child{font-size:11px!important;font-weight:500!important;color:var(--label2)!important}
+html body #list .grid .card .cardtrade>b,html body #list .grid .card .cp .won{font-size:15px!important;font-weight:700!important;line-height:1.25!important}
+html body #list .grid .card .cp .won em,html body #list .grid .card .cp .unit,html body #list .grid .card .cp .orig,html body #list .grid .card .cp small{font-size:11px!important;font-weight:500!important}
+html body #list .grid .card .cp.retail-small,html body #list .grid .card .cp.retail-small span,html body #list .grid .card .cp.retail-small .won{font-size:11px!important;font-weight:500!important;color:var(--label2)!important}
+html body #list .grid .card .cp .np{font-size:12px!important}
+html body #list .grid .card .cdeal em{font-size:11px!important}
+html body #list .grid .card .cdeal b{font-size:15px!important}
+</style>
 </head>
 <body>
 
@@ -3676,7 +3687,7 @@ const validMoney=v=>v!=null&&(typeof v==="number"||typeof v==="string"&&v.trim()
 const purchaseEntries=i=>[i,...(Array.isArray(i.extraBuys)?i.extraBuys.filter(Boolean):[])];
 const purchaseSummary=a=>{const z={total:0,actual:0,actualN:0,estimateN:0,unknownN:0};for(const i of a)for(const e of purchaseEntries(i)){if(validMoney(e.paid)){z.total+=+e.paid;z.actual+=+e.paid;z.actualN++}else if(priceKnown(i)){z.total+=krw(i);z.estimateN++}else z.unknownN++}return z};
 const buyTotal=i=>purchaseSummary([i]).total;
-const purchaseLabel=a=>{const z=purchaseSummary(a);return (z.estimateN?"구매가+정가 추정":"실구매가")+(z.unknownN?" · "+z.unknownN+"건 제외":"")};
+const purchaseLabel=a=>{const z=purchaseSummary(a);return (z.estimateN?"구매가+정가":"실구매가")+(z.unknownN?" · "+z.unknownN+"건 제외":"")};
 const effKrw=i=>{const m=mkt(i);return m?m.p*RATES.JPY:krw(i)};
 /* 방어(pass)는 내가 판 가격을 적었으면 그 가격으로 */
 /* 합계는 확인된 공식 정가만 더함 ('가격 정보 없음'·추정 가격·중고 시세는 빼고, 가격 모르는 개수는 따로 표시) */
@@ -3741,16 +3752,16 @@ function guardedPrice(i,p){if(!i||!p||!releasedBy(i))return null;const latest=p.
 function repoStats(i){const r=guardedPrice(i,PRICE[i.id]);if(!r)return null;const H=PHIST[i.id]||[];
   return {...r,src:"repo",series:H.filter(h=>h.med30!=null&&releasedBy(i,h.d)).map(h=>({d:h.d,v:h.med30}))}}
 const PXC=new Map();
-const PX=i=>{if(!i)return null;const mp=i.mp;const k=i.id+"|"+(mp?JSON.stringify(mp):"")+"|"+(PRICE[i.id]?PRICE[i.id].at:"");if(PXC.has(k))return PXC.get(k);const r=repoStats(i),m=mineStats(i),v=m?.latest&&(!r?.latest||m.latest.date>r.latest.date)?m:r||m;PXC.set(k,v);return v};
+const PX=i=>{if(!i)return null;const mp=i.mp;const k=i.id+"|"+(mp?JSON.stringify(mp):"")+"|"+(PRICE[i.id]?PRICE[i.id].at:"");if(PXC.has(k))return PXC.get(k);const r=repoStats(i),m=mineStats(i),v=m?.latest&&(!r?.latest||m.latest.date>r.latest.date)?m:r||m;if(v&&v.latest&&(v.latest.estimated||v.latest.relative)){v={...v,latest:null,status:"insufficient"}}PXC.set(k,v);return v};
 const chgTag=v=>v==null?"":`<i class="pxc ${v>0?"up":v<0?"dn":""}">${v>0?"▲":v<0?"▼":"–"}${Math.abs(v)}%</i>`;
 const dShort=d=>d?String(d).slice(5).replace("-","."):"";
 const saleText=x=>x?.latest?(x.latest.price!=null?`¥${fmt(x.latest.price)}`:`¥${fmt(x.latest.low)}~¥${fmt(x.latest.high)}`):"—";
 const saleWon=x=>x?.latest?(x.latest.price!=null?`${fmt(x.latest.price*RATES.JPY)}원`:`${fmt(x.latest.low*RATES.JPY)}~${fmt(x.latest.high*RATES.JPY)}원`):"—";
 const saleDateShort=s=>{if(!s?.date)return "";const a=s.dateFrom,b=s.dateTo;if(s.relative&&a&&b&&a!==b)return dShort(a)+"~"+(a.slice(0,7)===b.slice(0,7)?b.slice(8):dShort(b));return dShort(s.date)};
-const saleDateFull=s=>s?.relative&&s.dateFrom&&s.dateTo?`${s.dateFrom} ~ ${s.dateTo} (매물 갱신일 추정)`:s?.date?`${s.date}${s.estimated?" (판매일 추정)":""}`:"거래일 미확인";
+const saleDateFull=s=>s?.relative&&s.dateFrom&&s.dateTo?`${s.dateFrom} ~ ${s.dateTo} `:s?.date?`${s.date}`:"거래일 미확인";
 const saleTitle=x=>x?.latest?`${saleDateFull(x.latest)}${x.latest.estimated?" · 정확한 판매일은 공개되지 않음":""}${x.latest.ambiguous?" · 확인된 가격 범위":""}`:"판매 완료 기록 없음";
 const hasMarket=i=>!!(PX(i)?.latest||guardedPrice(i,PRICE[i.id])?.observed);
-const pxCard=i=>{const x=PX(i);if(!x?.latest)return "";return `<span class="mrow"><span class="mp" title="${esc(saleTitle(x))}">최근 거래 ${saleText(x)}</span><small class="mpm">${esc(saleDateShort(x.latest))}${x.latest.estimated?" 추정":""}${x.latest.ambiguous?" · 범위":""}</small></span>`};
+const pxCard=i=>{const x=PX(i);if(!x?.latest)return "";return `<span class="mrow"><span class="mp" title="${esc(saleTitle(x))}">최근 거래 ${saleText(x)}</span><small class="mpm">${esc(saleDateShort(x.latest))}${x.latest.ambiguous?" · 범위":""}</small></span>`};
 const soldOut=i=>i.available===false&&!i.upcoming;
 /* 시세가 정가보다 말이 안 되게 높으면(다른 상품·묶음 판매가 섞인 것) 숨김: 싼 상품(¥1,000 이하)은 3배, 나머지는 10배까지 */
 const mktOdd=i=>{const m=MKT[i.id];if(!m||i.currency!=="JPY"||!(+i.price>0))return false;const r=m.p/i.price;return r>(+i.price<=1000?3:10)};
@@ -3758,7 +3769,7 @@ const mkt=i=>{const x=PX(i);return soldOut(i)&&x?.latest?.price!=null?{p:x.lates
 const premOf=i=>{const x=PX(i);return x?.latest?.price!=null&&i.currency==="JPY"&&+i.price>0?x.latest.price/i.price:0};
 const premTag=i=>{const r=premOf(i);return r>=1.1?`<span class="prem" title="메루카리 최근 판매완료 가격 (정가 대비)">플미 +${Math.round((r-1)*100)}%</span>`:""};
 const mktHtml=i=>pxCard(i)||`<span class="mrow nomk"></span>`;
-const priceHtml=i=>{if(acqOf(i)==="특전")return `<span class="np">정가 없음</span>`;if(i.noPrice)return `<span class="np">${/경품|특전/.test(i.shop||"")?"정가 없음":"가격 정보 없음"}</span>`;if(i.priceEst){const k=i.estKind,sym=i.currency==="CNY"?`${(+i.price||0).toLocaleString("ko-KR",{maximumFractionDigits:2})}위안`:i.currency==="KRW"?`${fmt(i.price)}원`:`¥${fmt(i.price)}`;const lab=k==="online"?"온라인가":k==="sib"?"시리즈 정가":k==="avg"?"추정":"시세",tt=k==="online"?"공식 정가가 아직 확인되지 않아서 온라인 판매가로 표시했어요":k==="sib"?"이 상품 정가를 못 찾아서 같은 시리즈 다른 캐릭터의 정가로 넣었어요":k==="avg"?"정가·시세를 못 찾아서 같은 곳에서 파는 같은 종류 상품의 보통 가격으로 추정했어요":"정가를 못 찾아서 메루카리 실거래 시세(중간값)로 표시했어요";return `<b class="won">${fmt(krw(i))}<em>원</em></b><span class="est" title="${tt}">${lab} ${sym}</span>`}if(i.currency==="KRW"||!i.currency)return `<b class="won">${fmt(i.price||0)}<em>원</em></b>`;
+const priceHtml=i=>{if(acqOf(i)==="특전")return `<span class="np">정가 없음</span>`;if(i.noPrice||i.priceEst)return `<span class="np">${/경품|특전/.test(i.shop||"")?"정가 없음":"가격 정보 없음"}</span>`;if(false){const k=i.estKind,sym=i.currency==="CNY"?`${(+i.price||0).toLocaleString("ko-KR",{maximumFractionDigits:2})}위안`:i.currency==="KRW"?`${fmt(i.price)}원`:`¥${fmt(i.price)}`;const lab=k==="online"?"온라인가":k==="sib"?"시리즈 정가":k==="avg"?"추정":"시세",tt=k==="online"?"공식 정가가 아직 확인되지 않아서 온라인 판매가로 표시했어요":k==="sib"?"이 상품 정가를 못 찾아서 같은 시리즈 다른 캐릭터의 정가로 넣었어요":k==="avg"?"정가·시세를 못 찾아서 같은 곳에서 파는 같은 종류 상품의 보통 가격으로 추정했어요":"정가를 못 찾아서 메루카리 실거래 시세(중간값)로 표시했어요";return `<b class="won">${fmt(krw(i))}<em>원</em></b><span class="est" title="${tt}">${lab} ${sym}</span>`}if(i.currency==="KRW"||!i.currency)return `<b class="won">${fmt(i.price||0)}<em>원</em></b>`;
   const o=i.currency==="CNY"?`${(+i.price||0).toLocaleString("ko-KR",{maximumFractionDigits:2})}위안`:i.currency==="TWD"?`NT$${fmt(i.price||0)}`:`¥${fmt(i.price||0)}`;
   return `<b class="won">${fmt(krw(i))}<em>원</em></b><span class="orig">${o}</span>${isBlind(i)?`<span class="unit">랜덤 1개</span>`:""}`};
 /* '(전 10종)'처럼 랜덤으로 1개씩 파는 상품은 1개 가격이라고 표시 (박스·세트 상품은 제외) */
@@ -4117,7 +4128,7 @@ function card(i,k){
   return `<article class="card ${i.status==="pass"?"dim":""} ${i.status==="bought"?"own":""}" data-id="${esc(i.id)}" tabindex="0" role="button" aria-label="${esc(i.name)} 자세히 보기">
     <div class="ph"><span class="mono">${esc((i.character||"?").slice(0,1))}</span>${img}</div>
     <div class="cardbar"><span class="cardtags"><span class="cardkind">${charTag(i)}${esc(typeOf(i))}</span>${meta}</span><span class="cardactions">${heartBtn(i)||'<span class="card-action-empty"></span>'}${ownBtn(i)||'<span class="card-action-empty"></span>'}</span></div>
-    <div class="cb"><span class="cn">${esc(i.name)}</span>${showTrade?`<div class="cardtrade"><small>최근 거래${trade.estimated?" (추정)":""}</small><b>${saleWon({latest:trade})}</b><small>${saleText({latest:trade})}</small></div>${priceKnown(i)?`<span class="cp retail-small"><span>정가</span> ${priceHtml(i)}</span>`:""}`:`<span class="cp">${priceHtml(i)}</span>`}${dealTag(i)}</div></article>`;
+    <div class="cb"><span class="cn">${esc(i.name)}</span>${showTrade?`<div class="cardtrade"><small>최근 거래</small><b>${saleWon({latest:trade})}</b><small>${saleText({latest:trade})}</small></div>${priceKnown(i)?`<span class="cp retail-small"><span>정가</span> ${priceHtml(i)}</span>`:""}`:`<span class="cp">${priceHtml(i)}</span>`}${dealTag(i)}</div></article>`;
 }
 
 let dexNo=new Map();
@@ -4727,7 +4738,7 @@ function meValue(){const B=state.items.filter(i=>i.status==="bought");
   const byC={};priced.forEach(i=>{const c=i.character||"기타";byC[c]=(byC[c]||0)+PX(i).latest.price*RATES.JPY*(1+(Array.isArray(i.extraBuys)?i.extraBuys.length:0))});
   const rows=l=>l.length?l.map(o=>`<li><span>${esc(o.i.name)}</span>${chgTag(o.c)}</li>`).join(""):`<li class="pxn">해당 없음 (30일 변동을 계산할 이력이 없어요)</li>`;
   return `<section class="mev2"><h3>내 컬렉션 가치</h3><div class="msum"><div><span>소장(토벌) 상품</span><b>${fmt(B.length)}개</b></div><div><span>${purchaseLabel(B)}</span><b>${fmt(paid)}원</b></div>
-  <div><span>현재 추정 시세 합계</span><b>${priced.length?fmt(est)+"원":"–"}</b></div><div><span>구매 금액 대비 평가 차액</span><b class="${d>0?"up":d<0?"dn":""}">${priced.length?(d>0?"+":"")+fmt(d)+"원"+(paidP?` (${d>0?"+":""}${Math.round(d/paidP*1000)/10}%)`:""):"–"}</b></div></div>
+  <div><span>현재 시세 합계</span><b>${priced.length?fmt(est)+"원":"–"}</b></div><div><span>구매 금액 대비 평가 차액</span><b class="${d>0?"up":d<0?"dn":""}">${priced.length?(d>0?"+":"")+fmt(d)+"원"+(paidP?` (${d>0?"+":""}${Math.round(d/paidP*1000)/10}%)`:""):"–"}</b></div></div>
   <p class="pxnote">최근 거래가 확인 ${priced.length}개 기준 합계예요. <b>거래가 미확인 또는 당일 가격 범위만 확인 ${unk.length}개</b>는 0원으로 계산하지 않고 합계에서 뺐어요.</p>
   <div class="mtop"><div><h4>시세 상승 TOP 5</h4><ol>${rows(up)}</ol></div><div><h4>시세 하락 TOP 5</h4><ol>${rows(dn)}</ol></div></div>
   <h4>캐릭터별 소장 가치</h4><ul class="mchv">${Object.entries(byC).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<li><span>${esc(c)}</span><b>${fmt(v)}원</b></li>`).join("")||`<li class="pxn">시세가 확인된 소장 상품이 없어요</li>`}</ul></section>`}
@@ -4939,7 +4950,7 @@ function openPriceDetail(id,button){
   <section class="pxdchart"><div class="pxdsection"><h3>일별 시세 추이</h3><span class="pxdlegend"><i></i> 일별 중앙값${rj?`<i class="retail"></i> 정가 ¥${fmt(rj)}`:""}</span></div>
   ${s.length?`<div class="pxdplot">${chartSvg(s,rj)}</div><p class="pxnote">${s.length===1?"현재 확인된 거래일이 하루라 점으로 표시했어요. ":""}${s.some(a=>a[3]>0||a.length<4)?"매물 갱신일을 판매일로 추정한 기록이 포함돼요. ":""}기록 없는 날은 표시하지 않습니다.</p>
   <div class="pxdtablewrap"><table class="pxdtable"><thead><tr><th scope="col">기록일</th><th scope="col">중앙값</th><th scope="col">판매 건수</th></tr></thead><tbody>${s.slice().reverse().map(x=>`<tr><td>${esc(x[0].replace(/-/g,"."))}</td><td>¥${fmt(x[1])}</td><td>${fmt(x[2])}건${x[3]>0?" · "+fmt(x[3])+"건 추정":""}</td></tr>`).join("")}</tbody></table></div>`:`<p class="pxwait">거래일이 있는 판매 기록이 아직 부족해요.</p>`}</section>
-  ${relative.length?`<section class="pxdobserved"><div class="pxdsection"><h3>판매 완료 매물 · 갱신일 추정</h3><span>${fmt(relative.length)}건</span></div><p class="pxnote">메루카리 공개 상대시간(${esc(relative[0].checkedAt)} 조회) 기준. 실제 결제일은 미확인으로, 그래프·거래량에는 사용하지 않습니다.</p><div class="pxdsources">${relative.map(v=>`<a href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener"><span>${esc(saleDateShort({...v,relative:true,date:v.dateTo}))} 추정</span><b>¥${fmt(v.price)}</b>${ic("go","i sm")}</a>`).join("")}</div></section>`:""}
+  ${relative.length?`<section class="pxdobserved"><div class="pxdsection"><h3>판매 완료 매물</h3><span>${fmt(relative.length)}건</span></div><p class="pxnote">메루카리 공개 상대시간(${esc(relative[0].checkedAt)} 조회) 기준. 실제 결제일은 미확인으로, 그래프·거래량에는 사용하지 않습니다.</p><div class="pxdsources">${relative.map(v=>`<a href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener"><span>${esc(saleDateShort({...v,relative:true,date:v.dateTo}))} 추정</span><b>¥${fmt(v.price)}</b>${ic("go","i sm")}</a>`).join("")}</div></section>`:""}
   ${observed.length?`<section class="pxdobserved"><div class="pxdsection"><h3>거래일 미확인 판매 완료 매물</h3><span>${fmt(observed.length)}건</span></div><p class="pxnote">${esc(p.observed.checkedAt)} 조회. 최신가·일별 추이·거래량에 포함하지 않습니다.</p><div class="pxdsources">${observed.map((v,j)=>`<a href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener"><span>매물 ${j+1}</span><b>¥${fmt(v.price)}</b>${ic("go","i sm")}</a>`).join("")}</div></section>`:""}
   <div class="pxdbtns"><button type="button" class="plain-btn" data-pxinfo="${esc(i.id)}">상품 정보</button>${p.link&&p.link.sold&&mqOf(i)?`<a class="plain-btn" href="${esc(p.link.sold+encodeURIComponent(mqOf(i)))}" target="_blank" rel="noopener">메루카리 판매 완료 매물 ${ic("go","i sm")}</a>`:""}</div></div>
   <footer class="pxdnav" aria-label="상품 이동"><button type="button" data-pxnav="-1" ${pi<=0?"disabled":""}><svg class="pxdchevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><span class="pxdnavlabel">이전 상품</span></button><span class="pxdposition" aria-live="polite">${fmt(pi+1)} / ${fmt(PXSEQ.length)}</span><button type="button" data-pxnav="1" ${pi<0||pi>=PXSEQ.length-1?"disabled":""}><span class="pxdnavlabel">다음 상품</span><svg class="pxdchevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></footer></div>`;
@@ -4979,7 +4990,7 @@ function pxRowsHtml(){
       <span class="pxcardphoto">${imgHtml(i)}</span>
       <span class="pxcardbody"><b class="pxcardname">${esc(i.name)}</b>
       <span class="pxcardprice"><strong>${saleText(p).replace("~","~<wbr>")}</strong>${p.latest.ambiguous?"":sparkSvg(s)}</span><small class="pxcardwon">약 ${saleWon(p)}</small>
-      <span class="pxcardmeta"><span>${p.latest.undated?"거래일 미확인 · 확인가":`${esc(saleDateShort(p.latest))} ${p.latest.relative?"갱신 추정":p.latest.estimated?"거래 추정":"거래"}${p.latest.ambiguous?" · 범위":""}`}</span>${count>0?`<span>${fmt(count)}건/30일</span>`:""}</span>
+      <span class="pxcardmeta"><span>${p.latest.undated?"거래일 미확인 · 확인가":`${esc(saleDateShort(p.latest))} 거래${p.latest.ambiguous?" · 범위":""}`}</span>${count>0?`<span>${fmt(count)}건/30일</span>`:""}</span>
       ${rj?`<span class="pxcardretail">정가 ¥${fmt(rj)}</span>`:""}</span></button>`
   }).join("")}</div>`+(a.length>PXLIM?`<button type="button" class="plain-btn pxmore" data-pxmore="1">더 보기 (${fmt(Math.min(PXLIM,a.length))} / ${fmt(a.length)})</button>`:"")
 }
@@ -5377,7 +5388,7 @@ function calcInit(it){
   const offi=acqOf(it)!=="특전"&&CC_CUR[it.currency]&&+it.price>0&&!it.noPrice;
   const o=Object.keys(CC_CUR).map(k=>`<option value="${k}"${k===cur?" selected":""}>${CC_CUR[k]}</option>`).join("");
   const num=(id,ph,v)=>`<input id="${id}" type="number" min="0" step="any" inputmode="decimal" placeholder="${ph}" value="${v==null?"":v}">`;
-  $("fCalcBody").innerHTML=`<p class="cchint">${offi?`공식 정가 ${esc(CC_CUR[it.currency])} ${fmt(it.price)}${it.priceEst?" (추정가)":""}를 불러왔어요. 해외 판매 가격이 다르면 직접 고쳐 쓰세요.`:"공식 정가가 없어요. 해외 판매 가격을 직접 입력하세요."}</p>
+  $("fCalcBody").innerHTML=`<p class="cchint">${offi?`공식 정가 ${esc(CC_CUR[it.currency])} ${fmt(it.price)}를 불러왔어요. 해외 판매 가격이 다르면 직접 고쳐 쓰세요.`:"공식 정가가 없어요. 해외 판매 가격을 직접 입력하세요."}</p>
   <div class="group"><span class="glab">해외 구매</span><div class="list">
     <label class="row"><span>통화</span><select id="ccCur">${o}</select></label>
     <label class="row"><span>환율 (원)</span>${num("ccRate","환율",RATES[cur]||"")}</label>
