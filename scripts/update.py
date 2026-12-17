@@ -806,8 +806,9 @@ def build_price_series(L, items=None, daily=False):
             if not isinstance(l.get("price"), (int,float)) or l["price"]<=0: continue
             if daily and (d.isoformat()>TODAY.replace(".","-") or (I is not None and (iid not in I or not _released(I[iid],d.isoformat())))): continue
             period=d.isoformat() if daily else (d-_dt.timedelta(days=d.weekday())).isoformat()
-            W.setdefault(period,[]).append(l["price"])
-        if W: out[iid]=[[wk,int(statistics.median(ps)),len(ps)] for wk,ps in sorted(W.items())]
+            W.setdefault(period,[]).append((l["price"],bool(l.get("auto"))))
+        if W:
+            out[iid]=[[wk,int(statistics.median(v for v,_ in ps)),len(ps)]+([sum(estimated for _,estimated in ps)] if daily else []) for wk,ps in sorted(W.items())]
     return out
 
 def update_market(catalog,added,extra,market,limit):
