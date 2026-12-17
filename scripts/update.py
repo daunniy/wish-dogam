@@ -471,7 +471,7 @@ def update_shops(catalog,extra,added):
                 "price":int(float(((p.get("variants") or [{}])[0]).get("price") or 0)),"link":f"{base}/products/{p['handle']}"}
             if iid in have or (shop,_nj(p["title"])) in have_names: continue
             if only_chiikawa and not any(ja in p["title"] for ja,_ in CH): continue
-            if prefix!="jp-" and is_set_or_group(p["title"]): continue   # 다른 몰은 세트·랜덤·단체 상품 빼고, 일치마는 전부
+            if prefix=="ng-" and is_set_or_group(p["title"]): continue   # 나가노 마켓만 그룹 제외; 치이포케 공식 단품·BOX·세트는 개별 SKU 유지
             if re.search(r"-0\d$",p["handle"]) and p["handle"][:-3] in hs: continue   # 예약판매 복제본(-01)은 일반 상품이 있으면 넣지 않음
             if not avail and not all_items: continue   # 나가노마켓은 판매중인 것만, 치이카와샵은 전 상품
             if not p.get("images"): continue
@@ -696,10 +696,12 @@ def rank_obs_add(RO,iid,obs,cap,oldest):
         if t>=ws: e["o"][lid]=[t,p]
     if cap and oldest>=ws: e["cap"]=True   # 이번 주 안에서 결과가 잘림 → 실제로는 더 많을 수 있음
     if TODAY not in e["seen"]: e["seen"].append(TODAY)
-def _released(i):
-    if i.get("upcoming"): return False
-    r=(i.get("released") or "").strip()
-    return not (re.match(r"\d{4}\.\d{2}\.\d{2}",r) and r[:10]>TODAY)
+def _released(i, day=None):
+    r=(i.get("officialRelease") or i.get("released") or "").strip()
+    target=(day or TODAY).replace("-",".")
+    if r and re.fullmatch(r"\d{4}\.\d{2}\.\d{2}",r) and (i.get("officialRelease") or i.get("relSrc")!="line") and not i.get("_relGuess"):
+        return r<=target
+    return not i.get("upcoming")
 def rank_table(obs_items,ws,we,I):
     owner={}
     for iid,e in obs_items.items():
@@ -740,7 +742,7 @@ def day_table(L,day,I):
         ps=[l["price"] for lid,l in bag.items() if lid in owner and lid not in amb and iid in owner[lid]]
         if not ps: continue
         seen+=1
-        if not _released(it): unrel+=1;continue
+        if not _released(it,day): unrel+=1;continue
         if len(ps)<DAY_MIN: held+=1;continue
         rows.append((iid,ps))
     rows.sort(key=lambda x:(-len(x[1]),-statistics.median(x[1]),x[0]))   # 거래량 많은 순 · 같으면 거래가 높은 순
@@ -918,8 +920,8 @@ def update_restock(all_items,days=30):
 
 # ---------- 자동 시리즈: 쿠지 · 치이카와 포켓 · 할로윈(연도별) ----------
 POCKET_FIX=[("江戸","에도"),("夏마츠리","여름 축제"),("恐竜","공룡"),("오弁当","도시락"),("오店屋산","가게놀이"),("피쿠닛쿠","피크닉"),("千社札風스티커","센자후다풍 스티커"),
-  ("후루츠","과일"),("아리스","앨리스"),("앗수","애쉬"),("코스타","코스터"),("바스타올","목욕 타월"),("오후화이트","오프화이트"),("후리사이즈","프리사이즈")]
-POCKET_THEME=["피크닉","에도","과일","판타지","여름 축제","공룡","앨리스","도시락","가게놀이"]
+  ("白雪姫","백설공주"),("サーカス","서커스"),("후루츠","과일"),("아리스","앨리스"),("앗수","애쉬"),("코스타","코스터"),("바스타올","목욕 타월"),("오후화이트","오프화이트"),("후리사이즈","프리사이즈")]
+POCKET_THEME=["백설공주","서커스","피크닉","에도","과일","판타지","여름 축제","공룡","앨리스","도시락","가게놀이"]
 KJ_CH=["치이카와","하치와레","우사기","모몽가","쿠리만쥬","쿠리만주","시사","랏코","후루혼야","검은별","가르마","토끼"]
 KJ_RX=re.compile(r"^(.*?)\s*([A-Z]|라스트\s*원)\s*상(?![가-힣])")
 KJ_CHRX=re.compile(r"^(치이카와|하치와레|우사기|모몽가|쿠리만쥬|시사|랏코|후루혼야)\s+([A-Z]|라스트\s*원)\s*상(?![가-힣])")
@@ -989,6 +991,22 @@ KIND_SHOP={"한국 한정":"한국 한정","대원샵":"한국 한정","대원�
 KIND_CAT={"인형·마스코트":"마스코트","누이·인형":"누이","키링·뱃지":"키링","생활·잡화":"생활","의류·가방":"의류"}
 PRE_JA=re.compile(r"【[^】]*(予約|発送|同時購入|配送|キャンペーン|数量限定|受注|入荷|お届け|販売期間)[^】]*】")
 PRE_KO=re.compile(r"\s*[\(\[（][^\)\]）]*(발송|배송|동시 구매|예약|캠페인|취소 불가|수량 한정|입고|판매 기간|구매 불가|지정 불가)[^\)\]）]*[\)\]）]")
+def official_preorder_dates(i):
+    """Keep a separately stated retail launch date before stripping preorder copy."""
+    ja=i.get("nameJa") or ""
+    if not re.search(r"先行予約|予約販売|先行販売",ja): return
+    m=re.search(r"(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日\s*(?:一般)?発売",ja)
+    if not m:return
+    try: release=datetime.date(*map(int,m.groups())).isoformat().replace("-",".")
+    except ValueError:return
+    i["officialRelease"]=release
+    m=re.search(r"(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日\s*(?:先行)?予約",ja)
+    if m:
+        try:i["preorderDate"]=datetime.date(*map(int,m.groups())).isoformat().replace("-",".")
+        except ValueError:pass
+    i["released"]=release
+    i["relSrc"]="official"
+    i.pop("_relGuess",None)
 def clean_pre(t):
     t=PRE_JA.sub("",t);t=PRE_KO.sub("",t)
     t=re.sub(r"^\s*(예약\s*판매|予約販売)\s*[:：]?\s*","",t)
@@ -1106,6 +1124,7 @@ def bundle():
     print("특전 도감", nbonus, "개 추가 /", nmatched, "기존 상품 연결")
     tt=load("tobtype.json",{})
     for i in c["items"]+ex:   # 예약판매·발송 안내 문구 지우기 (【予約】…【…発送予定…】, (…순차 발송 예정…) 등)
+        official_preorder_dates(i)
         for k in ("name","nameJa"):
             if i.get(k): i[k]=clean_pre(i[k])
     for i in c["items"]+ex:
