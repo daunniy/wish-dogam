@@ -7,7 +7,7 @@
     "released": "2026.11.27",
     "link": "https://chiikawamarket.jp/pages/cp20261127",
     "img": "https://dtimes.jp/wp-content/uploads/2026/11/dtimes-engine-8e4c7963ba143c55ca0efffd32f04029-20261112-f922c8.jpg",
-    "bonusCondition": "일본 공식몰 8,800엔 이상 구매 시 랜덤 1개 · 수량 소진 시 종료 · 현재 사진은 전체 라인업 참고용",
+    "bonusCondition": "일본 공식몰 8,800엔 이상 구매 시 랜덤 1개 · 수량 소진 시 종료",
     "character": "치이카와",
     "chars": [
       "치이카와"
@@ -21,9 +21,16 @@
     "upcoming": false,
     "popRank": 9999,
     "colors": [],
-    "memo": "전체 라인업 참고 사진 · 개별 사진 미확인",
+    "memo": "공식 샘플 라인업에서 해당 디자인 영역을 표시 · SAMPLE 워터마크 유지",
     "match": [],
-    "imgFallback": "https://cdn.shopify.com/s/files/1/0626/7142/1681/files/202612_en.jpg?v=1796952078"
+    "imgFallback": "https://cdn.shopify.com/s/files/1/0626/7142/1681/files/202612_en.jpg?v=1796952078",
+    "imageCrop": [
+      15,
+      72,
+      330,
+      1366,
+      768
+    ]
   },
   {
     "id": "bonus-20261127-clinic-facebadge-hachiware",
@@ -33,7 +40,7 @@
     "released": "2026.11.27",
     "link": "https://chiikawamarket.jp/pages/cp20261127",
     "img": "https://dtimes.jp/wp-content/uploads/2026/11/dtimes-engine-8e4c7963ba143c55ca0efffd32f04029-20261112-f922c8.jpg",
-    "bonusCondition": "일본 공식몰 8,800엔 이상 구매 시 랜덤 1개 · 수량 소진 시 종료 · 현재 사진은 전체 라인업 참고용",
+    "bonusCondition": "일본 공식몰 8,800엔 이상 구매 시 랜덤 1개 · 수량 소진 시 종료",
     "character": "하치와레",
     "chars": [
       "하치와레"
@@ -47,9 +54,16 @@
     "upcoming": false,
     "popRank": 9999,
     "colors": [],
-    "memo": "전체 라인업 참고 사진 · 개별 사진 미확인",
+    "memo": "공식 샘플 라인업에서 해당 디자인 영역을 표시 · SAMPLE 워터마크 유지",
     "match": [],
-    "imgFallback": "https://cdn.shopify.com/s/files/1/0626/7142/1681/files/202612_en.jpg?v=1796952078"
+    "imgFallback": "https://cdn.shopify.com/s/files/1/0626/7142/1681/files/202612_en.jpg?v=1796952078",
+    "imageCrop": [
+      332,
+      72,
+      330,
+      1366,
+      768
+    ]
   },
   {
     "id": "bonus-20261127-clinic-facebadge-usagi",
@@ -59,7 +73,7 @@
     "released": "2026.11.27",
     "link": "https://chiikawamarket.jp/pages/cp20261127",
     "img": "https://dtimes.jp/wp-content/uploads/2026/11/dtimes-engine-8e4c7963ba143c55ca0efffd32f04029-20261112-f922c8.jpg",
-    "bonusCondition": "일본 공식몰 8,800엔 이상 구매 시 랜덤 1개 · 수량 소진 시 종료 · 현재 사진은 전체 라인업 참고용",
+    "bonusCondition": "일본 공식몰 8,800엔 이상 구매 시 랜덤 1개 · 수량 소진 시 종료",
     "character": "우사기",
     "chars": [
       "우사기"
@@ -73,9 +87,16 @@
     "upcoming": false,
     "popRank": 9999,
     "colors": [],
-    "memo": "전체 라인업 참고 사진 · 개별 사진 미확인",
+    "memo": "공식 샘플 라인업에서 해당 디자인 영역을 표시 · SAMPLE 워터마크 유지",
     "match": [],
-    "imgFallback": "https://cdn.shopify.com/s/files/1/0626/7142/1681/files/202612_en.jpg?v=1796952078"
+    "imgFallback": "https://cdn.shopify.com/s/files/1/0626/7142/1681/files/202612_en.jpg?v=1796952078",
+    "imageCrop": [
+      660,
+      72,
+      330,
+      1366,
+      768
+    ]
   },
   {
     "id": "bonus-20261127-clinic-facebadge-momonga",
@@ -85,7 +106,7 @@
     "released": "2026.11.27",
     "link": "https://chiikawamarket.jp/pages/cp20261127",
     "img": "https://dtimes.jp/wp-content/uploads/2026/11/dtimes-engine-8e4c7963ba143c55ca0efffd32f04029-20261112-f922c8.jpg",
-    "bonusCondition": "일본 공식몰 8,800엔 이상 구매 시 랜덤 1개 · 수량 소진 시 종료 · 현재 사진은 전체 라인업 참고용",
+    "bonusCondition": "일본 공식몰 8,800엔 이상 구매 시 랜덤 1개 · 수량 소진 시 종료",
     "character": "모몽가",
     "chars": [
       "모몽가"
@@ -99,9 +120,16 @@
     "upcoming": false,
     "popRank": 9999,
     "colors": [],
-    "memo": "전체 라인업 참고 사진 · 개별 사진 미확인",
+    "memo": "공식 샘플 라인업에서 해당 디자인 영역을 표시 · SAMPLE 워터마크 유지",
     "match": [],
-    "imgFallback": "https://cdn.shopify.com/s/files/1/0626/7142/1681/files/202612_en.jpg?v=1796952078"
+    "imgFallback": "https://cdn.shopify.com/s/files/1/0626/7142/1681/files/202612_en.jpg?v=1796952078",
+    "imageCrop": [
+      1017,
+      72,
+      330,
+      1366,
+      768
+    ]
   },
   {
     "id": "bonus-20261127-clinic-facebadge-kurimanju",
@@ -111,7 +139,7 @@
     "released": "2026.11.27",
     "link": "https://chiikawamarket.jp/pages/cp20261127",
     "img": "https://dtimes.jp/wp-content/uploads/2026/11/dtimes-engine-8e4c7963ba143c55ca0efffd32f04029-20261112-f922c8.jpg",
-    "bonusCondition": "일본 공식몰 8,800엔 이상 구매 시 랜덤 1개 · 수량 소진 시 종료 · 현재 사진은 전체 라인업 참고용",
+    "bonusCondition": "일본 공식몰 8,800엔 이상 구매 시 랜덤 1개 · 수량 소진 시 종료",
     "character": "쿠리만쥬",
     "chars": [
       "쿠리만쥬"
@@ -125,9 +153,16 @@
     "upcoming": false,
     "popRank": 9999,
     "colors": [],
-    "memo": "전체 라인업 참고 사진 · 개별 사진 미확인",
+    "memo": "공식 샘플 라인업에서 해당 디자인 영역을 표시 · SAMPLE 워터마크 유지",
     "match": [],
-    "imgFallback": "https://cdn.shopify.com/s/files/1/0626/7142/1681/files/202612_en.jpg?v=1796952078"
+    "imgFallback": "https://cdn.shopify.com/s/files/1/0626/7142/1681/files/202612_en.jpg?v=1796952078",
+    "imageCrop": [
+      20,
+      380,
+      330,
+      1366,
+      768
+    ]
   },
   {
     "id": "bonus-20261127-clinic-facebadge-rakko",
@@ -137,7 +172,7 @@
     "released": "2026.11.27",
     "link": "https://chiikawamarket.jp/pages/cp20261127",
     "img": "https://dtimes.jp/wp-content/uploads/2026/11/dtimes-engine-8e4c7963ba143c55ca0efffd32f04029-20261112-f922c8.jpg",
-    "bonusCondition": "일본 공식몰 8,800엔 이상 구매 시 랜덤 1개 · 수량 소진 시 종료 · 현재 사진은 전체 라인업 참고용",
+    "bonusCondition": "일본 공식몰 8,800엔 이상 구매 시 랜덤 1개 · 수량 소진 시 종료",
     "character": "랏코",
     "chars": [
       "랏코"
@@ -151,9 +186,16 @@
     "upcoming": false,
     "popRank": 9999,
     "colors": [],
-    "memo": "전체 라인업 참고 사진 · 개별 사진 미확인",
+    "memo": "공식 샘플 라인업에서 해당 디자인 영역을 표시 · SAMPLE 워터마크 유지",
     "match": [],
-    "imgFallback": "https://cdn.shopify.com/s/files/1/0626/7142/1681/files/202612_en.jpg?v=1796952078"
+    "imgFallback": "https://cdn.shopify.com/s/files/1/0626/7142/1681/files/202612_en.jpg?v=1796952078",
+    "imageCrop": [
+      338,
+      380,
+      330,
+      1366,
+      768
+    ]
   },
   {
     "id": "bonus-20261127-clinic-facebadge-shisa",
@@ -163,7 +205,7 @@
     "released": "2026.11.27",
     "link": "https://chiikawamarket.jp/pages/cp20261127",
     "img": "https://dtimes.jp/wp-content/uploads/2026/11/dtimes-engine-8e4c7963ba143c55ca0efffd32f04029-20261112-f922c8.jpg",
-    "bonusCondition": "일본 공식몰 8,800엔 이상 구매 시 랜덤 1개 · 수량 소진 시 종료 · 현재 사진은 전체 라인업 참고용",
+    "bonusCondition": "일본 공식몰 8,800엔 이상 구매 시 랜덤 1개 · 수량 소진 시 종료",
     "character": "시사",
     "chars": [
       "시사"
@@ -177,9 +219,16 @@
     "upcoming": false,
     "popRank": 9999,
     "colors": [],
-    "memo": "전체 라인업 참고 사진 · 개별 사진 미확인",
+    "memo": "공식 샘플 라인업에서 해당 디자인 영역을 표시 · SAMPLE 워터마크 유지",
     "match": [],
-    "imgFallback": "https://cdn.shopify.com/s/files/1/0626/7142/1681/files/202612_en.jpg?v=1796952078"
+    "imgFallback": "https://cdn.shopify.com/s/files/1/0626/7142/1681/files/202612_en.jpg?v=1796952078",
+    "imageCrop": [
+      668,
+      380,
+      330,
+      1366,
+      768
+    ]
   },
   {
     "id": "bonus-20261127-clinic-facebadge-kani",
@@ -189,7 +238,7 @@
     "released": "2026.11.27",
     "link": "https://chiikawamarket.jp/pages/cp20261127",
     "img": "https://dtimes.jp/wp-content/uploads/2026/11/dtimes-engine-8e4c7963ba143c55ca0efffd32f04029-20261112-f922c8.jpg",
-    "bonusCondition": "일본 공식몰 8,800엔 이상 구매 시 랜덤 1개 · 수량 소진 시 종료 · 현재 사진은 전체 라인업 참고용",
+    "bonusCondition": "일본 공식몰 8,800엔 이상 구매 시 랜덤 1개 · 수량 소진 시 종료",
     "character": "카니",
     "chars": [
       "카니"
@@ -203,9 +252,16 @@
     "upcoming": false,
     "popRank": 9999,
     "colors": [],
-    "memo": "전체 라인업 참고 사진 · 개별 사진 미확인",
+    "memo": "공식 샘플 라인업에서 해당 디자인 영역을 표시 · SAMPLE 워터마크 유지",
     "match": [],
-    "imgFallback": "https://cdn.shopify.com/s/files/1/0626/7142/1681/files/202612_en.jpg?v=1796952078"
+    "imgFallback": "https://cdn.shopify.com/s/files/1/0626/7142/1681/files/202612_en.jpg?v=1796952078",
+    "imageCrop": [
+      1017,
+      380,
+      330,
+      1366,
+      768
+    ]
   },
   {
     "id": "bonus-20261127-clinic-hologram-chiikawa",
@@ -215,7 +271,7 @@
     "released": "2026.11.27",
     "link": "https://chiikawamarket.jp/pages/cp20261127",
     "img": "https://dtimes.jp/wp-content/uploads/2026/11/dtimes-engine-551c48407ac6b760e745c1e5b5643315-20261112-9ac40c.jpg",
-    "bonusCondition": "일본 공식몰 1,100엔 구매당 랜덤 1장 · 수량 소진 시 종료 · 현재 사진은 전체 라인업 참고용",
+    "bonusCondition": "일본 공식몰 1,100엔 구매당 랜덤 1장 · 수량 소진 시 종료",
     "character": "치이카와",
     "chars": [
       "치이카와"
@@ -229,9 +285,16 @@
     "upcoming": false,
     "popRank": 9999,
     "colors": [],
-    "memo": "전체 라인업 참고 사진 · 개별 사진 미확인",
+    "memo": "공식 샘플 라인업에서 해당 디자인 영역을 표시 · SAMPLE 워터마크 유지",
     "match": [],
-    "imgFallback": "https://cdn.shopify.com/s/files/1/0626/7142/1681/files/202612_en.jpg?v=1796952078"
+    "imgFallback": "https://cdn.shopify.com/s/files/1/0626/7142/1681/files/202612_en.jpg?v=1796952078",
+    "imageCrop": [
+      51,
+      81,
+      240,
+      1600,
+      679
+    ]
   },
   {
     "id": "bonus-20261127-clinic-hologram-hachiware",
@@ -241,7 +304,7 @@
     "released": "2026.11.27",
     "link": "https://chiikawamarket.jp/pages/cp20261127",
     "img": "https://dtimes.jp/wp-content/uploads/2026/11/dtimes-engine-551c48407ac6b760e745c1e5b5643315-20261112-9ac40c.jpg",
-    "bonusCondition": "일본 공식몰 1,100엔 구매당 랜덤 1장 · 수량 소진 시 종료 · 현재 사진은 전체 라인업 참고용",
+    "bonusCondition": "일본 공식몰 1,100엔 구매당 랜덤 1장 · 수량 소진 시 종료",
     "character": "하치와레",
     "chars": [
       "하치와레"
@@ -255,9 +318,16 @@
     "upcoming": false,
     "popRank": 9999,
     "colors": [],
-    "memo": "전체 라인업 참고 사진 · 개별 사진 미확인",
+    "memo": "공식 샘플 라인업에서 해당 디자인 영역을 표시 · SAMPLE 워터마크 유지",
     "match": [],
-    "imgFallback": "https://cdn.shopify.com/s/files/1/0626/7142/1681/files/202612_en.jpg?v=1796952078"
+    "imgFallback": "https://cdn.shopify.com/s/files/1/0626/7142/1681/files/202612_en.jpg?v=1796952078",
+    "imageCrop": [
+      366,
+      81,
+      240,
+      1600,
+      679
+    ]
   },
   {
     "id": "bonus-20261127-clinic-hologram-usagi",
@@ -267,7 +337,7 @@
     "released": "2026.11.27",
     "link": "https://chiikawamarket.jp/pages/cp20261127",
     "img": "https://dtimes.jp/wp-content/uploads/2026/11/dtimes-engine-551c48407ac6b760e745c1e5b5643315-20261112-9ac40c.jpg",
-    "bonusCondition": "일본 공식몰 1,100엔 구매당 랜덤 1장 · 수량 소진 시 종료 · 현재 사진은 전체 라인업 참고용",
+    "bonusCondition": "일본 공식몰 1,100엔 구매당 랜덤 1장 · 수량 소진 시 종료",
     "character": "우사기",
     "chars": [
       "우사기"
@@ -281,9 +351,16 @@
     "upcoming": false,
     "popRank": 9999,
     "colors": [],
-    "memo": "전체 라인업 참고 사진 · 개별 사진 미확인",
+    "memo": "공식 샘플 라인업에서 해당 디자인 영역을 표시 · SAMPLE 워터마크 유지",
     "match": [],
-    "imgFallback": "https://cdn.shopify.com/s/files/1/0626/7142/1681/files/202612_en.jpg?v=1796952078"
+    "imgFallback": "https://cdn.shopify.com/s/files/1/0626/7142/1681/files/202612_en.jpg?v=1796952078",
+    "imageCrop": [
+      681,
+      81,
+      240,
+      1600,
+      679
+    ]
   },
   {
     "id": "bonus-20261127-clinic-hologram-kurimanju",
@@ -293,7 +370,7 @@
     "released": "2026.11.27",
     "link": "https://chiikawamarket.jp/pages/cp20261127",
     "img": "https://dtimes.jp/wp-content/uploads/2026/11/dtimes-engine-551c48407ac6b760e745c1e5b5643315-20261112-9ac40c.jpg",
-    "bonusCondition": "일본 공식몰 1,100엔 구매당 랜덤 1장 · 수량 소진 시 종료 · 현재 사진은 전체 라인업 참고용",
+    "bonusCondition": "일본 공식몰 1,100엔 구매당 랜덤 1장 · 수량 소진 시 종료",
     "character": "쿠리만쥬",
     "chars": [
       "쿠리만쥬"
@@ -307,9 +384,16 @@
     "upcoming": false,
     "popRank": 9999,
     "colors": [],
-    "memo": "전체 라인업 참고 사진 · 개별 사진 미확인",
+    "memo": "공식 샘플 라인업에서 해당 디자인 영역을 표시 · SAMPLE 워터마크 유지",
     "match": [],
-    "imgFallback": "https://cdn.shopify.com/s/files/1/0626/7142/1681/files/202612_en.jpg?v=1796952078"
+    "imgFallback": "https://cdn.shopify.com/s/files/1/0626/7142/1681/files/202612_en.jpg?v=1796952078",
+    "imageCrop": [
+      994,
+      81,
+      240,
+      1600,
+      679
+    ]
   },
   {
     "id": "bonus-20261127-clinic-hologram-rakko",
@@ -319,7 +403,7 @@
     "released": "2026.11.27",
     "link": "https://chiikawamarket.jp/pages/cp20261127",
     "img": "https://dtimes.jp/wp-content/uploads/2026/11/dtimes-engine-551c48407ac6b760e745c1e5b5643315-20261112-9ac40c.jpg",
-    "bonusCondition": "일본 공식몰 1,100엔 구매당 랜덤 1장 · 수량 소진 시 종료 · 현재 사진은 전체 라인업 참고용",
+    "bonusCondition": "일본 공식몰 1,100엔 구매당 랜덤 1장 · 수량 소진 시 종료",
     "character": "랏코",
     "chars": [
       "랏코"
@@ -333,9 +417,16 @@
     "upcoming": false,
     "popRank": 9999,
     "colors": [],
-    "memo": "전체 라인업 참고 사진 · 개별 사진 미확인",
+    "memo": "공식 샘플 라인업에서 해당 디자인 영역을 표시 · SAMPLE 워터마크 유지",
     "match": [],
-    "imgFallback": "https://cdn.shopify.com/s/files/1/0626/7142/1681/files/202612_en.jpg?v=1796952078"
+    "imgFallback": "https://cdn.shopify.com/s/files/1/0626/7142/1681/files/202612_en.jpg?v=1796952078",
+    "imageCrop": [
+      1307,
+      81,
+      240,
+      1600,
+      679
+    ]
   },
   {
     "id": "bonus-20261127-clinic-hologram-momonga",
@@ -345,7 +436,7 @@
     "released": "2026.11.27",
     "link": "https://chiikawamarket.jp/pages/cp20261127",
     "img": "https://dtimes.jp/wp-content/uploads/2026/11/dtimes-engine-551c48407ac6b760e745c1e5b5643315-20261112-9ac40c.jpg",
-    "bonusCondition": "일본 공식몰 1,100엔 구매당 랜덤 1장 · 수량 소진 시 종료 · 현재 사진은 전체 라인업 참고용",
+    "bonusCondition": "일본 공식몰 1,100엔 구매당 랜덤 1장 · 수량 소진 시 종료",
     "character": "모몽가",
     "chars": [
       "모몽가"
@@ -359,9 +450,16 @@
     "upcoming": false,
     "popRank": 9999,
     "colors": [],
-    "memo": "전체 라인업 참고 사진 · 개별 사진 미확인",
+    "memo": "공식 샘플 라인업에서 해당 디자인 영역을 표시 · SAMPLE 워터마크 유지",
     "match": [],
-    "imgFallback": "https://cdn.shopify.com/s/files/1/0626/7142/1681/files/202612_en.jpg?v=1796952078"
+    "imgFallback": "https://cdn.shopify.com/s/files/1/0626/7142/1681/files/202612_en.jpg?v=1796952078",
+    "imageCrop": [
+      209,
+      358,
+      240,
+      1600,
+      679
+    ]
   },
   {
     "id": "bonus-20261127-clinic-hologram-shisa",
@@ -371,7 +469,7 @@
     "released": "2026.11.27",
     "link": "https://chiikawamarket.jp/pages/cp20261127",
     "img": "https://dtimes.jp/wp-content/uploads/2026/11/dtimes-engine-551c48407ac6b760e745c1e5b5643315-20261112-9ac40c.jpg",
-    "bonusCondition": "일본 공식몰 1,100엔 구매당 랜덤 1장 · 수량 소진 시 종료 · 현재 사진은 전체 라인업 참고용",
+    "bonusCondition": "일본 공식몰 1,100엔 구매당 랜덤 1장 · 수량 소진 시 종료",
     "character": "시사",
     "chars": [
       "시사"
@@ -385,9 +483,16 @@
     "upcoming": false,
     "popRank": 9999,
     "colors": [],
-    "memo": "전체 라인업 참고 사진 · 개별 사진 미확인",
+    "memo": "공식 샘플 라인업에서 해당 디자인 영역을 표시 · SAMPLE 워터마크 유지",
     "match": [],
-    "imgFallback": "https://cdn.shopify.com/s/files/1/0626/7142/1681/files/202612_en.jpg?v=1796952078"
+    "imgFallback": "https://cdn.shopify.com/s/files/1/0626/7142/1681/files/202612_en.jpg?v=1796952078",
+    "imageCrop": [
+      523,
+      358,
+      240,
+      1600,
+      679
+    ]
   },
   {
     "id": "bonus-20261127-clinic-hologram-kabuto",
@@ -397,7 +502,7 @@
     "released": "2026.11.27",
     "link": "https://chiikawamarket.jp/pages/cp20261127",
     "img": "https://dtimes.jp/wp-content/uploads/2026/11/dtimes-engine-551c48407ac6b760e745c1e5b5643315-20261112-9ac40c.jpg",
-    "bonusCondition": "일본 공식몰 1,100엔 구매당 랜덤 1장 · 수량 소진 시 종료 · 현재 사진은 전체 라인업 참고용",
+    "bonusCondition": "일본 공식몰 1,100엔 구매당 랜덤 1장 · 수량 소진 시 종료",
     "character": "장수풍뎅이",
     "chars": [
       "장수풍뎅이"
@@ -411,9 +516,16 @@
     "upcoming": false,
     "popRank": 9999,
     "colors": [],
-    "memo": "전체 라인업 참고 사진 · 개별 사진 미확인",
+    "memo": "공식 샘플 라인업에서 해당 디자인 영역을 표시 · SAMPLE 워터마크 유지",
     "match": [],
-    "imgFallback": "https://cdn.shopify.com/s/files/1/0626/7142/1681/files/202612_en.jpg?v=1796952078"
+    "imgFallback": "https://cdn.shopify.com/s/files/1/0626/7142/1681/files/202612_en.jpg?v=1796952078",
+    "imageCrop": [
+      838,
+      358,
+      240,
+      1600,
+      679
+    ]
   },
   {
     "id": "bonus-20261127-clinic-hologram-kani",
@@ -423,7 +535,7 @@
     "released": "2026.11.27",
     "link": "https://chiikawamarket.jp/pages/cp20261127",
     "img": "https://dtimes.jp/wp-content/uploads/2026/11/dtimes-engine-551c48407ac6b760e745c1e5b5643315-20261112-9ac40c.jpg",
-    "bonusCondition": "일본 공식몰 1,100엔 구매당 랜덤 1장 · 수량 소진 시 종료 · 현재 사진은 전체 라인업 참고용",
+    "bonusCondition": "일본 공식몰 1,100엔 구매당 랜덤 1장 · 수량 소진 시 종료",
     "character": "카니",
     "chars": [
       "카니"
@@ -437,9 +549,16 @@
     "upcoming": false,
     "popRank": 9999,
     "colors": [],
-    "memo": "전체 라인업 참고 사진 · 개별 사진 미확인",
+    "memo": "공식 샘플 라인업에서 해당 디자인 영역을 표시 · SAMPLE 워터마크 유지",
     "match": [],
-    "imgFallback": "https://cdn.shopify.com/s/files/1/0626/7142/1681/files/202612_en.jpg?v=1796952078"
+    "imgFallback": "https://cdn.shopify.com/s/files/1/0626/7142/1681/files/202612_en.jpg?v=1796952078",
+    "imageCrop": [
+      1151,
+      358,
+      240,
+      1600,
+      679
+    ]
   },
   {
     "id": "bonus-20261127-clinic-box",
