@@ -1119,7 +1119,15 @@ def bundle():
         i["series"]=official_series(i)   # 시리즈는 치이카와샵 공식 시리즈만
     try: RK=build_rank(c["items"]+ex)
     except Exception as e: print("일일 순위 실패",e);RK=None
-    data={"catalog":c,"rankDay":RK,"market":load("market.json",{}),"price":load("price.json",{}),"priceHist":load("price_history.json",{}),"priceSeries":build_price_series(load("price_listings.json",{})),"mergeMeta":load("merge_meta.json",{}),"extra":ex,"restock":load("restock.json",{"items":[]}),"hidden":[h for h in load("hidden.json",[]) if not h.startswith(("tbx-","tm-"))],"dup":load("dup.json",{}),"updated":load("sync.json",{}).get("lastRun",""),"feed":load("feed.json",{})}
+    from latest_sales import latest_sales
+    from image_audit import audit_and_recover
+    market=load("market.json",{}); listings=load("price_listings.json",{}); prices=load("price.json",{})
+    for iid,sale in latest_sales(listings,market=market).items():
+        prices.setdefault(iid,{"at":market.get(iid,{}).get("at","").replace(".","-"),"n30":0,"nA":0})["latest"]=sale
+    print("LATEST_SALES",sum("latest" in p for p in prices.values()),"상품")
+    audit=audit_and_recover(c["items"]+ex,load("dup.json",{}),load("image_verified.json",{}))
+    save("image_audit_report.json",audit)
+    data={"catalog":c,"rankDay":RK,"market":market,"price":prices,"priceHist":load("price_history.json",{}),"priceSeries":build_price_series(listings),"mergeMeta":load("merge_meta.json",{}),"extra":ex,"restock":load("restock.json",{"items":[]}),"hidden":[h for h in load("hidden.json",[]) if not h.startswith(("tbx-","tm-"))],"dup":load("dup.json",{}),"updated":load("sync.json",{}).get("lastRun",""),"feed":load("feed.json",{})}
     with open(D("bundle.js.tmp"),"w",encoding="utf-8") as f: f.write("window.DOGAM_DATA="+json.dumps(data,ensure_ascii=False,separators=(",",":"))+";\n")
     os.replace(D("bundle.js.tmp"),D("bundle.js"))
     print("bundle.js 작성",os.path.getsize(D("bundle.js"))//1024,"KB")
