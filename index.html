@@ -27,6 +27,7 @@
 <script src="data/bundle.js"></script>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 [hidden]{display:none!important}
@@ -2958,6 +2959,44 @@ html body .kindbar .kinds .kchip[aria-pressed="true"],html body .nwtabs button[a
 html body .kindbar .kinds .kchip[aria-pressed="true"]::after,html body .nwtabs button[aria-pressed="true"]::after,html body #subNavRow .subnav button[aria-selected="true"]::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:2px;background:var(--label);border-radius:2px}
 html body .kindbar .kinds .kchip:active,html body .nwtabs button:active{transform:none!important}
 </style>
+<style>
+/* 폰트: 크림처럼 숫자가 또렷한 Pretendard(없으면 아이폰 기본 SF + 애플SD고딕) */
+:root:root:root{--font:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"SF Pro Text","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;--round:var(--font);--hand:var(--font)}
+html body,html body :where(button,input,select,textarea,h1,h2,h3,h4,b,strong,.won,.cp,.tab,.brand,.pill,.fchip){font-family:var(--font)!important}
+html body *{font-variant-numeric:normal!important;font-feature-settings:"tnum" 0}
+html body .cal *,html body .cd *{font-variant-numeric:tabular-nums!important}
+
+/* 일정·소식 박스 통일: 모서리 16px · 안쪽 14px · 박스 사이 10px · 얇은 테두리 */
+:root{--box-r:16px;--box-pad:14px;--box-gap:10px}
+html body .evw{gap:var(--box-gap)!important}
+html body .evgrid,html body .nww .nwlist.xtl{gap:var(--box-gap)!important;margin:0!important}
+html body .evup2,html body .evc,html body[class] .evc,html[data-theme] .evc,html body .nww .xp,html body .nww .nwq.slim,html body .nwi.mg{background:var(--card,#fff)!important;border:1px solid var(--edge)!important;border-radius:var(--box-r)!important;box-shadow:none!important;margin:0!important}
+html body .evup2{padding:var(--box-pad)!important}
+html body .evc .evbody{padding:var(--box-pad)!important}
+html body .nww .xp{padding:var(--box-pad)!important}
+html body .nww .nwq.slim{padding:10px var(--box-pad)!important}
+html body .evup2 h3{font-size:15px!important;font-weight:700!important}
+html body .evtabs{gap:6px!important}
+html body .evtabs button{height:36px!important;border-radius:999px!important;font-size:13px!important;font-weight:600!important;padding:0 14px!important;border:1px solid var(--edge)!important;background:var(--card,#fff)!important;color:var(--label2)!important;flex:0 0 auto}
+html body .evtabs.evreg button{flex:1!important}
+html body .evtabs button[aria-pressed="true"]{background:var(--label)!important;color:var(--card,#fff)!important;border-color:var(--label)!important}
+html body .nww .nwsort button,html body .nwview button{height:32px!important;border-radius:999px!important}
+
+/* 아래 메뉴: 선택된 곳을 따라다니는 유리 방울 (아이폰 리퀴드 글라스) */
+.tabbar .tab[aria-current="page"]{background:none!important;box-shadow:none!important}
+.tabbar .tab{position:relative;z-index:1}
+.glassbub{position:absolute;top:3px;bottom:3px;left:0;width:0;border-radius:999px;pointer-events:none;z-index:0;opacity:0;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.12) 55%,rgba(255,255,255,.35));
+  -webkit-backdrop-filter:blur(3px) saturate(2) brightness(1.06);backdrop-filter:blur(3px) saturate(2) brightness(1.06);
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.95),inset 0 -1.5px 1px rgba(255,255,255,.5),inset 0 0 0 .5px rgba(120,120,128,.25),0 6px 18px rgba(40,30,50,.18),0 1px 3px rgba(40,30,50,.12);
+  transition:transform .45s cubic-bezier(.34,1.45,.5,1),width .45s cubic-bezier(.34,1.45,.5,1),opacity .2s,box-shadow .25s}
+#tabs{touch-action:none}
+.glassbub.on{opacity:1}
+.glassbub::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 90% at 20% 0%,rgba(255,255,255,.85),transparent 45%),radial-gradient(90% 80% at 90% 110%,rgba(255,200,230,.35),transparent 55%);mix-blend-mode:soft-light;opacity:.9}
+.glassbub.press{box-shadow:inset 0 1.5px 1px #fff,inset 0 -1.5px 1px rgba(255,255,255,.6),inset 0 0 0 .5px rgba(120,120,128,.3),0 10px 26px rgba(40,30,50,.24)}
+:root[data-theme="dark"] .glassbub{background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.06) 55%,rgba(255,255,255,.18))}
+@media (prefers-reduced-motion:reduce){.glassbub{transition:none}}
+</style>
 </head>
 <body>
 
@@ -5423,6 +5462,27 @@ document.querySelectorAll(".brand,.mbrand").forEach(el=>{el.style.cursor="pointe
     e.preventDefault();e.stopImmediatePropagation();sync();
   },true);
   sync();
+})();
+</script>
+<script>
+/* 아래 메뉴 유리 방울: 눌러서 누른 채 옆으로 밀면 따라가고, 떼면 그 메뉴로 이동 */
+(()=>{const bar=document.querySelector(".tabbar"),box=document.getElementById("tabs");if(!bar||!box)return;
+const b=document.createElement("div");b.className="glassbub";bar.prepend(b);let press=false,first=true;
+const place=(t,big)=>{if(!t)return;const r=t.getBoundingClientRect(),br=bar.getBoundingClientRect();
+  const w=Math.min(r.width-6,r.width),x=r.left-br.left+(r.width-w)/2;
+  if(first){b.style.transition="none"}
+  b.style.width=w+"px";b.style.transform=`translateX(${x}px) scale(${big?1.14:1})`;b.classList.add("on");
+  if(first){void b.offsetWidth;b.style.transition="";first=false}};
+const cur=()=>box.querySelector('.tab[aria-current="page"]');
+const sync=()=>{if(!press)place(cur())};
+new MutationObserver(()=>requestAnimationFrame(sync)).observe(box,{childList:true,subtree:true,attributes:true,attributeFilter:["aria-current"]});
+addEventListener("resize",sync);requestAnimationFrame(()=>requestAnimationFrame(sync));
+const at=e=>{const el=document.elementFromPoint(e.clientX,e.clientY);return el&&el.closest&&el.closest("#tabs .tab")};
+let start=null,over=null;
+box.addEventListener("pointerdown",e=>{const t=e.target.closest(".tab");if(!t)return;press=true;start=over=t;b.classList.add("press");place(t,true)});
+box.addEventListener("pointermove",e=>{if(!press)return;const t=at(e);if(t){over=t;place(t,true)}});
+const end=()=>{if(!press)return;press=false;b.classList.remove("press");setTimeout(sync,0)};
+addEventListener("pointerup",()=>{const go=over&&start&&over!==start?over:null;end();if(go&&window.navigateStatus)navigateStatus(go.dataset.s)});addEventListener("pointercancel",end);
 })();
 </script>
 </body>
