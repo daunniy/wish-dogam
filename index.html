@@ -2997,6 +2997,27 @@ html body .nww .nwsort button,html body .nwview button{height:32px!important;bor
 :root[data-theme="dark"] .glassbub{background:linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,.06) 55%,rgba(255,255,255,.18))}
 @media (prefers-reduced-motion:reduce){.glassbub{transition:none}}
 </style>
+<style>
+/* 잔상 제거: 터치 후 남는 hover/focus 박스선 없애기 */
+html body .kindbar .kinds .kchip:is(:hover,:focus,:focus-visible,:active),html body .nwtabs button:is(:hover,:focus,:focus-visible,:active),html body #subNavRow .subnav button:is(:hover,:focus,:focus-visible,:active),html body .tabbar .tab:is(:hover,:focus,:focus-visible,:active){outline:none!important;box-shadow:none!important;border:0!important;background:none!important;-webkit-tap-highlight-color:transparent}
+html body .tabbar .tab,html body .kindbar .kinds .kchip,html body .nwtabs button,html body #subNavRow .subnav button{outline:none!important;-webkit-tap-highlight-color:transparent;transition:color .2s!important}
+
+/* 위 메뉴 왼쪽 여백: 본문 왼쪽 끝과 글씨 시작선을 맞춤 */
+html body #subNavRow{margin:2px 0 8px!important;padding:0!important}
+html body #subNavRow .subnav{margin:0!important;padding:0!important}
+html body .kindbar .kinds,html body .nww .nwtabs{margin:0 -12px 10px!important;padding:0 12px!important}
+html body .kindbar .kinds .kchip:first-child,html body .nww .nwtabs button:first-child,html body #subNavRow .subnav button:first-child{padding-left:0!important}
+html body .kindbar .kinds .kchip:first-child[aria-pressed="true"]::after,html body .nww .nwtabs button:first-child[aria-pressed="true"]::after,html body #subNavRow .subnav button:first-child[aria-selected="true"]::after{left:0!important}
+html body .nww .nwtabs button[aria-pressed="true"]::after{left:12px;right:12px;width:auto;min-width:0;transform:none;height:2px}
+html body .nww .nwtabs button:first-child[aria-pressed="true"]::after{left:0!important}
+
+/* 일정·소식 화면에서는 안 쓰는 정렬 줄이 남기던 빈 공간 제거 */
+html body .main:has(.evw) .srow2,html body .main:has(.nww) .srow2{display:none!important}
+/* 토벌·위시 아이콘 선 두께 통일 */
+html body #list .grid .card .cardactions .ob[aria-pressed=true] svg,html body .ob[aria-pressed=true] svg.i,html body .hb[aria-pressed=true] svg.i{stroke-width:1.9!important}
+html body .card .cardactions :is(.hb,.ob) svg{stroke-width:1.9!important}
+html body svg.i{stroke-width:1.9}
+</style>
 </head>
 <body>
 
