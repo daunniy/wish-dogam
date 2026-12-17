@@ -5,3 +5,6 @@ data/*.tmp
 # 파이썬 캐시 (로컬 실행 시 생성)
 __pycache__/
 *.py[cod]
+
+# AI 작업 로그·내부 메모 (공개 저장소에 올리지 않음)
+HANDOFF.md
