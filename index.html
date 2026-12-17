@@ -3787,7 +3787,7 @@ function guardedPrice(i,p){if(!i||!p||!releasedBy(i))return null;const latest=p.
 function repoStats(i){const r=guardedPrice(i,PRICE[i.id]);if(!r)return null;const H=PHIST[i.id]||[];
   return {...r,src:"repo",series:H.filter(h=>h.med30!=null&&releasedBy(i,h.d)).map(h=>({d:h.d,v:h.med30}))}}
 const PXC=new Map();
-const PX=i=>{if(!i)return null;const mp=i.mp;const k=i.id+"|"+(mp?JSON.stringify(mp):"")+"|"+(PRICE[i.id]?PRICE[i.id].at:"");if(PXC.has(k))return PXC.get(k);const r=repoStats(i),m=mineStats(i),v=m?.latest&&(!r?.latest||m.latest.date>r.latest.date)?m:r||m;if(v&&v.latest&&(v.latest.estimated||v.latest.relative)){v={...v,latest:null,status:"insufficient"}}PXC.set(k,v);return v};
+const PX=i=>{if(!i)return null;const mp=i.mp;const k=i.id+"|"+(mp?JSON.stringify(mp):"")+"|"+(PRICE[i.id]?PRICE[i.id].at:"");if(PXC.has(k))return PXC.get(k);const r=repoStats(i),m=mineStats(i);let v=m?.latest&&(!r?.latest||m.latest.date>r.latest.date)?m:r||m;if(v&&v.latest&&(v.latest.estimated||v.latest.relative)){v={...v,latest:null,status:"insufficient"}}PXC.set(k,v);return v};
 const chgTag=v=>v==null?"":`<i class="pxc ${v>0?"up":v<0?"dn":""}">${v>0?"▲":v<0?"▼":"–"}${Math.abs(v)}%</i>`;
 const dShort=d=>d?String(d).slice(5).replace("-","."):"";
 const saleText=x=>x?.latest?(x.latest.price!=null?`¥${fmt(x.latest.price)}`:`¥${fmt(x.latest.low)}~¥${fmt(x.latest.high)}`):"—";
