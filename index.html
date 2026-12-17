@@ -3018,6 +3018,31 @@ html body #list .grid .card .cardactions .ob[aria-pressed=true] svg,html body .o
 html body .card .cardactions :is(.hb,.ob) svg{stroke-width:1.9!important}
 html body svg.i{stroke-width:1.9}
 </style>
+<style>
+/* 라운드 줄이기: 박스 12px · 버튼/칩 10px · 메뉴바 22px */
+:root{--box-r:12px;--chip-r:10px}
+html body .evup2,html body .evc,html[data-theme] .evc,html body .nww .xp,html body .nww .nwq.slim,html body .nwi.mg,html body .nwi,html body .empty,html body .mecard,html body .cartsheet .csh,html body .ubk,html body .release-preview,html body .rp-card{border-radius:var(--box-r)!important}
+html body .widget>button,html body .widget{border-radius:var(--box-r)!important}
+html body #list .grid .card,html body .card{border-radius:var(--box-r)!important}
+html body .sheet,html body .evsheet,html body .favbox,html body #sharePop,html body #skinPop,html body #sortPop{border-radius:16px!important}
+html body .pill,html body .fchip,html body .seg,html body .seg2,html body .ownseg,html body .pmode,html body .ab,html body .shelfmore,html body .plain-btn,html body .evtabs button,html body .nww .nwsort button,html body .nwview button,html body .mbtn,html body .sortbtn,html body .sortwrap{border-radius:var(--chip-r)!important}
+html body .seg button,html body .seg2 button,html body .ownseg button,html body .pmode button{border-radius:8px!important}
+html body .tabbar{border-radius:22px!important}
+html body .glassbub{border-radius:16px}
+html body .ubtn,html body .gbtn,html body .kbtn,html body .cbig{border-radius:14px!important}
+
+/* 검색창: 클로드 앱 같은 유리 입력창 */
+html body .searchbar{height:48px;padding:0 16px;border-radius:16px!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.78),rgba(255,255,255,.5))!important;
+  -webkit-backdrop-filter:blur(28px) saturate(190%)!important;backdrop-filter:blur(28px) saturate(190%)!important;
+  border:1px solid rgba(255,255,255,.85)!important;
+  box-shadow:0 8px 24px rgba(40,30,50,.10),0 1px 3px rgba(40,30,50,.06),inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 .5px rgba(120,120,128,.18)!important;
+  transition:box-shadow .25s,background .25s}
+html body .searchbar:focus-within{background:rgba(255,255,255,.9)!important;box-shadow:0 10px 30px rgba(40,30,50,.16),0 0 0 3px color-mix(in srgb,var(--tint) 22%,transparent),inset 0 1px 0 #fff!important}
+html body .searchbar input{background:none!important;font-size:15px!important}
+:root[data-theme="dark"] .searchbar{background:linear-gradient(180deg,rgba(90,90,98,.6),rgba(60,60,66,.45))!important;border-color:rgba(255,255,255,.16)!important}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .searchbar{background:linear-gradient(180deg,rgba(90,90,98,.6),rgba(60,60,66,.45))!important;border-color:rgba(255,255,255,.16)!important}}
+</style>
 </head>
 <body>
 
