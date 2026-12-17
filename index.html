@@ -2564,16 +2564,53 @@ html[data-theme="light"] .ownseg button[aria-pressed="true"]{color:#fff!importan
 }
 .rhot{display:block;font-size:12px;color:#6b7684;margin-top:2px}
 
-/* 굿즈 정보: 사진 위 위시·토벌 아이콘 */
-#fHero{position:relative}
-.fqa{position:absolute;top:12px;right:12px;display:flex;gap:8px;z-index:2}
-.fqa button{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.92);box-shadow:0 1px 4px rgba(0,0,0,.12);display:grid;place-items:center;color:#8b95a1;cursor:pointer;transition:transform .2s var(--ease,ease),background-color .2s,color .2s;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.fqa button svg{width:20px;height:20px}
-.fqa button:active{transform:scale(.9)}
-.fqa button[aria-pressed="true"]{background:#191f28;color:#fff}
+/* 상세 액션: 사진과 분리된 일반 흐름 */
+.fqa{position:static;display:flex;gap:8px;margin-top:16px;z-index:auto}
+.fqa button{flex:1 1 0;min-width:0;min-height:44px;padding:8px 4px;border-radius:12px;border:1px solid var(--edge,#e5e8eb);background:#fff;display:flex;align-items:center;justify-content:center;gap:6px;color:#6b7684;font-size:13px;font-weight:600;white-space:nowrap;cursor:pointer;transition:background-color .18s,color .18s,border-color .18s,transform .14s}
+.fqa button svg{width:19px;height:19px;flex:none;transform-origin:center}
+.fqa button:active{transform:scale(.96)}
+.fqa button[aria-pressed="true"]{background:#191f28;border-color:#191f28;color:#fff}
 .fqa button[data-fq="wish"][aria-pressed="true"] svg{fill:currentColor}
-.fqa button.pop{animation:fqpop .35s var(--spring,cubic-bezier(.3,1.5,.5,1))}
-@keyframes fqpop{0%{transform:scale(.7)}100%{transform:scale(1)}}
+.fqa button:focus-visible{outline:2px solid #8b95a1;outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.fqa button.pop[aria-pressed="true"] svg{animation:fqpop .32s cubic-bezier(.2,.7,.3,1)}@keyframes fqpop{0%{transform:scale(.72)}48%{transform:scale(1.25)}76%{transform:scale(.96)}100%{transform:scale(1)}}}
+@media (prefers-reduced-motion:reduce){.fqa button{transition:none}.fqa button:active{transform:none}}
+/* 보관함: 메뉴 옆의 유틸리티와 두 개의 동등한 상태 탭 */
+#subNavRow{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:4px 0 4px}
+#subNavRow[hidden],#mineTools[hidden]{display:none!important}
+#subNavRow .subnav{margin:0}
+#mineTools{display:flex;align-items:center;justify-content:flex-end;gap:4px;margin-left:auto}
+#mineTools button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:40px;padding:0 8px;border-radius:10px;color:#4e5968;font-size:12px;font-weight:600;white-space:nowrap}
+#mineTools button svg.i{width:17px;height:17px;flex:none}
+#mineTools button[data-mact="add"]{background:#191f28;color:#fff;padding:0 10px}
+#mineTools button:active{opacity:.7}
+#mineTop .mseg{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 2px}
+#mineTop .mseg button{min-height:68px;flex-direction:row;align-items:center;padding:10px 12px;gap:9px;border-radius:14px;border:1px solid #e5e8eb;background:#fff;box-shadow:none}
+#mineTop .mseg button[aria-selected="true"]{border-color:#191f28;background:#f2f4f6;box-shadow:inset 0 0 0 .5px #191f28}
+#mineTop .mseg button svg.i{width:20px;height:20px;color:#8b95a1}
+#mineTop .mseg button[aria-selected="true"] svg.i,#mineTop .mseg button[aria-selected="true"] b em{color:#191f28}
+#mineTop .mseg b{font-size:14px;white-space:nowrap}
+#mineTop .mseg small{font-size:12px;color:#6b7684}
+#mineTop .mseg button:hover{transform:none}
+@media(max-width:390px){#subNavRow .subnav button{padding:0 10px;font-size:13px}#mineTools button{padding:0 5px;gap:3px}#mineTools button[data-mact="add"]{padding:0 7px}#mineTop .mseg button{padding:9px 8px;gap:7px}}
+body.me-mode #fChips{display:none!important}
+
+/* Safari: profile calendar thumbnail must never escape its card. */
+.me .mecard{min-width:0;isolation:isolate}
+.me .cal .cg .cd{position:relative!important;isolation:isolate;contain:paint;overflow:hidden!important;min-width:0;min-height:0}
+.me .cal .cg .cd .th{width:auto!important;height:auto!important;min-width:0;min-height:0;overflow:hidden!important;contain:paint}
+.me .cal .cg .cd .th > img{position:static!important;display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important}
+.me .daylist .th,.me .lvav,.me .mdc{overflow:hidden!important;contain:paint}
+.me .daylist .th > img,.me .lvav > img,.me .mdc > img{position:static!important;display:block!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important}
+/* 공식 발매 공지 */
+.kd .calnote{position:absolute;right:5px;top:5px;width:6px;height:6px;border-radius:50%;background:#d9708f;z-index:2}
+.kd .calplaceholder{font-size:11px;color:#6b7684;text-align:center;font-weight:600}
+.calnotice{display:flex;align-items:center;gap:9px;padding:8px;border:1px solid var(--edge,#e5e8eb);border-radius:12px;background:#fff;text-align:left;color:var(--label);min-width:0;cursor:pointer}
+.calnotice img{width:56px;height:56px;object-fit:cover;border-radius:8px;flex:none}
+.calnotice .calnt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.calnotice small{font-size:11px;color:#b55379;font-weight:600}
+.calnotice b{font-size:13px;line-height:1.35;overflow-wrap:anywhere}
+@media(max-width:800px){.cday .cdl .calnotice{flex:0 0 208px;align-self:stretch}}
+@media(min-width:801px){.cday .cdl .calnotice{flex:none;margin:4px 0}}
 
 /* 모바일: 로고가 오른쪽 버튼(My)을 덮지 않게, 두 번 탭 확대 막기 */
 html{touch-action:manipulation}
@@ -2784,7 +2821,7 @@ body:has(.pxpage) #fChips{display:none!important}
       </div>
       <div class="tb-title"><button type="button" class="hello2" data-hello aria-label="내 계정"><span class="hav" data-hav></span><span class="ht">안녕하세요! <b data-hnick>토벌대원</b>님</span></button><div class="mbrand" aria-label="홈으로"><img class="mlogo" src="img/logo.png?v=3" alt="Wish List" width="619" height="150"></div><h1 id="title">전체</h1><p class="subtitle" id="subtitle"></p></div>
     </div>
-    <div class="subnav" id="subNav" hidden role="tablist" aria-label="소식 메뉴"></div>
+    <div id="subNavRow" hidden><div class="subnav" id="subNav" hidden role="tablist" aria-label="소식 메뉴"></div><div id="mineTools" hidden><button type="button" data-mact="share"><svg class="i"><use href="#i-share"/></svg><span>공유</span></button><button type="button" data-mact="add"><svg class="i"><use href="#i-plus"/></svg><span>직접 추가</span></button></div></div>
 
     <div id="rsTop"></div>
 
@@ -3242,8 +3279,8 @@ const hasChar=(i,c)=>i.character===c||(Array.isArray(i.chars)&&i.chars.includes(
 let CAT={items:[],rank:{},grid:10,jpTotal:10406},dbItems=[],catIds=new Set();
 const SHOP_SIZE={"일본 공식몰":()=>CAT.jpTotal||10406,"대원샵":()=>49};
 const rankOf=i=>{const sh=i.shop0||i.shop;let r=CAT.rank[i.id];if(!r)r=(sh==="일본 공식몰"&&!i.spr)?0:i.popRank;const sz=SHOP_SIZE[sh];return r&&sz?r/sz():2};
-const imgOf=i=>{const p=String(i.photo||"");return /^(data:|https?:)/.test(p)?p:(i.img||"")};
-function imgHtml(i){const src=imgOf(i),alt=i.imgFallback&&i.imgFallback!==src?i.imgFallback:"";let fallback=`<span class="missing-photo"${src?" hidden":""}>사진 준비 중</span>`;
+const imgOf=i=>{const p=String(i.photo||"");return /^(data:|https?:)/.test(p)?p:(i.img||i.imageUrl||"")};
+function imgHtml(i){const src=imgOf(i),alt=[i.imgFallback,i.imageUrl,i.img].find(x=>x&&x!==src)||"";let fallback=`<span class="missing-photo"${src?" hidden":""}>사진 준비 중</span>`;
   if(i.spr){const g=CAT.grid||10,k=i.spr[1],x=(k%g)*100/(g-1),y=Math.floor(k/g)*100/(g-1);fallback=`<div class="spr"${src?" hidden":""} style="background-image:url(sp/m${+i.spr[0]}.jpg);background-position:${x}% ${y}%"></div>`}
   return src?`<img src="${esc(src)}" data-alt="${esc(alt)}" alt="" loading="lazy" onerror="if(this.dataset.alt){const a=this.dataset.alt;this.dataset.alt='';this.src=a}else{this.nextElementSibling.hidden=false;this.remove()}">${fallback}`:fallback}
 const OFFSER=["매지컬 치이카와","천사♡악마","치이카와 클리닉","치이카와 파크","치이카와 레스토랑","치이카와 베이커리","치이카와 라멘 부타","Chiikawa Baby","치이카와 랜드","치이카와 수족관","치이카와 스시","인어섬의 비밀 (영화)","치이카와×산리오","치이카와 반점","두근두근 유원지","도쿄 치이카와","치이카와 도쿄 기념품","시사 축제 & 시사 기념품","치이카와 평행 세계!?","치이카와×ANA","치이카와×슷파이만","Go!IKEBUKURO","Go!HARAJUKU","애니 치이카와"];
@@ -3325,7 +3362,7 @@ function merge(){if(!CATMAP||CATMAP.size!==CAT.items.length)CATMAP=new Map(CAT.i
     /* 상품 정보에 정가가 있으면, 예전에 내 기록에 남은 '가격 정보 없음'·'추정' 표시는 지움 */
     if(+c.price>0){if(!("noPrice" in c))o.noPrice=false;if(!("priceEst" in c)){o.priceEst=false;delete o.estKind}}return o});
   state.items=rows.concat(CAT.items.filter(i=>!ids.has(i.id)).map(i=>({...i,status:"cand",_cat:true})));
-  state.items.forEach(i=>{const n=SHOPN[i.shop];if(n){i.shop0=i.shop;i.shop=n}});if(state.shop!=="all"&&SHOPN[state.shop])state.shop=SHOPN[state.shop];
+  state.items.forEach(i=>{const n=SHOPN[i.shop];if(n){i.shop0=i.shop;i.shop=n}if(acqOf(i)==="특전"){i.price=0;i.noPrice=true;i.priceEst=false;delete i.estKind}});if(state.shop!=="all"&&SHOPN[state.shop])state.shop=SHOPN[state.shop];
   const rd=new Map();state.items.forEach(i=>{if(i.released){const k=lineKeyKo(i);if(k){const o=rd.get(k);if(!o||i.released<o)rd.set(k,i.released)}}});
   state.items.forEach(i=>{if(!i.released){const k=lineKeyKo(i);if(k&&rd.has(k)){i.released=rd.get(k);i._relGuess=true}}})}
 async function writeItem(it,changes){const ref=db.collection("wishes").doc(it.id);
@@ -3341,7 +3378,7 @@ const buyTotal=i=>(i.paid!=null?+i.paid:krw(i))+(Array.isArray(i.extraBuys)?i.ex
 const effKrw=i=>{const m=mkt(i);return m?m.p*RATES.JPY:krw(i)};
 /* 방어(pass)는 내가 판 가격을 적었으면 그 가격으로 */
 /* 합계는 확인된 공식 정가만 더함 ('가격 정보 없음'·추정 가격·중고 시세는 빼고, 가격 모르는 개수는 따로 표시) */
-const priceKnown=i=>!i.noPrice&&!i.priceEst&&+i.price>0;
+const priceKnown=i=>acqOf(i)!=="특전"&&!i.noPrice&&!i.priceEst&&+i.price>0;
 const sum=a=>a.reduce((s,i)=>s+(i.status==="pass"&&i.sold!=null&&+i.sold>0?+i.sold:priceKnown(i)?krw(i):0),0);
 const unknownN=a=>a.filter(i=>!priceKnown(i)).length;
 /* 내가 직접 적은 구매가만 (안 적은 건 정가로 채우지 않음) */
@@ -3414,7 +3451,7 @@ const mkt=i=>{const x=PX(i);return soldOut(i)&&x?.latest?.price!=null?{p:x.lates
 const premOf=i=>{const x=PX(i);return x?.latest?.price!=null&&i.currency==="JPY"&&+i.price>0?x.latest.price/i.price:0};
 const premTag=i=>{const r=premOf(i);return r>=1.1?`<span class="prem" title="메루카리 최근 판매완료 가격 (정가 대비)">플미 +${Math.round((r-1)*100)}%</span>`:""};
 const mktHtml=i=>pxCard(i)||`<span class="mrow nomk"></span>`;
-const priceHtml=i=>{if(i.noPrice)return `<span class="np">${/경품|특전/.test(i.shop||"")?"정가 없음":"가격 정보 없음"}</span>`;if(i.priceEst){const k=i.estKind,sym=i.currency==="CNY"?`${(+i.price||0).toLocaleString("ko-KR",{maximumFractionDigits:2})}위안`:i.currency==="KRW"?`${fmt(i.price)}원`:`¥${fmt(i.price)}`;const lab=k==="online"?"온라인가":k==="sib"?"시리즈 정가":k==="avg"?"추정":"시세",tt=k==="online"?"공식 정가가 아직 확인되지 않아서 온라인 판매가로 표시했어요":k==="sib"?"이 상품 정가를 못 찾아서 같은 시리즈 다른 캐릭터의 정가로 넣었어요":k==="avg"?"정가·시세를 못 찾아서 같은 곳에서 파는 같은 종류 상품의 보통 가격으로 추정했어요":"정가를 못 찾아서 메루카리 실거래 시세(중간값)로 표시했어요";return `<b class="won">${fmt(krw(i))}<em>원</em></b><span class="est" title="${tt}">${lab} ${sym}</span>`}if(i.currency==="KRW"||!i.currency)return `<b class="won">${fmt(i.price||0)}<em>원</em></b>`;
+const priceHtml=i=>{if(acqOf(i)==="특전")return `<span class="np">정가 없음</span>`;if(i.noPrice)return `<span class="np">${/경품|특전/.test(i.shop||"")?"정가 없음":"가격 정보 없음"}</span>`;if(i.priceEst){const k=i.estKind,sym=i.currency==="CNY"?`${(+i.price||0).toLocaleString("ko-KR",{maximumFractionDigits:2})}위안`:i.currency==="KRW"?`${fmt(i.price)}원`:`¥${fmt(i.price)}`;const lab=k==="online"?"온라인가":k==="sib"?"시리즈 정가":k==="avg"?"추정":"시세",tt=k==="online"?"공식 정가가 아직 확인되지 않아서 온라인 판매가로 표시했어요":k==="sib"?"이 상품 정가를 못 찾아서 같은 시리즈 다른 캐릭터의 정가로 넣었어요":k==="avg"?"정가·시세를 못 찾아서 같은 곳에서 파는 같은 종류 상품의 보통 가격으로 추정했어요":"정가를 못 찾아서 메루카리 실거래 시세(중간값)로 표시했어요";return `<b class="won">${fmt(krw(i))}<em>원</em></b><span class="est" title="${tt}">${lab} ${sym}</span>`}if(i.currency==="KRW"||!i.currency)return `<b class="won">${fmt(i.price||0)}<em>원</em></b>`;
   const o=i.currency==="CNY"?`${(+i.price||0).toLocaleString("ko-KR",{maximumFractionDigits:2})}위안`:i.currency==="TWD"?`NT$${fmt(i.price||0)}`:`¥${fmt(i.price||0)}`;
   return `<b class="won">${fmt(krw(i))}<em>원</em></b><span class="orig">${o}</span>${isBlind(i)?`<span class="unit">랜덤 1개</span>`:""}`};
 /* '(전 10종)'처럼 랜덤으로 1개씩 파는 상품은 1개 가격이라고 표시 (박스·세트 상품은 제외) */
@@ -3545,22 +3582,24 @@ const tile=(i,cls,extra)=>`<div class="${cls} recc" data-rid="${esc(i.id)}" role
 const nav=k=>`<span class="hnav"><button type="button" data-hs="${k}" data-dir="-1" aria-label="앞으로">‹</button><button type="button" data-hs="${k}" data-dir="1" aria-label="다음">›</button></span>`;
 /* 발매 캘린더: 한 달 칸에 그날 나온 굿즈 사진·개수, 날짜를 누르면 아래에 그날 굿즈 */
 function calData(){const by=new Map();state.items.forEach(i=>{const d=dayOf(i);if(!d)return;(by.get(d)||by.set(d,[]).get(d)).push(i)});return by}
-function calHTML(){const today=daysAgo(0);const by=calData();
+function calAnnouncements(){const by=new Map();(window.DOGAM_EVENTS?.items||[]).forEach((e,idx)=>{if(e.t!=="발매")return;const dates=new Set([e.s,...(e.bk||[]).filter(b=>/발매|판매 시작|수주판매/.test(b.l||"")&&!/마감/.test(b.l||"")).map(b=>b.at)]);dates.forEach(raw=>{const d=String(raw||"").slice(0,10).replace(/-/g,".");if(!/^\d{4}\.\d{2}\.\d{2}$/.test(d))return;const a=by.get(d)||[];if(!a.some(x=>x.idx===idx))a.push({e,idx});by.set(d,a)})});return by}
+function calHTML(){const today=daysAgo(0);const by=calData(),ann=calAnnouncements();
   if(!HCAL){const t=today.split(".");HCAL={y:+t[0],m:+t[1],sel:null}}
   const {y,m}=HCAL;const pre=`${y}.${String(m).padStart(2,"0")}.`;
-  if(!HCAL.sel||!HCAL.sel.startsWith(pre)){const ds=[...by.keys()].filter(d=>d.startsWith(pre)).sort();HCAL.sel=ds.find(d=>d>=today)||ds[ds.length-1]||pre+"01"}
+  if(!HCAL.sel||!HCAL.sel.startsWith(pre)){const ds=[...new Set([...by.keys(),...ann.keys()])].filter(d=>d.startsWith(pre)).sort();HCAL.sel=ds.find(d=>d>=today)||ds[ds.length-1]||pre+"01"}
   const first=new Date(Date.UTC(y,m-1,1)).getUTCDay(),n=new Date(Date.UTC(y,m,0)).getUTCDate();
   let cells="";for(let k=0;k<first;k++)cells+=`<span class="kd e"></span>`;
   let mTotal=0,mWish=0;
-  for(let d=1;d<=n;d++){const ds=pre+String(d).padStart(2,"0");const a=uniqLine(by.get(ds)||[],99);const all=by.get(ds)||[];mTotal+=all.length;const w=all.some(i=>i.status==="wish"||i.status==="bought");if(w)mWish++;
-    const cls=["kd",a.length?"has":"",ds===today?"td":"",ds>today?"fu":"",ds===HCAL.sel?"sel":"",(new Date(Date.UTC(y,m-1,d)).getUTCDay()%6===0)?"we":""].join(" ");
-    cells+=`<button type="button" class="${cls}" data-day="${ds}" ${a.length?"":"disabled"}><span class="kdn">${d}</span>${a.length?`<span class="dt">${imgHtml(a.find(i=>imgOf(i)||i.spr)||a[0])}</span>`:""}</button>`}
-  const sel=by.get(HCAL.sel)||[];const su=uniqLine(sel,40);const fut=HCAL.sel>today;
+  for(let d=1;d<=n;d++){const ds=pre+String(d).padStart(2,"0");const a=uniqLine(by.get(ds)||[],99),notices=ann.get(ds)||[];const all=by.get(ds)||[];mTotal+=all.length;const w=all.some(i=>i.status==="wish"||i.status==="bought");if(w)mWish++;
+    const cls=["kd",(a.length||notices.length)?"has":"",ds===today?"td":"",ds>today?"fu":"",ds===HCAL.sel?"sel":"",(new Date(Date.UTC(y,m-1,d)).getUTCDay()%6===0)?"we":""].join(" ");
+    cells+=`<button type="button" class="${cls}" data-day="${ds}" ${a.length||notices.length?"":"disabled"} aria-label="${d}일 · 상품 ${all.length}개 · 발매 공지 ${notices.length}건"><span class="kdn">${d}</span>${a.length?`<span class="dt">${imgHtml(a.find(i=>imgOf(i)||i.spr)||a[0])}</span>`:notices.length?`<span class="dt">${notices[0].e.img?`<img src="${esc(notices[0].e.img)}" alt="" loading="lazy">`:`<span class="calplaceholder">발매 공지</span>`}</span>`:""}${notices.length?`<span class="calnote" aria-hidden="true"></span>`:""}</button>`}
+  const sel=by.get(HCAL.sel)||[],notices=ann.get(HCAL.sel)||[];const su=sel;const fut=HCAL.sel>today;
   return `<section class="hsec hcal2" id="hcal"><div class="hh"><h3>발매 캘린더</h3><span class="calnav"><button type="button" data-cm="-1" aria-label="지난달"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button><b>${y}년 ${m}월</b><button type="button" data-cm="1" aria-label="다음달"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></span></div>
   <div class="cal2"><div class="calg2"><div class="cwk">${"일월화수목금토".split("").map((x,k)=>`<span class="${k%6===0?"we":""}">${x}</span>`).join("")}</div><div class="cgrid">${cells}</div>
     <div class="clg"><span><i class="lg f"></i>발매 예정</span><span><i class="lg h">${ic("heart")}</i>내가 담은 굿즈</span><span class="cms">이번 달 ${mTotal}개</span></div></div>
-  <div class="cday">${sel.length?`<div class="cdh"><b>${+HCAL.sel.slice(5,7)}월 ${+HCAL.sel.slice(8,10)}일 (${wk(HCAL.sel)})</b><span class="${fut?"fu":""}">${fut?"발매 예정":"발매"}</span></div>
-    <div class="cdl">${su.map(i=>tile(i,"cdt",`<span class="cn">${esc(i.name)}</span>`)).join("")}</div>`:`<div class="cdempty">이 달에는 날짜가 정해진 발매가 없어요</div>`}</div></div></section>`}
+  <div class="cday">${sel.length||notices.length?`<div class="cdh"><b>${+HCAL.sel.slice(5,7)}월 ${+HCAL.sel.slice(8,10)}일 (${wk(HCAL.sel)})</b><span class="${fut?"fu":""}">${fut?"발매 예정":"발매"} · 상품 ${sel.length}개${notices.length?` · 공지 ${notices.length}건`:""}</span></div>
+    <div class="cdl">${notices.map(({e,idx})=>`<button type="button" class="calnotice" data-cal-event="${idx}">${e.img?`<img src="${esc(e.img)}" alt="" loading="lazy">`:""}<span class="calnt"><small>${/재입고|판매 재개/.test(e.title)?"재입고 공지":"공식 발매 공지"}</small><b>${esc(e.title)}</b></span></button>`).join("")}${su.map(i=>tile(i,"cdt",`<span class="cn">${esc(i.name)}</span>`)).join("")}</div>`:`<div class="cdempty">이 달에는 날짜가 정해진 발매가 없어요</div>`}</div></div></section>`}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-cal-event]");if(b)openEv(+b.dataset.calEvent)});
 function swapCal(){const el=document.getElementById("hcal");if(el)el.outerHTML=calHTML()}
 /* 오늘의 굿즈 뽑기 */
 function gachaHTML(){return `<section class="hsec hgacha"><div class="gm"><h3 class="gtt">오늘의 굿즈 뽑기</h3><div class="gwin"><div class="gslot" id="gslot"><span class="gq">?</span></div></div><div class="gtx"><p id="gmsg">버튼을 누르면 내 취향에서 하나를 골라 줘요. 마음에 들면 바로 위시에!</p><div class="gbtns"><button type="button" class="gbtn" id="gbtn">뽑기!</button><span id="gact"></span></div></div></div></section>`}
@@ -3666,7 +3705,7 @@ function renderTop(){
   $("title").textContent=(MINE.includes(state.status)?"보관함":t[1])+(state.cat!=="all"?` · ${state.cat}`:"");
   updSubtitle=()=>{const v=visible();$("subtitle").innerHTML=state.status==="home"?`신상 · 재입고 · 내 취향 추천`:state.status==="me"?`토벌 레벨 · 수집 성향 · 토벌 일지`:state.status==="news"?`공식 사이트에 올라온 치이카와 최신 소식 · 공식 계정·사이트 바로가기`:state.status==="events"?`팝업·이벤트 일정 한눈에`:VIEW==="dex"?``:`${v.length}개 · 합계 <b>${fmt(sum(v))}원</b>`};updSubtitle();
   if(MINE.includes(state.status))MINE_LAST=state.status;
-  {const sn=$("subNav"),fd=FEED.includes(state.status),mn=MINE.includes(state.status)||state.status==="me";sn.hidden=!(fd||mn);
+  {const sn=$("subNav"),fd=FEED.includes(state.status),mn=MINE.includes(state.status)||state.status==="me";sn.hidden=!(fd||mn);$("subNavRow").hidden=sn.hidden;$("mineTools").hidden=!(MINE.includes(state.status)&&!readOnly&&state.loaded);
    const L=fd?[["events","일정",state.status==="events"],["news","소식",state.status==="news"]]:mn?[["mine","내 굿즈",MINE.includes(state.status)],["me","프로필",state.status==="me"]]:[];
    sn.setAttribute("aria-label",fd?"일정 메뉴":"보관함 메뉴");sn.innerHTML=L.map(([k,l,on])=>`<button type="button" role="tab" data-s="${k}" aria-selected="${on}">${l}</button>`).join("")}
   $("tabs").innerHTML=NAVT.map(([k,l,icn])=>`<button type="button" class="tab" data-s="${k}" ${navOn(k)?'aria-current="page"':""}>${ic(icn)}${l}</button>`).join("");
@@ -4585,10 +4624,32 @@ document.addEventListener("click",e=>{if(state.status!=="price")return;
   const m=e.target.closest("[data-pxmore]");if(m){PXLIM+=60;pxRefresh();return}
   const o=e.target.closest("[data-pxinfo]");if(o){const it=state.items.find(x=>x.id===o.dataset.pxinfo);if(it){const d=document.getElementById("pxDialog");if(d?.open)d.close();openForm(it)}}});
 let pxT;document.addEventListener("input",e=>{if(e.target.id!=="pxq")return;clearTimeout(pxT);const value=e.target.value;pxT=setTimeout(()=>{PXQ=value;PXLIM=60;pxRefresh()},150)});
-function setStatus(s){if(s==="mine")s=MINE_LAST||"wish";if(s==="feed")s=FEED_LAST||"news";if(FEED.includes(s))FEED_LAST=s;state.status=s;saveUi();render();try{document.querySelector(".main").scrollTo({top:0});window.scrollTo({top:0})}catch(e){}}
-$("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)setStatus(b.dataset.s)});
-$("subNav").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b&&b.getAttribute("aria-selected")!=="true")setStatus(b.dataset.s)});
-$("sideTabs").addEventListener("click",e=>{const b=e.target.closest(".sitem");if(b)setStatus(b.dataset.s)});
+/* 탭별 검색·필터와 브라우저 방문 기록. 의도적으로 검색 조건을 넘기는 링크는 setStatus, 일반 탭은 navigateStatus. */
+const filterKeys=["own","cat","color","char","shop","series","q","sort","mf"];
+const filterSnap=()=>Object.fromEntries(filterKeys.map(k=>[k,k==="mf"?mfClean(JSON.parse(JSON.stringify(state.mf||{}))):state[k]]));
+const emptyFilter=()=>({own:"all",cat:"all",color:"all",char:"all",shop:"all",series:"all",q:"",sort:"rel_new",mf:mfClean({})});
+const pageFilters=new Map([["all",filterSnap()]]);
+const filterPage=s=>s==="all"||MINE.includes(s);
+function applyPageFilter(f){Object.assign(state,emptyFilter(),f||{});state.mf=mfClean(JSON.parse(JSON.stringify(state.mf||{})));if($("q"))$("q").value=state.q||""}
+function savePageHistory(){try{history.replaceState({...history.state,dogamPage:{status:state.status,filters:filterSnap(),scroll:window.scrollY}},"")}catch(_){}}
+savePageHistory();
+function setStatus(s,scoped=false,fromPop=null){
+  if(s==="mine")s=MINE_LAST||"wish";if(s==="feed")s=FEED_LAST||"events";
+  if(!TABS.some(t=>t[0]===s))return;
+  const prev=state.status,changed=prev!==s;
+  if(changed&&!fromPop){if(filterPage(prev))pageFilters.set(prev,filterSnap());savePageHistory()}
+  if(fromPop)applyPageFilter(fromPop.filters);
+  else if(changed&&scoped)applyPageFilter(pageFilters.get(s));
+  else if(changed&&!filterPage(s))applyPageFilter(null);
+  if(FEED.includes(s))FEED_LAST=s;state.status=s;saveUi();
+  if(changed&&!fromPop){try{history.pushState({...history.state,dogamPage:{status:s,filters:filterSnap(),scroll:0}},"")}catch(_){}}
+  render();try{document.querySelector(".main").scrollTo({top:0});window.scrollTo({top:fromPop?.scroll||0})}catch(e){}
+}
+const navigateStatus=s=>setStatus(s,true);
+window.addEventListener("popstate",e=>{const p=e.state?.dogamPage;if(p&&TABS.some(t=>t[0]===p.status)){if(!$("overlay").hidden)closeForm();setStatus(p.status,true,p)}});
+$("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)navigateStatus(b.dataset.s)});
+$("subNav").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b&&b.getAttribute("aria-selected")!=="true")navigateStatus(b.dataset.s)});
+$("sideTabs").addEventListener("click",e=>{const b=e.target.closest(".sitem");if(b)navigateStatus(b.dataset.s)});
 document.querySelector(".widget").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setStatus(b.dataset.s)});
 function kindArrows(){const r=$("kindRow");if(!r)return;if(r.scrollWidth<=r.clientWidth+4&&r.scrollLeft){r.style.scrollBehavior="auto";r.scrollLeft=0;r.style.scrollBehavior=""}const b=r.parentNode;b.querySelector(".karr.l").hidden=r.scrollLeft<4;b.querySelector(".karr.r").hidden=r.scrollLeft+r.clientWidth>=r.scrollWidth-4}
 $("kindRow").addEventListener("scroll",kindArrows,{passive:true});window.addEventListener("resize",kindArrows);
@@ -4775,7 +4836,7 @@ function openForm(it){
   $("statusGroup").hidden=!it;
   syncForm();
   try{renderSplit(it)}catch(_){}
-  $("fHero").innerHTML=(it&&imgHtml(it))||`<span class="mono">사진 없음</span>`;if(it)$("fHero").insertAdjacentHTML("beforeend",fqaHtml(it));$("fPhotoClear").hidden=!(it&&imgOf(it))||!assets;
+  $("fHero").innerHTML=(it&&imgHtml(it))||`<span class="mono">사진 없음</span>`;$("fPhotoClear").hidden=!(it&&imgOf(it))||!assets;
   const lh=it?.link&&safeUrl(it.link);
   $("fLinks").innerHTML=(it?.nameJa?`<p class="ja">${esc(it.nameJa)}</p>`:"")+(lh?`<a href="${esc(lh)}" target="_blank" rel="noopener">판매 페이지 열기</a>`:"");
   const jq=it?mqOf(it):"";
@@ -4787,6 +4848,7 @@ function openForm(it){
   {const H=$("fHead");if(!it){H.innerHTML="";}else{const rel=(String(it.released||"").match(/^\d{4}\.\d{2}\.\d{2}/)||[/^\d{4}\.\d{1,2}/.test(it.released||"")?normDate(it.released):""])[0];const so=soldOut(it);
     const meta=[...new Set([it.character&&it.character!=="모두 함께"?it.character:"",kindOf(it),rel?relLabel(it):"",(()=>{const rs=restocksOf(it);return rs.length?`재입고 ${rs[rs.length-1]}${rs.length>1?` 외 ${rs.length-1}회`:""}`:""})(),(it.shop0||it.shop||"")===kindOf(it)?"":(it.shop0||it.shop||"")])].filter(Boolean);
     H.innerHTML=`<h3 class="dn2">${esc(it.name)}</h3>${it.nameJa?`<p class="dja">${esc(it.nameJa)}</p>`:""}<div class="dmeta">${meta.map(x=>`<span>${esc(x)}</span>`).join("")}${so?`<span class="so">품절</span>`:""}</div>${it.noPrice?`<div class="dprice"><small class="dnp">${/경품|특전/.test(it.shop||"")?"정가 없음 (경품·특전)":"가격 정보 없음"}</small></div>`:it.price?`<div class="dprice"><b>${fmt(krw(it))}원</b>${it.priceEst?`<span class="dest">${it.estKind==="sib"?"시리즈 정가":it.estKind==="avg"?"추정가":"시세"}</span>`:""}${isBlind(it)?`<span class="unit">랜덤 1개 가격</span>`:""}${it.currency&&it.currency!=="KRW"&&!/한국|대원/.test(it.shop||"")?`<small>${it.currency==="JPY"?"¥":it.currency==="TWD"?"NT$":"CN¥"}${fmt(it.price)}</small>`:""}</div>`:""}${it.bonusCondition?`<p class="dja">${esc(it.bonusCondition)}</p>`:""}`}}
+  if(it)$("fHead").insertAdjacentHTML("beforeend",fqaHtml(it));
   {const L=$("fLinks");L.removeAttribute("style");const lh2=it?.link&&safeUrl(it.link);L.innerHTML=(lh2?`<a class="dbtn main" href="${esc(lh2)}" target="_blank" rel="noopener">${acqOf(it)==="특전"?"공식 특전 공지":"공식 판매 페이지"} ${ic("go","i sm")}</a>`:"");
     $("fMkt").querySelectorAll("a.mb").forEach(a=>{a.className="dbtn";a.innerHTML=a.textContent.replace("에서 찾기","").trim()+ic("go","i sm");L.appendChild(a)})}
   $("fEdit").open=!it;
@@ -4827,15 +4889,15 @@ $("fNav").addEventListener("click",e=>{const b=e.target.closest("[data-nav]");if
 document.addEventListener("keydown",e=>{if($("overlay").hidden||!editing||e.altKey||e.metaKey||e.ctrlKey)return;const t=e.target;if(t&&(t.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)))return;
   if(e.key==="ArrowLeft"){e.preventDefault();navGo(-1)}else if(e.key==="ArrowRight"){e.preventDefault();navGo(1)}});
 
-/* 굿즈 정보: 사진 오른쪽 위 하트(위시) · 창(토벌) 아이콘, 사진 두 번 누르면 위시 */
-function fqaHtml(it){if(readOnly)return "";return `<div class="fqa" data-fid="${esc(it.id)}"><button type="button" data-fq="wish" aria-pressed="${it.status==="wish"}" aria-label="${it.status==="wish"?"위시에서 빼기":"위시에 담기"}" title="위시">${ic("heart")}</button><button type="button" data-fq="bought" aria-pressed="${it.status==="bought"}" aria-label="${it.status==="bought"?"토벌 취소":"토벌 완료"}" title="토벌">${ic("spear")}</button>${it.status==="bought"?"":`<button type="button" data-fq="cart" aria-pressed="${!!it.cart}" aria-label="${it.cart?"장바구니에서 빼기":"장바구니에 담기"}" title="장바구니">${ic("cart")}</button>`}</div>`}
+/* 굿즈 정보: 상품 정보 아래 위시·토벌·장바구니 버튼, 사진 두 번 누르면 위시 */
+function fqaHtml(it){if(readOnly)return "";return `<div class="fqa" role="group" aria-label="굿즈 관리" data-fid="${esc(it.id)}"><button type="button" data-fq="wish" aria-pressed="${it.status==="wish"}" aria-label="${it.status==="wish"?"위시에서 빼기":"위시에 담기"}" title="위시">${ic("heart")}<span>위시</span></button><button type="button" data-fq="bought" aria-pressed="${it.status==="bought"}" aria-label="${it.status==="bought"?"토벌 취소":"토벌 완료"}" title="토벌">${ic("spear")}<span>토벌</span></button>${it.status==="bought"?"":`<button type="button" data-fq="cart" aria-pressed="${!!it.cart}" aria-label="${it.cart?"장바구니에서 빼기":"장바구니에 담기"}" title="장바구니">${ic("cart")}<span>장바구니</span></button>`}</div>`}
 async function fqToggle(it,k){if(!db||!it)return;const prev=it.status;let ch;
   if(k==="cart"){const on=!it.cart;ch=on?{cart:true,cartAt:Date.now()}:{cart:false};toast(on?"장바구니에 담았어요":"장바구니에서 뺐어요","cart")}
   else if(k==="wish"){const on=prev!=="wish";ch=on?{status:"wish",wishedAt:Date.now(),decidedAt:null}:{status:"cand",decidedAt:null};toast(on?"위시에 담았어요":"위시에서 뺐어요","heart")}
   else{const on=prev!=="bought";ch=on?{status:"bought",decidedAt:Date.now(),from:prev,cart:false}:{status:it.from==="wish"?"wish":"cand",decidedAt:null};toast(on?"토벌 완료!":"토벌 취소","spear")}
-  KEEP.add(it.id);Object.assign(it,ch);const box=document.querySelector(".fqa");if(box){box.outerHTML=fqaHtml(it);const nb=document.querySelector(`.fqa [data-fq="${k}"]`);if(nb){nb.classList.add("pop")}}
+  KEEP.add(it.id);const before={...it};Object.assign(it,ch);if(editing?.id===it.id){formStatus=it.status;syncForm();const box=$("fHead").querySelector(".fqa");if(box){box.outerHTML=fqaHtml(it);const nb=$("fHead").querySelector(`.fqa [data-fq="${k}"]`);if(nb?.getAttribute("aria-pressed")==="true")nb.classList.add("pop")}}
   try{quick(it)}catch(_){}QUIET++;QUIET_UNTIL=Date.now()+2500;
-  try{await writeItem({...it,status:prev},ch)}catch(err){it.status=prev;toast("저장하지 못했어요. 다시 눌러 주세요.");const b2=document.querySelector(".fqa");if(b2)b2.outerHTML=fqaHtml(it)}}
+  try{await writeItem({...it,status:prev},ch)}catch(err){Object.keys(ch).forEach(key=>{if(key in before)it[key]=before[key];else delete it[key]});toast("저장하지 못했어요. 다시 눌러 주세요.");if(editing?.id===it.id){formStatus=it.status;syncForm();const b2=$("fHead").querySelector(".fqa");if(b2)b2.outerHTML=fqaHtml(it)}try{quick(it)}catch(_){}}}
 document.addEventListener("click",e=>{const b=e.target.closest(".fqa [data-fq]");if(!b)return;e.preventDefault();e.stopPropagation();fqToggle(editing,b.dataset.fq)},true);
 document.addEventListener("dblclick",e=>{if(!e.target.closest("#fHero")||e.target.closest(".fqa")||!editing||editing.status==="wish"||editing.status==="bought")return;fqToggle(editing,"wish")});
 function closeForm(){$("overlay").hidden=true;editing=null;pendingPhoto=null;NAV=null}
@@ -4928,7 +4990,7 @@ function calcInit(it){
   const d=$("fCalc");if(!d)return;d.hidden=!it;d.open=false;if(!it)return;
   const sv=((window.DOGAM_PROFILE&&window.DOGAM_PROFILE.get())||{}).calc||{};
   const cur=CC_CUR[it.currency]?it.currency:"JPY";
-  const offi=CC_CUR[it.currency]&&+it.price>0&&!it.noPrice;
+  const offi=acqOf(it)!=="특전"&&CC_CUR[it.currency]&&+it.price>0&&!it.noPrice;
   const o=Object.keys(CC_CUR).map(k=>`<option value="${k}"${k===cur?" selected":""}>${CC_CUR[k]}</option>`).join("");
   const num=(id,ph,v)=>`<input id="${id}" type="number" min="0" step="any" inputmode="decimal" placeholder="${ph}" value="${v==null?"":v}">`;
   $("fCalcBody").innerHTML=`<p class="cchint">${offi?`공식 정가 ${esc(CC_CUR[it.currency])} ${fmt(it.price)}${it.priceEst?" (추정가)":""}를 불러왔어요. 해외 판매 가격이 다르면 직접 고쳐 쓰세요.`:"공식 정가가 없어요. 해외 판매 가격을 직접 입력하세요."}</p>
@@ -4989,15 +5051,15 @@ if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))addEventLis
 
 
 function mineSeg(){const L=[["wish","위시","heart",""],["bought","토벌","spear",""]].filter(Boolean);
-  return `<div class="mseg" role="tablist">${L.map(([k,l,icn,suf])=>{const a=byStatus(k);return `<button type="button" role="tab" data-mine="${k}" aria-selected="${state.status===k}">${ic(icn)}<span class="ml"><b>${l} <em>${a.length}</em></b><small>${fmt(sum(a))}원${suf?" "+suf:""}</small></span></button>`}).join("")}${readOnly?"":`<div class="mact"><button type="button" data-mact="share">${ic("share","i sm")}<span>공유</span></button><button type="button" data-mact="add">${ic("plus","i sm")}<span>직접 추가</span></button></div>`}</div>`}
+  return `<div class="mseg" role="tablist">${L.map(([k,l,icn,suf])=>{const a=byStatus(k);return `<button type="button" role="tab" data-mine="${k}" aria-selected="${state.status===k}">${ic(icn)}<span class="ml"><b>${l} <em>${a.length}</em></b><small>${fmt(sum(a))}원${suf?" "+suf:""}</small></span></button>`}).join("")}</div>`}
 /* 보관함: 공유하기 · 굿즈 직접 추가 (예전 ⋯ 메뉴에 있던 것) */
 document.addEventListener("click",e=>{const b=e.target.closest("[data-mact]");if(!b)return;e.stopPropagation();
   if(b.dataset.mact==="share"){const P=$("sharePop");if(P.hidden)openShare(b);else P.hidden=true}else if(!readOnly)openForm()});
-document.addEventListener("click",e=>{const b=e.target.closest("[data-mine]");if(b&&b.dataset.mine!==state.status){setStatus(b.dataset.mine)}});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-mine]");if(b&&b.dataset.mine!==state.status){navigateStatus(b.dataset.mine)}});
 /* PC: 위쪽 버튼은 맨 위 헤더 오른쪽으로 */
 (()=>{const bar=document.querySelector(".tb-btns"),side=document.querySelector(".side"),home=document.querySelector(".toolbar"),mq=matchMedia("(min-width:900px)");
   const place=()=>{if(mq.matches){if(bar.parentNode!==side){side.appendChild(bar);bar.classList.add("intop")}}else if(bar.parentNode!==home){home.prepend(bar);bar.classList.remove("intop")}};place();mq.addEventListener("change",place)})();
-document.querySelectorAll(".brand,.mbrand").forEach(el=>{el.style.cursor="pointer";el.setAttribute("role","link");el.tabIndex=0;const go=()=>{setStatus("home");window.scrollTo({top:0,behavior:"smooth"})};el.addEventListener("click",go);el.addEventListener("keydown",e=>{if(e.key==="Enter")go()})});
+document.querySelectorAll(".brand,.mbrand").forEach(el=>{el.style.cursor="pointer";el.setAttribute("role","link");el.tabIndex=0;const go=()=>{navigateStatus("home");window.scrollTo({top:0,behavior:"smooth"})};el.addEventListener("click",go);el.addEventListener("keydown",e=>{if(e.key==="Enter")go()})});
 /* ⋯ 메뉴 */
 (()=>{const b=$("moreBtn"),P=$("morePop");const set=o=>{P.hidden=!o;b.setAttribute("aria-expanded",o)};
   b.addEventListener("click",e=>{e.stopPropagation();set(P.hidden)});
