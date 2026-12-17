@@ -79,12 +79,15 @@ def ingest(inbox,L,items,now):
             cls,why=classify(l.get("title"),it)
             rec={"lid":lid,"url":l.get("url") or "https://jp.mercari.com/item/"+lid,"title":(l.get("title") or "")[:120],"price":price,"status":l["status"],
                  "soldAt":l.get("soldAt") if pdate(l.get("soldAt") or "") else None,"seenAt":e.get("checkedAt") or now.isoformat(),"cls":cls,"why":why}
+            if isinstance(l.get("soldAtTs"),(int,float)) and l["soldAtTs"]>0:rec["soldAtTs"]=l["soldAtTs"]
             if e.get("auto"):   # 자동 수집분은 작게: 주소는 매물 ID로 만들 수 있어서 안 적고 표시만
                 rec["auto"]=1
                 if not l.get("url"):del rec["url"]
             if lid in bag:
                 old=bag[lid]
                 if old.get("status")=="active" and rec["status"]=="sold":bag[lid]=rec;touched.add(iid)   # 판매 중 → 판매 완료로 바뀐 건 갱신
+                elif rec["status"]=="sold" and rec.get("soldAtTs") and not old.get("soldAtTs") and old.get("soldAt")==rec.get("soldAt"):
+                    old["soldAtTs"]=rec["soldAtTs"];touched.add(iid);rep["dup"]+=1
                 else:rep["dup"]+=1
                 continue
             bag[lid]=rec;rep["added"]+=1;touched.add(iid)
