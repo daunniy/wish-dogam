@@ -2593,6 +2593,14 @@ html[data-theme="light"] .ownseg button[aria-pressed="true"]{color:#fff!importan
 #mineTop .mseg button:hover{transform:none}
 @media(max-width:390px){#subNavRow .subnav button{padding:0 10px;font-size:13px}#mineTools button{padding:0 5px;gap:3px}#mineTools button[data-mact="add"]{padding:0 7px}#mineTop .mseg button{padding:9px 8px;gap:7px}}
 body.me-mode #fChips{display:none!important}
+
+/* Safari: profile calendar thumbnail must never escape its card. */
+.me .mecard{min-width:0;isolation:isolate}
+.me .cal .cg .cd{position:relative!important;isolation:isolate;contain:paint;overflow:hidden!important;min-width:0;min-height:0}
+.me .cal .cg .cd .th{width:auto!important;height:auto!important;min-width:0;min-height:0;overflow:hidden!important;contain:paint}
+.me .cal .cg .cd .th > img{position:static!important;display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important}
+.me .daylist .th,.me .lvav,.me .mdc{overflow:hidden!important;contain:paint}
+.me .daylist .th > img,.me .lvav > img,.me .mdc > img{position:static!important;display:block!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important}
 /* 공식 발매 공지 */
 .kd .calnote{position:absolute;right:5px;top:5px;width:6px;height:6px;border-radius:50%;background:#d9708f;z-index:2}
 .kd .calplaceholder{font-size:11px;color:#6b7684;text-align:center;font-weight:600}
@@ -3271,8 +3279,8 @@ const hasChar=(i,c)=>i.character===c||(Array.isArray(i.chars)&&i.chars.includes(
 let CAT={items:[],rank:{},grid:10,jpTotal:10406},dbItems=[],catIds=new Set();
 const SHOP_SIZE={"일본 공식몰":()=>CAT.jpTotal||10406,"대원샵":()=>49};
 const rankOf=i=>{const sh=i.shop0||i.shop;let r=CAT.rank[i.id];if(!r)r=(sh==="일본 공식몰"&&!i.spr)?0:i.popRank;const sz=SHOP_SIZE[sh];return r&&sz?r/sz():2};
-const imgOf=i=>{const p=String(i.photo||"");return /^(data:|https?:)/.test(p)?p:(i.img||"")};
-function imgHtml(i){const src=imgOf(i),alt=i.imgFallback&&i.imgFallback!==src?i.imgFallback:"";let fallback=`<span class="missing-photo"${src?" hidden":""}>사진 준비 중</span>`;
+const imgOf=i=>{const p=String(i.photo||"");return /^(data:|https?:)/.test(p)?p:(i.img||i.imageUrl||"")};
+function imgHtml(i){const src=imgOf(i),alt=[i.imgFallback,i.imageUrl,i.img].find(x=>x&&x!==src)||"";let fallback=`<span class="missing-photo"${src?" hidden":""}>사진 준비 중</span>`;
   if(i.spr){const g=CAT.grid||10,k=i.spr[1],x=(k%g)*100/(g-1),y=Math.floor(k/g)*100/(g-1);fallback=`<div class="spr"${src?" hidden":""} style="background-image:url(sp/m${+i.spr[0]}.jpg);background-position:${x}% ${y}%"></div>`}
   return src?`<img src="${esc(src)}" data-alt="${esc(alt)}" alt="" loading="lazy" onerror="if(this.dataset.alt){const a=this.dataset.alt;this.dataset.alt='';this.src=a}else{this.nextElementSibling.hidden=false;this.remove()}">${fallback}`:fallback}
 const OFFSER=["매지컬 치이카와","천사♡악마","치이카와 클리닉","치이카와 파크","치이카와 레스토랑","치이카와 베이커리","치이카와 라멘 부타","Chiikawa Baby","치이카와 랜드","치이카와 수족관","치이카와 스시","인어섬의 비밀 (영화)","치이카와×산리오","치이카와 반점","두근두근 유원지","도쿄 치이카와","치이카와 도쿄 기념품","시사 축제 & 시사 기념품","치이카와 평행 세계!?","치이카와×ANA","치이카와×슷파이만","Go!IKEBUKURO","Go!HARAJUKU","애니 치이카와"];
@@ -3354,7 +3362,7 @@ function merge(){if(!CATMAP||CATMAP.size!==CAT.items.length)CATMAP=new Map(CAT.i
     /* 상품 정보에 정가가 있으면, 예전에 내 기록에 남은 '가격 정보 없음'·'추정' 표시는 지움 */
     if(+c.price>0){if(!("noPrice" in c))o.noPrice=false;if(!("priceEst" in c)){o.priceEst=false;delete o.estKind}}return o});
   state.items=rows.concat(CAT.items.filter(i=>!ids.has(i.id)).map(i=>({...i,status:"cand",_cat:true})));
-  state.items.forEach(i=>{const n=SHOPN[i.shop];if(n){i.shop0=i.shop;i.shop=n}});if(state.shop!=="all"&&SHOPN[state.shop])state.shop=SHOPN[state.shop];
+  state.items.forEach(i=>{const n=SHOPN[i.shop];if(n){i.shop0=i.shop;i.shop=n}if(acqOf(i)==="특전"){i.price=0;i.noPrice=true;i.priceEst=false;delete i.estKind}});if(state.shop!=="all"&&SHOPN[state.shop])state.shop=SHOPN[state.shop];
   const rd=new Map();state.items.forEach(i=>{if(i.released){const k=lineKeyKo(i);if(k){const o=rd.get(k);if(!o||i.released<o)rd.set(k,i.released)}}});
   state.items.forEach(i=>{if(!i.released){const k=lineKeyKo(i);if(k&&rd.has(k)){i.released=rd.get(k);i._relGuess=true}}})}
 async function writeItem(it,changes){const ref=db.collection("wishes").doc(it.id);
@@ -3370,7 +3378,7 @@ const buyTotal=i=>(i.paid!=null?+i.paid:krw(i))+(Array.isArray(i.extraBuys)?i.ex
 const effKrw=i=>{const m=mkt(i);return m?m.p*RATES.JPY:krw(i)};
 /* 방어(pass)는 내가 판 가격을 적었으면 그 가격으로 */
 /* 합계는 확인된 공식 정가만 더함 ('가격 정보 없음'·추정 가격·중고 시세는 빼고, 가격 모르는 개수는 따로 표시) */
-const priceKnown=i=>!i.noPrice&&!i.priceEst&&+i.price>0;
+const priceKnown=i=>acqOf(i)!=="특전"&&!i.noPrice&&!i.priceEst&&+i.price>0;
 const sum=a=>a.reduce((s,i)=>s+(i.status==="pass"&&i.sold!=null&&+i.sold>0?+i.sold:priceKnown(i)?krw(i):0),0);
 const unknownN=a=>a.filter(i=>!priceKnown(i)).length;
 /* 내가 직접 적은 구매가만 (안 적은 건 정가로 채우지 않음) */
@@ -3443,7 +3451,7 @@ const mkt=i=>{const x=PX(i);return soldOut(i)&&x?.latest?.price!=null?{p:x.lates
 const premOf=i=>{const x=PX(i);return x?.latest?.price!=null&&i.currency==="JPY"&&+i.price>0?x.latest.price/i.price:0};
 const premTag=i=>{const r=premOf(i);return r>=1.1?`<span class="prem" title="메루카리 최근 판매완료 가격 (정가 대비)">플미 +${Math.round((r-1)*100)}%</span>`:""};
 const mktHtml=i=>pxCard(i)||`<span class="mrow nomk"></span>`;
-const priceHtml=i=>{if(i.noPrice)return `<span class="np">${/경품|특전/.test(i.shop||"")?"정가 없음":"가격 정보 없음"}</span>`;if(i.priceEst){const k=i.estKind,sym=i.currency==="CNY"?`${(+i.price||0).toLocaleString("ko-KR",{maximumFractionDigits:2})}위안`:i.currency==="KRW"?`${fmt(i.price)}원`:`¥${fmt(i.price)}`;const lab=k==="online"?"온라인가":k==="sib"?"시리즈 정가":k==="avg"?"추정":"시세",tt=k==="online"?"공식 정가가 아직 확인되지 않아서 온라인 판매가로 표시했어요":k==="sib"?"이 상품 정가를 못 찾아서 같은 시리즈 다른 캐릭터의 정가로 넣었어요":k==="avg"?"정가·시세를 못 찾아서 같은 곳에서 파는 같은 종류 상품의 보통 가격으로 추정했어요":"정가를 못 찾아서 메루카리 실거래 시세(중간값)로 표시했어요";return `<b class="won">${fmt(krw(i))}<em>원</em></b><span class="est" title="${tt}">${lab} ${sym}</span>`}if(i.currency==="KRW"||!i.currency)return `<b class="won">${fmt(i.price||0)}<em>원</em></b>`;
+const priceHtml=i=>{if(acqOf(i)==="특전")return `<span class="np">정가 없음</span>`;if(i.noPrice)return `<span class="np">${/경품|특전/.test(i.shop||"")?"정가 없음":"가격 정보 없음"}</span>`;if(i.priceEst){const k=i.estKind,sym=i.currency==="CNY"?`${(+i.price||0).toLocaleString("ko-KR",{maximumFractionDigits:2})}위안`:i.currency==="KRW"?`${fmt(i.price)}원`:`¥${fmt(i.price)}`;const lab=k==="online"?"온라인가":k==="sib"?"시리즈 정가":k==="avg"?"추정":"시세",tt=k==="online"?"공식 정가가 아직 확인되지 않아서 온라인 판매가로 표시했어요":k==="sib"?"이 상품 정가를 못 찾아서 같은 시리즈 다른 캐릭터의 정가로 넣었어요":k==="avg"?"정가·시세를 못 찾아서 같은 곳에서 파는 같은 종류 상품의 보통 가격으로 추정했어요":"정가를 못 찾아서 메루카리 실거래 시세(중간값)로 표시했어요";return `<b class="won">${fmt(krw(i))}<em>원</em></b><span class="est" title="${tt}">${lab} ${sym}</span>`}if(i.currency==="KRW"||!i.currency)return `<b class="won">${fmt(i.price||0)}<em>원</em></b>`;
   const o=i.currency==="CNY"?`${(+i.price||0).toLocaleString("ko-KR",{maximumFractionDigits:2})}위안`:i.currency==="TWD"?`NT$${fmt(i.price||0)}`:`¥${fmt(i.price||0)}`;
   return `<b class="won">${fmt(krw(i))}<em>원</em></b><span class="orig">${o}</span>${isBlind(i)?`<span class="unit">랜덤 1개</span>`:""}`};
 /* '(전 10종)'처럼 랜덤으로 1개씩 파는 상품은 1개 가격이라고 표시 (박스·세트 상품은 제외) */
@@ -4982,7 +4990,7 @@ function calcInit(it){
   const d=$("fCalc");if(!d)return;d.hidden=!it;d.open=false;if(!it)return;
   const sv=((window.DOGAM_PROFILE&&window.DOGAM_PROFILE.get())||{}).calc||{};
   const cur=CC_CUR[it.currency]?it.currency:"JPY";
-  const offi=CC_CUR[it.currency]&&+it.price>0&&!it.noPrice;
+  const offi=acqOf(it)!=="특전"&&CC_CUR[it.currency]&&+it.price>0&&!it.noPrice;
   const o=Object.keys(CC_CUR).map(k=>`<option value="${k}"${k===cur?" selected":""}>${CC_CUR[k]}</option>`).join("");
   const num=(id,ph,v)=>`<input id="${id}" type="number" min="0" step="any" inputmode="decimal" placeholder="${ph}" value="${v==null?"":v}">`;
   $("fCalcBody").innerHTML=`<p class="cchint">${offi?`공식 정가 ${esc(CC_CUR[it.currency])} ${fmt(it.price)}${it.priceEst?" (추정가)":""}를 불러왔어요. 해외 판매 가격이 다르면 직접 고쳐 쓰세요.`:"공식 정가가 없어요. 해외 판매 가격을 직접 입력하세요."}</p>
