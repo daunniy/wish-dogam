@@ -373,5 +373,67 @@
       "ステッカー花束だよね",
       "꽃다발맞지스티커"
     ]
+  },
+  {
+    "released": "2026.11.27",
+    "link": "https://www.popcondplay.com/reserve/view/124",
+    "character": "모두 함께",
+    "chars": [
+      "치이카와",
+      "하치와레",
+      "우사기"
+    ],
+    "series": "치이카와 클리닉",
+    "shop": "특전",
+    "acquisition": "특전",
+    "price": 0,
+    "currency": "KRW",
+    "noPrice": true,
+    "upcoming": false,
+    "popRank": 9999,
+    "colors": [],
+    "memo": "더현대 서울 한국 팝업 한정 증정품 · 공식 안내 사진(우나야하 게재)",
+    "id": "bonus-kr-20261127-clinic-firstaid",
+    "name": "치이카와 클리닉 구매 특전 플라스틱 구급상자",
+    "nameJa": "",
+    "category": "생활",
+    "img": "https://unayaha.com/photos/kr-clinic-thehyundai-bonus-firstaid.jpg",
+    "bonusCondition": "더현대 서울 팝업 15만원 이상 구매 시 1인 1개 · 분할 결제 합산 불가 · 수량 소진 시 종료",
+    "match": [
+      "클리닉 플라스틱 구급 상자",
+      "클리닉 구급상자",
+      "클리닉 구급함"
+    ]
+  },
+  {
+    "released": "2026.11.27",
+    "link": "https://www.popcondplay.com/reserve/view/124",
+    "character": "모두 함께",
+    "chars": [
+      "치이카와",
+      "하치와레",
+      "우사기"
+    ],
+    "series": "치이카와 클리닉",
+    "shop": "특전",
+    "acquisition": "특전",
+    "price": 0,
+    "currency": "KRW",
+    "noPrice": true,
+    "upcoming": false,
+    "popRank": 9999,
+    "colors": [],
+    "memo": "더현대 서울 한국 팝업 한정 증정품 · 공식 안내 사진(우나야하 게재)",
+    "id": "bonus-kr-20261127-clinic-memo",
+    "name": "치이카와 클리닉 구매 특전 진료차트 클립 메모패드",
+    "nameJa": "",
+    "category": "문구",
+    "img": "https://unayaha.com/photos/kr-clinic-thehyundai-bonus-memo.jpg",
+    "bonusCondition": "더현대 서울 팝업 구매 고객 1인 1개 · 수량 소진 시 종료",
+    "match": [
+      "클리닉 진료차트 클립 메모패드",
+      "클리닉 클립 메모패드",
+      "클리닉 진료 차트 메모패드"
+    ]
   }
 ]
