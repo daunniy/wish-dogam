@@ -2635,6 +2635,35 @@ body.pxlock{overflow:hidden}
 .pxdtable{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}.pxdtable th,.pxdtable td{padding:11px 12px;text-align:right;border-bottom:1px solid #eef0f3}.pxdtable th:first-child,.pxdtable td:first-child{text-align:left}.pxdtable th{position:sticky;top:0;background:#f5f6f8;color:#6b7684;font-weight:600}.pxdtable tbody tr:last-child td{border-bottom:0}
 .pxdbtns{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}.pxdbtns .plain-btn{flex:1;display:flex;justify-content:center;align-items:center;gap:5px;min-height:42px;text-decoration:none}
 @media(max-width:640px){.pxpage .pxh,.pxpage .pxh:not(:has(.pxsp)){grid-template-columns:44px minmax(0,1fr) auto 12px;gap:9px}.pxdialog{width:calc(100% - 16px);border-radius:18px;max-height:94dvh}.pxdshell{max-height:94dvh}.pxdhead{padding:16px}.pxdhead h2{font-size:17px}.pxdcontent{padding:16px}.pxdsummary{grid-template-columns:58px minmax(0,1fr);padding:12px;gap:10px}.pxdphoto{width:58px;height:58px}.pxdvalue strong{font-size:22px}.pxdstat{grid-column:1/-1;border-left:0;border-top:1px solid #e5e8eb;padding:10px 0 0}.pxdstat b{font-size:17px}.pxdplot .pxch{min-width:520px}.pxdbtns{flex-direction:column}}
+/* Price browsing: image-first cards, ranking controls, persistent dialog navigation. */
+.pxpage{gap:14px}
+.pxsortbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:2px 0}
+.pxsortbar button{border:1px solid #e5e8eb;background:#fff;color:#4e5968;border-radius:10px;padding:9px 15px;font-size:13px;font-weight:600;cursor:pointer;line-height:1.4}
+.pxsortbar button[aria-pressed=true]{background:#191f28;color:#fff;border-color:#191f28}
+#pxRows{display:flex;flex-direction:column;gap:13px}
+.pxresult{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;color:#6b7684;font-size:12px}
+.pxresult strong{font-size:14px;color:#191f28}
+.pxgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:13px;align-items:stretch}
+.pxcard{appearance:none;display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid #e5e8eb;border-radius:16px;background:#fff;padding:0;color:#191f28;text-align:left;cursor:pointer;font:inherit;box-shadow:0 1px 2px #191f2808;transition:border-color .16s,box-shadow .16s}
+.pxcard:hover{border-color:#aab2bd;box-shadow:0 4px 14px #191f2810}
+.pxcard:focus-visible,.pxsortbar button:focus-visible,.pxdnav button:focus-visible{outline:2px solid #3182f6;outline-offset:2px}
+.pxcardphoto{aspect-ratio:1.13;position:relative;display:grid;place-items:center;width:100%;min-width:0;border-bottom:1px solid #f0f1f3;background:#fff;overflow:hidden}
+.pxcardphoto img{width:100%;height:100%;padding:12px;box-sizing:border-box;object-fit:contain;mix-blend-mode:multiply}
+.pxcardphoto .spr{position:absolute!important;width:auto!important;height:90%!important;aspect-ratio:1/1;inset:5% auto!important;left:50%!important;transform:translateX(-50%)}
+.pxcardbody{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1;width:100%;box-sizing:border-box;padding:12px 12px 11px}
+.pxcardname{font-size:13px;font-weight:650;line-height:1.42;min-height:2.84em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#333d4b;word-break:keep-all;overflow-wrap:anywhere}
+.pxcardprice{display:flex;align-items:center;justify-content:space-between;gap:3px;min-width:0;margin-top:3px}
+.pxcardprice strong{font-size:17px;letter-spacing:-.045em;line-height:1.25;font-weight:800;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.pxcardprice .pxsp{width:43px;height:18px;flex:none}
+.pxcardwon{font-size:12px;line-height:1.45;color:#6b7684;font-variant-numeric:tabular-nums;min-height:1.45em;overflow-wrap:anywhere}
+.pxcardmeta{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;margin-top:auto;padding-top:9px;border-top:1px solid #f0f1f3;font-size:10.5px;color:#6b7684}
+.pxcardbody:not(:has(.pxcardretail)){padding-bottom:26px}.pxcardretail{font-size:11px;color:#8b95a1;line-height:1.4}
+#pxRows .pxmore{align-self:center;margin-block:4px 16px}
+.pxdnav{flex:none;display:grid;grid-template-columns:1fr minmax(68px,auto) 1fr;gap:12px;align-items:center;border-top:1px solid #e5e8eb;padding:12px 24px;background:#fff}
+.pxdnav button{min-width:0;border:1px solid #dfe3e8;background:#fff;color:#191f28;display:flex;align-items:center;justify-content:center;gap:5px;border-radius:12px;padding:10px;font:inherit;font-size:13px;font-weight:650;white-space:nowrap;cursor:pointer}
+.pxdnav button:hover:not(:disabled){background:#f5f6f8}.pxdnav button:disabled{color:#b2b8c0;background:#f7f8f9;border-color:#edf0f2;cursor:default}
+.pxdnav button span{font-size:22px;line-height:1}.pxdposition{font-size:12px;text-align:center;color:#6b7684;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:640px){.pxgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pxcardphoto{aspect-ratio:1.08}.pxcardphoto img{padding:9px}.pxcardbody{padding:10px;gap:4px}.pxcardname{font-size:12.5px}.pxcardprice strong{font-size:15px}.pxcardprice .pxsp{display:none}.pxcardwon{font-size:11px}.pxcardmeta{font-size:10px}.pxsortbar button{padding:8px 12px}.pxdnav{padding:10px 16px;gap:7px;grid-template-columns:1fr auto 1fr}.pxdnav button{padding:8px 6px;font-size:12px}.pxdposition{font-size:11px}}
 </style>
 </head>
 <body>
@@ -4380,7 +4409,8 @@ function quick(it){VISC=null;
 /* ===== 시세 탭: 메루카리 판매완료 (자동 수집 · 제외 규칙 통과한 것만) =====
    · 목록: 최근 30일 중앙값 · 표본 수 · 갱신일 (data/price.json)
    · 그래프: 주별 판매완료 중앙값 + 건수 (data/price_listings.json → bundle priceSeries) · 기록이 없는 주는 그리지 않음 */
-let PXQ="",PXF="all",PXLIM=60;
+let PXQ="",PXF="all",PXLIM=60,PXSORT="pop",PXORDER=[],PXSEQ=[],PXACTIVE=null;
+try{const sort=localStorage.getItem("wishdogam-price-sort");if(["pop","rec","new"].includes(sort))PXSORT=sort}catch(_){}
 const PSER=()=>((window.DOGAM_DATA||{}).priceSeries)||{};
 const retailJpy=i=>i&&i.currency==="JPY"&&priceKnown(i)?+i.price:0;
 function sparkSvg(s){if(!s||s.length<2)return "";const v=s.map(x=>x[1]),lo=Math.min(...v),hi=Math.max(...v),W=72,H=24,r=hi-lo||1;
@@ -4407,42 +4437,81 @@ function chartSvg(s,retail){
 let PXRETURN=null;
 function pxDialog(){let d=document.getElementById("pxDialog");if(d)return d;
   d=document.createElement("dialog");d.id="pxDialog";d.className="pxdialog";d.setAttribute("aria-labelledby","pxDialogTitle");
-  d.addEventListener("click",e=>{if(e.target===d||e.target.closest("[data-pxclose]"))d.close()});
-  d.addEventListener("close",()=>{document.body.classList.remove("pxlock");const b=PXRETURN;PXRETURN=null;if(b&&b.isConnected)b.focus()});
+  d.addEventListener("click",e=>{const nav=e.target.closest("[data-pxnav]");if(nav){movePriceDetail(+nav.dataset.pxnav);return}if(e.target===d||e.target.closest("[data-pxclose]"))d.close()});
+  d.addEventListener("keydown",e=>{if(e.target.closest(".pxdplot,.pxdtablewrap")||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();movePriceDetail(e.key==="ArrowLeft"?-1:1)}});
+  d.addEventListener("close",()=>{document.body.classList.remove("pxlock");const index=PXORDER.indexOf(PXACTIVE);
+    if(state.status==="price"&&index>=PXLIM){PXLIM=Math.ceil((index+1)/60)*60;pxRefresh()}
+    const current=PXACTIVE&&document.querySelector(`[data-pxid="${CSS.escape(PXACTIVE)}"]`),b=current||PXRETURN;PXRETURN=null;PXACTIVE=null;PXSEQ=[];if(b&&b.isConnected)b.focus()});
+
   document.body.appendChild(d);return d}
 function openPriceDetail(id,button){
   const i=state.items.find(x=>x.id===id),p=PRICE[id];if(!i||!p?.latest)return;
   const s=(PSER()[id]||[]).filter(x=>Array.isArray(x)&&Number.isFinite(+x[1])&&Number.isFinite(Date.parse(x[0]+"T00:00:00Z"))).sort((a,b)=>a[0].localeCompare(b[0])),rj=retailJpy(i),d=pxDialog();
-  PXRETURN=button;
+  if(!d.open){PXRETURN=button;PXSEQ=PXORDER.slice();if(!PXSEQ.includes(id))PXSEQ=[id]}
+  PXACTIVE=id;
+  const pi=PXSEQ.indexOf(id);
   d.innerHTML=`<div class="pxdshell"><header class="pxdhead"><div><p>시세 상세</p><h2 id="pxDialogTitle">${esc(i.name)}</h2></div><button type="button" class="pxdclose" data-pxclose aria-label="닫기" autofocus>×</button></header>
   <div class="pxdcontent"><section class="pxdsummary"><span class="pxdphoto">${imgHtml(i)}</span><div class="pxdvalue"><span>최근 판매 완료 가격</span><strong>${saleText(p)}</strong><small>약 ${saleWon(p)} · ${esc(p.latest.date||"거래일 미확인")}${p.latest.ambiguous?" (당일 가격 범위)":""}</small></div><div class="pxdstat"><span>공식 정가</span><b>${rj?"¥"+fmt(rj):"—"}</b><small>${rj?"일본 판매가":"정가 미확인 또는 비매품"}</small></div></section>
   <section class="pxdchart"><div class="pxdsection"><h3>주별 시세 추이</h3><span class="pxdlegend"><i></i> 주별 중앙값${rj?`<i class="retail"></i> 정가 ¥${fmt(rj)}`:""}</span></div>
   ${s.length?`<div class="pxdplot">${chartSvg(s,rj)}</div><p class="pxnote">${s.length===1?"현재 확인된 거래 주가 1주라 점으로 표시했어요. ":""}거래가 없는 주는 건너뛰며, 위 최근 거래가와는 별도의 통계입니다.</p>
   <div class="pxdtablewrap"><table class="pxdtable"><thead><tr><th scope="col">거래 주</th><th scope="col">중앙값</th><th scope="col">판매 건수</th></tr></thead><tbody>${s.slice().reverse().map(x=>`<tr><td>${esc(x[0].replace(/-/g,"."))}주</td><td>¥${fmt(x[1])}</td><td>${fmt(x[2])}건</td></tr>`).join("")}</tbody></table></div>`:`<p class="pxwait">주별 거래 기록이 아직 부족해요. 최근 판매 가격은 위에서 확인할 수 있어요.</p>`}</section>
-  <div class="pxdbtns"><button type="button" class="plain-btn" data-pxinfo="${esc(i.id)}">상품 정보</button>${p.link&&p.link.sold&&mqOf(i)?`<a class="plain-btn" href="${esc(p.link.sold+encodeURIComponent(mqOf(i)))}" target="_blank" rel="noopener">메루카리 판매 완료 매물 ${ic("go","i sm")}</a>`:""}</div></div></div>`;
+  <div class="pxdbtns"><button type="button" class="plain-btn" data-pxinfo="${esc(i.id)}">상품 정보</button>${p.link&&p.link.sold&&mqOf(i)?`<a class="plain-btn" href="${esc(p.link.sold+encodeURIComponent(mqOf(i)))}" target="_blank" rel="noopener">메루카리 판매 완료 매물 ${ic("go","i sm")}</a>`:""}</div></div>
+  <footer class="pxdnav" aria-label="상품 이동"><button type="button" data-pxnav="-1" ${pi<=0?"disabled":""}><span aria-hidden="true">‹</span> 이전 상품</button><span class="pxdposition" aria-live="polite">${fmt(pi+1)} / ${fmt(PXSEQ.length)}</span><button type="button" data-pxnav="1" ${pi<0||pi>=PXSEQ.length-1?"disabled":""}>다음 상품 <span aria-hidden="true">›</span></button></footer></div>`;
   if(!d.open){d.showModal();document.body.classList.add("pxlock")}d.querySelector(".pxdcontent").scrollTop=0;
 }
-function pxRowsHtml(){const S=PSER(),IM=new Map(state.items.map(i=>[i.id,i]));
-  const toks=PXQ.trim()?PXQ.trim().split(/\s+/).map(qnorm).filter(Boolean).map(qexp):null;
+function movePriceDetail(delta){const d=document.getElementById("pxDialog"),index=PXSEQ.indexOf(PXACTIVE),id=PXSEQ[index+delta];if(!d?.open||index<0||!id)return;
+  openPriceDetail(id,PXRETURN);const b=d.querySelector(`[data-pxnav="${delta}"]`);if(b&&!b.disabled)b.focus({preventScroll:true});else d.querySelector("[data-pxclose]").focus({preventScroll:true})
+}
+
+/* Price catalog: list filtering and ordering feed both the grid and the detail navigator. */
+const pxSorts=[["pop","인기순"],["rec","추천순"],["new","최신순"]];
+const pxVolume=p=>Math.max(0,Number(p.n30)||0);
+const pxSaleDate=p=>String(p?.latest?.date||"").replace(/\./g,"-");
+function pxMatches(){
+  const IM=new Map(state.items.map(i=>[i.id,i])),toks=PXQ.trim()?PXQ.trim().split(/\s+/).map(qnorm).filter(Boolean).map(qexp):null;
   let a=Object.keys(PRICE).map(id=>[IM.get(id),PRICE[id]]).filter(([i,p])=>i&&p?.latest);
   if(PXF!=="all")a=a.filter(([i])=>i.status===PXF);
   if(toks)a=a.filter(([i])=>{const h=hayOf(i);return toks.every(al=>al.some(t=>h.includes(t)))});
-  a.sort((x,y)=>(y[1].n30||0)-(x[1].n30||0)||String(x[0].name).localeCompare(String(y[0].name)));
-  if(!a.length)return `<div class="empty"><h3>${Object.keys(PRICE).length?"맞는 상품이 없어요":"아직 시세 데이터가 없어요"}</h3><p>${Object.keys(PRICE).length?"검색어나 보기를 바꿔 보세요.":"메루카리 거래 기록이 모이면 여기에 나와요."}</p></div>`;
-  return a.slice(0,PXLIM).map(([i,p])=>{const s=S[i.id]||[],rj=retailJpy(i);
-    return `<div class="pxr"><button type="button" class="pxh" data-pxid="${esc(i.id)}" aria-haspopup="dialog" aria-label="${esc(i.name)} 시세 상세 열기"><span class="pxt">${imgHtml(i)}</span><span class="pxn"><b>${esc(i.name)}</b><small>${rj?`정가 ¥${fmt(rj)} · `:""}${esc(dShort(p.latest.date))} 거래${p.latest.ambiguous?" · 당일 범위":""}</small></span><span class="pxv"><b>${saleText(p)}</b><small>약 ${saleWon(p)}</small></span>${sparkSvg(s)}<span class="pxarrow" aria-hidden="true">›</span></button></div>`}).join("")+(a.length>PXLIM?`<button type="button" class="plain-btn pxmore" data-pxmore="1">더 보기</button>`:"")}
+  const byPop=(x,y)=>pxVolume(y[1])-pxVolume(x[1]),byDate=(x,y)=>pxSaleDate(y[1]).localeCompare(pxSaleDate(x[1]));
+  const tie=(x,y)=>String(x[0].name).localeCompare(String(y[0].name),"ko")||String(x[0].id).localeCompare(String(y[0].id));
+  const profile=PXSORT==="rec"?recProfile():null;
+  if(profile?.n){
+    const score=new Map(a.map(([i])=>[i.id,recScore(i.status==="cand"?i:{...i,status:"cand"})]));
+    a.sort((x,y)=>(score.get(y[0].id)-score.get(x[0].id))||byPop(x,y)||byDate(x,y)||tie(x,y))
+  }else if(PXSORT==="new")a.sort((x,y)=>byDate(x,y)||byPop(x,y)||tie(x,y));
+  else a.sort((x,y)=>byPop(x,y)||byDate(x,y)||tie(x,y));
+  return a
+}
+function pxRowsHtml(){
+  const S=PSER(),a=pxMatches();PXORDER=a.map(([i])=>i.id);
+  let reason=PXSORT==="new"?"최근 판매 완료 거래일 기준":PXSORT==="rec"?(recProfile().n?"내 위시·토벌 취향 기준":"위시·토벌 기록이 없어 거래량 기준"):"최근 30일 수집된 판매량 기준";
+  const result=`<div class="pxresult"><strong>${fmt(a.length)}개 상품</strong><span>${reason}</span></div>`;
+  if(!a.length)return result+`<div class="empty"><h3>${Object.keys(PRICE).length?"맞는 상품이 없어요":"아직 시세 데이터가 없어요"}</h3><p>${Object.keys(PRICE).length?"검색어나 보기를 바꿔 보세요.":"메루카리 거래 기록이 모이면 여기에 나와요."}</p></div>`;
+  return result+`<div class="pxgrid">${a.slice(0,PXLIM).map(([i,p])=>{
+    const s=S[i.id]||[],rj=retailJpy(i),count=pxVolume(p);
+    return `<button type="button" class="pxcard" data-pxid="${esc(i.id)}" aria-haspopup="dialog" aria-label="${esc(i.name)} 시세 상세 열기">
+      <span class="pxcardphoto">${imgHtml(i)}</span>
+      <span class="pxcardbody"><b class="pxcardname">${esc(i.name)}</b>
+      <span class="pxcardprice"><strong>${saleText(p)}</strong>${sparkSvg(s)}</span><small class="pxcardwon">약 ${saleWon(p)}</small>
+      <span class="pxcardmeta"><span>${esc(dShort(p.latest.date))} 거래${p.latest.ambiguous?" · 당일 범위":""}</span>${count>0?`<span>${fmt(count)}건/30일</span>`:""}</span>
+      ${rj?`<span class="pxcardretail">정가 ¥${fmt(rj)}</span>`:""}</span></button>`
+  }).join("")}</div>`+(a.length>PXLIM?`<button type="button" class="plain-btn pxmore" data-pxmore="1">더 보기 (${fmt(Math.min(PXLIM,a.length))} / ${fmt(a.length)})</button>`:"")
+}
 function renderPrice(){const at=Object.values(PRICE).map(p=>p.at||"").sort().pop()||"";
   return `<div class="pxpage"><p class="pxlead">메루카리 시세 · 최근 판매 완료 가격${at?` · ${esc(at.replace(/-/g,"."))} 갱신`:""}</p>
   <div class="pxtools"><label class="searchbar pxsearch"><svg class="i sm"><use href="#i-search"/></svg><input id="pxq" type="search" placeholder="시세 검색 (예: 마스코트, 하치와레)" value="${esc(PXQ)}" aria-label="시세 검색"></label>
   <div class="ownseg pxseg" role="group" aria-label="보기">${[["all","전체"],["wish","내 위시"],["bought","내 토벌"]].map(([k,l])=>`<button type="button" data-pxf="${k}" aria-pressed="${PXF===k}">${l}</button>`).join("")}</div></div>
-  <div id="pxRows">${pxRowsHtml()}</div></div>`}
+  <div class="pxsortbar" role="group" aria-label="시세 정렬">${pxSorts.map(([k,l])=>`<button type="button" data-pxsort="${k}" aria-pressed="${PXSORT===k}">${l}</button>`).join("")}</div>
+  <div id="pxRows">${pxRowsHtml()}</div></div>`
+}
 const pxRefresh=()=>{const r=$("pxRows");if(r)r.innerHTML=pxRowsHtml()};
 document.addEventListener("click",e=>{if(state.status!=="price")return;
   const h=e.target.closest("[data-pxid]");if(h){openPriceDetail(h.dataset.pxid,h);return}
+  const sort=e.target.closest("[data-pxsort]");if(sort){PXSORT=sort.dataset.pxsort;PXLIM=60;try{localStorage.setItem("wishdogam-price-sort",PXSORT)}catch(_){}document.querySelectorAll("[data-pxsort]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pxsort===PXSORT));pxRefresh();return}
   const f=e.target.closest("[data-pxf]");if(f){PXF=f.dataset.pxf;PXLIM=60;document.querySelectorAll("[data-pxf]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.pxf===PXF));pxRefresh();return}
   const m=e.target.closest("[data-pxmore]");if(m){PXLIM+=60;pxRefresh();return}
   const o=e.target.closest("[data-pxinfo]");if(o){const it=state.items.find(x=>x.id===o.dataset.pxinfo);if(it){const d=document.getElementById("pxDialog");if(d?.open)d.close();openForm(it)}}});
-let pxT;document.addEventListener("input",e=>{if(e.target.id!=="pxq")return;clearTimeout(pxT);pxT=setTimeout(()=>{PXQ=e.target.value;PXLIM=60;pxRefresh()},150)});
+let pxT;document.addEventListener("input",e=>{if(e.target.id!=="pxq")return;clearTimeout(pxT);const value=e.target.value;pxT=setTimeout(()=>{PXQ=value;PXLIM=60;pxRefresh()},150)});
 function setStatus(s){if(s==="mine")s=MINE_LAST||"wish";if(s==="feed")s=FEED_LAST||"news";if(FEED.includes(s))FEED_LAST=s;state.status=s;saveUi();render();try{document.querySelector(".main").scrollTo({top:0});window.scrollTo({top:0})}catch(e){}}
 $("tabs").addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)setStatus(b.dataset.s)});
 $("subNav").addEventListener("click",e=>{const b=e.target.closest("[data-s]");if(b&&b.getAttribute("aria-selected")!=="true")setStatus(b.dataset.s)});
