@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - scripts/image_health.py
+      - data/image_verified.json
       - .github/workflows/image-health.yml
 permissions:
   contents: read
