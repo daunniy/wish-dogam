@@ -1087,5 +1087,57 @@
     "released": "2026.07.24",
     "memo": "퍼레이드 · 약 30cm · 크레인게임 경품 · 전 2종 · 현재 취급 여부 미확인",
     "link": "https://www.parade-inc.net/search-by-shop?products-ID=21791&search-shop="
+  },
+  "jp-4571609412854~p1": {
+    "character": "치이카와",
+    "chars": [
+      "치이카와"
+    ],
+    "released": "2026.12.11",
+    "officialRelease": "2026.12.11",
+    "price": 1650,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "치이카와 클리닉"
+  },
+  "jp-4571609412854~p2": {
+    "character": "하치와레",
+    "chars": [
+      "하치와레"
+    ],
+    "released": "2026.12.11",
+    "officialRelease": "2026.12.11",
+    "price": 1650,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "치이카와 클리닉"
+  },
+  "jp-4571609412854~p3": {
+    "character": "쿠리만쥬",
+    "chars": [
+      "쿠리만쥬"
+    ],
+    "released": "2026.12.11",
+    "officialRelease": "2026.12.11",
+    "price": 1650,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "치이카와 클리닉"
+  },
+  "jp-4571609412854~p4": {
+    "character": "시사",
+    "chars": [
+      "시사"
+    ],
+    "released": "2026.12.11",
+    "officialRelease": "2026.12.11",
+    "price": 1650,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "치이카와 클리닉"
   }
 }
