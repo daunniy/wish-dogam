@@ -3681,7 +3681,6 @@ function match(i,skip){
   if(state.status==="all"&&dropSet(i))return false;
   if(state.status!=="all"&&i.status!==state.status&&!KEEP.has(i.id))return false;
   if(state.status==="all"&&state.freshOnly&&!freshRelease(i))return false;
-  if(state.status==="all"&&state.marketOnly&&!hasMarket(i))return false;
 
   if(skip!=="shop"&&state.shop!=="all"&&(i.shop||"직접 추가")!==state.shop)return false;
   if(skip!=="series"&&state.series!=="all"&&seriesOf(i)!==state.series)return false;
@@ -3939,7 +3938,6 @@ const nfAll=()=>[state.series,state.color,state.shop].filter(v=>v!=="all").lengt
 function renderFChips(){const el=$("fChips");if(!el)return;const L=[];
   if(state.char!=="all")L.push(["char","",charLabel(state.char)]);
   if(state.freshOnly)L.push(["freshOnly","",`${NEW_RELEASE_DAYS}일 신상품`]);
-  if(state.marketOnly)L.push(["marketOnly","","시세 있음"]);
 
   for(const f in FX)state.mf[f].forEach(v=>L.push(["mf",f+"|"+v,v]));
   if(state.series!=="all")L.push(["series","",state.series]);if(state.shop!=="all")L.push(["shop","",state.shop]);if(state.color!=="all")L.push(["color","",state.color]);
@@ -3968,7 +3966,6 @@ function renderFilters(){applyAccent();
   const SECN={all:"필터",acq:"획득 방식",place:"지역·한정",series:"시리즈"};
   const secOn={all:nfAll(),acq:state.mf.acq.length,place:state.mf.region.length+state.mf.limit.length,series:state.series!=="all"?1:0};
   $("fbar").innerHTML=Object.keys(SECN).map(k=>`<button type="button" class="fchip${secOn[k]?" on":""}" data-sec="${k}">${k==="all"?ic("filter","i sm"):""}<span class="fl">${SECN[k]}</span>${secOn[k]?`<em class="fcn">${secOn[k]}</em>`:`<svg class="cv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>`}</button>`).join("");
-  if(state.status==="all")$("fbar").insertAdjacentHTML("beforeend",`<button type="button" class="fchip market-chip${state.marketOnly?" on":""}" data-market aria-pressed="${state.marketOnly}">시세 있음</button>`);
   renderFChips();
   const sc=cnt("shop",(i,v)=>(i.shop||"직접 추가")===v);
   {const all=[...new Set(state.items.map(i=>i.shop).filter(Boolean))];const pb=x=>`<button type="button" class="pill" data-v="${esc(x)}" aria-pressed="${state.shop===x}">${esc(x)}<span class="n">${sc(x)}</span></button>`;const used=new Set();let h=`<button type="button" class="pill" data-v="all" aria-pressed="${state.shop==="all"}">전체</button>`;
@@ -4903,19 +4900,19 @@ function savePageHistory(){try{history.replaceState({...history.state,dogamPage:
 savePageHistory();
 const PAGE_Y=new Map(); /* 탭별 스크롤 위치: 도감→일정→도감 해도 보던 자리 유지 */
 function setStatus(s,scoped=false,fromPop=null,scope=null){
-  if(s==="price"){s="all";scope={marketOnly:true,sort:"pop"};if(fromPop)fromPop={...fromPop,status:"all",filters:{...emptyFilter(),...scope}}}
+  if(s==="price"){s="all";scope={sort:"pop"};if(fromPop)fromPop={...fromPop,status:"all",filters:{...emptyFilter(),...scope}}}
   if(s==="mine")s=MINE_LAST||"wish";if(s==="feed")s=FEED_LAST||"events";
   if(!TABS.some(t=>t[0]===s))return;
   const prev=state.status,changed=prev!==s;
-  if(changed)PAGE_Y.set(prev,window.scrollY);
+  if(changed)PAGE_Y.set(prev,{y:window.scrollY,lim:state.limit});
   if((changed||scope)&&!fromPop){if(filterPage(prev))pageFilters.set(prev,filterSnap());savePageHistory()}
   if(fromPop)applyPageFilter(fromPop.filters);
   else if(scope)applyPageFilter(scope);
   else if(changed&&scoped)applyPageFilter(pageFilters.get(s));
   else if(changed&&!filterPage(s))applyPageFilter(null);
-  if(FEED.includes(s))FEED_LAST=s;state.status=s;state.own="all";if(!sortOptions(s).some(t=>t[0]===state.sort))state.sort="rel_new";saveUi();
+  if(FEED.includes(s))FEED_LAST=s;state.status=s;state.own="all";if(!sortOptions(s).some(t=>t[0]===state.sort))state.sort="rel_new";saveUi();const back=changed&&scoped&&!scope&&!fromPop?PAGE_Y.get(s):null;if(back)state.limit=Math.max(state.limit,back.lim||0);
   if((changed||scope)&&!fromPop){try{history.pushState({...history.state,dogamPage:{status:s,filters:filterSnap(),scroll:0}},"")}catch(_){}}
-  render();try{document.querySelector(".main").scrollTo({top:0});window.scrollTo({top:fromPop?fromPop.scroll||0:(changed&&scoped&&!scope?PAGE_Y.get(s)||0:0),behavior:"instant"})}catch(e){}
+  render();try{document.querySelector(".main").scrollTo({top:0});window.scrollTo({top:fromPop?fromPop.scroll||0:(back?back.y:0),behavior:"instant"})}catch(e){}
 }
 const navigateStatus=s=>setStatus(s,true);
 const openCatalogScope=scope=>setStatus("all",false,null,scope);
