@@ -2669,6 +2669,50 @@ body.pxlock{overflow:hidden}
 /* Catalog-only filter chips do not represent the price filters. */
 body:has(.pxpage) #fChips{display:none!important}
 .pxcardprice strong{min-width:0}
+
+/* News: readable, compact update cards; large media view remains available. */
+.nww{max-width:1120px;width:100%;margin:0 auto}
+.nww .nwq.slim{margin:0 0 10px!important;border-radius:14px;gap:8px;padding:10px 12px}
+.nww .nwtabs{margin-top:0!important}
+.nww .nwtabs button,html[data-theme="light"] .nww .nwtabs button[aria-pressed="true"]{height:42px!important;padding:0 13px!important}
+.nwtoolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:10px 0}
+.nww .nwsort,.nwview{display:flex;align-items:center;gap:4px;margin:0!important}
+.nww .nwsort button,.nwview button{height:34px;padding:0 12px;border:1px solid var(--edge);background:#fff;border-radius:9px;font:inherit;font-size:12px;font-weight:650;color:var(--label2);white-space:nowrap}
+.nww .nwsort button[aria-pressed=true],.nwview button[aria-pressed=true]{background:#191f28;color:#fff;border-color:#191f28}
+.nww .nwlist.xtl{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0!important;border:0;border-radius:0;background:transparent;overflow:visible;align-items:stretch}
+.nww .xp{display:block;background:var(--card,#fff);border:1px solid var(--edge);border-radius:14px;padding:12px;min-width:0;overflow:hidden}
+.nww .xp:last-child{border-bottom:1px solid var(--edge)}
+.nww .xbd{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;align-items:start;min-width:0}
+.nww .xhd{grid-column:1/-1;gap:6px;min-width:0;font-size:13px;line-height:1.3;margin:0 0 2px}
+.nww .xhd .xav{width:26px;height:26px;flex:none}
+.nww .xhd .xav span{font-size:12px}
+.nww .xhd b{font-size:13px;flex:0 1 auto}
+.nww .xh{font-size:11px}
+.nww .xwhen{margin-left:auto;color:var(--label2);font-size:11px;flex:none;white-space:nowrap}
+.nww .xtl .nwi{gap:5px;min-width:0}
+.nww .xtl .nwi .nwh{order:-1;margin:0!important;gap:4px;min-height:0;overflow:visible}
+.nww .xtl .nwi .nwh>*{font-size:11px!important;padding:2px 6px!important;border-radius:6px!important}
+.nww .xtl .nwi .nwh .today,.nww .xtl .nwi .nwh .up{background:#191f28!important;color:white!important}
+.nww .xtl .nwi h4{font-size:14px!important;font-weight:700!important;line-height:1.4!important;margin:0!important;-webkit-line-clamp:2!important;overflow-wrap:anywhere}
+.nww .xtl .nwi p{font-size:12.5px!important;line-height:1.45!important;color:var(--label2)!important;-webkit-line-clamp:2!important;overflow-wrap:anywhere}
+.nww .xtl .nwi .nwja{font-size:11px!important;-webkit-line-clamp:1!important}
+.nww[data-nwview="compact"] .xp.hasm .xbd{grid-template-columns:minmax(0,1fr) 112px}
+.nww[data-nwview="compact"] .xp.hasm .xmedia{grid-column:2;grid-row:2;align-self:start;margin:0;width:100%}
+.nww[data-nwview="compact"] .xtrack{display:block;overflow:hidden;border-radius:10px}
+.nww[data-nwview="compact"] .xm{display:block;width:100%;aspect-ratio:1;max-height:112px;border-radius:10px}
+.nww[data-nwview="compact"] .xm:not(:first-child){display:none}
+.nww[data-nwview="compact"] .xm img{object-fit:contain;background:#f6f7f8}
+.nww[data-nwview="compact"] .xcnt{top:auto;bottom:5px;right:5px;font-size:10px;padding:2px 5px}
+.nww[data-nwview="media"] .xmedia{grid-column:1/-1;margin:2px 0 0}
+.nww[data-nwview="media"] .xtl .nwi h4{-webkit-line-clamp:4!important}
+.nww[data-nwview="media"] .xtl .nwi p{-webkit-line-clamp:5!important}
+.nww[data-nwview="media"] .xm img{object-fit:contain}
+.nww .nwi.mg .nwml{flex-wrap:wrap}
+.nww .nwi.mg .nwml button{height:34px;font-size:12px;min-width:90px}
+.nww .xtl .evnone{grid-column:1/-1}
+@media(max-width:899px){.nww .nwlist.xtl{grid-template-columns:minmax(0,1fr);gap:8px}.nww .xp{padding:11px}}
+@media(max-width:480px){.nww .xhandle{display:none}.nww[data-nwview="compact"] .xp.hasm .xbd{grid-template-columns:minmax(0,1fr) 96px;gap:8px}.nww[data-nwview="compact"] .xm{max-height:96px}.nww .nwtoolbar{gap:6px}.nww .nwsort button,.nwview button{padding:0 9px}.nww .nwq.slim{padding:8px 10px}}
+
 /* Mobile: one safe-area-aware content gutter and five evenly spaced navigation items. */
 @media (max-width:899px){
   html body{padding-left:0!important;padding-right:0!important}
@@ -3359,8 +3403,10 @@ const chgTag=v=>v==null?"":`<i class="pxc ${v>0?"up":v<0?"dn":""}">${v>0?"▲":v
 const dShort=d=>d?String(d).slice(5).replace("-","."):"";
 const saleText=x=>x?.latest?(x.latest.price!=null?`¥${fmt(x.latest.price)}`:`¥${fmt(x.latest.low)}~¥${fmt(x.latest.high)}`):"—";
 const saleWon=x=>x?.latest?(x.latest.price!=null?`${fmt(x.latest.price*RATES.JPY)}원`:`${fmt(x.latest.low*RATES.JPY)}~${fmt(x.latest.high*RATES.JPY)}원`):"—";
-const saleTitle=x=>x?.latest?`${x.latest.date} ${x.latest.estimated?"판매일 추정(매물 마지막 수정일 기준)":"판매 완료일"}${x.latest.ambiguous?" · 같은 날 거래 순서 미확인, 확인된 가격 범위":""}`:"판매 완료 기록 없음";
-const pxCard=i=>{const x=PX(i);if(!x?.latest)return "";return `<span class="mrow"><span class="mp" title="${esc(saleTitle(x))}">최근 거래 ${saleText(x)}</span><small class="mpm">${esc(dShort(x.latest.date))}${x.latest.ambiguous?" · 당일 범위":""}</small></span>`};
+const saleDateShort=s=>{if(!s?.date)return "";const a=s.dateFrom,b=s.dateTo;if(s.relative&&a&&b&&a!==b)return dShort(a)+"~"+(a.slice(0,7)===b.slice(0,7)?b.slice(8):dShort(b));return dShort(s.date)};
+const saleDateFull=s=>s?.relative&&s.dateFrom&&s.dateTo?`${s.dateFrom} ~ ${s.dateTo} (매물 갱신일 추정)`:s?.date?`${s.date}${s.estimated?" (판매일 추정)":""}`:"거래일 미확인";
+const saleTitle=x=>x?.latest?`${saleDateFull(x.latest)}${x.latest.estimated?" · 정확한 판매일은 공개되지 않음":""}${x.latest.ambiguous?" · 확인된 가격 범위":""}`:"판매 완료 기록 없음";
+const pxCard=i=>{const x=PX(i);if(!x?.latest)return "";return `<span class="mrow"><span class="mp" title="${esc(saleTitle(x))}">최근 거래 ${saleText(x)}</span><small class="mpm">${esc(saleDateShort(x.latest))}${x.latest.estimated?" 추정":""}${x.latest.ambiguous?" · 범위":""}</small></span>`};
 const soldOut=i=>i.available===false&&!i.upcoming;
 /* 시세가 정가보다 말이 안 되게 높으면(다른 상품·묶음 판매가 섞인 것) 숨김: 싼 상품(¥1,000 이하)은 3배, 나머지는 10배까지 */
 const mktOdd=i=>{const m=MKT[i.id];if(!m||i.currency!=="JPY"||!(+i.price>0))return false;const r=m.p/i.price;return r>(+i.price<=1000?3:10)};
@@ -3893,7 +3939,7 @@ const NWTAG={order:"예약·수주",stock:"입고",kuji:"쿠지",gacha:"가챠",
 const nwTags=p=>{if(Array.isArray(p.g))return p.g;const k=p.k||"";return /경품/.test(k)?["prize"]:/쿠지/.test(k)?["kuji"]:/가챠/.test(k)?["gacha"]:/입고/.test(k)?["stock"]:/예약|수주/.test(k)?["order"]:/게임/.test(k)?["game"]:/교환|불량/.test(k)?["notice"]:/콜라보|이벤트|팝업|오픈|캠페인|특전/.test(k)?["event"]:[]};
 /* 날짜 이름 통일: 발매 / 예약 시작 / 수주 시작 / 입고 / 오픈 / 마감 / 까지 */
 const nwW=w=>{w=w||"";return /까지|종료/.test(w)?"까지":/마감/.test(w)?"마감":/수주/.test(w)?"수주 시작":/예약/.test(w)?"예약 시작":/입고/.test(w)?"입고":/오픈|개장|개최|시작/.test(w)?"오픈":"발매"};
-let NWSORT="soon";try{NWSORT=localStorage.getItem("nwSort")||"soon"}catch(e){}
+let NWSORT="soon",NWVIEW="compact";try{NWSORT=localStorage.getItem("nwSort")||"soon";NWVIEW=localStorage.getItem("nwView")==="media"?"media":"compact"}catch(e){}
 /* 같은 상품이 공식 사이트 자동 소식과 트윗 소식에 둘 다 있으면 트윗 쪽만 */
 const nwNorm=t=>String(t||"").replace(/【[^】]*】|[\s　・･/／&＆×()（）「」『』!！?？~～\-ー—.,、。]|ちいかわ|チイカワ/g,"").toLowerCase();
 const nwDup=t=>{const n=nwNorm(t);if(n.length<4)return false;return ((window.DOGAM_SOCIAL||{}).posts||[]).some(p=>{const a=nwNorm(p.tj);return a.length>=4&&(a===n||a.includes(n)||n.includes(a))})};
@@ -3953,7 +3999,7 @@ function xwrap(e,html){const w=xwho(e);const chi=/치이카와|ちいかわ|chii
   if(!M.length){const m=html.match(/<div class="nwimg[^"]*"><img src="([^"]+)"/);if(m)M=[m[1].replace(/&amp;/g,"&")]}
   let mh="";if(M.length){const k=XM.push(M)-1;
     mh=`<div class="xmedia${M.length>1?" multi":""}" data-xm="${k}"><div class="xtrack">${M.map((u,i)=>`<button type="button" class="xm" data-xv="${i}" aria-label="사진 ${i+1} 크게 보기"><img src="${esc(/pbs\.twimg\.com/.test(u)?twImg(u,"medium"):u)}" alt="" loading="lazy" onerror="this.parentNode.classList.add('bad')"></button>`).join("")}</div>${M.length>1?`<span class="xcnt">1/${M.length}</span>`:""}</div>`}
-  return `<article class="xp${M.length?" hasm":""}"><div class="xav">${av}</div><div class="xbd"><div class="xhd"><b>${esc(w.n)}</b>${badge}<span class="xh">${w.h?esc(w.h)+" · ":""}${xago(e.d)}</span></div>${html}${mh}</div></article>`}
+  return `<article class="xp${M.length?" hasm":""}"><div class="xbd"><div class="xhd"><div class="xav">${av}</div><b>${esc(w.n)}</b>${badge}${w.h?`<span class="xh xhandle">${esc(w.h)}</span>`:""}<time class="xwhen">${xago(e.d)}</time></div>${html}${mh}</div></article>`}
 var XM=[];
 document.addEventListener("click",e=>{const b=e.target.closest(".xmedia [data-xv]");if(!b)return;e.preventDefault();e.stopPropagation();if(b.classList.contains("bad"))return;
   const L=XM[+b.closest("[data-xm]").dataset.xm]||[];openViewer(L,+b.dataset.xv)},true);
@@ -3986,10 +4032,10 @@ function renderNews(){
   window.__nwDirFull=()=>`<div class="nwq inpop"><div class="nwqh"><b>공식 바로가기</b><div class="nwqk">${[["x","X 계정"],["site","공식 사이트"]].map(([k,l])=>`<button type="button" data-nwk="${k}" aria-pressed="${NWDIR.k===k}">${l}</button>`).join("")}</div></div>
     <div class="nwqg">${groups.map((g,i)=>`<button type="button" data-nwg="${i}" aria-pressed="${i===gi}">${esc(g.g)}<span>${g.list.length}</span></button>`).join("")}</div>
     <div class="nwqp">${cur.list.map(x=>`<a href="${esc(x.u)}" target="_blank" rel="noopener" title="${esc(x.note||x.sub)}"><b>${esc(x.n)}</b><small>${esc(x.sub)}</small>${x.au?`<i class="auto">자동</i>`:""}</a>`).join("")}</div></div>`;
-  return `<div class="nww">
+  return `<div class="nww" data-nwview="${NWVIEW}">
     ${dirH}
     <div class="nwtabs">${NWCAT.filter(([k])=>k==="all"||k===NWC||cnt(k)).map(([k,l])=>`<button type="button" data-nwc="${k}" aria-pressed="${NWC===k}">${l}<span>${cnt(k)}</span></button>`).join("")}</div>
-    <div class="nwsort"><span>정렬</span>${[["soon","일정 가까운 순"],["recent","최근 올라온 순"]].map(([k,l])=>`<button type="button" data-nwsort="${k}" aria-pressed="${NWSORT===k}">${l}</button>`).join("")}</div>
+    <div class="nwtoolbar"><div class="nwsort" role="group" aria-label="소식 정렬">${[["soon","일정순"],["recent","최신순"]].map(([k,l])=>`<button type="button" data-nwsort="${k}" aria-pressed="${NWSORT===k}">${l}</button>`).join("")}</div><div class="nwview" role="group" aria-label="소식 보기">${[["compact","간단히"],["media","사진 크게"]].map(([k,l])=>`<button type="button" data-nwview="${k}" aria-pressed="${NWVIEW===k}">${l}</button>`).join("")}</div></div>
     ${NWC==="manga"?`<section class="nwq slim"><b>만화 보러가기</b><div class="nwqfav">${[["나가노 원본 (공식)","https://x.com/ngnchiikawa/media","𝕏"],["한국어 번역 · 신책방","https://x.com/lwlwlwchj/media","𝕏"],["지난 만화 아카이브","https://chiikawa.itblog.jp/ko/","🔗"]].map(([n,u,t])=>`<a href="${esc(u)}" target="_blank" rel="noopener"><i>${t}</i>${esc(n)}</a>`).join("")}</div></section>`:""}
     <div class="nwlist xtl">${(XM=[],list.map(e=>xwrap(e,card(e))).join(""))||`<p class="evnone">${NWC==="manga"?"아직 정리된 연재가 없어요 · 위 링크에서 최신 만화를 볼 수 있어요":"일주일 안에 올라온 소식이 없어요"}</p>`}</div>
     <p class="evfoot">${NWSORT==="recent"?"최근 올라온 순":"다가오는 발매·마감이 가까운 순으로 먼저, 지난 소식은 최근 순"} · 최근 일주일 소식과 발매 예정만 · 공식 = 공식 계정·공식 사이트, 정보 계정 = 공식 자료를 정리한 팬 계정 · 매일 자동 갱신${((window.DOGAM_DATA||{}).feed||{}).at?` (${(window.DOGAM_DATA||{}).feed.at})`:""}</p></div>`;
@@ -3997,7 +4043,7 @@ function renderNews(){
 /* 옆으로 넘기는 분류 줄: 다시 그려도 스크롤 위치 유지 + 고른 버튼이 보이게 */
 function keepChipScroll(fn){const sel=".nwtabs,.nwqfav,.nwqg,.evtabs";const pos=[...document.querySelectorAll(sel)].map(el=>el.scrollLeft);const y=scrollY;fn();window.scrollTo(0,y);
   document.querySelectorAll(sel).forEach((el,i)=>{if(pos[i]!=null)el.scrollLeft=pos[i];const on=el.querySelector('[aria-pressed="true"]');if(on){const l=on.offsetLeft-el.offsetLeft,r=l+on.offsetWidth;if(l<el.scrollLeft+8||r>el.scrollLeft+el.clientWidth-8)el.scrollTo({left:Math.max(0,l-el.clientWidth/2+on.offsetWidth/2),behavior:"smooth"})}})}
-document.addEventListener("click",e=>{const so=e.target.closest("[data-nwsort]");if(so){NWSORT=so.dataset.nwsort;try{localStorage.setItem("nwSort",NWSORT)}catch(_){}keepChipScroll(render);return}
+document.addEventListener("click",e=>{const v=e.target.closest("button[data-nwview]");if(v){NWVIEW=v.dataset.nwview;try{localStorage.setItem("nwView",NWVIEW)}catch(_){}keepChipScroll(render);return}const so=e.target.closest("[data-nwsort]");if(so){NWSORT=so.dataset.nwsort;try{localStorage.setItem("nwSort",NWSORT)}catch(_){}keepChipScroll(render);return}
   const b=e.target.closest("[data-nwc]");if(b){NWC=b.dataset.nwc;keepChipScroll(render);return}
   const k=e.target.closest("[data-nwk]"),g=e.target.closest("[data-nwg]");if(k||g){const pg=document.querySelector("#dirModal .nwqg"),sl=pg?pg.scrollLeft:0;if(k){NWDIR.k=k.dataset.nwk;NWDIR.g=0}else NWDIR.g=+g.dataset.nwg;const y=scrollY;render();window.scrollTo(0,y);openDir();const ng=document.querySelector("#dirModal .nwqg");if(ng&&g)ng.scrollLeft=sl;return}
   if(e.target.closest("[data-nwall]")){openDir();return}
@@ -4470,16 +4516,18 @@ function pxDialog(){let d=document.getElementById("pxDialog");if(d)return d;
 const pxDisplay=p=>p?.latest?p:p?.observed?{...p,latest:p.observed}:p;
 function openPriceDetail(id,button){
   const i=state.items.find(x=>x.id===id),p=pxDisplay(PRICE[id]);if(!i||!p?.latest)return;
+  const relative=p.relativeSales||[],relativeUrls=new Set(relative.map(r=>r.url)),observed=(p.observed?.sources||[]).filter(r=>!relativeUrls.has(r.url));
   const s=(PSER()[id]||[]).filter(x=>Array.isArray(x)&&Number.isFinite(+x[1])&&Number.isFinite(Date.parse(x[0]+"T00:00:00Z"))).sort((a,b)=>a[0].localeCompare(b[0])),rj=retailJpy(i),d=pxDialog();
   if(!d.open){PXRETURN=button;PXSEQ=PXORDER.slice();if(!PXSEQ.includes(id))PXSEQ=[id]}
   PXACTIVE=id;
   const pi=PXSEQ.indexOf(id);
   d.innerHTML=`<div class="pxdshell"><header class="pxdhead"><div><p>시세 상세</p><h2 id="pxDialogTitle">${esc(i.name)}</h2></div><button type="button" class="pxdclose" data-pxclose aria-label="닫기" autofocus>×</button></header>
-  <div class="pxdcontent"><section class="pxdsummary"><span class="pxdphoto">${imgHtml(i)}</span><div class="pxdvalue"><span>${p.latest.undated?"판매 완료 확인가":"최근 판매 완료 가격"}</span><strong>${saleText(p)}</strong><small>약 ${saleWon(p)} · ${p.latest.undated?"거래일 미확인":esc(p.latest.date||"거래일 미확인")}${p.latest.ambiguous?(p.latest.undated?" (확인 범위)":" (당일 가격 범위)"):""}</small></div><div class="pxdstat"><span>공식 정가</span><b>${rj?"¥"+fmt(rj):"—"}</b><small>${rj?"일본 판매가":"정가 미확인 또는 비매품"}</small></div></section>
+  <div class="pxdcontent"><section class="pxdsummary"><span class="pxdphoto">${imgHtml(i)}</span><div class="pxdvalue"><span>${p.latest.undated?"판매 완료 확인가":"최근 판매 완료 가격"}</span><strong>${saleText(p)}</strong><small>약 ${saleWon(p)} · ${esc(saleDateFull(p.latest))}${p.latest.ambiguous?" (확인 범위)":""}</small></div><div class="pxdstat"><span>공식 정가</span><b>${rj?"¥"+fmt(rj):"—"}</b><small>${rj?"일본 판매가":"정가 미확인 또는 비매품"}</small></div></section>
   <section class="pxdchart"><div class="pxdsection"><h3>주별 시세 추이</h3><span class="pxdlegend"><i></i> 주별 중앙값${rj?`<i class="retail"></i> 정가 ¥${fmt(rj)}`:""}</span></div>
   ${s.length?`<div class="pxdplot">${chartSvg(s,rj)}</div><p class="pxnote">${s.length===1?"현재 확인된 거래 주가 1주라 점으로 표시했어요. ":""}거래가 없는 주는 건너뛰며, 위 최근 거래가와는 별도의 통계입니다.</p>
   <div class="pxdtablewrap"><table class="pxdtable"><thead><tr><th scope="col">거래 주</th><th scope="col">중앙값</th><th scope="col">판매 건수</th></tr></thead><tbody>${s.slice().reverse().map(x=>`<tr><td>${esc(x[0].replace(/-/g,"."))}주</td><td>¥${fmt(x[1])}</td><td>${fmt(x[2])}건</td></tr>`).join("")}</tbody></table></div>`:`<p class="pxwait">거래일이 있는 판매 기록이 아직 부족해요.</p>`}</section>
-  ${p.observed?.sources?.length?`<section class="pxdobserved"><div class="pxdsection"><h3>직접 확인한 판매 완료 매물</h3><span>${fmt(p.observed.count)}건</span></div><p class="pxnote">거래일 미확인 · ${esc(p.observed.checkedAt)} 조회. 최신가·주별 추이·거래량에 포함하지 않습니다.</p><div class="pxdsources">${p.observed.sources.map((v,j)=>`<a href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener"><span>매물 ${j+1}</span><b>¥${fmt(v.price)}</b>${ic("go","i sm")}</a>`).join("")}</div></section>`:""}
+  ${relative.length?`<section class="pxdobserved"><div class="pxdsection"><h3>판매 완료 매물 · 갱신일 추정</h3><span>${fmt(relative.length)}건</span></div><p class="pxnote">메루카리 공개 상대시간(${esc(relative[0].checkedAt)} 조회) 기준. 실제 결제일은 미확인으로, 그래프·거래량에는 사용하지 않습니다.</p><div class="pxdsources">${relative.map(v=>`<a href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener"><span>${esc(saleDateShort({...v,relative:true,date:v.dateTo}))} 추정</span><b>¥${fmt(v.price)}</b>${ic("go","i sm")}</a>`).join("")}</div></section>`:""}
+  ${observed.length?`<section class="pxdobserved"><div class="pxdsection"><h3>거래일 미확인 판매 완료 매물</h3><span>${fmt(observed.length)}건</span></div><p class="pxnote">${esc(p.observed.checkedAt)} 조회. 최신가·주별 추이·거래량에 포함하지 않습니다.</p><div class="pxdsources">${observed.map((v,j)=>`<a href="${esc(safeUrl(v.url))}" target="_blank" rel="noopener"><span>매물 ${j+1}</span><b>¥${fmt(v.price)}</b>${ic("go","i sm")}</a>`).join("")}</div></section>`:""}
   <div class="pxdbtns"><button type="button" class="plain-btn" data-pxinfo="${esc(i.id)}">상품 정보</button>${p.link&&p.link.sold&&mqOf(i)?`<a class="plain-btn" href="${esc(p.link.sold+encodeURIComponent(mqOf(i)))}" target="_blank" rel="noopener">메루카리 판매 완료 매물 ${ic("go","i sm")}</a>`:""}</div></div>
   <footer class="pxdnav" aria-label="상품 이동"><button type="button" data-pxnav="-1" ${pi<=0?"disabled":""}><svg class="pxdchevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg><span class="pxdnavlabel">이전 상품</span></button><span class="pxdposition" aria-live="polite">${fmt(pi+1)} / ${fmt(PXSEQ.length)}</span><button type="button" data-pxnav="1" ${pi<0||pi>=PXSEQ.length-1?"disabled":""}><span class="pxdnavlabel">다음 상품</span><svg class="pxdchevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button></footer></div>`;
   if(!d.open){d.showModal();document.body.classList.add("pxlock")}d.querySelector(".pxdcontent").scrollTop=0;
@@ -4518,7 +4566,7 @@ function pxRowsHtml(){
       <span class="pxcardphoto">${imgHtml(i)}</span>
       <span class="pxcardbody"><b class="pxcardname">${esc(i.name)}</b>
       <span class="pxcardprice"><strong>${saleText(p).replace("~","~<wbr>")}</strong>${p.latest.ambiguous?"":sparkSvg(s)}</span><small class="pxcardwon">약 ${saleWon(p)}</small>
-      <span class="pxcardmeta"><span>${p.latest.undated?"거래일 미확인 · 확인가":`${esc(dShort(p.latest.date))} 거래${p.latest.ambiguous?" · 당일 범위":""}`}</span>${count>0?`<span>${fmt(count)}건/30일</span>`:""}</span>
+      <span class="pxcardmeta"><span>${p.latest.undated?"거래일 미확인 · 확인가":`${esc(saleDateShort(p.latest))} ${p.latest.relative?"갱신 추정":p.latest.estimated?"거래 추정":"거래"}${p.latest.ambiguous?" · 범위":""}`}</span>${count>0?`<span>${fmt(count)}건/30일</span>`:""}</span>
       ${rj?`<span class="pxcardretail">정가 ¥${fmt(rj)}</span>`:""}</span></button>`
   }).join("")}</div>`+(a.length>PXLIM?`<button type="button" class="plain-btn pxmore" data-pxmore="1">더 보기 (${fmt(Math.min(PXLIM,a.length))} / ${fmt(a.length)})</button>`:"")
 }
