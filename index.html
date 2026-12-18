@@ -3889,7 +3889,7 @@ const kindOf=it=>it.kind&&KINDS.includes(it.kind)?it.kind:catOf(it);
 /* ===== 분류 (서로 독립): 상품 유형 · 획득 방식 · 판매 지역 · 한정 · 컬렉션 (+ 시리즈·캐릭터·판매처·색)
    예전 kind 한 칸(마스코트·가챠·한국 한정·지역 플레이트…가 섞여 있던 것)에서 계산만 함 — 데이터·상품 ID·저장된 기록은 그대로 */
 const shopRaw=i=>i.shop0||i.shop||"";
-const acqOf=i=>{const k=i.kind,s=shopRaw(i);if(i.acquisition==="특전"||k==="특전"||/특전/.test(s))return "특전";if(i.acquisition==="쿠지"||/쿠지/.test(s))return "쿠지";if(k==="가챠"||s==="가챠")return "가챠";if(k==="경품"||/경품/.test(s))return "경품";return "일반 판매"};
+const acqOf=i=>{const k=i.kind,s=shopRaw(i);if(["특전","쿠지","가챠","경품","일반 판매"].includes(i.acquisition))return i.acquisition;if(k==="특전"||/특전/.test(s))return "특전";if(/쿠지/.test(s))return "쿠지";if(s==="반다이 식완")return "일반 판매";if(k==="가챠"||s==="가챠")return "가챠";if(k==="경품"||/경품/.test(s))return "경품";return "일반 판매"};
 const regionOf=i=>{const k=i.kind,s=shopRaw(i);for(const c of ["한국","중국","대만","홍콩"])if(k===c+" 한정")return c;for(const c of ["홍콩","대만","한국","중국"])if(s.includes(c))return c;if(/대원/.test(s))return "한국";if(/티몰|미니소/.test(s))return "중국";return {KRW:"한국",CNY:"중국",TWD:"대만",HKD:"홍콩"}[i.currency]||"일본"};
 const limitOf=i=>{const k=i.kind,s=shopRaw(i);if(k==="지역 한정"||k==="지역 플레이트"||s==="일본 지역 한정")return "일본 지역 한정";for(const c of ["한국","중국","대만","홍콩"])if(k===c+" 한정"||s===c+" 한정")return c+" 한정";return ""};
 const collOf=i=>i.kind==="지역 플레이트"||/지역 플레이트|ご当地プレート/.test((i.name||"")+(i.nameJa||""))?"지역 플레이트":"";
@@ -4198,15 +4198,64 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-hmore]");i
   if(k==="fav"){const fav=favChar();if(fav)scope.char=fav}
   openCatalogScope(scope)});
 let VISC=null;const GK=new WeakMap();
+const familyCmp=new Intl.Collator("ko",{numeric:true,sensitivity:"base"}).compare;
+const FAMILY_KO=[...new Set(CHN.concat(["후루혼야","쿠리만주","장수풍뎅이","검은 별"]))].sort((a,b)=>b.length-a.length);
+const FAMILY_JA=["ちいかわ","ハチワレ","うさぎ","モモンガ","くりまんじゅう","シーサー","ラッコ","古本屋","カニ","あのこ","デカつよ","キメラ","カブトムシ","鎧さん","ゴブリン","むちゃうマン","オデ","セイレーン","島二郎","ヒトハ","フタバ"];
+// Group same design, not an entire collection: preserve generation numbers and distinct product types.
+function catalogFamily(i){
+  if(GK.has(i))return GK.get(i);
+  const id=String(i.id||""),name=String(i.name||""),ja=String(i.nameJa||"");
+  const split=id.match(/^(.*?)~[pc]\d+$/);
+  const explicit=i.lineupId||split?.[1]||"";
+  const anymy=/^kuji-anymy-2026-/.test(id)||(/2026\s*에니마이\s*쿠지/.test(name)&&acqOf(i)==="쿠지");
+  let key=explicit?"explicit:"+explicit:"";
+  if(!key){
+    const japanese=!anymy&&/[ぁ-ヿ一-龯]/.test(ja);
+    let n=(japanese?ja:name).normalize("NFKC").toLowerCase();
+    // For numbered AnyMy prizes, the number identifies a variant, not a different product design.
+    if(anymy)n=n.replace(/\b\d+\s*번(?=\s|$)/g,"");
+    const chars=japanese?FAMILY_JA:FAMILY_KO;
+    n=n.replace(/\(([^()]*)\)/g,(m,v)=>chars.some(c=>v.includes(c.toLowerCase()))?" ":m);
+    for(const c of chars){const v=c.toLowerCase();n=n.split(v).join(" ")}
+    n=n.replace(/[()[\]【】「」『』\s·・,，\-‐–—~!！?？]/g,"");
+    if(n.length>=3)key=[shopRaw(i),acqOf(i),seriesOf(i),typeOf(i),n].join("|");
+    else key="id:"+id;
+  }
+  GK.set(i,key);return key;
+}
+function catalogReleaseOrder(a,today,newest=true){
+  const co=i=>{const k=CHARS.indexOf(i.character);return k<0?99:k};
+  const date=i=>{const d=i.officialRelease||relFull(i)||(acqOf(i)==="쿠지"&&/^20\d{2}$/.test(i.releaseYear||"")?i.releaseYear:"");return d||""};
+  const exact=new Map();
+  for(const i of a){const d=date(i);if(d&&!relEst(i)){const k=catalogFamily(i),old=exact.get(k);if(old===undefined)exact.set(k,d);else if(old!==d)exact.set(k,null)}}
+  const meta=new Map(),groups=new Map();
+  for(const i of a){
+    const k=catalogFamily(i),orig=date(i),known=exact.get(k);
+    // Only a single unambiguous sibling date can anchor an undated/estimated variant. Do not rewrite dates.
+    const d=(!orig||relEst(i))&&known?known:orig;
+    const future=!!d&&d>today,up=future?1:i.upcoming&&i.available===false&&!d?2:0;
+    const bucket=[up,d,k].join("\0");
+    let g=groups.get(bucket);
+    if(!g){g={d,up,key:k,label:String(i.name||""),items:[]};groups.set(bucket,g)}
+    const label=String(i.name||"");if(familyCmp(label,g.label)<0)g.label=label;
+    g.items.push(i);meta.set(i,g);
+  }
+  const gc=(x,y)=>{
+    if(newest){
+      if(x.up!==y.up)return x.up?y.up?x.up-y.up:-1:1;
+      if(x.up===1&&x.d!==y.d)return x.d.localeCompare(y.d);
+      if(x.d!==y.d)return y.d.localeCompare(x.d);
+    }else if(x.d!==y.d)return (x.d||"9999").localeCompare(y.d||"9999");
+    return familyCmp(x.label,y.label)||familyCmp(x.key,y.key);
+  };
+  const mc=(x,y)=>co(x)-co(y)||familyCmp(x.name||"",y.name||"")||familyCmp(String(x.id),String(y.id));
+  return {compare:(x,y)=>gc(meta.get(x),meta.get(y))||mc(x,y),groups};
+}
 function visible(){if(VISC&&INR)return VISC;state.own="all";if(!sortOptions(state.status).some(t=>t[0]===state.sort))state.sort="rel_new";
   const a=state.items.filter(i=>match(i));const s=state.sort;
-  const TODAY_S=(()=>{const d=new Date(Date.now()+9*36e5);return d.toISOString().slice(0,10).replace(/-/g,".")})();
-  const rel=(i,d)=>{const r=relFull(i)||(acqOf(i)==="쿠지"&&/^20\d{2}$/.test(i.releaseYear||"")?i.releaseYear:"");return (!r||r>TODAY_S)?(d?"0000":"9999"):r};   // 첫 발매일 기준 (재입고 날짜는 정렬에 안 씀)
-  const gk=i=>{let g=GK.get(i);if(g===undefined){let n=(i.name||"").replace(/[（(][^（()）]*[）)]\s*$/,"").replace(/[（(][^（()）]*[）)]\s*$/,"");CHN.forEach(c=>{n=n.split(c).join("")});g=n.replace(/[\s·・]/g,"")||"~";GK.set(i,g)}return g};const co=i=>{const k=CHARS.indexOf(i.character);return k<0?99:k};
-  const upk=i=>i.upcoming&&i.available===false?(relFull(i)&&relFull(i)>TODAY_S?1:2):0;   // 출시 예정: 날짜 있는 것(가까운 순) → 미정
-  const upc=(x,y)=>{const a=upk(x),b=upk(y);if(a||b){if(!a)return 1;if(!b)return -1;return a-b||(a===1?relFull(x).localeCompare(relFull(y)):0)}return 0};
-  const tb=(x,y)=>rel(y,1).localeCompare(rel(x,1))||gk(x).localeCompare(gk(y))||(co(x)-co(y))||String(x.id).localeCompare(String(y.id));
-  a.sort((x,y)=>s==="rec"?(recScore(y)-recScore(x))||tb(x,y):s==="rel_new"?upc(x,y)||rel(y,1).localeCompare(rel(x,1))||tb(x,y):s==="rel_old"?rel(x,0).localeCompare(rel(y,0))||tb(x,y):s==="pop"?(volOf(y)-volOf(x))||tb(x,y):s==="prem"?(premOf(y)-premOf(x))||(volOf(y)-volOf(x))||tb(x,y):s==="price"?(pz(y)-pz(x))||tb(x,y):s==="cheap"?(pz(x,1)-pz(y,1))||tb(x,y):((nk(y)-nk(x)))||tb(x,y));
+  const TODAY_S=new Date(Date.now()+9*36e5).toISOString().slice(0,10).replace(/-/g,".");
+  const tb=catalogReleaseOrder(a,TODAY_S,s!=="rel_old").compare;
+  a.sort((x,y)=>s==="rec"?(recScore(y)-recScore(x))||tb(x,y):s==="rel_new"||s==="rel_old"?tb(x,y):s==="pop"?(volOf(y)-volOf(x))||tb(x,y):s==="prem"?(premOf(y)-premOf(x))||(volOf(y)-volOf(x))||tb(x,y):s==="price"?(pz(y)-pz(x))||tb(x,y):s==="cheap"?(pz(x,1)-pz(y,1))||tb(x,y):((nk(y)-nk(x)))||tb(x,y));
   if(INR)VISC=a;return a;
 }
 
@@ -4263,7 +4312,7 @@ function clearFilters(){state.mf=mfClean({});Object.assign(state,{cat:"all",seri
 function renderFilters(){applyAccent();
   const BASE={};const cnt=(key,fn)=>{const base=BASE[key]||(BASE[key]=state.items.filter(i=>match(i,key)));const memo=new Map();return v=>{if(v==="all")return base.length;if(!memo.has(v))memo.set(v,base.reduce((n,i)=>n+(fn(i,v)?1:0),0));return memo.get(v)}};
   const cc=cnt("mf:type",(i,v)=>typeOf(i)===v);
-  const cats=["all"].concat(CATS).filter(v=>v==="all"||cc(v)||state.mf.type.includes(v));
+  const cats=["all",...CATS]; // 유형 탭을 숨기지 않아 다른 유형으로 바로 이동할 수 있게
   const tOn=v=>v==="all"?!state.mf.type.length:state.mf.type.length===1&&state.mf.type[0]===v;
   {$("ownSeg").hidden=true;state.own="all"}
   $("kindRow").innerHTML=cats.map(v=>`<button type="button" class="kchip" data-v="${esc(v)}" aria-pressed="${tOn(v)}">${v==="all"?"전체":esc(v)}<span class="n">${cc(v)}</span></button>`).join("");
