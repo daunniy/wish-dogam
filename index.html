@@ -3223,6 +3223,11 @@ html body .nww[data-nwview="compact"] .xnav.xp-next{right:3px}
 /* Keep filter controls clean; multi-select lives in the filter sheet. */
 html body #fChips .afc.rs,html body #fOverlay #fReset{text-decoration:none!important}
 html body #fOverlay .pill .pc{display:none!important}
+/* Do not show keyboard focus outlines or text carets after mouse/touch clicks. */
+html[data-dogam-input="pointer"] body :is(button,a,[role="button"],[tabindex]):focus:not(input):not(textarea):not(select):not([contenteditable="true"]){outline:none!important;outline-offset:0!important}
+html body #list .grid .card{caret-color:transparent;user-select:none;-webkit-user-select:none}
+html body #list .grid .card *{caret-color:transparent}
+
 </style>
 </head>
 <body>
@@ -3885,6 +3890,9 @@ function applyKind(v){state.cat="all";if(!v||v==="all")return;
   else if(/한정$/.test(v))state.mf.limit=[v]}
 if(state.cat!=="all"){applyKind(state.cat)}
 const mfToggle=(f,v)=>{if(v==="all"){state.mf[f]=[];return}const a=state.mf[f];state.mf[f]=a.includes(v)?a.filter(x=>x!==v):a.concat(v)};
+// Pointer and keyboard focus are styled separately; keep keyboard navigation accessible.
+document.addEventListener("pointerdown",()=>{document.documentElement.dataset.dogamInput="pointer"},true);
+document.addEventListener("keydown",e=>{if(e.key==="Tab"||e.key.startsWith("Arrow"))document.documentElement.dataset.dogamInput="keyboard"},true);
 // Top category tabs replace the product-type selection; only the filter sheet supports multiple types.
 function selectType(v){if(v!=="all"&&!CATS.includes(v))return;state.cat="all";state.mf.type=v==="all"?[]:[v]}
 /* 화면에 보이는 캐릭터 이름 (저장 값은 그대로 '모두 함께') */
