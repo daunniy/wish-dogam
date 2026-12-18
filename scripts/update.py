@@ -1168,12 +1168,17 @@ def bundle():
         official_preorder_dates(i)
         for k in ("name","nameJa"):
             if i.get(k): i[k]=clean_pre(i[k])
+    from kuji_catalog import normalize_kuji, merge_verified_kuji
+    nkuji=0
     for i in c["items"]+ex:
+        if normalize_kuji(i): nkuji+=1
+        else: i["series"]=official_series(i)   # 일반 굿즈: 공식 시리즈
         i["kind"]=kind_of(i,tt)
-        i["series"]=official_series(i)   # 시리즈는 치이카와샵 공식 시리즈만
         if _is_bonus(i):
             i.update(acquisition="특전",price=0,noPrice=True,priceEst=False)
             i.pop("estKind",None)
+    print("KUJI_CLASSIFIED",nkuji)
+    merge_verified_kuji(c["items"], ex, load("kuji_catalog.json", []))
     apply_verified_lineups(c["items"], ex, load("verified_lineups.json", []))
     try: RK=build_rank(c["items"]+ex)
     except Exception as e: print("일일 순위 실패",e);RK=None
