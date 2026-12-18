@@ -990,7 +990,7 @@ KIND_TOB={"mascot":"마스코트","plush":"누이","prize":"경품","gacha":"가
     "kr":"한국 한정","cn":"중국 한정","tw":"대만 한정","hk":"홍콩 한정"}
 KIND_SHOP={"한국 한정":"한국 한정","대원샵":"한국 한정","대원미디어 (네이버)":"한국 한정","중국 한정":"중국 한정","티몰 공식몰":"중국 한정",
     "미니소 (중국)":"중국 한정","미니소":"중국 한정","대만 한정":"대만 한정","홍콩 한정":"홍콩 한정","경품(프라이즈)":"경품","이치방쿠지·쿠지":"경품",
-    "가챠":"가챠","반다이 식완":"가챠","특전":"특전","특전(비매품)":"특전","영화관 입장 특전":"특전"}
+    "가챠":"가챠","특전":"특전","특전(비매품)":"특전","영화관 입장 특전":"특전"}
 KIND_CAT={"인형·마스코트":"마스코트","누이·인형":"누이","키링·뱃지":"키링","생활·잡화":"생활","의류·가방":"의류"}
 PRE_JA=re.compile(r"【[^】]*(予約|発送|同時購入|配送|キャンペーン|数量限定|受注|入荷|お届け|販売期間)[^】]*】")
 PRE_KO=re.compile(r"\s*[\(\[（][^\)\]）]*(발송|배송|동시 구매|예약|캠페인|취소 불가|수량 한정|입고|판매 기간|구매 불가|지정 불가)[^\)\]）]*[\)\]）]")
@@ -1180,6 +1180,9 @@ def bundle():
     print("KUJI_CLASSIFIED",nkuji)
     merge_verified_kuji(c["items"], ex, load("kuji_catalog.json", []))
     apply_verified_lineups(c["items"], ex, load("verified_lineups.json", []))
+    from catalog_quality import merge_verified_releases, normalize_catalog_types, audit_catalog
+    merge_verified_releases(c["items"], ex, load("verified_releases.json", []), TODAY, HIDE | set(load("dup.json", {})))
+    normalize_catalog_types(c["items"]+ex)
     try: RK=build_rank(c["items"]+ex)
     except Exception as e: print("일일 순위 실패",e);RK=None
     from latest_sales import latest_sales
@@ -1197,6 +1200,7 @@ def bundle():
     print("RELATIVE_SALE_EVIDENCE",rel_rows,"건 / 갱신",rel_changed,"상품")
     audit=audit_and_recover(c["items"]+ex,load("dup.json",{}),load("image_verified.json",{}))
     save("image_audit_report.json",audit)
+    audit_catalog(c["items"]+ex)
     data={"catalog":c,"rankDay":RK,"market":market,"price":prices,"priceHist":load("price_history.json",{}),"priceSeries":build_price_series(listings),"priceSeriesDaily":build_price_series(listings,c["items"]+ex,daily=True),"mergeMeta":load("merge_meta.json",{}),"extra":ex,"restock":load("restock.json",{"items":[]}),"hidden":[h for h in load("hidden.json",[]) if not h.startswith(("tbx-","tm-"))],"dup":load("dup.json",{}),"updated":load("sync.json",{}).get("lastRun",""),"feed":load("feed.json",{})}
     with open(D("bundle.js.tmp"),"w",encoding="utf-8") as f: f.write("window.DOGAM_DATA="+json.dumps(data,ensure_ascii=False,separators=(",",":"))+";\n")
     os.replace(D("bundle.js.tmp"),D("bundle.js"))
