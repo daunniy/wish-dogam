@@ -2368,7 +2368,7 @@ html[data-theme="light"] .toolbar .tb-btns .iconbtn::after,html[data-theme="ligh
 .afchips[hidden]{display:none}
 .afc{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px 0 12px;border-radius:999px;border:0;background:#191f28;color:#fff;font:inherit;font-size:13px;font-weight:700;cursor:pointer}
 .afc span{font-size:11px;opacity:.7}
-.afc.rs{background:transparent;color:var(--label2,#6b7684);text-decoration:underline;padding:0 6px}
+.afc.rs{background:transparent;color:var(--label2,#6b7684);text-decoration:none;padding:0 8px}
 .fchip .fcn{font-style:normal;font-size:11px;font-weight:800;min-width:18px;height:18px;border-radius:9px;display:inline-grid;place-items:center;background:#191f28;color:#fff;margin-left:4px;padding:0 5px}
 .fchip svg.i.sm{width:14px;height:14px;margin-right:4px}
 #fOverlay.one .group[data-sec~="place"] .glab{display:block}
@@ -3219,6 +3219,11 @@ html body .nww[data-nwview="compact"] .xnav.xp-next{right:3px}
   html body .ysplit .ynew .ynp{display:none}
 }
 </style>
+<style>
+/* Keep filter controls clean; multi-select lives in the filter sheet. */
+html body #fChips .afc.rs,html body #fOverlay #fReset{text-decoration:none!important}
+html body #fOverlay .pill .pc{display:none!important}
+</style>
 </head>
 <body>
 
@@ -3880,6 +3885,8 @@ function applyKind(v){state.cat="all";if(!v||v==="all")return;
   else if(/한정$/.test(v))state.mf.limit=[v]}
 if(state.cat!=="all"){applyKind(state.cat)}
 const mfToggle=(f,v)=>{if(v==="all"){state.mf[f]=[];return}const a=state.mf[f];state.mf[f]=a.includes(v)?a.filter(x=>x!==v):a.concat(v)};
+// Top category tabs replace the product-type selection; only the filter sheet supports multiple types.
+function selectType(v){if(v!=="all"&&!CATS.includes(v))return;state.cat="all";state.mf.type=v==="all"?[]:[v]}
 /* 화면에 보이는 캐릭터 이름 (저장 값은 그대로 '모두 함께') */
 const charLabel=n=>n==="all"?"전체 캐릭터":n==="모두 함께"?"단체 굿즈":n;
 const daysSince=t=>t?Math.max(0,Math.floor((Date.now()-t)/86400000)):0;
@@ -4229,7 +4236,7 @@ function renderFilters(){applyAccent();
   const BASE={};const cnt=(key,fn)=>{const base=BASE[key]||(BASE[key]=state.items.filter(i=>match(i,key)));const memo=new Map();return v=>{if(v==="all")return base.length;if(!memo.has(v))memo.set(v,base.reduce((n,i)=>n+(fn(i,v)?1:0),0));return memo.get(v)}};
   const cc=cnt("mf:type",(i,v)=>typeOf(i)===v);
   const cats=["all"].concat(CATS).filter(v=>v==="all"||cc(v)||state.mf.type.includes(v));
-  const tOn=v=>v==="all"?!state.mf.type.length:state.mf.type.includes(v);
+  const tOn=v=>v==="all"?!state.mf.type.length:state.mf.type.length===1&&state.mf.type[0]===v;
   {$("ownSeg").hidden=true;state.own="all"}
   $("kindRow").innerHTML=cats.map(v=>`<button type="button" class="kchip" data-v="${esc(v)}" aria-pressed="${tOn(v)}">${v==="all"?"전체":esc(v)}<span class="n">${cc(v)}</span></button>`).join("");
   if(!state.mf.type.length){const r0=$("kindRow");r0.style.scrollBehavior="auto";r0.scrollLeft=0;r0.style.scrollBehavior=""}setTimeout(()=>{kindArrows();try{charArrows()}catch(_){}},80);
@@ -4261,7 +4268,7 @@ function renderFilters(){applyAccent();
   const sers=Object.keys(sc2).concat(state.series!=="all"&&!sc2[state.series]?[state.series]:[]).sort((x,y)=>(srel[y]||"").localeCompare(srel[x]||"")||(sc2[y]||[0])[0]-(sc2[x]||[0])[0]);
   let sh=`<button type="button" class="pill" data-v="all" aria-pressed="${state.series==="all"}">모든 시리즈</button>`,lastY=null;
   const small=sers.filter(x=>(sc2[x]||[0])[0]<8&&x!==state.series);const showS=SER_ALL||small.length<6;
-  sers.filter(x=>showS||!small.includes(x)).forEach(x=>{const y=(srel[x]||"").slice(0,7)||"날짜 모름";if(y!==lastY){sh+=`<div class="pgh">${y==="날짜 모름"?y:y.slice(0,4)+"년 "+(+y.slice(5,7))+"월"}</div>`;lastY=y}const [t,b]=sc2[x]||[0,0];const m=(srel[x]||"").slice(5,7);sh+=`<button type="button" class="pill" data-v="${esc(x)}" aria-pressed="${state.series===x}" title="${t}종 중 ${b}종 토벌${srel[x]?" · 최근 발매 "+srel[x]:""}">${esc(x)}<span class="n">${se(x)}</span>${b?`<span class="pc">${Math.round(b/t*100)||"<1"}%</span>`:""}</button>`});
+  sers.filter(x=>showS||!small.includes(x)).forEach(x=>{const y=(srel[x]||"").slice(0,7)||"날짜 모름";if(y!==lastY){sh+=`<div class="pgh">${y==="날짜 모름"?y:y.slice(0,4)+"년 "+(+y.slice(5,7))+"월"}</div>`;lastY=y}const [t,b]=sc2[x]||[0,0];const m=(srel[x]||"").slice(5,7);sh+=`<button type="button" class="pill" data-v="${esc(x)}" aria-pressed="${state.series===x}" title="${t}종 중 ${b}종 토벌${srel[x]?" · 최근 발매 "+srel[x]:""}">${esc(x)}<span class="n">${se(x)}</span></button>`});
   if(small.length>=6)sh+=`<button type="button" class="pill more" data-more="1">${SER_ALL?"작은 시리즈 접기":`작은 시리즈 ${small.length}개 더 보기`}</button>`;
   $("serSeg").innerHTML=sh;
   $("sortSel").value=state.sort;try{renderSortBtn()}catch(_){}
@@ -5216,11 +5223,11 @@ function charArrows(){const r=$("charSeg");if(!r)return;const b=r.parentNode;con
 $("charSeg").addEventListener("scroll",charArrows,{passive:true});window.addEventListener("resize",charArrows);
 document.querySelector(".charbar").addEventListener("click",e=>{const a=e.target.closest(".carr");if(!a)return;e.stopPropagation();const r=$("charSeg");r.scrollBy({left:(a.classList.contains("r")?1:-1)*r.clientWidth*.7,behavior:"smooth"})});
 document.querySelector(".kindbar").addEventListener("click",e=>{const a=e.target.closest(".karr");if(a){const r=$("kindRow");r.scrollBy({left:(a.classList.contains("r")?1:-1)*r.clientWidth*.7});return}
-  const b=e.target.closest(".kchip");if(!b)return;const v=b.dataset.v;mfToggle("type",v);saveUi();render()});
+  const b=e.target.closest(".kchip");if(!b)return;const v=b.dataset.v;selectType(v);saveUi();render()});
 {const os=$("ownSeg"),row=document.querySelector(".srow2"),mq=matchMedia("(max-width:700px)");const place=()=>{if(mq.matches){if(os.parentNode===row){row.after(os);os.classList.add("out")}}else if(os.parentNode!==row){row.appendChild(os);os.classList.remove("out")}};place();mq.addEventListener("change",place)}
 
 {const r=document.querySelector(".srow2");let q=false,on=false;window.addEventListener("scroll",()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;const v=window.scrollY>320;if(v!==on){on=v;r.classList.toggle("stuck",v)}})},{passive:true})}
-const pickCat=e=>{const b=e.target.closest("[data-v]");if(!b)return;mfToggle("type",b.dataset.v);saveUi();render()};
+const pickCat=e=>{const b=e.target.closest("[data-v]");if(!b)return;selectType(b.dataset.v);saveUi();render()};
 $("sideCats").addEventListener("click",pickCat);
 $("fOverlay").addEventListener("click",e=>{const b=e.target.closest("[data-mf]");if(!b)return;mfToggle(b.dataset.mf,b.dataset.mv);saveUi();render()});
 $("fChips").addEventListener("click",e=>{const b=e.target.closest("[data-unset]");if(!b)return;const k=b.dataset.unset;
