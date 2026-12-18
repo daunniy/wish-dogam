@@ -3177,6 +3177,48 @@ html body .nww{width:100%;max-width:none!important;margin:0!important}
 }
 @media(max-width:480px){html body .rsh{gap:6px}html body .rsw{font-size:11px;padding:4px 7px}html body .rsh .rsall{font-size:11px;padding:0 8px}html body .hcal2 .cdh{flex-wrap:wrap}}
 </style>
+<style>
+/* Stable restock cards, calm slate-blue accents, and matching home lists. */
+html body #rsSlot{overflow-anchor:none}
+html body .rsw{background:#e7edf2!important;color:#4d6475!important;border-color:#d7e0e7!important}
+html body .rswish .rsi{border-color:#bccdd9!important}
+html body .rsdays button{position:relative;padding-inline:12px;flex:none;white-space:nowrap}
+html body .rsdays button.rs-haswish:not([aria-pressed="true"]){background:#e7edf2!important;color:#4d6475!important}
+html body .rsdays button.rs-haswish[aria-pressed="true"]{background:#26333f!important;color:white!important}
+html body .rswishmark{position:absolute;top:5px;right:5px;background:#e7edf2;color:#4d6475;border-radius:6px;padding:3px 5px;font-size:10px;font-weight:700;line-height:1.15}
+html body .rswrap .rsrow{height:166px;min-height:166px;max-height:166px;align-items:start}
+html body .rswrap .rsc{display:grid;grid-template-rows:116px 17px 16px;gap:4px;min-height:157px}
+html body .rswrap .rsc b,html body .rswrap .rsp{margin:0;line-height:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html body .rswrap .rsc .rsi{width:116px;height:116px}
+html body .ysplit{align-items:start}
+html body .ysplit .yrank .yr,html body .ysplit .ynew .yn{min-height:72px;height:72px;gap:12px!important;padding:7px 4px!important;border-radius:0!important}
+html body .ysplit .yrank .yrt,html body .ysplit .ynew .yrt{width:56px!important;height:56px!important;border-radius:10px!important}
+html body .ysplit .yrb b{font-size:14px!important}
+html body .ysplit .ynew .yrb{gap:2px}
+html body .ysplit .ynew .ynp{flex:none;max-width:96px}
+html body .xmedia.multi .xtrack{position:relative;gap:0}
+html body .xmedia.multi .xm{flex:0 0 100%;min-width:0;width:100%}
+html body .nww[data-nwview="compact"] .xmedia.multi .xtrack{display:flex;overflow-x:auto}
+html body .nww[data-nwview="compact"] .xmedia.multi .xm:not(.bad){display:block}
+html body .xmedia .xm.bad{display:none!important}
+html body .xmedia .xnav{position:absolute;top:50%;transform:translateY(-50%);width:32px;height:32px;border-radius:50%;border:1px solid #dfe3e8;background:rgba(255,255,255,.94);color:#26333f;display:grid;place-items:center;box-shadow:0 2px 6px #18202b1c;cursor:pointer;padding:0;z-index:2}
+html body .xnav svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+html body .xnav.xp-prev{left:7px}
+html body .xnav.xp-next{right:7px}
+html body .xnav:disabled{visibility:hidden;pointer-events:none}
+html body .xmedia.one .xnav,html body .xmedia.one .xcnt{display:none!important}
+html body .nww[data-nwview="compact"] .xmedia .xnav{width:25px;height:25px}
+html body .nww[data-nwview="compact"] .xnav svg{width:14px;height:14px}
+html body .nww[data-nwview="compact"] .xnav.xp-prev{left:3px}
+html body .nww[data-nwview="compact"] .xnav.xp-next{right:3px}
+@media(max-width:480px){
+  html body .rsh .rst{flex:1 1 auto}
+  html body .rsh .rsw{order:3;flex-basis:auto}
+  html body .rsh .rsall{order:2}
+  html body .rswrap .rsar{width:28px;height:28px}
+  html body .ysplit .ynew .ynp{display:none}
+}
+</style>
 </head>
 <body>
 
@@ -3772,7 +3814,12 @@ const exOf=id=>{if(!EXMAP){EXMAP=new Map();try{((window.DOGAM_DATA||{}).extra||[
 /* split.js 에서 drop:true 인 세트(전 N종) 기록은 1종씩 나뉜 상품만 남기고 화면에서 뺌 */
 const SPLIT_ID=new Map((window.DOGAM_SPLIT||[]).filter(s=>s.id).map(s=>[s.id,s])),SPLIT_JA=(window.DOGAM_SPLIT||[]).filter(s=>!s.id&&s.ja),SPLIT_CACHE=new WeakMap();
 const splitRule=i=>{if(!i)return null;if(SPLIT_CACHE.has(i))return SPLIT_CACHE.get(i);let r=SPLIT_ID.get(i.id)||null;if(!r&&/(전|총)\s*\d+\s*종|全\s*\d+\s*種/.test((i.name||"")+(i.nameJa||""))){const ja=((i.nameJa||"")+(i.name||"")).replace(/\s+/g,"");r=SPLIT_JA.find(s=>!(s.to||[]).includes(i.id)&&ja.includes(s.ja.replace(/\s+/g,"")))||null}SPLIT_CACHE.set(i,r);return r};
-const dropSet=i=>!!splitRule(i)?.drop;
+// Representative lineup photos are not separate collectible products.
+let LINEUP_CAT=null,LINEUP_VARIANTS=new Set();
+const lineupOverview=i=>{const m=String(i?.name||"").match(/^(.*?)\s*[（(]\s*라인업\s*[）)]\s*$/);if(!m)return false;
+  if(LINEUP_CAT!==CAT.items){LINEUP_CAT=CAT.items;LINEUP_VARIANTS=new Set();for(const it of CAT.items){const v=String(it.name||"").match(/^(.*?)\s*[（(]\s*([^()（）]+)\s*[）)]\s*$/);if(v&&!/라인업|BOX|박스|세트|랜덤|전\s*\d+\s*종/i.test(v[2]))LINEUP_VARIANTS.add(v[1].trim())}}
+  return LINEUP_VARIANTS.has(m[1].trim())};
+const dropSet=i=>!!splitRule(i)?.drop||lineupOverview(i);
 function merge(){if(!CATMAP||CATMAP.size!==CAT.items.length)CATMAP=new Map(CAT.items.map(i=>[i.id,i]));
   if(!HID){try{HID=new Set(((window.DOGAM_DATA||{}).hidden)||[])}catch(e){HID=new Set()}}
   const DUPM=CAT.dup||((window.DOGAM_DATA||{}).dup)||{};const ids=new Set(dbItems.filter(i=>!DUPM[i.id]).map(i=>i.id));const SRC=[];
@@ -4064,14 +4111,14 @@ function renderHome(){clearInterval(HERO_T);const all=state.items.filter(i=>!dro
 
   h+=`<section class="yhero"><h2>${esc(window.dogamNick?window.dogamNick():"나")}의 치이카와 도감</h2></section>`;
   const CHS=["치이카와","하치와레","우사기","모몽가","쿠리만쥬","시사","랏코","카니"];
-  const IM=new Map(all.map(i=>[i.id,i]));const rk=((RANKD&&RANKD.real)||[]).map(r=>[r,IM.get(r.id)]).filter(x=>x[1]&&releasedBy(x[1],RANKD.day)).slice(0,6);
+  const IM=new Map(all.map(i=>[i.id,i]));const rk=((RANKD&&RANKD.real)||[]).map(r=>[r,IM.get(r.id)]).filter(x=>x[1]&&releasedBy(x[1],RANKD.day)).slice(0,10);
   h+=`<div id="rsSlot">${state.loaded?restockHTML():""}</div>`;
   h+=`<div class="ysplit">`;
   if(!RANKD)h+=`<section class="hsec yrank"><div class="yhh"><h3>일일 순위</h3><span>메루카리 거래량</span></div><p class="rkhold"><b>순위 준비 중</b>거래 기록이 모이면 여기에 순위가 나와요.</p></section>`;
   else h+=`<section class="hsec yrank"><div class="yhh"><h3>일일 순위</h3><span>${esc(RANKD.day.slice(5))} 메루카리 거래량</span><button type="button" class="hmore" data-rankd="1">자세히 ›</button></div>
     ${rk.length?`<ol class="yrl">${rk.map(([r,x])=>`<li class="yr recc" data-rid="${esc(x.id)}" role="button" tabindex="0"><span class="yrn">${r.rank}</span><span class="yrt">${imgHtml(x)}</span><span class="yrb"><b>${esc(x.name)}</b><small>${fmt(r.n)}건 거래${r.change==null?"":` · ${rkChg(r)}`}</small></span></li>`).join("")}</ol><p class="rknote">어제 하루 판매완료 건수 기준이에요</p>`:`<p class="rkhold"><b>순위 보류</b>${esc(RANKD.day)}에 ${RANKD.min}건 이상 거래된 상품이 아직 없어요.</p>`}</section>`;
   const fr=uniqLine(fresh,Infinity);
-  if(fr.length){const per=6,pages=Math.ceil(fr.length/per);NEWPG=Math.min(NEWPG,pages-1);const pg=fr.slice(NEWPG*per,NEWPG*per+per);
+  if(fr.length){const per=Math.max(6,rk.length),pages=Math.ceil(fr.length/per);NEWPG=Math.min(NEWPG,pages-1);const pg=fr.slice(NEWPG*per,NEWPG*per+per);
     h+=`<section class="hsec ynew"><div class="yhh"><h3>신상품</h3><span>${fw.fallback?md(since)+" 발매":`최근 ${NEW_RELEASE_DAYS}일`} · ${fresh.length}종</span><span class="ynav"><button type="button" data-npg="-1" aria-label="이전" ${NEWPG?"":"disabled"}><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button><b>${NEWPG+1} / ${pages}</b><button type="button" data-npg="1" aria-label="다음" ${NEWPG<pages-1?"":"disabled"}><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></span></div>
     <div class="ynl">${pg.map(x=>`<div class="yn recc" data-rid="${esc(x.id)}" role="button" tabindex="0"><span class="yrt">${imgHtml(x)}</span><span class="yrb"><span class="ytag${soldOut(x)?" so":""}">${soldOut(x)?"품절":"신상품"}</span><b>${esc(x.name)}</b><small>${md(releaseFloor(x).replace(/-/g,"."))} 발매</small></span><span class="yrp ynp">${x.price?(x.currency==="JPY"?`<b>¥${fmt(x.price)}</b><small>약 ${fmt(krw(x))}원</small>`:x.currency==="CNY"?`<b>CN¥${fmt(x.price)}</b><small>약 ${fmt(krw(x))}원</small>`:`<b>${fmt(krw(x))}원</b>`):""}</span></div>`).join("")}</div>
     <div class="ynf"><span>매일 자동으로 새로 고쳐져요</span><button type="button" class="hmore" data-hmore="new">신상품 전체 보기 ›</button></div></section>`}
@@ -4349,9 +4396,9 @@ const rsDay=at=>String(at||"").slice(0,10);
 const rsLabel=d=>{const t=new Date(Date.now()+9*36e5).toISOString().slice(0,10),y=new Date(Date.now()+9*36e5-864e5).toISOString().slice(0,10);
   const [,m,dd]=d.split("-");const w="일월화수목금토"[new Date(d+"T00:00:00Z").getUTCDay()];return `${+m}.${+dd} (${d===t?"오늘":d===y?"어제":w})`};
 function rsCards(list,byId){const out=[],wished=[];
-  list.forEach(x=>{const its=(x.ids||[]).map(id=>byId.get(id)).filter(Boolean);
+  list.forEach(x=>{const matched=(x.ids||[]).map(id=>byId.get(id)).filter(Boolean),its=matched.filter(i=>!dropSet(i));if(matched.length&&!its.length)return;
     const badge=x.avail?"":`<span class="rsb">현재 품절</span>`;
-    if(its.length)its.forEach(i=>(i.status==="wish"?wished:out).push(`<div class="rsc${i.status==="wish"?" rswish":""}" data-id="${esc(i.id)}" role="button" tabindex="0"><div class="rsi">${imgHtml(i)}${badge}${i.status==="wish"?`<span class="rsheart" aria-label="위시">${ic("heart","i sm")}</span>`:""}</div><b>${esc(i.name)}</b>${releaseBadge(i)}<span class="rsp">${i.price?fmt(krw(i))+"원":""}${i.status==="bought"?` · <em>토벌</em>`:""}</span>${i.status==="wish"?`<span class="rswishdate">${esc(rsLabel(rsDay(x.at)))} 재입고</span>`:""}</div>`));
+    if(its.length)its.forEach(i=>(i.status==="wish"?wished:out).push(`<div class="rsc${i.status==="wish"?" rswish":""}" data-id="${esc(i.id)}" role="button" tabindex="0"><div class="rsi">${imgHtml(i)}${badge}${i.status==="wish"?`<span class="rswishmark">위시</span>`:""}</div><b>${esc(i.name)}</b><span class="rsp">${i.price?fmt(krw(i))+"원":""}${i.status==="bought"?` · <em>토벌</em>`:""}</span></div>`));
     else out.push(`<a class="rsc" href="${esc(x.url||("https://chiikawamarket.jp/ko/products/"+x.handle))}" target="_blank" rel="noopener"><div class="rsi">${x.img?`<img src="${esc(x.img)}${x.img.includes("?")?"&":"?"}width=300" alt="" loading="lazy" onerror="this.remove()">`:""}${badge}</div><b>${esc(x.title)}</b><span class="rsp">${x.src==="kr"?"스토어에서 보기":"공식몰에서 보기"}</span></a>`)});
   return wished.concat(out)}
 function restockHTML(){
@@ -4362,16 +4409,16 @@ function restockHTML(){
   const byId=new Map(state.items.map(i=>[i.id,i]));
   const dayList=a.filter(x=>rsDay(x.at)===day);const cards=rsCards(dayList,byId);
   const wishIDs=new Map(days.map(d=>[d,new Set()]));
-  a.forEach(x=>{const ids=wishIDs.get(rsDay(x.at));if(ids)(x.ids||[]).forEach(id=>{if(byId.get(id)?.status==="wish")ids.add(id)})});
+  a.forEach(x=>{const ids=wishIDs.get(rsDay(x.at));if(ids)(x.ids||[]).forEach(id=>{if(byId.get(id)?.status==="wish"&&!dropSet(byId.get(id)))ids.add(id)})});
   const wishCount=d=>wishIDs.get(d)?.size||0;
-  const wishDay=days.find(d=>wishCount(d));
+  const wishDay=wishCount(day)?day:days.find(d=>wishCount(d));
   let body="";
   if(RS.open){
     const seg=hasKr?`<div class="seg2 rsseg"><button type="button" data-rs="src" data-v="jp" aria-pressed="${src==="jp"}">일본 치이카와샵</button><button type="button" data-rs="src" data-v="kr" aria-pressed="${src==="kr"}">대원미디어</button></div>`:"";
     if(RS.all){
       body=seg+days.map(d=>{const c=rsCards(a.filter(x=>rsDay(x.at)===d),byId);return `<h4 class="rsdh">${rsLabel(d)} <small>${c.length}개</small></h4><div class="rsgrid">${c.join("")}</div>`}).join("");
     }else{
-      body=seg+`<div class="rsdays">${days.map(d=>`<button type="button" data-rs="day" data-v="${d}" aria-pressed="${d===day}">${rsLabel(d)}${wishCount(d)?`<span class="rsdaywish">♡ ${wishCount(d)}</span>`:""}</button>`).join("")}</div>
+      body=seg+`<div class="rsdays">${days.map(d=>`<button type="button" data-rs="day" data-v="${d}" aria-pressed="${d===day}"${wishCount(d)?` class="rs-haswish" title="${rsLabel(d)} 위시 ${wishCount(d)}개 재입고"`:""}>${rsLabel(d)}</button>`).join("")}</div>
       <div class="rswrap"><button type="button" class="rsar l" data-rs="prev" aria-label="이전"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m15 6-6 6 6 6"/></svg></button><div class="rsrow" id="rsRow">${cards.slice(0,Math.max(12,cards.filter(c=>c.includes('class="rsc rswish"')).length)).join("")}</div><button type="button" class="rsar r" data-rs="next" aria-label="다음"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg></button></div>`;
     }
   }
@@ -4384,7 +4431,7 @@ const rsClick=e=>{const b=e.target.closest("[data-rs]");if(!b)return;e.stopImmed
   else if(k==="all")RS.all=!RS.all;
   else if(k==="wish"){RS.day=b.dataset.v;RS.open=true;RS.all=false;try{localStorage.setItem("wishdogam-rs","1")}catch(_){}}
   else if(k==="src"){RS.src=b.dataset.v;RS.day=null}
-  else RS.day=b.dataset.v;const sl=document.getElementById("rsSlot");if(state.status==="home"&&sl){sl.innerHTML=restockHTML();return}render()};
+  else RS.day=b.dataset.v;const sl=document.getElementById("rsSlot");if(state.status==="home"&&sl){const keep=k==="day"||(k==="wish"&&sl.querySelector(".rsrow"));const y=window.scrollY,dx=sl.querySelector(".rsdays")?.scrollLeft||0;sl.innerHTML=restockHTML();if(keep){const ds=sl.querySelector(".rsdays");if(ds)ds.scrollLeft=dx;window.scrollTo({top:y,behavior:"instant"})}return}render()};
 $("list").addEventListener("click",rsClick,true);
 $("rsTop").addEventListener("click",rsClick,true);
 /* 웹 테마: 이 기기에 기억 */
@@ -4487,13 +4534,15 @@ function xwrap(e,html){const w=xwho(e);const chi=/치이카와|ちいかわ|chii
   let M=[];if(e.sp){const t=twData(e.sp.u);if(t)t.posts.forEach(p=>(p.media||[]).forEach(u=>M.push(u)))}
   if(!M.length){const m=html.match(/<div class="nwimg[^"]*"><img src="([^"]+)"/);if(m)M=[m[1].replace(/&amp;/g,"&")]}
   let mh="";if(M.length){const k=XM.push(M)-1;
-    mh=`<div class="xmedia${M.length>1?" multi":""}" data-xm="${k}"><div class="xtrack">${M.map((u,i)=>`<button type="button" class="xm" data-xv="${i}" aria-label="사진 ${i+1} 크게 보기"><img src="${esc(/pbs\.twimg\.com/.test(u)?twImg(u,"medium"):u)}" alt="" loading="lazy" onerror="this.parentNode.classList.add('bad')"></button>`).join("")}</div>${M.length>1?`<span class="xcnt">1/${M.length}</span>`:""}</div>`}
+    mh=`<div class="xmedia${M.length>1?" multi":""}" data-xm="${k}"><div class="xtrack">${M.map((u,i)=>`<button type="button" class="xm" data-xv="${i}" aria-label="사진 ${i+1} 크게 보기"><img src="${esc(/pbs\.twimg\.com/.test(u)?twImg(u,"medium"):u)}" alt="" loading="lazy" onerror="this.parentNode.classList.add('bad');xMediaUpdate(this.closest(&quot;.xtrack&quot;))"></button>`).join("")}</div>${M.length>1?`<button type="button" class="xnav xp-prev" data-xstep="-1" aria-label="이전 사진" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><button type="button" class="xnav xp-next" data-xstep="1" aria-label="다음 사진"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button><span class="xcnt" aria-live="polite">1/${M.length}</span>`:""}</div>`}
   return `<article class="xp${M.length?" hasm":""}"><div class="xbd"><div class="xhd"><div class="xav">${av}</div><b>${esc(w.n)}</b>${badge}${w.h?`<span class="xh xhandle">${esc(w.h)}</span>`:""}<time class="xwhen">${xago(e.d)}</time></div>${html}${mh}</div></article>`}
 var XM=[];
 document.addEventListener("click",e=>{const b=e.target.closest(".xmedia [data-xv]");if(!b)return;e.preventDefault();e.stopPropagation();if(b.classList.contains("bad"))return;
   const L=XM[+b.closest("[data-xm]").dataset.xm]||[];openViewer(L,+b.dataset.xv)},true);
-document.addEventListener("scroll",e=>{const t=e.target;if(!(t instanceof Element)||!t.classList.contains("xtrack"))return;const c=t.parentNode.querySelector(".xcnt");if(!c)return;
-  const w=t.firstElementChild?t.firstElementChild.getBoundingClientRect().width+8:1;c.textContent=`${Math.min(t.children.length,Math.round(t.scrollLeft/w)+1)}/${t.children.length}`},true);
+function xMediaUpdate(t){if(!t)return;const m=t.parentNode,c=m.querySelector(".xcnt");if(!c)return;const slides=Array.from(t.children).filter(el=>!el.classList.contains("bad"));const at=el=>el.offsetLeft-(slides[0]?.offsetLeft||0);let ix=0;slides.forEach((el,i)=>{if(Math.abs(at(el)-t.scrollLeft)<Math.abs(at(slides[ix])-t.scrollLeft))ix=i});
+  c.textContent=slides.length?(ix+1)+"/"+slides.length:"0/0";m.querySelector(".xp-prev").disabled=ix===0;m.querySelector(".xp-next").disabled=ix>=slides.length-1;m.classList.toggle("one",slides.length<2);return {slides,ix,at}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-xstep]");if(!b)return;e.preventDefault();e.stopPropagation();const t=b.closest(".xmedia").querySelector(".xtrack"),st=xMediaUpdate(t);if(!st||!st.slides.length)return;const ix=Math.max(0,Math.min(st.slides.length-1,st.ix+(+b.dataset.xstep)));t.scrollTo({left:st.at(st.slides[ix]),behavior:"instant"});xMediaUpdate(t)},true);
+document.addEventListener("scroll",e=>{const t=e.target;if(t instanceof Element&&t.classList.contains("xtrack"))xMediaUpdate(t)},true);
 function renderNews(){
   const N=window.DOGAM_NEWS||{accounts:[]},now=new Date();now.setHours(0,0,0,0);
   if(!NWCAT.some(c=>c[0]===NWC))NWC="all";const all=newsEntries(),list=all.filter(e=>NWC==="all"||(e.tg||[]).includes(NWC));
