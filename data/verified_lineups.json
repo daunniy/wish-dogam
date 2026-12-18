@@ -1,0 +1,238 @@
+[
+  {
+    "parent": "jp-4570117922190",
+    "name": "치이카와 초코 서프 2",
+    "nameJa": "チョコサプ ちいかわ2",
+    "kind": "피규어",
+    "price": 385,
+    "source": "https://www.bandai.co.jp/candy/chocosurp/chiikawa2/",
+    "officialRelease": "2026.11.23",
+    "variants": [
+      {
+        "id": "jp-4570117922190~p1",
+        "chars": [
+          "치이카와"
+        ],
+        "ko": "치이카와 · 파키시파키",
+        "ja": "ちいかわ・パキシパキ",
+        "img": "https://www.bandai.co.jp/candy/chocosurp/chiikawa2/images/lineup01.png"
+      },
+      {
+        "id": "jp-4570117922190~p2",
+        "chars": [
+          "하치와레"
+        ],
+        "ko": "하치와레 · 완성",
+        "ja": "ハチワレ・できあがりッ",
+        "img": "https://www.bandai.co.jp/candy/chocosurp/chiikawa2/images/lineup02.png"
+      },
+      {
+        "id": "jp-4570117922190~p3",
+        "chars": [
+          "우사기"
+        ],
+        "ko": "우사기 · 우라 이야",
+        "ja": "うさぎ・ウラ イーハェィ",
+        "img": "https://www.bandai.co.jp/candy/chocosurp/chiikawa2/images/lineup03.png"
+      },
+      {
+        "id": "jp-4570117922190~p4",
+        "chars": [
+          "모몽가"
+        ],
+        "ko": "모몽가 · 페쵸페쵸",
+        "ja": "モモンガ・ぺっちょぺっちょ",
+        "img": "https://www.bandai.co.jp/candy/chocosurp/chiikawa2/images/lineup04.png"
+      },
+      {
+        "id": "jp-4570117922190~p5",
+        "chars": [
+          "쿠리만쥬"
+        ],
+        "ko": "쿠리만쥬 · 금주",
+        "ja": "くりまんじゅう・禁酒",
+        "img": "https://www.bandai.co.jp/candy/chocosurp/chiikawa2/images/lineup05.png"
+      },
+      {
+        "id": "jp-4570117922190~p6",
+        "chars": [
+          "랏코"
+        ],
+        "ko": "랏코 · 핫",
+        "ja": "ラッコ・ハッ!!!",
+        "img": "https://www.bandai.co.jp/candy/chocosurp/chiikawa2/images/lineup06.png"
+      },
+      {
+        "id": "jp-4570117922190~p7",
+        "chars": [
+          "시사"
+        ],
+        "ko": "시사 · 지키겠습니다",
+        "ja": "シーサー・まもりま～す",
+        "img": "https://www.bandai.co.jp/candy/chocosurp/chiikawa2/images/lineup07.png"
+      },
+      {
+        "id": "jp-4570117922190~p8",
+        "chars": [
+          "아노코"
+        ],
+        "ko": "아노코 · 흔들흔들",
+        "ja": "あのこ・フリ…フリ…",
+        "img": "https://www.bandai.co.jp/candy/chocosurp/chiikawa2/images/lineup08.png"
+      },
+      {
+        "id": "jp-4570117922190~p9",
+        "chars": [
+          "모몽가",
+          "카니"
+        ],
+        "ko": "모몽가·카니 · 더워서 못 움직여",
+        "ja": "モモンガ＆古本屋・暑くって動けないんだよッ",
+        "img": "https://www.bandai.co.jp/candy/chocosurp/chiikawa2/images/lineup09.png"
+      },
+      {
+        "id": "jp-4570117922190~p10",
+        "chars": [
+          "치이카와",
+          "하치와레"
+        ],
+        "ko": "치이카와·하치와레 · 멍",
+        "ja": "ちいかわ＆ハチワレ・ボーッ",
+        "img": "https://www.bandai.co.jp/candy/chocosurp/chiikawa2/images/lineup10.png"
+      },
+      {
+        "id": "jp-4570117922190~p11",
+        "chars": [
+          "치이카와",
+          "하치와레"
+        ],
+        "ko": "치이카와·하치와레 · 휘핑",
+        "ja": "ちいかわ＆ハチワレ・ホイップ!!",
+        "img": "https://www.bandai.co.jp/candy/chocosurp/chiikawa2/images/lineup11.png"
+      },
+      {
+        "id": "jp-4570117922190~p12",
+        "chars": [
+          "치이카와",
+          "하치와레",
+          "우사기"
+        ],
+        "ko": "치이카와·하치와레·우사기 · 버섯",
+        "ja": "ちいかわ＆ハチワレ＆うさぎ・きのこ",
+        "img": "https://www.bandai.co.jp/candy/chocosurp/chiikawa2/images/lineup12.png"
+      },
+      {
+        "id": "jp-4570117922190~p13",
+        "chars": [
+          "치이카와",
+          "하치와레",
+          "우사기"
+        ],
+        "ko": "치이카와·하치와레·우사기 · 검은 고양이",
+        "ja": "ちいかわ＆ハチワレ＆うさぎ・黒猫",
+        "img": "https://www.bandai.co.jp/candy/chocosurp/chiikawa2/images/lineup13.png"
+      },
+      {
+        "id": "jp-4570117922190~p14",
+        "chars": [
+          "다른 친구들"
+        ],
+        "ko": "시크릿",
+        "ja": "シークレット",
+        "img": "https://www.bandai.co.jp/candy/chocosurp/chiikawa2/images/lineup14.png"
+      }
+    ]
+  },
+  {
+    "parent": "jp-4595430855222",
+    "name": "치이카와 앉은 자세 인형 ①",
+    "nameJa": "ちいかわ おすわりぬいぐるみ①",
+    "kind": "누이",
+    "price": 550,
+    "source": "https://chiikawamarket.jp/products/4595430855222",
+    "variants": [
+      {
+        "id": "jp-4595430855222~0gexzmw",
+        "chars": [
+          "치이카와"
+        ],
+        "ko": "치이카와",
+        "ja": "ちいかわ",
+        "img": "https://chiikawamarket.jp/cdn/shop/files/4595430855222_1.jpg?v=1793156865"
+      },
+      {
+        "id": "jp-4595430855222~1oa9hnn",
+        "chars": [
+          "하치와레"
+        ],
+        "ko": "하치와레",
+        "ja": "ハチワレ",
+        "img": "https://chiikawamarket.jp/cdn/shop/files/4595430855222_2.jpg?v=1793156865"
+      },
+      {
+        "id": "jp-4595430855222~p3",
+        "chars": [
+          "쿠리만쥬"
+        ],
+        "ko": "쿠리만쥬",
+        "ja": "くりまんじゅう",
+        "img": "https://chiikawamarket.jp/cdn/shop/files/4595430855222_3.jpg?v=1793156865"
+      },
+      {
+        "id": "jp-4595430855222~p4",
+        "chars": [
+          "시사"
+        ],
+        "ko": "시사",
+        "ja": "シーサー",
+        "img": "https://chiikawamarket.jp/cdn/shop/files/4595430855222_4.jpg?v=1793156865"
+      }
+    ]
+  },
+  {
+    "parent": "jp-4595430855451",
+    "name": "치이카와 앉은 자세 인형 ②",
+    "nameJa": "ちいかわ おすわりぬいぐるみ②",
+    "kind": "누이",
+    "price": 550,
+    "source": "https://chiikawamarket.jp/products/4595430855451",
+    "variants": [
+      {
+        "id": "jp-4595430855451~p1",
+        "chars": [
+          "우사기"
+        ],
+        "ko": "우사기",
+        "ja": "うさぎ",
+        "img": "https://chiikawamarket.jp/cdn/shop/files/260928_2_23d60e26-f73e-4e49-95e5-88ea30d09dc5.jpg?v=1794365038"
+      },
+      {
+        "id": "jp-4595430855451~p2",
+        "chars": [
+          "모몽가"
+        ],
+        "ko": "모몽가",
+        "ja": "モモンガ",
+        "img": "https://chiikawamarket.jp/cdn/shop/files/260928_3_65db33ba-ec76-4c7c-8336-357ee67d717b.jpg?v=1794365038"
+      },
+      {
+        "id": "jp-4595430855451~p3",
+        "chars": [
+          "카니"
+        ],
+        "ko": "카니",
+        "ja": "古本屋",
+        "img": "https://chiikawamarket.jp/cdn/shop/files/260928_4_82425135-0512-46d8-8cc7-1008523b44c7.jpg?v=1794365038"
+      },
+      {
+        "id": "jp-4595430855451~p4",
+        "chars": [
+          "랏코"
+        ],
+        "ko": "랏코",
+        "ja": "ラッコ",
+        "img": "https://chiikawamarket.jp/cdn/shop/files/260928_5_e1256fac-c7cd-456a-bde2-ebb029b40929.jpg?v=1794365038"
+      }
+    ]
+  }
+]

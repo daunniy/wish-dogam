@@ -1026,6 +1026,44 @@ def kind_of(i,tt):
     c=KIND_CAT.get(i.get("category"),i.get("category") or "기타")
     return c if c in ("마스코트","누이","피규어","키링","문구","생활","의류") else "기타"
 
+def apply_verified_lineups(items, extra, groups):
+    """Expand confirmed blind-box designs without inventing trades or changing saved IDs."""
+    all_items = items + extra
+    by_id = {i["id"]: i for i in all_items}
+    for group in groups:
+        parent = group["parent"]
+        rows = group["variants"]
+        canonical = by_id.get(parent)
+        if canonical is None:
+            canonical = next((by_id[v["id"]] for v in rows if v["id"] in by_id), None)
+        if canonical is None:
+            print("VERIFIED_LINEUP_SOURCE_MISSING", parent)
+            continue
+        # Only shared retail metadata travels from the parent; no market/sale or saved status.
+        common = {k: canonical[k] for k in ("shop", "released", "available", "upcoming", "series", "link", "officialRelease", "relSrc", "preorder", "acquisition") if k in canonical}
+        common.update(price=group["price"], currency="JPY", noPrice=False, priceEst=False,
+                      category=group["kind"], kind=group["kind"], blind=True, lineupId=parent, verifiedImage=True)
+        if group.get("officialRelease"):
+            common["officialRelease"] = group["officialRelease"]
+        if not common.get("link"):
+            common["link"] = group["source"]
+        for v in rows:
+            row = by_id.get(v["id"])
+            if row is None:
+                row = {"id": v["id"]}
+                items.append(row)
+                by_id[v["id"]] = row
+            # Replace wrong source photos, never map an aggregate price history to variants.
+            for k in ("photo", "spr", "imageCrop", "estKind", "imgFallback"):
+                row.pop(k, None)
+            chars = v["chars"]
+            row.update(common, name=group["name"]+" ("+v["ko"]+")",
+                       nameJa=group["nameJa"]+"（"+v["ja"]+"）", character=chars[0],
+                       chars=chars, img=v["img"], imageUrl=v["img"], imgFallback=v["img"], spr=None, imageCrop=None,
+                       mkq=group["nameJa"]+" "+v["ja"])
+    print("VERIFIED_LINEUPS", sum(len(g["variants"]) for g in groups), "designs")
+
+
 def bundle():
     catalog=load("catalog.json",{"items":[]});added=load("added.json",[])
     c=dict(catalog);c["items"]=catalog["items"]+added
@@ -1136,6 +1174,7 @@ def bundle():
         if _is_bonus(i):
             i.update(acquisition="특전",price=0,noPrice=True,priceEst=False)
             i.pop("estKind",None)
+    apply_verified_lineups(c["items"], ex, load("verified_lineups.json", []))
     try: RK=build_rank(c["items"]+ex)
     except Exception as e: print("일일 순위 실패",e);RK=None
     from latest_sales import latest_sales
