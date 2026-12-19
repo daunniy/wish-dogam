@@ -21054,7 +21054,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "치이카와 포켓 공식 굿즈 5탄 소식에 연결"
   },
   {
    "id": "2134122146653962412",
@@ -21072,7 +21073,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "치이카와 포켓 POP UP STORE 5탄 소식에 연결"
   },
   {
    "id": "2134110913812963683",
@@ -21086,7 +21088,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_xmas",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 품절 공지"
   },
   {
    "id": "2134156680808317068",
@@ -21100,7 +21103,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_xmas",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 품절 공지"
   },
   {
    "id": "2134161074236850230",
@@ -21114,7 +21118,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_xmas",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 품절 공지"
   },
   {
    "id": "2134121558700662997",
@@ -21131,7 +21136,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_parkjp",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2134149110429278424",
@@ -21145,7 +21151,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 품절 공지"
   },
   {
    "id": "2134165735446593567",
@@ -21159,7 +21166,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 품절 공지"
   },
   {
    "id": "2134145166919508107",
@@ -21173,7 +21181,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 품절 공지"
   },
   {
    "id": "2134160629921731030",
@@ -21187,7 +21196,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 품절 공지"
   },
   {
    "id": "2134160180724252736",
@@ -21203,7 +21213,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "애니 치이카와 클리어 씰 소식에 연결"
   },
   {
    "id": "2134160102399868932",
@@ -21219,7 +21230,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "애니 치이카와 참 잘했어요 씰 세트 소식에 연결"
   },
   {
    "id": "2134159903841517943",
@@ -21235,7 +21247,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "플로키 마그넷 러버 후크 소식에 연결"
   },
   {
    "id": "2134155402535465121",
@@ -21249,7 +21262,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 품절 공지"
   },
   {
    "id": "2134151439949996105",
@@ -21263,7 +21277,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 입장·정리권 안내"
   },
   {
    "id": "2134141272554340792",
@@ -21279,7 +21294,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "끝난 특전 종료 안내"
   },
   {
    "id": "2134139281153364112",
@@ -21293,7 +21309,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 품절 공지"
   },
   {
    "id": "2134135587624087683",
@@ -21307,7 +21324,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "끝난 특전 종료 안내"
   },
   {
    "id": "2134133501482147870",
@@ -21321,7 +21339,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 품절 공지"
   },
   {
    "id": "2134128218798170327",
@@ -21335,7 +21354,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 품절 공지"
   },
   {
    "id": "2134118648801579408",
@@ -21351,7 +21371,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "치이카와 신작 양말 소식에 연결"
   },
   {
    "id": "2134114442162082110",
@@ -21365,7 +21386,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 품절 공지"
   },
   {
    "id": "2134105919076339978",
@@ -21381,7 +21403,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "심플 시리즈 소식에 연결"
   },
   {
    "id": "2134105839908892929",
@@ -21397,7 +21420,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "태블릿 파우치 소식에 연결"
   },
   {
    "id": "2134141294587060382",
@@ -21420,7 +21444,402 @@
    "reply": false,
    "kind": "info",
    "src": "rakkodoidoi",
-   "status": "new"
+   "status": "done",
+   "note": "광저우 플래그십 스토어 오픈 소식에 연결"
+  },
+  {
+   "id": "2134227269677965791",
+   "a": "chiikawa_pt_jp",
+   "n": "ちいかわぽけっと公式",
+   "url": "https://x.com/chiikawa_pt_jp/status/2134227269677965791",
+   "at": "2026-12-19T19:00",
+   "text": "◤　　　　　　　　　◥\n 🎁クリスマス2026🎁\n　　　　とくぎ\n◣　　　　　　　　　◢\n\nクリスマス2026衣装で見られる\nくりまんじゅう、ラッコ、シーサーの\nとくぎ演出をご紹介💫\n\n#ちいぽけ\n#ちいかわぽけっと\n#ちいぽけクリスマス2026",
+   "media": [
+    "https://pbs.twimg.com/media/HZ5MYfXbsAALZb7.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_pt_jp",
+   "status": "done",
+   "note": "치이포케 크리스마스 2026 소식에 연결"
+  },
+  {
+   "id": "2134197068835303836",
+   "a": "chiikawa_pt_jp",
+   "n": "ちいかわぽけっと公式",
+   "url": "https://x.com/chiikawa_pt_jp/status/2134197068835303836",
+   "at": "2026-12-19T17:00",
+   "text": "／\nクリスマス\nアドベントカレンダー\nログインボーナス🎁\n＼\n\n今日のログインボーナスは…\n\nﾟ･:.｡..｡.:･’ * * ‘･:.｡. .｡.:･ﾟ\n   [スノークリスマス]\n   ガチャチケット×20\nﾟ･:.｡..｡.:･’ * * ‘･:.｡. .｡.:･ﾟ\n\n#ちいぽけ\n#ちいかわぽけっと\n#ちいぽけクリスマス2026",
+   "media": [
+    "https://pbs.twimg.com/media/HZ4w6qkbsAAtvkj.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_pt_jp",
+   "status": "done",
+   "note": "치이포케 크리스마스 2026 소식에 연결"
+  },
+  {
+   "id": "2134167597579165784",
+   "a": "chiikawa_pt_jp",
+   "n": "ちいかわぽけっと公式",
+   "url": "https://x.com/chiikawa_pt_jp/status/2134167597579165784",
+   "at": "2026-12-19T15:03",
+   "text": "┏━━━━━━━━━┓\n　　🍃草むしり🍃\n　応援イベントパック\n┗━━━━━━━━━┛\n\n草むしりをどんどん進めるチャンス🌟\n応援イベントに合わせて、草むしりに役立つ「💗げんき」と「💎宝石」が入ったパックが販売中！\n\n詳細は画像をタップ👇\n\n#ちいぽけ　#ちいかわぽけっと",
+   "media": [
+    "https://pbs.twimg.com/media/HY3a1tfakAANT83.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_pt_jp",
+   "status": "done",
+   "note": "치이포케 응원 이벤트 풀뽑기 소식에 연결"
+  },
+  {
+   "id": "2134219985694474645",
+   "a": "chiikawa_xmas",
+   "n": "ちいかわクリスマスマーケット【公式】",
+   "url": "https://x.com/chiikawa_xmas/status/2134219985694474645",
+   "at": "2026-12-19T18:31",
+   "text": "◼️グッズ\n・ちいかわクリスマスマーケット クリアファイル（クリスマスなみんな）\n\n◼️鎧さんマーケットパーツ\n・ちいかわクリスマスマーケット 【鎧さんマーケット】カスタムキーチャーム リボンパーツ（ちいかわ）",
+   "media": [],
+   "via": "",
+   "reply": true,
+   "kind": "official",
+   "src": "chiikawa_xmas",
+   "status": "skip",
+   "note": "매장별 당일 품절 공지"
+  },
+  {
+   "id": "2134231347992613105",
+   "a": "chiikawa_xmas",
+   "n": "ちいかわクリスマスマーケット【公式】",
+   "url": "https://x.com/chiikawa_xmas/status/2134231347992613105",
+   "at": "2026-12-19T19:16",
+   "text": "◼️グッズ\n・ちいかわクリスマスマーケット ふわふわソックス（ハチワレ）",
+   "media": [],
+   "via": "",
+   "reply": true,
+   "kind": "official",
+   "src": "chiikawa_xmas",
+   "status": "skip",
+   "note": "매장별 당일 품절 공지"
+  },
+  {
+   "id": "2134234856901284303",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134234856901284303",
+   "at": "2026-12-19T19:30",
+   "text": "#ちいかわらんど札幌パルコ店\n\n【本日のご入店に関して】\n\n本日もたくさんのお客様にご来店いただき誠にありがとうございます。\n混雑緩和と安全対策の為、只今お並びのお客様で本日のご入店を終了させていただきます。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장별 입장·정리권 안내"
+  },
+  {
+   "id": "2134181829427277835",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134181829427277835",
+   "at": "2026-12-19T15:59",
+   "text": "＃ちいかわらんど福岡パルコ店\n\n🍓新商品のお知らせ🍓\n\n・mitamemoカップコースター\n\nが入荷いたしました。\n※1会計8個（1BOX）まで\n\nぜひチェックしてくださいね✨",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "mitamemo 컵 코스터 소식에 연결"
+  },
+  {
+   "id": "2134233603911631043",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134233603911631043",
+   "at": "2026-12-19T19:25",
+   "text": "#ちいかわらんど福岡パルコ店   \n\n【お品切れのお知らせ】    \n・mitamemoカップコースター\n\nは大好評につきお品切れいたしました。  \n次回入荷は未定となります。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장별 당일 품절 공지"
+  },
+  {
+   "id": "2134214208808239156",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134214208808239156",
+   "at": "2026-12-19T18:08",
+   "text": "#ちいかわらんど福岡パルコ店\n\n【お品切れのお知らせ】\n\n・ちいかわクリニック\n　巾着ポーチ（全５種）\n \nは大好評につきお品切れいたしました。\n次回入荷は未定となります。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장별 당일 품절 공지"
+  },
+  {
+   "id": "2134233221865033730",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134233221865033730",
+   "at": "2026-12-19T19:23",
+   "text": "#ちいかわらんど福岡パルコ店 \n\n【お品切れのお知らせ】  \n\n・ツリーなうさぎマスコット\n・マスコットセット\n(福の神なくりまんじゅう・おかめ)\n\nは大好評につきお品切れいたしました。 \n次回入荷は未定となります。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장별 당일 품절 공지"
+  },
+  {
+   "id": "2134228503839252906",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134228503839252906",
+   "at": "2026-12-19T19:05",
+   "text": "#ちいかわらんど越谷レイクタウン店\n\n【お品切れのお知らせ】\n\n・ツリーなうさぎマスコット\n\nは大好評につきお品切れいたしました。\n次回入荷は未定となります。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장별 당일 품절 공지"
+  },
+  {
+   "id": "2134223947143229945",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134223947143229945",
+   "at": "2026-12-19T18:46",
+   "text": "#ちいかわらんど心斎橋パルコ店 \n\n【お品切れのお知らせ】\n\n・クリスマスの精マスコット(ハチワレ)\n\nは大好評につきお品切れいたしました。\n次回入荷は未定となります。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장별 당일 품절 공지"
+  },
+  {
+   "id": "2134228026208768244",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134228026208768244",
+   "at": "2026-12-19T19:03",
+   "text": "#ちいかわらんど心斎橋パルコ店 \n\n【お品切れのお知らせ】\n\n・クリスマスの精マスコット(ちいかわ)\n\nは大好評につきお品切れいたしました。\n次回入荷は未定となります。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장별 당일 품절 공지"
+  },
+  {
+   "id": "2134195126780235998",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134195126780235998",
+   "at": "2026-12-19T16:52",
+   "text": "#ちいかわらんど新宿店 \n\n【お品切れのお知らせ】\n\n・クリスマスの精マスコット(ちいかわ)\n\nは大好評につきお品切れいたしました。\n次回入荷は未定となります。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장별 당일 품절 공지"
+  },
+  {
+   "id": "2134219264035062068",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134219264035062068",
+   "at": "2026-12-19T18:28",
+   "text": "#ちいかわらんど新宿店 \n\n【お品切れのお知らせ】\n\n・動く！？ツリーなうさぎぬいぐるみ\n \nは大好評につきお品切れいたしました。\n次回入荷は未定となります。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장별 당일 품절 공지"
+  },
+  {
+   "id": "2134224188462559724",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134224188462559724",
+   "at": "2026-12-19T18:47",
+   "text": "#ちいかわらんど新宿店 \n\n【お品切れのお知らせ】\n\n・ツリーなうさぎマスコット\n\nは大好評につきお品切れいたしました。\n次回入荷は未定となります。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장별 당일 품절 공지"
+  },
+  {
+   "id": "2134216035020746833",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134216035020746833",
+   "at": "2026-12-19T18:15",
+   "text": "#ちいかわらんど池袋パルコ店\n\n【12月20日(日) 14時以降の新商品・再販商品コーナーの入場について】\n\n12月18日(金)発売の新商品・再販商品コーナーにつきまして、14時までは事前抽選のチケットをお持ちのお客様のみご入店いただけます。\n14時以降は整理券での入場制限をさせていただきます。\n開店前にお越しのお客様は下図の場所よりお並びをお願いいたします。\n詳しくは画像にてご確認ください。\n\n整理券対象商品 : 12月18日(金)発売の新商品・再販商品\n\n※グループでお越しの場合は全員揃ってからお並びください。\n※整理券は対象コーナーへの入場を目的としたものであり、商品の購入を約束するものではございません。ご了承下さい。",
+   "media": [
+    "https://pbs.twimg.com/media/HZ5CK1EbcAAmgl2.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장별 입장·정리권 안내"
+  },
+  {
+   "id": "2134202541642846458",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134202541642846458",
+   "at": "2026-12-19T17:21",
+   "text": "#ちいかわらんど仙台パルコ店\n\n【お品切れのお知らせ】  \n\n・動く！？ツリーなうさぎぬいぐるみ  \n\nは大好評につきお品切れいたしました。 \n次回入荷は未定となります。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장별 당일 품절 공지"
+  },
+  {
+   "id": "2134178806193885641",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134178806193885641",
+   "at": "2026-12-19T15:47",
+   "text": "#ちいかわらんど広島パルコ店\n\n【お品切れのお知らせ】\n\n・ラバーストラップキーホルダー（モモンガ）\n\nは大好評につきお品切れいたしました。\n次回入荷は未定となります。",
+   "media": [],
+   "via": "",
+   "reply": true,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장별 당일 품절 공지"
+  },
+  {
+   "id": "2134201951625826530",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134201951625826530",
+   "at": "2026-12-19T17:19",
+   "text": "#ちいかわらんど広島パルコ店\n\n【お品切れのお知らせ】\n\n・ラバーストラップキーホルダー（くりまんじゅう）\n\nは大好評につきお品切れいたしました。\n次回入荷は未定となります。",
+   "media": [],
+   "via": "",
+   "reply": true,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장별 당일 품절 공지"
+  },
+  {
+   "id": "2134195807499030743",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134195807499030743",
+   "at": "2026-12-19T16:55",
+   "text": "＃ちいかわらんど福岡パルコ店\n\n🍓新商品のお知らせ🍓\n\n・アニメ『ちいかわ』 \n　108ラージピースジグソーパズル\n　パジャマパーティーズ！\n\nが入荷しました。\nぜひチェックしてくださいね✨",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "108 라지피스 직소퍼즐 소식에 연결"
+  },
+  {
+   "id": "2134194318751719648",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134194318751719648",
+   "at": "2026-12-19T16:49",
+   "text": "＃ちいかわらんど名古屋パルコ店\n\n【お品切れのお知らせ】\n\n・マスコットセット（福の神なくりまんじゅう・おかめ）\nは大好評につきお品切れいたしました。\n\n次回入荷は未定となります。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장별 당일 품절 공지"
+  },
+  {
+   "id": "2134191427676737846",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134191427676737846",
+   "at": "2026-12-19T16:37",
+   "text": "#ちいかわらんど原宿店\n\n【お品切れのお知らせ】\n\n・ツリーなうさぎマスコット\n\nは大好評につきお品切れいたしました。\n次回入荷は未定となります。",
+   "media": [],
+   "via": "",
+   "reply": true,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장별 당일 품절 공지"
+  },
+  {
+   "id": "2134191329014153698",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134191329014153698",
+   "at": "2026-12-19T16:37",
+   "text": "#ちいかわらんど越谷レイクタウン店 \n\n【入場整理券配布終了のお知らせ】   \n\n本日配布しておりました入場整理券の配布は終了いたしました。  \n本日フリー入場のご案内はございません。",
+   "media": [],
+   "via": "",
+   "reply": true,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장별 입장·정리권 안내"
+  },
+  {
+   "id": "2134169254698320043",
+   "a": "withEverland",
+   "n": "에버랜드",
+   "url": "https://x.com/withEverland/status/2134169254698320043",
+   "at": "2026-12-19T15:09",
+   "text": "헉!!!!!!!\n치이카와와 친구들 에버랜드 놀러옴😮\n\n12월 19일부터 21일까지\n딱 3일만 만날 수 있는 기회",
+   "media": [
+    "https://pbs.twimg.com/media/HZ4Xl9gbYAA4v-O.jpg",
+    "https://pbs.twimg.com/media/HZ4Xl9daEAAhYNg.jpg",
+    "https://pbs.twimg.com/media/HZ4Xl9baIAASVsY.jpg",
+    "https://pbs.twimg.com/media/HZ4Xl9XbAAAHZIN.jpg",
+    "https://pbs.twimg.com/media/HZ4Xl9jaoAAZofZ.jpg",
+    "https://pbs.twimg.com/media/HZ4Xl9eakAAgfNF.jpg",
+    "https://pbs.twimg.com/media/HZ4Xl9cbQAEicq6.jpg",
+    "https://pbs.twimg.com/media/HZ4Xl9gagAA_u03.jpg",
+    "https://pbs.twimg.com/media/HZ4Xl9ibsAAzzqF.jpg",
+    "https://pbs.twimg.com/media/HZ4Xl9YagAA2SND.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "withEverland",
+   "status": "done",
+   "note": "신규 등록"
   }
  ],
  "seen": []

@@ -1,6 +1,8 @@
 /* 치이카와 팝업·예약 일정 (직접 찾아서 정리 · 2026.12.05 기준)
    r: kr 한국 / jp 일본 / tw 대만·중국   t: 종류   s~e: 운영 기간   bk: 예약·판매 오픈 */
 window.DOGAM_EVENTS={updated:"2026-12-19",items:[
+{r:"kr",t:"이벤트",title:"치이카와와 친구들 에버랜드 방문",via:"에버랜드 먼작귀 겨울축제",img:"https://pbs.twimg.com/media/HZ4Xl9gbYAA4v-O.jpg?name=small",place:"에버랜드 (경기 용인)",s:"2026-12-19",e:"2026-12-21",bk:[],note:"3일간 한정 등장",link:"https://x.com/withEverland/status/2134169254698320043"},
+{r:"jp",t:"이벤트",title:"치이카와 파크 구매 특전 '플래그 모두의 전신 인형 배지' 배포 시작",via:"1F 종합 계산대 1회 계산 1만 엔 이상",img:"https://pbs.twimg.com/media/HZ0Up0wa0AAOqL3.jpg?name=small",place:"치이카와 파크 (도쿄 이케부쿠로)",s:"2026-12-26",e:"2026-12-26",bk:[],note:"전 8종 랜덤 1개 · 전반·후반 라인업 교체 · 수량 한정·소진 시 종료",link:"https://x.com/chiikawa_parkjp/status/2134121558700662997"},
 {r:"jp",t:"발매",title:"아노코 사스마타 픽 구미 일반 발매 (반다이 캔디)",via:"일본 슈퍼·편의점 등 과자 판매처",img:"https://pbs.twimg.com/media/HZ0Qnm9bUAAG6TV.png?name=small",place:"일본 과자 판매처",s:"2026-12-21",e:"2026-12-21",bk:[],note:"사스마타 픽 포함 · 2가지 맛 · 치이카와 마켓은 12/18 선행 발매",link:"https://x.com/candytoy_c/status/2133880077725336055"},
 {r:"jp",t:"이벤트",title:"치이카와·하치와레·우사기 이온몰 오무타 그리팅",via:"정리권 등은 시설 홈페이지 확인",img:"https://pbs.twimg.com/media/HZptBjEbcAAQoOv.jpg?name=small",place:"이온몰 오무타 (후쿠오카)",s:"2026-12-26",e:"2026-12-26",bk:[],note:"11:00 · 13:00 · 15:00 3회 · 무차 포토 파티",link:"https://x.com/chiikawa_kouhou/status/2133774255515152540"},
 {r:"jp",t:"이벤트",title:"치이카와·하치와레·우사기 이온몰 다마다이라노모리 그리팅",via:"정리권 등은 시설 홈페이지 확인",img:"https://pbs.twimg.com/media/HZjYeyTbcAAoXYm.jpg?name=small",place:"이온몰 다마다이라노모리 (도쿄 히노)",s:"2026-12-26",e:"2026-12-27",bk:[],note:"각일 11:00 · 13:00 · 15:00 3회 · 무차 포토 파티",link:"https://x.com/chiikawa_kouhou/status/2133774254852436339"},
