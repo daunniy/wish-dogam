@@ -114,7 +114,7 @@ def merge_verified_releases(items, extra, rows, today, hidden=()):
             match = next(iter(candidates.values()),None)
         new = dict(r)
         new["upcoming"] = date > today
-        new["available"] = False if new["upcoming"] else None
+        new["available"] = False if new["upcoming"] else (r.get("observedAvailable") if r.get("availabilityObservedAt") == today else None)
         if match is not None:
             new.pop("id")
             if not new["upcoming"] and not match.get("upcoming") and match.get("available") is not None: new.pop("available")
