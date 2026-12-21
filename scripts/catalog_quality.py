@@ -40,6 +40,34 @@ def region(i):
     if "티몰" in s or "미니소" in s: return "중국"
     return {"KRW":"한국","CNY":"중국","TWD":"대만","HKD":"홍콩"}.get(i.get("currency"),"일본")
 
+
+def standalone_plush(i):
+    """Only infer plush dolls from explicit titles; exclude hanging toys and accessories."""
+    ko, ja = [unicodedata.normalize("NFKC", i.get(k) or "") for k in ("name", "nameJa")]
+    # Ignore reservation notices, not meaningful product words.
+    ja = re.sub(r"【[^】]*(?:予約|発送|配送|同時購入|お届け)[^】]*】", "", ja)
+    combined = ko + " " + ja
+    if re.search(
+        r"마스코트|키링|키\s*홀더|키\s*체인|볼\s*체인|가방\s*장식|펜던트|"
+        r"マスコット|キーホルダー|キーリング|キーチェーン|ボールチェーン|チャーム|"
+        r"挂件|挂饰|钥匙扣|"
+        r"파우치|케이스|커버|수납|인형\s*옷|인형\s*모자|집게|손가락|시메나와|베개|쿠션|"
+        r"ポーチ|ケース|カバー|収納|着ぐるみ|きせかえ|着せ替え|クリップ|指人形|しめ縄|枕|クッション",
+        combined, re.I
+    ):
+        return False
+
+    def title_end(s):
+        # Character/size suffixes are variants, not product types.
+        return re.sub(r"\s*\((?:[^()]*(?:"+CHAR+r")[^()]*|[SMLX\d.\s]+(?:cm)?)\)\s*$", "", s, flags=re.I).strip()
+
+    ko, ja = title_end(ko), title_end(ja)
+    return (
+        ALIASES.get(i.get("category"), i.get("category")) == "누이"
+        or bool(re.search(r"(?:누이|(?:봉제\s*)?인형)(?:\s*[SMLX]+|\s*\d+(?:\.\d+)?\s*cm)?$", ko, re.I))
+        or bool(re.search(r"ぬいぐるみ(?:\s*[SMLX]+|\s*\d+(?:\.\d+)?\s*cm)?$", ja, re.I))
+    )
+
 def normalize_catalog_types(items):
     counts = Counter()
     for i in items:
@@ -58,6 +86,8 @@ def normalize_catalog_types(items):
             (i.get("name") or "") + " " + (i.get("nameJa") or "")
         ):
             new = "키링"
+        elif old == "마스코트" and standalone_plush(i):
+            new = "누이"
         elif old == "기타":
             ko, ja = [unicodedata.normalize("NFKC", i.get(k) or "") for k in ("name","nameJa")]
             def strip(s):
