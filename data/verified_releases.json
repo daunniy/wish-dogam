@@ -3388,5 +3388,33 @@
     "currency": "JPY",
     "verifiedImage": true,
     "releaseAt": "10:00"
+  },
+  {
+    "id": "pr-parade-charm-mascot-202612",
+    "name": "치이카와 참 달린 마스코트",
+    "nameJa": "ちいかわ チャームつきマスコット",
+    "character": "치이카와",
+    "chars": [
+      "치이카와"
+    ],
+    "series": "참 달린 마스코트",
+    "officialRelease": "2026.12.25",
+    "released": "2026.12.25",
+    "regAt": "2026.12.18",
+    "relSrc": "official",
+    "img": "https://pbs.twimg.com/media/HZtzLidbwAACnop.jpg",
+    "imageUrl": "https://pbs.twimg.com/media/HZtzLidbwAACnop.jpg",
+    "verifiedImage": true,
+    "link": "https://benex.co.jp/prizes/detail/new_new-prize-9180",
+    "linkLabel": "베넥스 입고 예정",
+    "category": "마스코트",
+    "kind": "경품",
+    "shop": "경품(프라이즈)",
+    "acquisition": "경품",
+    "price": 0,
+    "noPrice": true,
+    "priceEst": false,
+    "currency": "JPY",
+    "memo": "패레이드 12월 18일 공식 발표. 12월 25일은 베넥스 5개 점포 입고 예정일이며 전국 공통 출시일과 전체 라인업은 미정."
   }
 ]
