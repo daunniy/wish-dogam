@@ -1182,6 +1182,10 @@ def bundle():
     apply_verified_lineups(c["items"], ex, load("verified_lineups.json", []))
     from catalog_quality import merge_verified_releases, normalize_catalog_types, audit_catalog
     merge_verified_releases(c["items"], ex, load("verified_releases.json", []), TODAY, HIDE | set(load("dup.json", {})))
+    # Verified duplicate aliases must never become separate catalog cards again.
+    # Keep the map in the bundle so saved wishes/purchases migrate to the canonical ID.
+    from catalog_quality import remove_mapped_duplicates
+    c["items"], ex = remove_mapped_duplicates(c["items"], ex, load("dup.json", {}))
     normalize_catalog_types(c["items"]+ex)
     try: RK=build_rank(c["items"]+ex)
     except Exception as e: print("일일 순위 실패",e);RK=None
