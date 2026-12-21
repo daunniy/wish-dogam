@@ -77,7 +77,11 @@ def normalize_catalog_types(items):
             if i.get("kind") == "가챠": i["kind"] = ALIASES.get(i.get("category"), i.get("category")) or "기타"
         old = typ(i)
         # Fix known product IDs, then narrow title endings for previously unclassified items.
-        if i.get("id") in ("jp-4571609412267","jp-4571609412274"):
+        if i.get("id") in ("jp-4550213558158","jp-4550213558165","jp-4550213558172","jp-4550213558189"):
+            new = "생활"
+        elif i.get("id") in ("jp-1001001000003","jp-1001001000004"):
+            new = "기타"
+        elif i.get("id") in ("jp-4571609412267","jp-4571609412274"):
             new = "피규어"
         # The Tabemono Ippai capsule series uses rigid ball-chain charms,
         # despite "mascot" in its official product name. Keep the gacha acquisition.

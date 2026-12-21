@@ -3903,7 +3903,8 @@ const regionOf=i=>{const k=i.kind,s=shopRaw(i);for(const c of ["한국","중국"
 const limitOf=i=>{const k=i.kind,s=shopRaw(i);if(k==="지역 한정"||k==="지역 플레이트"||s==="일본 지역 한정")return "일본 지역 한정";for(const c of ["한국","중국","대만","홍콩"])if(k===c+" 한정"||s===c+" 한정")return c+" 한정";return ""};
 const collOf=i=>i.kind==="지역 플레이트"||/지역 플레이트|ご当地プレート/.test((i.name||"")+(i.nameJa||""))?"지역 플레이트":"";
 /* 상품 유형: 예전 kind 가 마스코트·누이 같은 유형이면 그 값, 아니면 category */
-const typeOf=i=>CATS.includes(i.kind)?i.kind:catOf(i);
+// Official gift vouchers are not individual plush items; functional mobile stands are household goods.
+const typeOf=i=>["jp-4550213558158","jp-4550213558165","jp-4550213558172","jp-4550213558189"].includes(i.id)?"생활":["jp-1001001000003","jp-1001001000004"].includes(i.id)?"기타":CATS.includes(i.kind)?i.kind:catOf(i);
 /* 도감의 기본 분류는 획득 방식 우선. 형태는 상세 정보와 편집용으로 별도 보존. */
 const dexTypeOf=i=>{const a=acqOf(i);return a==="쿠지"||a==="경품"?"경품":a==="가챠"||a==="특전"?a:typeOf(i)};
 const FX={type:dexTypeOf,acq:acqOf,region:regionOf,limit:limitOf,coll:collOf};
