@@ -11,6 +11,7 @@ on:
         default: ""
   push:
     branches: [main]          # 내가 파일을 고치면 사이트에 바로 반영
+  # Push with [mercari-refresh] in its commit message also runs the existing price collector.
 
 permissions:
   actions: read
@@ -42,11 +43,12 @@ jobs:
           python scripts/tweets.py || echo "트윗 수집 실패 (기존 데이터 유지)"
           python scripts/update.py
 
-      - name: 메루카리 판매완료 수집 + 시세 갱신 (하루 1회, 실패해도 기존 값 유지)
-        if: github.event_name != 'push' && github.event.schedule != '13 9 * * *'
+      - name: 메루카리 판매완료 수집 + 시세 갱신 (실패해도 기존 값 유지)
+        if: (github.event_name != 'push' && github.event.schedule != '13 9 * * *') || (github.event_name == 'push' && contains(github.event.head_commit.message, '[mercari-refresh]'))
         env:
           SKIP_MERCARI: ${{ vars.SKIP_MERCARI }}   # 끄려면 저장소 Settings › Variables 에 SKIP_MERCARI=1
         run: |
+          pip install cryptography
           python scripts/update.py --bundle-only
           python scripts/mercari_collect.py || echo "메루카리 수집 실패 (기존 데이터 유지)"
           python scripts/price_pipeline.py --selftest
@@ -64,7 +66,7 @@ jobs:
         run: python scripts/update.py --bundle-only
 
       - name: 바뀐 데이터 저장
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[mercari-refresh]')
         run: |
           git config user.name "dogam-bot"
           git config user.email "dogam-bot@users.noreply.github.com"
