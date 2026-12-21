@@ -22804,7 +22804,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_xmas",
-   "status": "new"
+   "status": "skip",
+   "note": "크리스마스 마켓 당일 품절 타래"
   },
   {
    "id": "2134615994501103797",
@@ -22818,7 +22819,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 입장 마감 안내"
   },
   {
    "id": "2134613832865653158",
@@ -22834,7 +22836,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 정리권 안내"
   },
   {
    "id": "2134612174853304516",
@@ -22848,7 +22851,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "품절 안내"
   },
   {
    "id": "2134602843101561156",
@@ -22862,7 +22866,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "품절 안내"
   },
   {
    "id": "2134601601772048386",
@@ -22876,7 +22881,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 입장 마감 안내"
   },
   {
    "id": "2134302406481760525",
@@ -22893,7 +22899,8 @@
    "reply": false,
    "kind": "info",
    "src": "rakkodoidoi",
-   "status": "new"
+   "status": "skip",
+   "note": "개인 감상"
   },
   {
    "id": "2134652518206771500",
@@ -22907,7 +22914,406 @@
    "reply": false,
    "kind": "info",
    "src": "rakkodoidoi",
-   "status": "new"
+   "status": "skip",
+   "note": "공식 정보 아님(개인 답글)"
+  },
+  {
+   "id": "2134756207651123233",
+   "a": "chiikawa_pt_jp",
+   "n": "ちいかわぽけっと公式",
+   "url": "https://x.com/chiikawa_pt_jp/status/2134756207651123233",
+   "at": "2026-12-21T06:01",
+   "text": "【メンテナンス終了およびアップデートのお知らせ】\n\n本日実施しておりましたサーバーメンテナンスについて、\n作業が滞りなく進行できたため、予定時間より早く終了いたしました。\nご協力いただきありがとうございました。\n\n〈12/21(月) 6:00〉頃にver.3.3.0を各種アプリストアに公開いたしました。\nお手数ですが、アプリのアップデートをお願いいたします。\n\n詳細はアプリ内のお知らせをご確認ください。\n\n#ちいぽけ　#ちいかわぽけっと",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_pt_jp",
+   "status": "done",
+   "note": "치이카와 포켓 ver.3.3.0 신기능 소식에 연결"
+  },
+  {
+   "id": "2134695325407605038",
+   "a": "chiikawa_pt_jp",
+   "n": "ちいかわぽけっと公式",
+   "url": "https://x.com/chiikawa_pt_jp/status/2134695325407605038",
+   "at": "2026-12-21T02:00",
+   "text": "【メンテナンス開始のお知らせ】\n\n〈12/21(月) 2:00 〜 10:00〉の日時でサーバーメンテナンスを実施しております。\n本メンテナンスでは、家具をおくれる新機能「おくりもの」の追加に向けて準備をいたします。\n\nご不便をおかけしますが、ご協力のほどよろしくお願いいたします。\n\n#ちいぽけ\nhttps://x.com/chiikawa_pt_jp/status/2132354905239388578",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_pt_jp",
+   "status": "done",
+   "note": "치이카와 포켓 ver.3.3.0 신기능 소식에 연결"
+  },
+  {
+   "id": "2134808568792793162",
+   "a": "chiikawa_parkjp",
+   "n": "ちいかわパーク【公式】",
+   "url": "https://x.com/chiikawa_parkjp/status/2134808568792793162",
+   "at": "2026-12-21T09:30",
+   "text": "【グッズ品切れのお知らせ】\n\n・ちいかわパーク 紙コップみたいなメラミンカップ（パープル）\n・ちいかわパーク Tシャツ ビッグキャラクター カブトムシ チャコール XL\n\n上記の商品が欠品しております。\n再入荷の際は、改めてお知らせいたします。\n\n#ちいかわ #ちいかわパーク #Chiikawapark",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_parkjp",
+   "status": "skip",
+   "note": "품절 안내"
+  },
+  {
+   "id": "2134823909824553468",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134823909824553468",
+   "at": "2026-12-21T10:30",
+   "text": "#ちいかわらんど横浜店\n\n💖新商品入荷のお知らせ💖\n\n・ホイップデコミラー(全4種)\n\nが入荷いたしました👀✨\n\nご来店の際には是非チェックしてみてくださいね💫",
+   "media": [
+    "https://pbs.twimg.com/media/HaBrB4caoAA-Htu.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "휘핑 데코 미러 소식에 연결"
+  },
+  {
+   "id": "2134823737140838825",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134823737140838825",
+   "at": "2026-12-21T10:30",
+   "text": "#ちいかわらんど横浜店\n\n📣新商品入荷のお知らせ📣\n\n『ヤーッ！！グミ』\n\nが入荷いたしました👏🏻\n\nご来店の際はぜひチェックしてみてくださいね👀✨",
+   "media": [
+    "https://pbs.twimg.com/media/HaBq3wdaEAA3t1w.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "애니 치이카와 '얏!!' 구미 소식에 연결"
+  },
+  {
+   "id": "2134463860111454526",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134463860111454526",
+   "at": "2026-12-20T10:40",
+   "text": "#ちいかわらんどTOKYO_Station\n\n【お品切れのお知らせ】\n\n・ツリーなうさぎマスコット\n \nは大好評につきお品切れいたしました。\n次回入荷は未定となります。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "품절 안내"
+  },
+  {
+   "id": "2134821431225770347",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134821431225770347",
+   "at": "2026-12-21T10:21",
+   "text": "#ちいかわらんどTOKYO_Station\n\n【お品切れのお知らせ】\n\n・マスコットセット（福の神なくりまんじゅう・おかめ）\n\nは大好評につきお品切れいたしました。\n次回入荷は未定となります。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "품절 안내"
+  },
+  {
+   "id": "2134818000675176509",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134818000675176509",
+   "at": "2026-12-21T10:07",
+   "text": "#ちいかわらんど金沢フォーラス店\n\n💖新商品入荷のお知らせ💖\n\n・ホイップデコミラー(全4種)\n\nが入荷いたしました🎀\n\nご来店の際はぜひチェックしてみてくださいね❣️",
+   "media": [
+    "https://pbs.twimg.com/media/HaBlp5NaUAANy2h.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "휘핑 데코 미러 소식에 연결"
+  },
+  {
+   "id": "2134817920945701310",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134817920945701310",
+   "at": "2026-12-21T10:07",
+   "text": "#ちいかわらんど金沢フォーラス店\n\n🍇新商品入荷のお知らせ🍇\n\n・アニメちいかわ　ヤーッ‼︎グミ\n\nが入荷いたしました✨\n\nご来店の際はぜひチェックしてみてくださいね❣️",
+   "media": [
+    "https://pbs.twimg.com/media/HaBllQlbAAAiNwk.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "애니 치이카와 '얏!!' 구미 소식에 연결"
+  },
+  {
+   "id": "2134817810551640352",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134817810551640352",
+   "at": "2026-12-21T10:06",
+   "text": "#ちいかわらんど金沢フォーラス店\n\n🔖新商品入荷のお知らせ🔖\n\n・ブックマークコレクション Vol.6\n・ブックマークコレクションコレクションファイル Vol.4\n\nが入荷いたしました📚✨\n\nご来店の際はぜひチェックしてみてくださいね🌈",
+   "media": [
+    "https://pbs.twimg.com/media/HaBle1Fb0AAVUc8.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "북마크 컬렉션 Vol.6 소식에 연결"
+  },
+  {
+   "id": "2134817292458619131",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134817292458619131",
+   "at": "2026-12-21T10:04",
+   "text": "#ちいかわらんど大阪梅田店　\n\n＼✨新商品入荷のお知らせ✨／\n\n『ホイップデコミラー』\nが入荷致しました❗️\n\n本日12月21日(月)は終日事前予約制となっております。(※ご予約は既に終了しております。)\nぜひチェックしてくださいね👀",
+   "media": [
+    "https://pbs.twimg.com/media/HaBlAxEbsAAiGkP.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "휘핑 데코 미러 소식에 연결"
+  },
+  {
+   "id": "2134817190167908833",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134817190167908833",
+   "at": "2026-12-21T10:04",
+   "text": "#ちいかわらんど札幌パルコ店\n\n🍭新商品入荷のお知らせ🍭\n\n・アニメちいかわ　ヤーッ！！グミ\n\nが入荷致しました✨\n\nご来店の際はぜひチェックしてくださいね👀",
+   "media": [
+    "https://pbs.twimg.com/media/HaBk6dFa4AAbJqn.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "애니 치이카와 '얏!!' 구미 소식에 연결"
+  },
+  {
+   "id": "2134816970134671850",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134816970134671850",
+   "at": "2026-12-21T10:03",
+   "text": "#ちいかわらんど名古屋パルコ店 \n\n🍭新商品のお知らせ🍭\n\n・ヤー！！グミ\n\nが入荷しました。\nぜひチェックしてみてくださいね✨",
+   "media": [
+    "https://pbs.twimg.com/media/HaBkt-AbMAA6Kuo.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "애니 치이카와 '얏!!' 구미 소식에 연결"
+  },
+  {
+   "id": "2134816895975202864",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134816895975202864",
+   "at": "2026-12-21T10:03",
+   "text": "#ちいかわらんど仙台パルコ店 \n\n🎂新商品入荷のお知らせ🎂\n\n・ホイップデコミラー\n\nが入荷致しました✨\n\nご来店の際はぜひチェックしてくださいね🎀\n\n※本日は、事前ご予約にて入店チケットを取得されたお客様のみご入店いただけます。フリー入場はございませんので、あらかじめご了承ください。",
+   "media": [
+    "https://pbs.twimg.com/media/HaBkplvaQAA_Yck.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "휘핑 데코 미러 소식에 연결"
+  },
+  {
+   "id": "2134816821840929130",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134816821840929130",
+   "at": "2026-12-21T10:02",
+   "text": "#ちいかわらんど大阪梅田店　\n\n＼✨新商品入荷のお知らせ✨／\n\n『ブックマークコレクションVol.6』\n『ブックマークコレクション コレクションファイル Vol.4』\nが入荷致しました❗️\n\n本日12月21日(月)は終日事前予約制となっております。(※ご予約は既に終了しております。)ぜひチェックしてくださいね👀",
+   "media": [
+    "https://pbs.twimg.com/media/HaBklQzaAAAlkE5.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "북마크 컬렉션 Vol.6 소식에 연결"
+  },
+  {
+   "id": "2134816813682921493",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134816813682921493",
+   "at": "2026-12-21T10:02",
+   "text": "#ちいかわらんど広島パルコ店\n\n⭐️新商品入荷のお知らせ⭐️\n\n・ブックマークコレクション Vol.6\n・ブックマークコレクションコレクションファイル Vol.4\n\n入荷致しました✨\n\nご来店の際はぜひチェックしてみてください👀",
+   "media": [
+    "https://pbs.twimg.com/media/HaBkkbbbYAAkQmu.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "북마크 컬렉션 Vol.6 소식에 연결"
+  },
+  {
+   "id": "2134816791339860212",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134816791339860212",
+   "at": "2026-12-21T10:02",
+   "text": "#ちいかわらんど名古屋パルコ店 \n\n📕新商品のお知らせ📕\n\n・ブックマークコレクション　Vol.6\n※１会計１BOX（２０個）まで\n・ブックマークコレクションファイルVol.4\n\nが入荷しました。\nぜひチェックしてみてくださいね✨",
+   "media": [
+    "https://pbs.twimg.com/media/HaBkjkDaAAA0Luo.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "북마크 컬렉션 Vol.6 소식에 연결"
+  },
+  {
+   "id": "2134816698813571395",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134816698813571395",
+   "at": "2026-12-21T10:02",
+   "text": "#ちいかわらんど札幌パルコ店\n\n🍈新商品入荷のお知らせ🍈\n\n🌟タブレットポーチ\n\n入荷いたしました💝\n\nご来店の際はぜひチェックしてくださいね👀🌟",
+   "media": [
+    "https://pbs.twimg.com/media/HaBkd3Ga4AAFMO5.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "태블릿 파우치 소식에 연결"
+  },
+  {
+   "id": "2134816678513164781",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134816678513164781",
+   "at": "2026-12-21T10:02",
+   "text": "#ちいかわらんど大阪梅田店　\n\n＼✨新商品入荷のお知らせ✨／\n\n『ヤーッ！！グミ』\nが入荷致しました❗️\n\n本日12月21日(月)は終日事前予約制となっております。(※ご予約は既に終了しております。)ぜひチェックしてくださいね👀",
+   "media": [
+    "https://pbs.twimg.com/media/HaBkc-kaMAAIonN.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "애니 치이카와 '얏!!' 구미 소식에 연결"
+  },
+  {
+   "id": "2134816617662132449",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134816617662132449",
+   "at": "2026-12-21T10:01",
+   "text": "#ちいかわらんど仙台パルコ店 \n\n📕新商品入荷のお知らせ📕\n\n・ブックマークコレクションvol.6\n・ブックマークコレクション　コレクションファイルvol.4\n\nが入荷致しました✏️\n\nご来店の際はぜひチェックしてくださいね✨\n\n※本日は、事前ご予約にて入店チケットを取得されたお客様のみご入店いただけます。フリー入場はございませんので、あらかじめご了承ください。",
+   "media": [
+    "https://pbs.twimg.com/media/HaBkZUKbEAATYe3.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "북마크 컬렉션 Vol.6 소식에 연결"
+  },
+  {
+   "id": "2134816551786483762",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134816551786483762",
+   "at": "2026-12-21T10:01",
+   "text": "#ちいかわらんど札幌パルコ店\n\n🍈新商品入荷のお知らせ🍈\n\n🔖ブックマークコレクションvol.6\n📁ブックマークコレクションファイルvol.4\n\n入荷致しました🌟\n\n※ブックマークコレクションvol.6は1会計1BOX（20点）までとなります。\n\nご来店の際はぜひチェックしてくださいね👀✨",
+   "media": [
+    "https://pbs.twimg.com/media/HaBkVX_bgAAXaPG.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "북마크 컬렉션 Vol.6 소식에 연결"
+  },
+  {
+   "id": "2134816529497940076",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134816529497940076",
+   "at": "2026-12-21T10:01",
+   "text": "#ちいかわらんど仙台パルコ店 \n\n🍭新商品入荷のお知らせ🍭\n\n・アニメちいかわ　ヤーッ！！グミ\n\nが入荷致しました✨\n\nご来店の際はぜひチェックしてくださいね👀\n\n※本日は、事前ご予約にて入店チケットを取得されたお客様のみご入店いただけます。フリー入場はございませんので、あらかじめご了承ください。",
+   "media": [
+    "https://pbs.twimg.com/media/HaBkULeb0AA2QLQ.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "애니 치이카와 '얏!!' 구미 소식에 연결"
+  },
+  {
+   "id": "2134816507695902989",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134816507695902989",
+   "at": "2026-12-21T10:01",
+   "text": "#ちいかわらんど広島パルコ店\n\n⭐️新商品入荷のお知らせ⭐️\n\n・アニメちいかわ　ヤーッ‼︎グミ\n\n入荷致しました🍭\n\nご来店の際はぜひチェックしてみてください👀",
+   "media": [
+    "https://pbs.twimg.com/media/HaBkSwWawAAJQK_.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "애니 치이카와 '얏!!' 구미 소식에 연결"
+  },
+  {
+   "id": "2134816486556582152",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2134816486556582152",
+   "at": "2026-12-21T10:01",
+   "text": "＃ちいかわらんど福岡パルコ店\n\n🍓新商品のお知らせ🍓\n\n・ヤー！！グミ\n\nが入荷しました。\nぜひチェックしてみてくださいね✨",
+   "media": [
+    "https://pbs.twimg.com/media/HaBkRzkaEAA9Beg.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "애니 치이카와 '얏!!' 구미 소식에 연결"
   }
  ],
  "seen": []
