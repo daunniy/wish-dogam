@@ -178,3 +178,28 @@ def audit_catalog(items):
     report = {"total":len(items),"type":dict(c),"acq":dict(a),"region":dict(r),"missingDate":undated,"missingPhoto":no_photo}
     print("CATALOG_QA",report)
     return report
+
+
+def remove_mapped_duplicates(items, extra, mapping):
+    """Suppress verified aliases only if their final canonical item exists.
+
+    Do not infer equality from shared images or similar titles: distinct designs
+    often use a single lineup photo. Preserve rows if the destination is missing
+    or the mapping contains a cycle.
+    """
+    available = {i["id"] for i in items + extra}
+    def canonical(iid):
+        seen = set()
+        while iid in mapping:
+            if iid in seen:
+                return None
+            seen.add(iid)
+            iid = mapping[iid]
+        return iid if iid in available else None
+
+    def keep(i):
+        iid = i["id"]
+        return iid not in mapping or canonical(iid) in (None, iid)
+    left, right = [i for i in items if keep(i)], [i for i in extra if keep(i)]
+    print("VERIFIED_DUPLICATE_ALIASES", len(items)+len(extra)-len(left)-len(right), "removed")
+    return left, right

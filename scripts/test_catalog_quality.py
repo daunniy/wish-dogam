@@ -1,6 +1,16 @@
 """Regression checks for plush vs. mascot and rigid keyring types."""
 import unittest
-from catalog_quality import normalize_catalog_types, typ, acq
+from catalog_quality import normalize_catalog_types, typ, acq, remove_mapped_duplicates
+
+class PrizeDuplicateTest(unittest.TestCase):
+    def test_verified_aliases_only(self):
+        items = [{"id": k} for k in ("old1", "old2", "shared", "missing", "cycle", "cycle2", "distinct1", "distinct2")]
+        extra = [{"id": "canonical"}]
+        mapping = {"old1": "old2", "old2": "canonical", "shared": "canonical",
+                   "missing": "nonexistent", "cycle": "cycle2", "cycle2": "cycle"}
+        a, b = remove_mapped_duplicates(items, extra, mapping)
+        self.assertEqual([i["id"] for i in a], ["missing", "cycle", "cycle2", "distinct1", "distinct2"])
+        self.assertEqual(b, extra)
 
 class CatalogTypeTest(unittest.TestCase):
     def test_plush_and_mascot(self):
