@@ -3430,8 +3430,8 @@
     "released": "2026.12.25",
     "regAt": "2026.12.18",
     "relSrc": "official",
-    "img": "https://www.parade-inc.net/wp-parade/wp-content/uploads/2026/12/chiikawa_yakiniku_sushi_and_crab_mascot_01-1.jpg",
-    "imageUrl": "https://www.parade-inc.net/wp-parade/wp-content/uploads/2026/12/chiikawa_yakiniku_sushi_and_crab_mascot_01-1.jpg",
+    "img": "https://www.parade-inc.net/wp-parade/wp-content/uploads/2026/12/chiikawa_yakiniku_sushi_and_crab_mascot_02-1.jpg",
+    "imageUrl": "https://www.parade-inc.net/wp-parade/wp-content/uploads/2026/12/chiikawa_yakiniku_sushi_and_crab_mascot_02-1.jpg",
     "link": "https://www.parade-inc.net/products/p261206",
     "category": "마스코트",
     "kind": "경품",
@@ -3442,7 +3442,7 @@
     "noPrice": true,
     "currency": "JPY",
     "verifiedImage": true,
-    "memo": "전체 3종 공통 라인업 안내 이미지. 반다이남코 점포 12/25부터 순차 등장, 퍼레이드 12월 하순 예정."
+    "memo": "제조사 캐릭터별 상품 사진."
   },
   {
     "id": "pr-parade-p261206-hachiware",
@@ -3457,8 +3457,8 @@
     "released": "2026.12.25",
     "regAt": "2026.12.18",
     "relSrc": "official",
-    "img": "https://www.parade-inc.net/wp-parade/wp-content/uploads/2026/12/chiikawa_yakiniku_sushi_and_crab_mascot_01-1.jpg",
-    "imageUrl": "https://www.parade-inc.net/wp-parade/wp-content/uploads/2026/12/chiikawa_yakiniku_sushi_and_crab_mascot_01-1.jpg",
+    "img": "https://www.parade-inc.net/wp-parade/wp-content/uploads/2026/12/chiikawa_yakiniku_sushi_and_crab_mascot_03-1.jpg",
+    "imageUrl": "https://www.parade-inc.net/wp-parade/wp-content/uploads/2026/12/chiikawa_yakiniku_sushi_and_crab_mascot_03-1.jpg",
     "link": "https://www.parade-inc.net/products/p261206",
     "category": "마스코트",
     "kind": "경품",
@@ -3469,7 +3469,7 @@
     "noPrice": true,
     "currency": "JPY",
     "verifiedImage": true,
-    "memo": "전체 3종 공통 라인업 안내 이미지. 반다이남코 점포 12/25부터 순차 등장, 퍼레이드 12월 하순 예정."
+    "memo": "제조사 캐릭터별 상품 사진."
   },
   {
     "id": "pr-parade-p261206-usagi",
@@ -3484,8 +3484,8 @@
     "released": "2026.12.25",
     "regAt": "2026.12.18",
     "relSrc": "official",
-    "img": "https://www.parade-inc.net/wp-parade/wp-content/uploads/2026/12/chiikawa_yakiniku_sushi_and_crab_mascot_01-1.jpg",
-    "imageUrl": "https://www.parade-inc.net/wp-parade/wp-content/uploads/2026/12/chiikawa_yakiniku_sushi_and_crab_mascot_01-1.jpg",
+    "img": "https://www.parade-inc.net/wp-parade/wp-content/uploads/2026/12/chiikawa_yakiniku_sushi_and_crab_mascot_04-1.jpg",
+    "imageUrl": "https://www.parade-inc.net/wp-parade/wp-content/uploads/2026/12/chiikawa_yakiniku_sushi_and_crab_mascot_04-1.jpg",
     "link": "https://www.parade-inc.net/products/p261206",
     "category": "마스코트",
     "kind": "경품",
@@ -3496,7 +3496,7 @@
     "noPrice": true,
     "currency": "JPY",
     "verifiedImage": true,
-    "memo": "전체 3종 공통 라인업 안내 이미지. 반다이남코 점포 12/25부터 순차 등장, 퍼레이드 12월 하순 예정."
+    "memo": "제조사 캐릭터별 상품 사진."
   },
   {
     "id": "park-pasta-salt-202612",
@@ -3607,10 +3607,12 @@
   },
   {
     "id": "bonus-park-flag-plush-badge-vol1",
-    "name": "치이카와 파크 플래그 전신 인형 배지 특전 Vol.1 (랜덤 4종)",
-    "nameJa": "ちいかわパーク フラッグなみんなの全身ぬいぐるみバッジ（vol.1）",
-    "character": "모두 함께",
-    "chars": [],
+    "name": "치이카와 파크 플래그 전신 인형 배지 특전 Vol.1 (치이카와)",
+    "nameJa": "ちいかわパーク フラッグなみんなの全身ぬいぐるみバッジ（vol.1）（ちいかわ）",
+    "character": "치이카와",
+    "chars": [
+      "치이카와"
+    ],
     "series": "치이카와 파크 구매 특전 '플래그 모두의 전신 인형 배지'",
     "officialRelease": "2026.12.26",
     "released": "2026.12.26",
@@ -3628,15 +3630,137 @@
     "noPrice": true,
     "currency": "JPY",
     "verifiedImage": true,
-    "memo": "전·후반 별도 배포, 각 4종.",
-    "bonusCondition": "파크 1F 종합 계산대 1회 10,000엔 이상 구매 시 랜덤 1개 · 2026/12/26~2027/3/31 · 소진 시 종료"
+    "memo": "개별 캐릭터 특전 이미지 영역. 랜덤 4종 중 1개 지급.",
+    "bonusCondition": "파크 1F 종합 계산대 1회 10,000엔 이상 구매 시 랜덤 1개 · 2026/12/26~2027/3/31 · 소진 시 종료",
+    "imageCrop": [
+      103,
+      12,
+      418,
+      387,
+      1089,
+      914
+    ],
+    "lineupId": "bonus-park-flag-plush-badge-vol1"
+  },
+  {
+    "id": "bonus-park-flag-plush-badge-vol1-hachiware",
+    "name": "치이카와 파크 플래그 전신 인형 배지 특전 Vol.1 (하치와레)",
+    "nameJa": "ちいかわパーク フラッグなみんなの全身ぬいぐるみバッジ（vol.1）（ハチワレ）",
+    "character": "하치와레",
+    "chars": [
+      "하치와레"
+    ],
+    "series": "치이카와 파크 구매 특전 '플래그 모두의 전신 인형 배지'",
+    "officialRelease": "2026.12.26",
+    "released": "2026.12.26",
+    "regAt": "2026.12.19",
+    "relSrc": "official",
+    "img": "https://chiikawapark-tokyo.jp/cms/images/news/120907.jpg",
+    "imageUrl": "https://chiikawapark-tokyo.jp/cms/images/news/120907.jpg",
+    "link": "https://chiikawapark-tokyo.jp/news/3d0vlu8v1egb/",
+    "category": "기타",
+    "kind": "기타",
+    "shop": "특전",
+    "acquisition": "특전",
+    "price": 0,
+    "priceEst": false,
+    "noPrice": true,
+    "currency": "JPY",
+    "verifiedImage": true,
+    "memo": "개별 캐릭터 특전 이미지 영역. 랜덤 4종 중 1개 지급.",
+    "bonusCondition": "파크 1F 종합 계산대 1회 10,000엔 이상 구매 시 랜덤 1개 · 2026/12/26~2027/3/31 · 소진 시 종료",
+    "imageCrop": [
+      598,
+      5,
+      407,
+      398,
+      1089,
+      914
+    ],
+    "lineupId": "bonus-park-flag-plush-badge-vol1"
+  },
+  {
+    "id": "bonus-park-flag-plush-badge-vol1-kurimanju",
+    "name": "치이카와 파크 플래그 전신 인형 배지 특전 Vol.1 (쿠리만쥬)",
+    "nameJa": "ちいかわパーク フラッグなみんなの全身ぬいぐるみバッジ（vol.1）（くりまんじゅう）",
+    "character": "쿠리만쥬",
+    "chars": [
+      "쿠리만쥬"
+    ],
+    "series": "치이카와 파크 구매 특전 '플래그 모두의 전신 인형 배지'",
+    "officialRelease": "2026.12.26",
+    "released": "2026.12.26",
+    "regAt": "2026.12.19",
+    "relSrc": "official",
+    "img": "https://chiikawapark-tokyo.jp/cms/images/news/120907.jpg",
+    "imageUrl": "https://chiikawapark-tokyo.jp/cms/images/news/120907.jpg",
+    "link": "https://chiikawapark-tokyo.jp/news/3d0vlu8v1egb/",
+    "category": "기타",
+    "kind": "기타",
+    "shop": "특전",
+    "acquisition": "특전",
+    "price": 0,
+    "priceEst": false,
+    "noPrice": true,
+    "currency": "JPY",
+    "verifiedImage": true,
+    "memo": "개별 캐릭터 특전 이미지 영역. 랜덤 4종 중 1개 지급.",
+    "bonusCondition": "파크 1F 종합 계산대 1회 10,000엔 이상 구매 시 랜덤 1개 · 2026/12/26~2027/3/31 · 소진 시 종료",
+    "imageCrop": [
+      102,
+      485,
+      413,
+      388,
+      1089,
+      914
+    ],
+    "lineupId": "bonus-park-flag-plush-badge-vol1"
+  },
+  {
+    "id": "bonus-park-flag-plush-badge-vol1-rakko",
+    "name": "치이카와 파크 플래그 전신 인형 배지 특전 Vol.1 (랏코)",
+    "nameJa": "ちいかわパーク フラッグなみんなの全身ぬいぐるみバッジ（vol.1）（ラッコ）",
+    "character": "랏코",
+    "chars": [
+      "랏코"
+    ],
+    "series": "치이카와 파크 구매 특전 '플래그 모두의 전신 인형 배지'",
+    "officialRelease": "2026.12.26",
+    "released": "2026.12.26",
+    "regAt": "2026.12.19",
+    "relSrc": "official",
+    "img": "https://chiikawapark-tokyo.jp/cms/images/news/120907.jpg",
+    "imageUrl": "https://chiikawapark-tokyo.jp/cms/images/news/120907.jpg",
+    "link": "https://chiikawapark-tokyo.jp/news/3d0vlu8v1egb/",
+    "category": "기타",
+    "kind": "기타",
+    "shop": "특전",
+    "acquisition": "특전",
+    "price": 0,
+    "priceEst": false,
+    "noPrice": true,
+    "currency": "JPY",
+    "verifiedImage": true,
+    "memo": "개별 캐릭터 특전 이미지 영역. 랜덤 4종 중 1개 지급.",
+    "bonusCondition": "파크 1F 종합 계산대 1회 10,000엔 이상 구매 시 랜덤 1개 · 2026/12/26~2027/3/31 · 소진 시 종료",
+    "imageCrop": [
+      581,
+      485,
+      436,
+      389,
+      1089,
+      914
+    ],
+    "lineupId": "bonus-park-flag-plush-badge-vol1"
   },
   {
     "id": "bonus-park-flag-plush-badge-vol2",
-    "name": "치이카와 파크 플래그 전신 인형 배지 특전 Vol.2 (랜덤 4종)",
-    "nameJa": "ちいかわパーク フラッグなみんなの全身ぬいぐるみバッジ（vol.2）",
-    "character": "모두 함께",
-    "chars": [],
+    "name": "치이카와 파크 플래그 전신 인형 배지 특전 Vol.2 (우사기)",
+    "nameJa": "ちいかわパーク フラッグなみんなの全身ぬいぐるみバッジ（vol.2）（うさぎ）",
+    "character": "우사기",
+    "chars": [
+      "우사기"
+    ],
     "series": "치이카와 파크 구매 특전 '플래그 모두의 전신 인형 배지'",
     "officialRelease": "2027.04.01",
     "released": "2027.04.01",
@@ -3654,8 +3778,128 @@
     "noPrice": true,
     "currency": "JPY",
     "verifiedImage": true,
-    "memo": "전·후반 별도 배포, 각 4종.",
-    "bonusCondition": "파크 1F 종합 계산대 1회 10,000엔 이상 구매 시 랜덤 1개 · 2027/4/1~6/30 · 소진 시 종료"
+    "memo": "개별 캐릭터 특전 이미지 영역. 랜덤 4종 중 1개 지급.",
+    "bonusCondition": "파크 1F 종합 계산대 1회 10,000엔 이상 구매 시 랜덤 1개 · 2027/4/1~6/30 · 소진 시 종료",
+    "imageCrop": [
+      112,
+      3,
+      403,
+      460,
+      1120,
+      942
+    ],
+    "lineupId": "bonus-park-flag-plush-badge-vol2"
+  },
+  {
+    "id": "bonus-park-flag-plush-badge-vol2-momonga",
+    "name": "치이카와 파크 플래그 전신 인형 배지 특전 Vol.2 (모몽가)",
+    "nameJa": "ちいかわパーク フラッグなみんなの全身ぬいぐるみバッジ（vol.2）（モモンガ）",
+    "character": "모몽가",
+    "chars": [
+      "모몽가"
+    ],
+    "series": "치이카와 파크 구매 특전 '플래그 모두의 전신 인형 배지'",
+    "officialRelease": "2027.04.01",
+    "released": "2027.04.01",
+    "regAt": "2026.12.19",
+    "relSrc": "official",
+    "img": "https://chiikawapark-tokyo.jp/cms/images/news/120908.jpg",
+    "imageUrl": "https://chiikawapark-tokyo.jp/cms/images/news/120908.jpg",
+    "link": "https://chiikawapark-tokyo.jp/news/3d0vlu8v1egb/",
+    "category": "기타",
+    "kind": "기타",
+    "shop": "특전",
+    "acquisition": "특전",
+    "price": 0,
+    "priceEst": false,
+    "noPrice": true,
+    "currency": "JPY",
+    "verifiedImage": true,
+    "memo": "개별 캐릭터 특전 이미지 영역. 랜덤 4종 중 1개 지급.",
+    "bonusCondition": "파크 1F 종합 계산대 1회 10,000엔 이상 구매 시 랜덤 1개 · 2027/4/1~6/30 · 소진 시 종료",
+    "imageCrop": [
+      646,
+      13,
+      453,
+      430,
+      1120,
+      942
+    ],
+    "lineupId": "bonus-park-flag-plush-badge-vol2"
+  },
+  {
+    "id": "bonus-park-flag-plush-badge-vol2-shisa",
+    "name": "치이카와 파크 플래그 전신 인형 배지 특전 Vol.2 (시사)",
+    "nameJa": "ちいかわパーク フラッグなみんなの全身ぬいぐるみバッジ（vol.2）（シーサー）",
+    "character": "시사",
+    "chars": [
+      "시사"
+    ],
+    "series": "치이카와 파크 구매 특전 '플래그 모두의 전신 인형 배지'",
+    "officialRelease": "2027.04.01",
+    "released": "2027.04.01",
+    "regAt": "2026.12.19",
+    "relSrc": "official",
+    "img": "https://chiikawapark-tokyo.jp/cms/images/news/120908.jpg",
+    "imageUrl": "https://chiikawapark-tokyo.jp/cms/images/news/120908.jpg",
+    "link": "https://chiikawapark-tokyo.jp/news/3d0vlu8v1egb/",
+    "category": "기타",
+    "kind": "기타",
+    "shop": "특전",
+    "acquisition": "특전",
+    "price": 0,
+    "priceEst": false,
+    "noPrice": true,
+    "currency": "JPY",
+    "verifiedImage": true,
+    "memo": "개별 캐릭터 특전 이미지 영역. 랜덤 4종 중 1개 지급.",
+    "bonusCondition": "파크 1F 종합 계산대 1회 10,000엔 이상 구매 시 랜덤 1개 · 2027/4/1~6/30 · 소진 시 종료",
+    "imageCrop": [
+      25,
+      515,
+      455,
+      411,
+      1120,
+      942
+    ],
+    "lineupId": "bonus-park-flag-plush-badge-vol2"
+  },
+  {
+    "id": "bonus-park-flag-plush-badge-vol2-kani",
+    "name": "치이카와 파크 플래그 전신 인형 배지 특전 Vol.2 (카니)",
+    "nameJa": "ちいかわパーク フラッグなみんなの全身ぬいぐるみバッジ（vol.2）（古本屋）",
+    "character": "카니",
+    "chars": [
+      "카니"
+    ],
+    "series": "치이카와 파크 구매 특전 '플래그 모두의 전신 인형 배지'",
+    "officialRelease": "2027.04.01",
+    "released": "2027.04.01",
+    "regAt": "2026.12.19",
+    "relSrc": "official",
+    "img": "https://chiikawapark-tokyo.jp/cms/images/news/120908.jpg",
+    "imageUrl": "https://chiikawapark-tokyo.jp/cms/images/news/120908.jpg",
+    "link": "https://chiikawapark-tokyo.jp/news/3d0vlu8v1egb/",
+    "category": "기타",
+    "kind": "기타",
+    "shop": "특전",
+    "acquisition": "특전",
+    "price": 0,
+    "priceEst": false,
+    "noPrice": true,
+    "currency": "JPY",
+    "verifiedImage": true,
+    "memo": "개별 캐릭터 특전 이미지 영역. 랜덤 4종 중 1개 지급.",
+    "bonusCondition": "파크 1F 종합 계산대 1회 10,000엔 이상 구매 시 랜덤 1개 · 2027/4/1~6/30 · 소진 시 종료",
+    "imageCrop": [
+      609,
+      512,
+      399,
+      424,
+      1120,
+      942
+    ],
+    "lineupId": "bonus-park-flag-plush-badge-vol2"
   },
   {
     "id": "bd-4570117927775000-single",
@@ -3716,7 +3960,15 @@
     "noPrice": true,
     "currency": "TWD",
     "verifiedImage": true,
-    "memo": "3종 공통 라인업 안내. 일본 안내 참고가 1,870엔, 대만 현지 정가는 미확인."
+    "memo": "공식 안내 해당 캐릭터 정면 사진. 현지 정가 미확인.",
+    "imageCrop": [
+      36,
+      358,
+      217,
+      330,
+      718,
+      1200
+    ]
   },
   {
     "id": "tw-taipei-shoutao-hachiware",
@@ -3743,7 +3995,15 @@
     "noPrice": true,
     "currency": "TWD",
     "verifiedImage": true,
-    "memo": "3종 공통 라인업 안내. 일본 안내 참고가 1,870엔, 대만 현지 정가는 미확인."
+    "memo": "공식 안내 해당 캐릭터 정면 사진. 현지 정가 미확인.",
+    "imageCrop": [
+      356,
+      358,
+      218,
+      331,
+      718,
+      1200
+    ]
   },
   {
     "id": "tw-taipei-shoutao-usagi",
@@ -3770,7 +4030,15 @@
     "noPrice": true,
     "currency": "TWD",
     "verifiedImage": true,
-    "memo": "3종 공통 라인업 안내. 일본 안내 참고가 1,870엔, 대만 현지 정가는 미확인."
+    "memo": "공식 안내 해당 캐릭터 정면 사진. 현지 정가 미확인.",
+    "imageCrop": [
+      196,
+      785,
+      221,
+      332,
+      718,
+      1200
+    ]
   },
   {
     "id": "minum-tsuya-moist-bottle",
@@ -3795,7 +4063,15 @@
     "noPrice": true,
     "currency": "JPY",
     "verifiedImage": true,
-    "memo": "12/22 10시 공식 온라인 한정 판매, 기존 오프라인 출시일 미확인. 공통 공식 안내 이미지."
+    "memo": "12/22 10시 공식 온라인 한정 판매, 기존 오프라인 출시일 미확인. 공통 공식 안내 이미지.",
+    "imageCrop": [
+      267,
+      196,
+      315,
+      370,
+      1199,
+      821
+    ]
   },
   {
     "id": "minum-tsuya-moist-refill",
@@ -3820,7 +4096,15 @@
     "noPrice": true,
     "currency": "JPY",
     "verifiedImage": true,
-    "memo": "12/22 10시 공식 온라인 한정 판매, 기존 오프라인 출시일 미확인. 공통 공식 안내 이미지."
+    "memo": "12/22 10시 공식 온라인 한정 판매, 기존 오프라인 출시일 미확인. 공통 공식 안내 이미지.",
+    "imageCrop": [
+      579,
+      307,
+      460,
+      442,
+      1199,
+      821
+    ]
   },
   {
     "id": "chamuuu-plush-chiikawa",
@@ -3835,8 +4119,8 @@
     "released": "2026.12.18",
     "regAt": "2026.12.17",
     "relSrc": "official",
-    "img": "https://prcdn.freetls.fastly.net/release_image/193449/2/193449-2-4f4ef5d51ec05aac9622f9eae13b0fc0-2000x1414.png",
-    "imageUrl": "https://prcdn.freetls.fastly.net/release_image/193449/2/193449-2-4f4ef5d51ec05aac9622f9eae13b0fc0-2000x1414.png",
+    "img": "https://cha-muuu.com/cdn/shop/files/4570281182697_1_4ad2743c-628e-413a-92f1-fe1b83d18653.jpg?v=1796968611&width=533",
+    "imageUrl": "https://cha-muuu.com/cdn/shop/files/4570281182697_1_4ad2743c-628e-413a-92f1-fe1b83d18653.jpg?v=1796968611&width=533",
     "link": "https://cha-muuu.com/collections/chiikawa",
     "category": "마스코트",
     "kind": "마스코트",
@@ -3847,7 +4131,7 @@
     "noPrice": false,
     "currency": "JPY",
     "verifiedImage": true,
-    "memo": "공통 공식 라인업 사진. 12/18 예약 시작, 2027년 5월 하순 이후 순차 발송."
+    "memo": "공식몰 캐릭터별 상품 사진. 12/18 예약 시작, 2027년 5월 하순 이후 순차 발송."
   },
   {
     "id": "chamuuu-plush-hachiware",
@@ -3862,8 +4146,8 @@
     "released": "2026.12.18",
     "regAt": "2026.12.17",
     "relSrc": "official",
-    "img": "https://prcdn.freetls.fastly.net/release_image/193449/2/193449-2-4f4ef5d51ec05aac9622f9eae13b0fc0-2000x1414.png",
-    "imageUrl": "https://prcdn.freetls.fastly.net/release_image/193449/2/193449-2-4f4ef5d51ec05aac9622f9eae13b0fc0-2000x1414.png",
+    "img": "https://cha-muuu.com/cdn/shop/files/4570281182703_1_f7f5ad7f-85d5-48c9-8e00-c641311418e6.jpg?v=1796352466&width=533",
+    "imageUrl": "https://cha-muuu.com/cdn/shop/files/4570281182703_1_f7f5ad7f-85d5-48c9-8e00-c641311418e6.jpg?v=1796352466&width=533",
     "link": "https://cha-muuu.com/collections/chiikawa",
     "category": "마스코트",
     "kind": "마스코트",
@@ -3874,7 +4158,7 @@
     "noPrice": false,
     "currency": "JPY",
     "verifiedImage": true,
-    "memo": "공통 공식 라인업 사진. 12/18 예약 시작, 2027년 5월 하순 이후 순차 발송."
+    "memo": "공식몰 캐릭터별 상품 사진. 12/18 예약 시작, 2027년 5월 하순 이후 순차 발송."
   },
   {
     "id": "chamuuu-plush-usagi",
@@ -3889,8 +4173,8 @@
     "released": "2026.12.18",
     "regAt": "2026.12.17",
     "relSrc": "official",
-    "img": "https://prcdn.freetls.fastly.net/release_image/193449/2/193449-2-4f4ef5d51ec05aac9622f9eae13b0fc0-2000x1414.png",
-    "imageUrl": "https://prcdn.freetls.fastly.net/release_image/193449/2/193449-2-4f4ef5d51ec05aac9622f9eae13b0fc0-2000x1414.png",
+    "img": "https://cha-muuu.com/cdn/shop/files/4570281182710_1_1aece38b-1364-414a-b943-95adfef53c5c.jpg?v=1796968585&width=533",
+    "imageUrl": "https://cha-muuu.com/cdn/shop/files/4570281182710_1_1aece38b-1364-414a-b943-95adfef53c5c.jpg?v=1796968585&width=533",
     "link": "https://cha-muuu.com/collections/chiikawa",
     "category": "마스코트",
     "kind": "마스코트",
@@ -3901,7 +4185,7 @@
     "noPrice": false,
     "currency": "JPY",
     "verifiedImage": true,
-    "memo": "공통 공식 라인업 사진. 12/18 예약 시작, 2027년 5월 하순 이후 순차 발송."
+    "memo": "공식몰 캐릭터별 상품 사진. 12/18 예약 시작, 2027년 5월 하순 이후 순차 발송."
   },
   {
     "id": "chamuuu-half-charm-chiikawa",
@@ -3916,8 +4200,8 @@
     "released": "2026.12.18",
     "regAt": "2026.12.17",
     "relSrc": "official",
-    "img": "https://pbs.twimg.com/media/HZkR4zaa4AAV9i3.jpg",
-    "imageUrl": "https://pbs.twimg.com/media/HZkR4zaa4AAV9i3.jpg",
+    "img": "https://cha-muuu.com/cdn/shop/files/4570281182758_1_9e34295c-6e18-4933-8a3d-1303add78e66.jpg?v=1796015433&width=533",
+    "imageUrl": "https://cha-muuu.com/cdn/shop/files/4570281182758_1_9e34295c-6e18-4933-8a3d-1303add78e66.jpg?v=1796015433&width=533",
     "link": "https://cha-muuu.com/collections/chiikawa",
     "category": "키링",
     "kind": "키링",
@@ -3928,7 +4212,7 @@
     "noPrice": false,
     "currency": "JPY",
     "verifiedImage": true,
-    "memo": "공통 공식 콜라보 안내 이미지. 12/18 예약 시작."
+    "memo": "공식몰 캐릭터별 상품 사진. 12/18 예약 시작, 2027년 5월 하순 이후 순차 발송."
   },
   {
     "id": "chamuuu-half-charm-hachiware",
@@ -3943,8 +4227,8 @@
     "released": "2026.12.18",
     "regAt": "2026.12.17",
     "relSrc": "official",
-    "img": "https://pbs.twimg.com/media/HZkR4zaa4AAV9i3.jpg",
-    "imageUrl": "https://pbs.twimg.com/media/HZkR4zaa4AAV9i3.jpg",
+    "img": "https://cha-muuu.com/cdn/shop/files/4570281182765_1_b7031a96-c22a-434d-9cf9-59f04e61248f.jpg?v=1796015439&width=533",
+    "imageUrl": "https://cha-muuu.com/cdn/shop/files/4570281182765_1_b7031a96-c22a-434d-9cf9-59f04e61248f.jpg?v=1796015439&width=533",
     "link": "https://cha-muuu.com/collections/chiikawa",
     "category": "키링",
     "kind": "키링",
@@ -3955,7 +4239,7 @@
     "noPrice": false,
     "currency": "JPY",
     "verifiedImage": true,
-    "memo": "공통 공식 콜라보 안내 이미지. 12/18 예약 시작."
+    "memo": "공식몰 캐릭터별 상품 사진. 12/18 예약 시작, 2027년 5월 하순 이후 순차 발송."
   },
   {
     "id": "chamuuu-half-charm-usagi",
@@ -3970,8 +4254,8 @@
     "released": "2026.12.18",
     "regAt": "2026.12.17",
     "relSrc": "official",
-    "img": "https://pbs.twimg.com/media/HZkR4zaa4AAV9i3.jpg",
-    "imageUrl": "https://pbs.twimg.com/media/HZkR4zaa4AAV9i3.jpg",
+    "img": "https://cha-muuu.com/cdn/shop/files/4570281182772_1_9d4d8e80-ac51-4b9d-a5bc-67872d8f747b.jpg?v=1796015444&width=533",
+    "imageUrl": "https://cha-muuu.com/cdn/shop/files/4570281182772_1_9d4d8e80-ac51-4b9d-a5bc-67872d8f747b.jpg?v=1796015444&width=533",
     "link": "https://cha-muuu.com/collections/chiikawa",
     "category": "키링",
     "kind": "키링",
@@ -3982,7 +4266,7 @@
     "noPrice": false,
     "currency": "JPY",
     "verifiedImage": true,
-    "memo": "공통 공식 콜라보 안내 이미지. 12/18 예약 시작."
+    "memo": "공식몰 캐릭터별 상품 사진. 12/18 예약 시작, 2027년 5월 하순 이후 순차 발송."
   },
   {
     "id": "jp-4903320200456",
@@ -4221,10 +4505,13 @@
   },
   {
     "id": "park-crew-socks-202612-v1",
-    "name": "치이카와 파크 크루 삭스 23~25cm (디자인 1)",
+    "name": "치이카와 파크 크루 삭스 23~25cm (핑크 · 치이카와와 장수풍뎅이)",
     "nameJa": "ちいかわパーク クルーソックス 23-25cm（デザイン1）",
     "character": "모두 함께",
-    "chars": [],
+    "chars": [
+      "치이카와",
+      "장수풍뎅이"
+    ],
     "series": "치이카와 파크 크루 삭스 (전 4종)",
     "officialRelease": "2026.12.18",
     "released": "2026.12.18",
@@ -4242,14 +4529,17 @@
     "noPrice": false,
     "currency": "JPY",
     "verifiedImage": true,
-    "memo": "좌우 캐릭터가 다른 4종. 공식 이미지 공개 순서대로 구분."
+    "memo": "좌우 그림이 다른 한 켤레 판매 상품."
   },
   {
     "id": "park-crew-socks-202612-v2",
-    "name": "치이카와 파크 크루 삭스 23~25cm (디자인 2)",
+    "name": "치이카와 파크 크루 삭스 23~25cm (옐로우 · 하치와레와 우사기)",
     "nameJa": "ちいかわパーク クルーソックス 23-25cm（デザイン2）",
     "character": "모두 함께",
-    "chars": [],
+    "chars": [
+      "하치와레",
+      "우사기"
+    ],
     "series": "치이카와 파크 크루 삭스 (전 4종)",
     "officialRelease": "2026.12.18",
     "released": "2026.12.18",
@@ -4267,14 +4557,17 @@
     "noPrice": false,
     "currency": "JPY",
     "verifiedImage": true,
-    "memo": "좌우 캐릭터가 다른 4종. 공식 이미지 공개 순서대로 구분."
+    "memo": "좌우 그림이 다른 한 켤레 판매 상품."
   },
   {
     "id": "park-crew-socks-202612-v3",
-    "name": "치이카와 파크 크루 삭스 23~25cm (디자인 3)",
+    "name": "치이카와 파크 크루 삭스 23~25cm (블루 · 카니와 모몽가)",
     "nameJa": "ちいかわパーク クルーソックス 23-25cm（デザイン3）",
     "character": "모두 함께",
-    "chars": [],
+    "chars": [
+      "카니",
+      "모몽가"
+    ],
     "series": "치이카와 파크 크루 삭스 (전 4종)",
     "officialRelease": "2026.12.18",
     "released": "2026.12.18",
@@ -4292,14 +4585,17 @@
     "noPrice": false,
     "currency": "JPY",
     "verifiedImage": true,
-    "memo": "좌우 캐릭터가 다른 4종. 공식 이미지 공개 순서대로 구분."
+    "memo": "좌우 그림이 다른 한 켤레 판매 상품."
   },
   {
     "id": "park-crew-socks-202612-v4",
-    "name": "치이카와 파크 크루 삭스 23~25cm (디자인 4)",
+    "name": "치이카와 파크 크루 삭스 23~25cm (그린 · 쿠리만쥬와 시사)",
     "nameJa": "ちいかわパーク クルーソックス 23-25cm（デザイン4）",
     "character": "모두 함께",
-    "chars": [],
+    "chars": [
+      "쿠리만쥬",
+      "시사"
+    ],
     "series": "치이카와 파크 크루 삭스 (전 4종)",
     "officialRelease": "2026.12.18",
     "released": "2026.12.18",
@@ -4317,7 +4613,7 @@
     "noPrice": false,
     "currency": "JPY",
     "verifiedImage": true,
-    "memo": "좌우 캐릭터가 다른 4종. 공식 이미지 공개 순서대로 구분."
+    "memo": "좌우 그림이 다른 한 켤레 판매 상품."
   },
   {
     "id": "inu-b696001",
@@ -4407,8 +4703,8 @@
     "released": "2026.12.25",
     "regAt": "2026.12.18",
     "relSrc": "official",
-    "img": "https://pbs.twimg.com/media/HZy1cv1bkAAo5kp.jpg",
-    "imageUrl": "https://pbs.twimg.com/media/HZy1cv1bkAAo5kp.jpg",
+    "img": "https://pbs.twimg.com/media/HZyVlp6aAAAqeiV.jpg",
+    "imageUrl": "https://pbs.twimg.com/media/HZyVlp6aAAAqeiV.jpg",
     "verifiedImage": true,
     "link": "https://www.sina.cn/news/detail/5377415507083827.html",
     "category": "마스코트",
@@ -4419,7 +4715,7 @@
     "priceEst": false,
     "noPrice": true,
     "currency": "CNY",
-    "memo": "중국 치이카와 공식 웨이보 발표. 12/25 중국 시간 10시 온오프라인 동시 판매. 공식 시리즈 공통 안내 이미지, 현지 가격 미확인."
+    "memo": "공식 발표 캐릭터별 사진. 현지 정가 미확인."
   },
   {
     "id": "cn-sheep-2027-mascot-hachiware",
@@ -4434,8 +4730,8 @@
     "released": "2026.12.25",
     "regAt": "2026.12.18",
     "relSrc": "official",
-    "img": "https://pbs.twimg.com/media/HZy1cv1bkAAo5kp.jpg",
-    "imageUrl": "https://pbs.twimg.com/media/HZy1cv1bkAAo5kp.jpg",
+    "img": "https://pbs.twimg.com/media/HZyVlp9bIAA0M2w.jpg",
+    "imageUrl": "https://pbs.twimg.com/media/HZyVlp9bIAA0M2w.jpg",
     "verifiedImage": true,
     "link": "https://www.sina.cn/news/detail/5377415507083827.html",
     "category": "마스코트",
@@ -4446,7 +4742,7 @@
     "priceEst": false,
     "noPrice": true,
     "currency": "CNY",
-    "memo": "중국 치이카와 공식 웨이보 발표. 12/25 중국 시간 10시 온오프라인 동시 판매. 공식 시리즈 공통 안내 이미지, 현지 가격 미확인."
+    "memo": "공식 발표 캐릭터별 사진. 현지 정가 미확인."
   },
   {
     "id": "cn-sheep-2027-mascot-usagi",
@@ -4461,8 +4757,8 @@
     "released": "2026.12.25",
     "regAt": "2026.12.18",
     "relSrc": "official",
-    "img": "https://pbs.twimg.com/media/HZy1cv1bkAAo5kp.jpg",
-    "imageUrl": "https://pbs.twimg.com/media/HZy1cv1bkAAo5kp.jpg",
+    "img": "https://pbs.twimg.com/media/HZyVlp8bcAAyQeB.jpg",
+    "imageUrl": "https://pbs.twimg.com/media/HZyVlp8bcAAyQeB.jpg",
     "verifiedImage": true,
     "link": "https://www.sina.cn/news/detail/5377415507083827.html",
     "category": "마스코트",
@@ -4473,21 +4769,23 @@
     "priceEst": false,
     "noPrice": true,
     "currency": "CNY",
-    "memo": "중국 치이카와 공식 웨이보 발표. 12/25 중국 시간 10시 온오프라인 동시 판매. 공식 시리즈 공통 안내 이미지, 현지 가격 미확인."
+    "memo": "공식 발표 캐릭터별 사진. 현지 정가 미확인."
   },
   {
     "id": "cn-sheep-2027-tote",
-    "name": "중국 치이카와 양띠 싱멍메메 봉제 토트백",
-    "nameJa": "CHIIKAWA 羊年限定-星梦咩咩系列毛绒托特包",
-    "character": "모두 함께",
-    "chars": [],
+    "name": "중국 치이카와 양띠 싱멍메메 봉제 토트백 (치이카와)",
+    "nameJa": "CHIIKAWA 羊年限定-星梦咩咩系列毛绒托特包（ちいかわ）",
+    "character": "치이카와",
+    "chars": [
+      "치이카와"
+    ],
     "series": "중국 양띠 별꿈 양 (星梦咩咩)",
     "officialRelease": "2026.12.25",
     "released": "2026.12.25",
     "regAt": "2026.12.18",
     "relSrc": "official",
-    "img": "https://pbs.twimg.com/media/HZy1cv1bkAAo5kp.jpg",
-    "imageUrl": "https://pbs.twimg.com/media/HZy1cv1bkAAo5kp.jpg",
+    "img": "https://pbs.twimg.com/media/HZyVlp8aEAAJYII.jpg",
+    "imageUrl": "https://pbs.twimg.com/media/HZyVlp8aEAAJYII.jpg",
     "verifiedImage": true,
     "link": "https://www.sina.cn/news/detail/5377415507083827.html",
     "category": "의류",
@@ -4498,21 +4796,104 @@
     "priceEst": false,
     "noPrice": true,
     "currency": "CNY",
-    "memo": "중국 치이카와 공식 웨이보 발표. 12/25 중국 시간 10시 온오프라인 동시 판매. 공식 시리즈 공통 안내 이미지, 현지 가격 미확인."
+    "memo": "공식 라인업 캐릭터별 제품 영역. 현지 정가 미확인.",
+    "imageCrop": [
+      150,
+      373,
+      187,
+      255,
+      900,
+      1200
+    ],
+    "lineupId": "cn-sheep-2027-tote"
+  },
+  {
+    "id": "cn-sheep-2027-tote-hachiware",
+    "name": "중국 치이카와 양띠 싱멍메메 봉제 토트백 (하치와레)",
+    "nameJa": "CHIIKAWA 羊年限定-星梦咩咩系列毛绒托特包（ハチワレ）",
+    "character": "하치와레",
+    "chars": [
+      "하치와레"
+    ],
+    "series": "중국 양띠 별꿈 양 (星梦咩咩)",
+    "officialRelease": "2026.12.25",
+    "released": "2026.12.25",
+    "regAt": "2026.12.18",
+    "relSrc": "official",
+    "img": "https://pbs.twimg.com/media/HZyVlp8aEAAJYII.jpg",
+    "imageUrl": "https://pbs.twimg.com/media/HZyVlp8aEAAJYII.jpg",
+    "verifiedImage": true,
+    "link": "https://www.sina.cn/news/detail/5377415507083827.html",
+    "category": "의류",
+    "kind": "의류",
+    "shop": "중국 한정",
+    "acquisition": "일반 판매",
+    "price": 0,
+    "priceEst": false,
+    "noPrice": true,
+    "currency": "CNY",
+    "memo": "공식 라인업 캐릭터별 제품 영역. 현지 정가 미확인.",
+    "imageCrop": [
+      356,
+      373,
+      188,
+      255,
+      900,
+      1200
+    ],
+    "lineupId": "cn-sheep-2027-tote"
+  },
+  {
+    "id": "cn-sheep-2027-tote-usagi",
+    "name": "중국 치이카와 양띠 싱멍메메 봉제 토트백 (우사기)",
+    "nameJa": "CHIIKAWA 羊年限定-星梦咩咩系列毛绒托特包（うさぎ）",
+    "character": "우사기",
+    "chars": [
+      "우사기"
+    ],
+    "series": "중국 양띠 별꿈 양 (星梦咩咩)",
+    "officialRelease": "2026.12.25",
+    "released": "2026.12.25",
+    "regAt": "2026.12.18",
+    "relSrc": "official",
+    "img": "https://pbs.twimg.com/media/HZyVlp8aEAAJYII.jpg",
+    "imageUrl": "https://pbs.twimg.com/media/HZyVlp8aEAAJYII.jpg",
+    "verifiedImage": true,
+    "link": "https://www.sina.cn/news/detail/5377415507083827.html",
+    "category": "의류",
+    "kind": "의류",
+    "shop": "중국 한정",
+    "acquisition": "일반 판매",
+    "price": 0,
+    "priceEst": false,
+    "noPrice": true,
+    "currency": "CNY",
+    "memo": "공식 라인업 캐릭터별 제품 영역. 현지 정가 미확인.",
+    "imageCrop": [
+      567,
+      373,
+      186,
+      255,
+      900,
+      1200
+    ],
+    "lineupId": "cn-sheep-2027-tote"
   },
   {
     "id": "cn-sheep-2027-star-pillow",
-    "name": "중국 치이카와 양띠 싱멍메메 별 쿠션",
-    "nameJa": "CHIIKAWA 羊年限定-星梦咩咩系列星型靠枕",
-    "character": "모두 함께",
-    "chars": [],
+    "name": "중국 치이카와 양띠 싱멍메메 별 쿠션 (치이카와)",
+    "nameJa": "CHIIKAWA 羊年限定-星梦咩咩系列星型靠枕（ちいかわ）",
+    "character": "치이카와",
+    "chars": [
+      "치이카와"
+    ],
     "series": "중국 양띠 별꿈 양 (星梦咩咩)",
     "officialRelease": "2026.12.25",
     "released": "2026.12.25",
     "regAt": "2026.12.18",
     "relSrc": "official",
-    "img": "https://pbs.twimg.com/media/HZy1cv1bkAAo5kp.jpg",
-    "imageUrl": "https://pbs.twimg.com/media/HZy1cv1bkAAo5kp.jpg",
+    "img": "https://pbs.twimg.com/media/HZyVlp8aEAAJYII.jpg",
+    "imageUrl": "https://pbs.twimg.com/media/HZyVlp8aEAAJYII.jpg",
     "verifiedImage": true,
     "link": "https://www.sina.cn/news/detail/5377415507083827.html",
     "category": "생활",
@@ -4523,21 +4904,104 @@
     "priceEst": false,
     "noPrice": true,
     "currency": "CNY",
-    "memo": "중국 치이카와 공식 웨이보 발표. 12/25 중국 시간 10시 온오프라인 동시 판매. 공식 시리즈 공통 안내 이미지, 현지 가격 미확인."
+    "memo": "공식 라인업 캐릭터별 제품 영역. 현지 정가 미확인.",
+    "imageCrop": [
+      146,
+      770,
+      200,
+      195,
+      900,
+      1200
+    ],
+    "lineupId": "cn-sheep-2027-star-pillow"
+  },
+  {
+    "id": "cn-sheep-2027-star-pillow-hachiware",
+    "name": "중국 치이카와 양띠 싱멍메메 별 쿠션 (하치와레)",
+    "nameJa": "CHIIKAWA 羊年限定-星梦咩咩系列星型靠枕（ハチワレ）",
+    "character": "하치와레",
+    "chars": [
+      "하치와레"
+    ],
+    "series": "중국 양띠 별꿈 양 (星梦咩咩)",
+    "officialRelease": "2026.12.25",
+    "released": "2026.12.25",
+    "regAt": "2026.12.18",
+    "relSrc": "official",
+    "img": "https://pbs.twimg.com/media/HZyVlp8aEAAJYII.jpg",
+    "imageUrl": "https://pbs.twimg.com/media/HZyVlp8aEAAJYII.jpg",
+    "verifiedImage": true,
+    "link": "https://www.sina.cn/news/detail/5377415507083827.html",
+    "category": "생활",
+    "kind": "생활",
+    "shop": "중국 한정",
+    "acquisition": "일반 판매",
+    "price": 0,
+    "priceEst": false,
+    "noPrice": true,
+    "currency": "CNY",
+    "memo": "공식 라인업 캐릭터별 제품 영역. 현지 정가 미확인.",
+    "imageCrop": [
+      351,
+      770,
+      196,
+      195,
+      900,
+      1200
+    ],
+    "lineupId": "cn-sheep-2027-star-pillow"
+  },
+  {
+    "id": "cn-sheep-2027-star-pillow-usagi",
+    "name": "중국 치이카와 양띠 싱멍메메 별 쿠션 (우사기)",
+    "nameJa": "CHIIKAWA 羊年限定-星梦咩咩系列星型靠枕（うさぎ）",
+    "character": "우사기",
+    "chars": [
+      "우사기"
+    ],
+    "series": "중국 양띠 별꿈 양 (星梦咩咩)",
+    "officialRelease": "2026.12.25",
+    "released": "2026.12.25",
+    "regAt": "2026.12.18",
+    "relSrc": "official",
+    "img": "https://pbs.twimg.com/media/HZyVlp8aEAAJYII.jpg",
+    "imageUrl": "https://pbs.twimg.com/media/HZyVlp8aEAAJYII.jpg",
+    "verifiedImage": true,
+    "link": "https://www.sina.cn/news/detail/5377415507083827.html",
+    "category": "생활",
+    "kind": "생활",
+    "shop": "중국 한정",
+    "acquisition": "일반 판매",
+    "price": 0,
+    "priceEst": false,
+    "noPrice": true,
+    "currency": "CNY",
+    "memo": "공식 라인업 캐릭터별 제품 영역. 현지 정가 미확인.",
+    "imageCrop": [
+      556,
+      770,
+      197,
+      195,
+      900,
+      1200
+    ],
+    "lineupId": "cn-sheep-2027-star-pillow"
   },
   {
     "id": "cn-sheep-2027-cup",
-    "name": "중국 치이카와 양띠 싱멍메메 컵·컵홀더 세트",
-    "nameJa": "CHIIKAWA 羊年限定-星梦咩咩系列水杯&杯套组合",
-    "character": "모두 함께",
-    "chars": [],
+    "name": "중국 치이카와 양띠 싱멍메메 컵·컵홀더 세트 (치이카와)",
+    "nameJa": "CHIIKAWA 羊年限定-星梦咩咩系列水杯&杯套组合（ちいかわ）",
+    "character": "치이카와",
+    "chars": [
+      "치이카와"
+    ],
     "series": "중국 양띠 별꿈 양 (星梦咩咩)",
     "officialRelease": "2026.12.25",
     "released": "2026.12.25",
     "regAt": "2026.12.18",
     "relSrc": "official",
-    "img": "https://pbs.twimg.com/media/HZy1cv1bkAAo5kp.jpg",
-    "imageUrl": "https://pbs.twimg.com/media/HZy1cv1bkAAo5kp.jpg",
+    "img": "https://pbs.twimg.com/media/HZyVlp-a0AAZpTo.jpg",
+    "imageUrl": "https://pbs.twimg.com/media/HZyVlp-a0AAZpTo.jpg",
     "verifiedImage": true,
     "link": "https://www.sina.cn/news/detail/5377415507083827.html",
     "category": "생활",
@@ -4548,21 +5012,104 @@
     "priceEst": false,
     "noPrice": true,
     "currency": "CNY",
-    "memo": "중국 치이카와 공식 웨이보 발표. 12/25 중국 시간 10시 온오프라인 동시 판매. 공식 시리즈 공통 안내 이미지, 현지 가격 미확인."
+    "memo": "공식 라인업 캐릭터별 제품 영역. 현지 정가 미확인.",
+    "imageCrop": [
+      142,
+      391,
+      200,
+      235,
+      900,
+      1200
+    ],
+    "lineupId": "cn-sheep-2027-cup"
   },
   {
-    "id": "cn-sheep-2027-mini-bag",
-    "name": "중국 치이카와 양띠 싱멍메메 미니 크로스백",
-    "nameJa": "CHIIKAWA 羊年限定-星梦咩咩系列迷你斜挎包",
-    "character": "모두 함께",
-    "chars": [],
+    "id": "cn-sheep-2027-cup-hachiware",
+    "name": "중국 치이카와 양띠 싱멍메메 컵·컵홀더 세트 (하치와레)",
+    "nameJa": "CHIIKAWA 羊年限定-星梦咩咩系列水杯&杯套组合（ハチワレ）",
+    "character": "하치와레",
+    "chars": [
+      "하치와레"
+    ],
     "series": "중국 양띠 별꿈 양 (星梦咩咩)",
     "officialRelease": "2026.12.25",
     "released": "2026.12.25",
     "regAt": "2026.12.18",
     "relSrc": "official",
-    "img": "https://pbs.twimg.com/media/HZy1cv1bkAAo5kp.jpg",
-    "imageUrl": "https://pbs.twimg.com/media/HZy1cv1bkAAo5kp.jpg",
+    "img": "https://pbs.twimg.com/media/HZyVlp-a0AAZpTo.jpg",
+    "imageUrl": "https://pbs.twimg.com/media/HZyVlp-a0AAZpTo.jpg",
+    "verifiedImage": true,
+    "link": "https://www.sina.cn/news/detail/5377415507083827.html",
+    "category": "생활",
+    "kind": "생활",
+    "shop": "중국 한정",
+    "acquisition": "일반 판매",
+    "price": 0,
+    "priceEst": false,
+    "noPrice": true,
+    "currency": "CNY",
+    "memo": "공식 라인업 캐릭터별 제품 영역. 현지 정가 미확인.",
+    "imageCrop": [
+      351,
+      391,
+      199,
+      235,
+      900,
+      1200
+    ],
+    "lineupId": "cn-sheep-2027-cup"
+  },
+  {
+    "id": "cn-sheep-2027-cup-usagi",
+    "name": "중국 치이카와 양띠 싱멍메메 컵·컵홀더 세트 (우사기)",
+    "nameJa": "CHIIKAWA 羊年限定-星梦咩咩系列水杯&杯套组合（うさぎ）",
+    "character": "우사기",
+    "chars": [
+      "우사기"
+    ],
+    "series": "중국 양띠 별꿈 양 (星梦咩咩)",
+    "officialRelease": "2026.12.25",
+    "released": "2026.12.25",
+    "regAt": "2026.12.18",
+    "relSrc": "official",
+    "img": "https://pbs.twimg.com/media/HZyVlp-a0AAZpTo.jpg",
+    "imageUrl": "https://pbs.twimg.com/media/HZyVlp-a0AAZpTo.jpg",
+    "verifiedImage": true,
+    "link": "https://www.sina.cn/news/detail/5377415507083827.html",
+    "category": "생활",
+    "kind": "생활",
+    "shop": "중국 한정",
+    "acquisition": "일반 판매",
+    "price": 0,
+    "priceEst": false,
+    "noPrice": true,
+    "currency": "CNY",
+    "memo": "공식 라인업 캐릭터별 제품 영역. 현지 정가 미확인.",
+    "imageCrop": [
+      563,
+      391,
+      205,
+      235,
+      900,
+      1200
+    ],
+    "lineupId": "cn-sheep-2027-cup"
+  },
+  {
+    "id": "cn-sheep-2027-mini-bag",
+    "name": "중국 치이카와 양띠 싱멍메메 미니 크로스백 (치이카와)",
+    "nameJa": "CHIIKAWA 羊年限定-星梦咩咩系列迷你斜挎包（ちいかわ）",
+    "character": "치이카와",
+    "chars": [
+      "치이카와"
+    ],
+    "series": "중국 양띠 별꿈 양 (星梦咩咩)",
+    "officialRelease": "2026.12.25",
+    "released": "2026.12.25",
+    "regAt": "2026.12.18",
+    "relSrc": "official",
+    "img": "https://pbs.twimg.com/media/HZyVlp-a0AAZpTo.jpg",
+    "imageUrl": "https://pbs.twimg.com/media/HZyVlp-a0AAZpTo.jpg",
     "verifiedImage": true,
     "link": "https://www.sina.cn/news/detail/5377415507083827.html",
     "category": "의류",
@@ -4573,21 +5120,104 @@
     "priceEst": false,
     "noPrice": true,
     "currency": "CNY",
-    "memo": "중국 치이카와 공식 웨이보 발표. 12/25 중국 시간 10시 온오프라인 동시 판매. 공식 시리즈 공통 안내 이미지, 현지 가격 미확인."
+    "memo": "공식 라인업 캐릭터별 제품 영역. 현지 정가 미확인.",
+    "imageCrop": [
+      227,
+      757,
+      133,
+      227,
+      900,
+      1200
+    ],
+    "lineupId": "cn-sheep-2027-mini-bag"
   },
   {
-    "id": "cn-sheep-2027-badge",
-    "name": "중국 치이카와 양띠 싱멍메메 봉제 자수 배지",
-    "nameJa": "CHIIKAWA 羊年限定-星梦咩咩系列毛绒刺绣徽章",
-    "character": "모두 함께",
-    "chars": [],
+    "id": "cn-sheep-2027-mini-bag-hachiware",
+    "name": "중국 치이카와 양띠 싱멍메메 미니 크로스백 (하치와레)",
+    "nameJa": "CHIIKAWA 羊年限定-星梦咩咩系列迷你斜挎包（ハチワレ）",
+    "character": "하치와레",
+    "chars": [
+      "하치와레"
+    ],
     "series": "중국 양띠 별꿈 양 (星梦咩咩)",
     "officialRelease": "2026.12.25",
     "released": "2026.12.25",
     "regAt": "2026.12.18",
     "relSrc": "official",
-    "img": "https://pbs.twimg.com/media/HZy1cv1bkAAo5kp.jpg",
-    "imageUrl": "https://pbs.twimg.com/media/HZy1cv1bkAAo5kp.jpg",
+    "img": "https://pbs.twimg.com/media/HZyVlp-a0AAZpTo.jpg",
+    "imageUrl": "https://pbs.twimg.com/media/HZyVlp-a0AAZpTo.jpg",
+    "verifiedImage": true,
+    "link": "https://www.sina.cn/news/detail/5377415507083827.html",
+    "category": "의류",
+    "kind": "의류",
+    "shop": "중국 한정",
+    "acquisition": "일반 판매",
+    "price": 0,
+    "priceEst": false,
+    "noPrice": true,
+    "currency": "CNY",
+    "memo": "공식 라인업 캐릭터별 제품 영역. 현지 정가 미확인.",
+    "imageCrop": [
+      388,
+      757,
+      130,
+      227,
+      900,
+      1200
+    ],
+    "lineupId": "cn-sheep-2027-mini-bag"
+  },
+  {
+    "id": "cn-sheep-2027-mini-bag-usagi",
+    "name": "중국 치이카와 양띠 싱멍메메 미니 크로스백 (우사기)",
+    "nameJa": "CHIIKAWA 羊年限定-星梦咩咩系列迷你斜挎包（うさぎ）",
+    "character": "우사기",
+    "chars": [
+      "우사기"
+    ],
+    "series": "중국 양띠 별꿈 양 (星梦咩咩)",
+    "officialRelease": "2026.12.25",
+    "released": "2026.12.25",
+    "regAt": "2026.12.18",
+    "relSrc": "official",
+    "img": "https://pbs.twimg.com/media/HZyVlp-a0AAZpTo.jpg",
+    "imageUrl": "https://pbs.twimg.com/media/HZyVlp-a0AAZpTo.jpg",
+    "verifiedImage": true,
+    "link": "https://www.sina.cn/news/detail/5377415507083827.html",
+    "category": "의류",
+    "kind": "의류",
+    "shop": "중국 한정",
+    "acquisition": "일반 판매",
+    "price": 0,
+    "priceEst": false,
+    "noPrice": true,
+    "currency": "CNY",
+    "memo": "공식 라인업 캐릭터별 제품 영역. 현지 정가 미확인.",
+    "imageCrop": [
+      546,
+      757,
+      137,
+      227,
+      900,
+      1200
+    ],
+    "lineupId": "cn-sheep-2027-mini-bag"
+  },
+  {
+    "id": "cn-sheep-2027-badge",
+    "name": "중국 치이카와 양띠 싱멍메메 봉제 자수 배지 (치이카와)",
+    "nameJa": "CHIIKAWA 羊年限定-星梦咩咩系列毛绒刺绣徽章（ちいかわ）",
+    "character": "치이카와",
+    "chars": [
+      "치이카와"
+    ],
+    "series": "중국 양띠 별꿈 양 (星梦咩咩)",
+    "officialRelease": "2026.12.25",
+    "released": "2026.12.25",
+    "regAt": "2026.12.18",
+    "relSrc": "official",
+    "img": "https://pbs.twimg.com/media/HZyVlqHacAANc2Q.jpg",
+    "imageUrl": "https://pbs.twimg.com/media/HZyVlqHacAANc2Q.jpg",
     "verifiedImage": true,
     "link": "https://www.sina.cn/news/detail/5377415507083827.html",
     "category": "기타",
@@ -4598,21 +5228,104 @@
     "priceEst": false,
     "noPrice": true,
     "currency": "CNY",
-    "memo": "중국 치이카와 공식 웨이보 발표. 12/25 중국 시간 10시 온오프라인 동시 판매. 공식 시리즈 공통 안내 이미지, 현지 가격 미확인."
+    "memo": "공식 라인업 캐릭터별 제품 영역. 현지 정가 미확인.",
+    "imageCrop": [
+      154,
+      778,
+      182,
+      182,
+      900,
+      1200
+    ],
+    "lineupId": "cn-sheep-2027-badge"
   },
   {
-    "id": "cn-sheep-2027-phone-chain",
-    "name": "중국 치이카와 양띠 싱멍메메 비즈 휴대폰 스트랩",
-    "nameJa": "CHIIKAWA 羊年限定-星梦咩咩系列珠串手机链",
-    "character": "모두 함께",
-    "chars": [],
+    "id": "cn-sheep-2027-badge-hachiware",
+    "name": "중국 치이카와 양띠 싱멍메메 봉제 자수 배지 (하치와레)",
+    "nameJa": "CHIIKAWA 羊年限定-星梦咩咩系列毛绒刺绣徽章（ハチワレ）",
+    "character": "하치와레",
+    "chars": [
+      "하치와레"
+    ],
     "series": "중국 양띠 별꿈 양 (星梦咩咩)",
     "officialRelease": "2026.12.25",
     "released": "2026.12.25",
     "regAt": "2026.12.18",
     "relSrc": "official",
-    "img": "https://pbs.twimg.com/media/HZy1cv1bkAAo5kp.jpg",
-    "imageUrl": "https://pbs.twimg.com/media/HZy1cv1bkAAo5kp.jpg",
+    "img": "https://pbs.twimg.com/media/HZyVlqHacAANc2Q.jpg",
+    "imageUrl": "https://pbs.twimg.com/media/HZyVlqHacAANc2Q.jpg",
+    "verifiedImage": true,
+    "link": "https://www.sina.cn/news/detail/5377415507083827.html",
+    "category": "기타",
+    "kind": "기타",
+    "shop": "중국 한정",
+    "acquisition": "일반 판매",
+    "price": 0,
+    "priceEst": false,
+    "noPrice": true,
+    "currency": "CNY",
+    "memo": "공식 라인업 캐릭터별 제품 영역. 현지 정가 미확인.",
+    "imageCrop": [
+      359,
+      778,
+      182,
+      182,
+      900,
+      1200
+    ],
+    "lineupId": "cn-sheep-2027-badge"
+  },
+  {
+    "id": "cn-sheep-2027-badge-usagi",
+    "name": "중국 치이카와 양띠 싱멍메메 봉제 자수 배지 (우사기)",
+    "nameJa": "CHIIKAWA 羊年限定-星梦咩咩系列毛绒刺绣徽章（うさぎ）",
+    "character": "우사기",
+    "chars": [
+      "우사기"
+    ],
+    "series": "중국 양띠 별꿈 양 (星梦咩咩)",
+    "officialRelease": "2026.12.25",
+    "released": "2026.12.25",
+    "regAt": "2026.12.18",
+    "relSrc": "official",
+    "img": "https://pbs.twimg.com/media/HZyVlqHacAANc2Q.jpg",
+    "imageUrl": "https://pbs.twimg.com/media/HZyVlqHacAANc2Q.jpg",
+    "verifiedImage": true,
+    "link": "https://www.sina.cn/news/detail/5377415507083827.html",
+    "category": "기타",
+    "kind": "기타",
+    "shop": "중국 한정",
+    "acquisition": "일반 판매",
+    "price": 0,
+    "priceEst": false,
+    "noPrice": true,
+    "currency": "CNY",
+    "memo": "공식 라인업 캐릭터별 제품 영역. 현지 정가 미확인.",
+    "imageCrop": [
+      565,
+      778,
+      182,
+      182,
+      900,
+      1200
+    ],
+    "lineupId": "cn-sheep-2027-badge"
+  },
+  {
+    "id": "cn-sheep-2027-phone-chain",
+    "name": "중국 치이카와 양띠 싱멍메메 비즈 휴대폰 스트랩 (치이카와)",
+    "nameJa": "CHIIKAWA 羊年限定-星梦咩咩系列珠串手机链（ちいかわ）",
+    "character": "치이카와",
+    "chars": [
+      "치이카와"
+    ],
+    "series": "중국 양띠 별꿈 양 (星梦咩咩)",
+    "officialRelease": "2026.12.25",
+    "released": "2026.12.25",
+    "regAt": "2026.12.18",
+    "relSrc": "official",
+    "img": "https://pbs.twimg.com/media/HZyVlqHacAANc2Q.jpg",
+    "imageUrl": "https://pbs.twimg.com/media/HZyVlqHacAANc2Q.jpg",
     "verifiedImage": true,
     "link": "https://www.sina.cn/news/detail/5377415507083827.html",
     "category": "키링",
@@ -4623,21 +5336,104 @@
     "priceEst": false,
     "noPrice": true,
     "currency": "CNY",
-    "memo": "중국 치이카와 공식 웨이보 발표. 12/25 중국 시간 10시 온오프라인 동시 판매. 공식 시리즈 공통 안내 이미지, 현지 가격 미확인."
+    "memo": "공식 라인업 캐릭터별 제품 영역. 현지 정가 미확인.",
+    "imageCrop": [
+      188,
+      381,
+      133,
+      247,
+      900,
+      1200
+    ],
+    "lineupId": "cn-sheep-2027-phone-chain"
   },
   {
-    "id": "cn-sheep-2027-storage-bag",
-    "name": "중국 치이카와 양띠 싱멍메메 크로스 수납백",
-    "nameJa": "CHIIKAWA 羊年限定-星梦咩咩系列斜挎收纳包",
-    "character": "모두 함께",
-    "chars": [],
+    "id": "cn-sheep-2027-phone-chain-hachiware",
+    "name": "중국 치이카와 양띠 싱멍메메 비즈 휴대폰 스트랩 (하치와레)",
+    "nameJa": "CHIIKAWA 羊年限定-星梦咩咩系列珠串手机链（ハチワレ）",
+    "character": "하치와레",
+    "chars": [
+      "하치와레"
+    ],
     "series": "중국 양띠 별꿈 양 (星梦咩咩)",
     "officialRelease": "2026.12.25",
     "released": "2026.12.25",
     "regAt": "2026.12.18",
     "relSrc": "official",
-    "img": "https://pbs.twimg.com/media/HZy1cv1bkAAo5kp.jpg",
-    "imageUrl": "https://pbs.twimg.com/media/HZy1cv1bkAAo5kp.jpg",
+    "img": "https://pbs.twimg.com/media/HZyVlqHacAANc2Q.jpg",
+    "imageUrl": "https://pbs.twimg.com/media/HZyVlqHacAANc2Q.jpg",
+    "verifiedImage": true,
+    "link": "https://www.sina.cn/news/detail/5377415507083827.html",
+    "category": "키링",
+    "kind": "키링",
+    "shop": "중국 한정",
+    "acquisition": "일반 판매",
+    "price": 0,
+    "priceEst": false,
+    "noPrice": true,
+    "currency": "CNY",
+    "memo": "공식 라인업 캐릭터별 제품 영역. 현지 정가 미확인.",
+    "imageCrop": [
+      383,
+      381,
+      130,
+      247,
+      900,
+      1200
+    ],
+    "lineupId": "cn-sheep-2027-phone-chain"
+  },
+  {
+    "id": "cn-sheep-2027-phone-chain-usagi",
+    "name": "중국 치이카와 양띠 싱멍메메 비즈 휴대폰 스트랩 (우사기)",
+    "nameJa": "CHIIKAWA 羊年限定-星梦咩咩系列珠串手机链（うさぎ）",
+    "character": "우사기",
+    "chars": [
+      "우사기"
+    ],
+    "series": "중국 양띠 별꿈 양 (星梦咩咩)",
+    "officialRelease": "2026.12.25",
+    "released": "2026.12.25",
+    "regAt": "2026.12.18",
+    "relSrc": "official",
+    "img": "https://pbs.twimg.com/media/HZyVlqHacAANc2Q.jpg",
+    "imageUrl": "https://pbs.twimg.com/media/HZyVlqHacAANc2Q.jpg",
+    "verifiedImage": true,
+    "link": "https://www.sina.cn/news/detail/5377415507083827.html",
+    "category": "키링",
+    "kind": "키링",
+    "shop": "중국 한정",
+    "acquisition": "일반 판매",
+    "price": 0,
+    "priceEst": false,
+    "noPrice": true,
+    "currency": "CNY",
+    "memo": "공식 라인업 캐릭터별 제품 영역. 현지 정가 미확인.",
+    "imageCrop": [
+      581,
+      381,
+      131,
+      247,
+      900,
+      1200
+    ],
+    "lineupId": "cn-sheep-2027-phone-chain"
+  },
+  {
+    "id": "cn-sheep-2027-storage-bag",
+    "name": "중국 치이카와 양띠 싱멍메메 크로스 수납백 (치이카와)",
+    "nameJa": "CHIIKAWA 羊年限定-星梦咩咩系列斜挎收纳包（ちいかわ）",
+    "character": "치이카와",
+    "chars": [
+      "치이카와"
+    ],
+    "series": "중국 양띠 별꿈 양 (星梦咩咩)",
+    "officialRelease": "2026.12.25",
+    "released": "2026.12.25",
+    "regAt": "2026.12.18",
+    "relSrc": "official",
+    "img": "https://pbs.twimg.com/media/HZyVlqGaQAAHzpR.jpg",
+    "imageUrl": "https://pbs.twimg.com/media/HZyVlqGaQAAHzpR.jpg",
     "verifiedImage": true,
     "link": "https://www.sina.cn/news/detail/5377415507083827.html",
     "category": "의류",
@@ -4648,21 +5444,106 @@
     "priceEst": false,
     "noPrice": true,
     "currency": "CNY",
-    "memo": "중국 치이카와 공식 웨이보 발표. 12/25 중국 시간 10시 온오프라인 동시 판매. 공식 시리즈 공통 안내 이미지, 현지 가격 미확인."
+    "memo": "공식 라인업 캐릭터별 제품 영역. 현지 정가 미확인.",
+    "imageCrop": [
+      228,
+      379,
+      109,
+      255,
+      900,
+      1200
+    ],
+    "lineupId": "cn-sheep-2027-storage-bag"
+  },
+  {
+    "id": "cn-sheep-2027-storage-bag-hachiware",
+    "name": "중국 치이카와 양띠 싱멍메메 크로스 수납백 (하치와레)",
+    "nameJa": "CHIIKAWA 羊年限定-星梦咩咩系列斜挎收纳包（ハチワレ）",
+    "character": "하치와레",
+    "chars": [
+      "하치와레"
+    ],
+    "series": "중국 양띠 별꿈 양 (星梦咩咩)",
+    "officialRelease": "2026.12.25",
+    "released": "2026.12.25",
+    "regAt": "2026.12.18",
+    "relSrc": "official",
+    "img": "https://pbs.twimg.com/media/HZyVlqGaQAAHzpR.jpg",
+    "imageUrl": "https://pbs.twimg.com/media/HZyVlqGaQAAHzpR.jpg",
+    "verifiedImage": true,
+    "link": "https://www.sina.cn/news/detail/5377415507083827.html",
+    "category": "의류",
+    "kind": "의류",
+    "shop": "중국 한정",
+    "acquisition": "일반 판매",
+    "price": 0,
+    "priceEst": false,
+    "noPrice": true,
+    "currency": "CNY",
+    "memo": "공식 라인업 캐릭터별 제품 영역. 현지 정가 미확인.",
+    "imageCrop": [
+      396,
+      379,
+      108,
+      255,
+      900,
+      1200
+    ],
+    "lineupId": "cn-sheep-2027-storage-bag"
+  },
+  {
+    "id": "cn-sheep-2027-storage-bag-usagi",
+    "name": "중국 치이카와 양띠 싱멍메메 크로스 수납백 (우사기)",
+    "nameJa": "CHIIKAWA 羊年限定-星梦咩咩系列斜挎收纳包（うさぎ）",
+    "character": "우사기",
+    "chars": [
+      "우사기"
+    ],
+    "series": "중국 양띠 별꿈 양 (星梦咩咩)",
+    "officialRelease": "2026.12.25",
+    "released": "2026.12.25",
+    "regAt": "2026.12.18",
+    "relSrc": "official",
+    "img": "https://pbs.twimg.com/media/HZyVlqGaQAAHzpR.jpg",
+    "imageUrl": "https://pbs.twimg.com/media/HZyVlqGaQAAHzpR.jpg",
+    "verifiedImage": true,
+    "link": "https://www.sina.cn/news/detail/5377415507083827.html",
+    "category": "의류",
+    "kind": "의류",
+    "shop": "중국 한정",
+    "acquisition": "일반 판매",
+    "price": 0,
+    "priceEst": false,
+    "noPrice": true,
+    "currency": "CNY",
+    "memo": "공식 라인업 캐릭터별 제품 영역. 현지 정가 미확인.",
+    "imageCrop": [
+      564,
+      379,
+      109,
+      255,
+      900,
+      1200
+    ],
+    "lineupId": "cn-sheep-2027-storage-bag"
   },
   {
     "id": "cn-sheep-2027-blanket",
     "name": "중국 치이카와 양띠 싱멍메메 담요",
     "nameJa": "CHIIKAWA 羊年限定-星梦咩咩系列毛毯",
     "character": "모두 함께",
-    "chars": [],
+    "chars": [
+      "치이카와",
+      "하치와레",
+      "우사기"
+    ],
     "series": "중국 양띠 별꿈 양 (星梦咩咩)",
     "officialRelease": "2026.12.25",
     "released": "2026.12.25",
     "regAt": "2026.12.18",
     "relSrc": "official",
-    "img": "https://pbs.twimg.com/media/HZy1cv1bkAAo5kp.jpg",
-    "imageUrl": "https://pbs.twimg.com/media/HZy1cv1bkAAo5kp.jpg",
+    "img": "https://pbs.twimg.com/media/HZyVlqGaQAAHzpR.jpg",
+    "imageUrl": "https://pbs.twimg.com/media/HZyVlqGaQAAHzpR.jpg",
     "verifiedImage": true,
     "link": "https://www.sina.cn/news/detail/5377415507083827.html",
     "category": "생활",
@@ -4673,40 +5554,24 @@
     "priceEst": false,
     "noPrice": true,
     "currency": "CNY",
-    "memo": "중국 치이카와 공식 웨이보 발표. 12/25 중국 시간 10시 온오프라인 동시 판매. 공식 시리즈 공통 안내 이미지, 현지 가격 미확인."
+    "memo": "공식 라인업 담요 앞·뒷면 영역.",
+    "imageCrop": [
+      262,
+      761,
+      360,
+      226,
+      900,
+      1200
+    ]
   },
   {
     "id": "cn-daily-stamp-202612-1",
-    "name": "중국 치이카와 귀여운 친구들의 일상 도장 피규어 (디자인 1)",
-    "nameJa": "小可爱们的日常生活系列 印章摆件（设计1）",
-    "character": "모두 함께",
-    "chars": [],
-    "series": "귀여운 친구들의 일상",
-    "officialRelease": "",
-    "released": "",
-    "regAt": "2026.12.15",
-    "relSrc": "",
-    "img": "https://pbs.twimg.com/media/HZlOmUSaoAAiwxg.jpg",
-    "imageUrl": "https://pbs.twimg.com/media/HZlOmUSaoAAiwxg.jpg",
-    "verifiedImage": true,
-    "link": "https://x.com/rakkodoidoi/status/2132822827736994227",
-    "category": "피규어",
-    "kind": "피규어",
-    "shop": "중국 한정",
-    "acquisition": "일반 판매",
-    "price": 0,
-    "priceEst": false,
-    "noPrice": true,
-    "currency": "CNY",
-    "memo": "중국 공식 공지를 인용한 정보 계정의 6종 공개 이미지 순서. 정확한 발매일·판매가 및 디자인별 공식 이름 미확인.",
-    "upcoming": true
-  },
-  {
-    "id": "cn-daily-stamp-202612-2",
-    "name": "중국 치이카와 귀여운 친구들의 일상 도장 피규어 (디자인 2)",
-    "nameJa": "小可爱们的日常生活系列 印章摆件（设计2）",
-    "character": "모두 함께",
-    "chars": [],
+    "name": "중국 치이카와 귀여운 친구들의 일상 도장 피규어 (모몽가)",
+    "nameJa": "小可爱们的日常生活系列 印章摆件（モモンガ）",
+    "character": "모몽가",
+    "chars": [
+      "모몽가"
+    ],
     "series": "귀여운 친구들의 일상",
     "officialRelease": "",
     "released": "",
@@ -4724,15 +5589,61 @@
     "priceEst": false,
     "noPrice": true,
     "currency": "CNY",
-    "memo": "중국 공식 공지를 인용한 정보 계정의 6종 공개 이미지 순서. 정확한 발매일·판매가 및 디자인별 공식 이름 미확인.",
-    "upcoming": true
+    "memo": "공개 이미지 실제 캐릭터 확인. 현지 발매일·정가 미확인.",
+    "upcoming": true,
+    "imageCrop": [
+      458,
+      439,
+      161,
+      296,
+      901,
+      1200
+    ]
+  },
+  {
+    "id": "cn-daily-stamp-202612-2",
+    "name": "중국 치이카와 귀여운 친구들의 일상 도장 피규어 (쿠리만쥬)",
+    "nameJa": "小可爱们的日常生活系列 印章摆件（くりまんじゅう）",
+    "character": "쿠리만쥬",
+    "chars": [
+      "쿠리만쥬"
+    ],
+    "series": "귀여운 친구들의 일상",
+    "officialRelease": "",
+    "released": "",
+    "regAt": "2026.12.15",
+    "relSrc": "",
+    "img": "https://pbs.twimg.com/media/HZlOn4casAAto_o.jpg",
+    "imageUrl": "https://pbs.twimg.com/media/HZlOn4casAAto_o.jpg",
+    "verifiedImage": true,
+    "link": "https://x.com/rakkodoidoi/status/2132822827736994227",
+    "category": "피규어",
+    "kind": "피규어",
+    "shop": "중국 한정",
+    "acquisition": "일반 판매",
+    "price": 0,
+    "priceEst": false,
+    "noPrice": true,
+    "currency": "CNY",
+    "memo": "공개 이미지 실제 캐릭터 확인. 현지 발매일·정가 미확인.",
+    "upcoming": true,
+    "imageCrop": [
+      127,
+      747,
+      178,
+      273,
+      901,
+      1200
+    ]
   },
   {
     "id": "cn-daily-stamp-202612-3",
-    "name": "중국 치이카와 귀여운 친구들의 일상 도장 피규어 (디자인 3)",
-    "nameJa": "小可爱们的日常生活系列 印章摆件（设计3）",
-    "character": "모두 함께",
-    "chars": [],
+    "name": "중국 치이카와 귀여운 친구들의 일상 도장 피규어 (치이카와)",
+    "nameJa": "小可爱们的日常生活系列 印章摆件（ちいかわ）",
+    "character": "치이카와",
+    "chars": [
+      "치이카와"
+    ],
     "series": "귀여운 친구들의 일상",
     "officialRelease": "",
     "released": "",
@@ -4750,15 +5661,17 @@
     "priceEst": false,
     "noPrice": true,
     "currency": "CNY",
-    "memo": "중국 공식 공지를 인용한 정보 계정의 6종 공개 이미지 순서. 정확한 발매일·판매가 및 디자인별 공식 이름 미확인.",
+    "memo": "공개 이미지 실제 캐릭터 확인. 현지 발매일·정가 미확인.",
     "upcoming": true
   },
   {
     "id": "cn-daily-stamp-202612-4",
-    "name": "중국 치이카와 귀여운 친구들의 일상 도장 피규어 (디자인 4)",
-    "nameJa": "小可爱们的日常生活系列 印章摆件（设计4）",
-    "character": "모두 함께",
-    "chars": [],
+    "name": "중국 치이카와 귀여운 친구들의 일상 도장 피규어 (하치와레)",
+    "nameJa": "小可爱们的日常生活系列 印章摆件（ハチワレ）",
+    "character": "하치와레",
+    "chars": [
+      "하치와레"
+    ],
     "series": "귀여운 친구들의 일상",
     "officialRelease": "",
     "released": "",
@@ -4776,15 +5689,17 @@
     "priceEst": false,
     "noPrice": true,
     "currency": "CNY",
-    "memo": "중국 공식 공지를 인용한 정보 계정의 6종 공개 이미지 순서. 정확한 발매일·판매가 및 디자인별 공식 이름 미확인.",
+    "memo": "공개 이미지 실제 캐릭터 확인. 현지 발매일·정가 미확인.",
     "upcoming": true
   },
   {
     "id": "cn-daily-stamp-202612-5",
-    "name": "중국 치이카와 귀여운 친구들의 일상 도장 피규어 (디자인 5)",
-    "nameJa": "小可爱们的日常生活系列 印章摆件（设计5）",
-    "character": "모두 함께",
-    "chars": [],
+    "name": "중국 치이카와 귀여운 친구들의 일상 도장 피규어 (우사기)",
+    "nameJa": "小可爱们的日常生活系列 印章摆件（うさぎ）",
+    "character": "우사기",
+    "chars": [
+      "우사기"
+    ],
     "series": "귀여운 친구들의 일상",
     "officialRelease": "",
     "released": "",
@@ -4802,22 +5717,24 @@
     "priceEst": false,
     "noPrice": true,
     "currency": "CNY",
-    "memo": "중국 공식 공지를 인용한 정보 계정의 6종 공개 이미지 순서. 정확한 발매일·판매가 및 디자인별 공식 이름 미확인.",
+    "memo": "공개 이미지 실제 캐릭터 확인. 현지 발매일·정가 미확인.",
     "upcoming": true
   },
   {
     "id": "cn-daily-stamp-202612-6",
-    "name": "중국 치이카와 귀여운 친구들의 일상 도장 피규어 (디자인 6)",
-    "nameJa": "小可爱们的日常生活系列 印章摆件（设计6）",
-    "character": "모두 함께",
-    "chars": [],
+    "name": "중국 치이카와 귀여운 친구들의 일상 도장 피규어 (랏코)",
+    "nameJa": "小可爱们的日常生活系列 印章摆件（ラッコ）",
+    "character": "랏코",
+    "chars": [
+      "랏코"
+    ],
     "series": "귀여운 친구들의 일상",
     "officialRelease": "",
     "released": "",
     "regAt": "2026.12.15",
     "relSrc": "",
-    "img": "https://pbs.twimg.com/media/HZlOuKya8AAaO1N.jpg",
-    "imageUrl": "https://pbs.twimg.com/media/HZlOuKya8AAaO1N.jpg",
+    "img": "https://pbs.twimg.com/media/HZlOn4casAAto_o.jpg",
+    "imageUrl": "https://pbs.twimg.com/media/HZlOn4casAAto_o.jpg",
     "verifiedImage": true,
     "link": "https://x.com/rakkodoidoi/status/2132822827736994227",
     "category": "피규어",
@@ -4828,8 +5745,16 @@
     "priceEst": false,
     "noPrice": true,
     "currency": "CNY",
-    "memo": "중국 공식 공지를 인용한 정보 계정의 6종 공개 이미지 순서. 정확한 발매일·판매가 및 디자인별 공식 이름 미확인.",
-    "upcoming": true
+    "memo": "공개 이미지 실제 캐릭터 확인. 현지 발매일·정가 미확인.",
+    "upcoming": true,
+    "imageCrop": [
+      463,
+      747,
+      177,
+      273,
+      901,
+      1200
+    ]
   },
   {
     "id": "sej-ehomaki-2027-salad",
