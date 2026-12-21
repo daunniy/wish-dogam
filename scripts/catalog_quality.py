@@ -51,6 +51,13 @@ def normalize_catalog_types(items):
         # Fix known product IDs, then narrow title endings for previously unclassified items.
         if i.get("id") in ("jp-4571609412267","jp-4571609412274"):
             new = "피규어"
+        # The Tabemono Ippai capsule series uses rigid ball-chain charms,
+        # despite "mascot" in its official product name. Keep the gacha acquisition.
+        elif acq(i) == "가챠" and re.search(
+            r"타베모노\s*잇파이|(?:たべもの|食べ物|食べもの)\s*いっぱい",
+            (i.get("name") or "") + " " + (i.get("nameJa") or "")
+        ):
+            new = "키링"
         elif old == "기타":
             ko, ja = [unicodedata.normalize("NFKC", i.get(k) or "") for k in ("name","nameJa")]
             def strip(s):
