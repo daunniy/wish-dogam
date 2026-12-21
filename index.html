@@ -3378,7 +3378,7 @@ html body .hcal2 .cday .cal-preview{margin:10px 0 0!important}
     <div class="grab"></div>
     <div class="shead"><button type="button" class="l" id="fReset">초기화</button><h2 id="fTitle">필터</h2><button type="button" class="r" id="fDone">완료</button></div>
     <div class="sbody">
-      <div class="group" data-sec="type"><span class="glab">상품 유형</span><div class="pgrid" data-mfbox="type"></div></div>
+      <div class="group" data-sec="type"><span class="glab">도감 분류</span><div class="pgrid" data-mfbox="type"></div></div>
       <div class="group" data-sec="acq"><span class="glab">획득 방식</span><div class="pgrid" data-mfbox="acq"></div></div>
       <div class="group" data-sec="region place"><span class="glab">판매 지역</span><div class="pgrid" data-mfbox="region"></div></div>
       <div class="group" data-sec="limit place"><span class="glab">한정</span><div class="pgrid" data-mfbox="limit"></div></div>
@@ -3727,6 +3727,7 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <script>
 const CHARS=["치이카와","하치와레","우사기","검은별","모몽가","쿠리만쥬","랏코","시사","카니","아노코","키메라","데카츠요","고블린","무챠우맨","오데","장수풍뎅이","갑옷씨","세이렌","시마지로","한잎두잎","모두 함께","다른 친구들"];
 const CATS=["마스코트","누이","피규어","키링","문구","생활","의류","기타"];
+const DEX_CATS=["마스코트","누이","경품","가챠","피규어","키링","문구","생활","의류","특전","기타"];
 const CAT_ALIAS={"인형·마스코트":"마스코트","누이·인형":"누이","키링·뱃지":"키링","생활·잡화":"생활","의류·가방":"의류","식품·과자":"기타","가챠·쿠지":"기타","쿠지·랜덤":"기타"};
 const COLORS=[["핑크","#ff9ec0"],["레드","#ff3b30"],["오렌지","#ff9500"],["옐로","#ffcc00"],["그린","#34c759"],["블루","#5ac8fa"],["네이비","#1d3a8a"],["퍼플","#af52de"],["베이지·브라운","#c9a27c"],["화이트","#ffffff"],["블랙·그레이","#8e8e93"]];
 const TABS=[["home","홈","home"],["all","도감","grid"],["price","시세","chart"],["events","일정","cal"],["news","소식","bell"],["wish","위시","heart"],["bought","토벌","spear"],["me","프로필","user"]];
@@ -3889,21 +3890,31 @@ const kindOf=it=>it.kind&&KINDS.includes(it.kind)?it.kind:catOf(it);
 /* ===== 분류 (서로 독립): 상품 유형 · 획득 방식 · 판매 지역 · 한정 · 컬렉션 (+ 시리즈·캐릭터·판매처·색)
    예전 kind 한 칸(마스코트·가챠·한국 한정·지역 플레이트…가 섞여 있던 것)에서 계산만 함 — 데이터·상품 ID·저장된 기록은 그대로 */
 const shopRaw=i=>i.shop0||i.shop||"";
-const acqOf=i=>{const k=i.kind,s=shopRaw(i);if(["특전","쿠지","가챠","경품","일반 판매"].includes(i.acquisition))return i.acquisition;if(k==="특전"||/특전/.test(s))return "특전";if(/쿠지/.test(s))return "쿠지";if(s==="반다이 식완")return "일반 판매";if(k==="가챠"||s==="가챠")return "가챠";if(k==="경품"||/경품/.test(s))return "경품";return "일반 판매"};
+const acqOf=i=>{
+  const k=i.kind,s=shopRaw(i),a=i.acquisition,title=(i.name||"")+" "+(i.nameJa||"")+" "+(i.nameZh||"");
+  if(a==="특전"||k==="특전"||/특전/.test(s))return "특전";
+  if(a==="쿠지"||k==="쿠지"||/쿠지/.test(s)||/쿠지|一番くじ|えにまいくじ|エニマイくじ/.test(title))return "쿠지";
+  if(s==="반다이 식완")return "일반 판매";
+  if(a==="가챠"||k==="가챠"||i.category==="가챠"||/가챠|가차|ガチャ|ガシャポン|カプセルトイ|扭蛋|\bgacha\b/i.test(s+" "+title))return "가챠";
+  if(a==="경품"||k==="경품"||i.category==="경품"||/경품|프라이즈|プライズ/.test(s+" "+title))return "경품";
+  return "일반 판매"
+};
 const regionOf=i=>{const k=i.kind,s=shopRaw(i);for(const c of ["한국","중국","대만","홍콩"])if(k===c+" 한정")return c;for(const c of ["홍콩","대만","한국","중국"])if(s.includes(c))return c;if(/대원/.test(s))return "한국";if(/티몰|미니소/.test(s))return "중국";return {KRW:"한국",CNY:"중국",TWD:"대만",HKD:"홍콩"}[i.currency]||"일본"};
 const limitOf=i=>{const k=i.kind,s=shopRaw(i);if(k==="지역 한정"||k==="지역 플레이트"||s==="일본 지역 한정")return "일본 지역 한정";for(const c of ["한국","중국","대만","홍콩"])if(k===c+" 한정"||s===c+" 한정")return c+" 한정";return ""};
 const collOf=i=>i.kind==="지역 플레이트"||/지역 플레이트|ご当地プレート/.test((i.name||"")+(i.nameJa||""))?"지역 플레이트":"";
 /* 상품 유형: 예전 kind 가 마스코트·누이 같은 유형이면 그 값, 아니면 category */
 const typeOf=i=>CATS.includes(i.kind)?i.kind:catOf(i);
-const FX={type:typeOf,acq:acqOf,region:regionOf,limit:limitOf,coll:collOf};
-const FN={type:"상품 유형",acq:"획득 방식",region:"판매 지역",limit:"한정",coll:"컬렉션"};
-const FV={type:CATS,acq:["일반 판매","가챠","경품","쿠지","특전"],region:["일본","한국","중국","대만","홍콩"],limit:["일본 지역 한정","한국 한정","중국 한정","대만 한정","홍콩 한정"],coll:["지역 플레이트"]};
+/* 도감의 기본 분류는 획득 방식 우선. 형태는 상세 정보와 편집용으로 별도 보존. */
+const dexTypeOf=i=>{const a=acqOf(i);return a==="쿠지"||a==="경품"?"경품":a==="가챠"||a==="특전"?a:typeOf(i)};
+const FX={type:dexTypeOf,acq:acqOf,region:regionOf,limit:limitOf,coll:collOf};
+const FN={type:"도감 분류",acq:"획득 방식",region:"판매 지역",limit:"한정",coll:"컬렉션"};
+const FV={type:DEX_CATS,acq:["일반 판매","가챠","경품","쿠지","특전"],region:["일본","한국","중국","대만","홍콩"],limit:["일본 지역 한정","한국 한정","중국 한정","대만 한정","홍콩 한정"],coll:["지역 플레이트"]};
 const mfClean=o=>{const r={};for(const f in FX)r[f]=Array.isArray(o&&o[f])?o[f].filter(v=>FV[f].includes(v)):[];return r};
 state.mf=mfClean(state.mf);
 const mfOn=()=>Object.values(state.mf).some(a=>a.length);
 /* 예전 '종류' 값(kind) → 새 분류로 옮기기 (저장된 화면 상태·예전 링크용) */
 function applyKind(v){state.cat="all";if(!v||v==="all")return;
-  if(CATS.includes(v))state.mf.type=[v];else if(["가챠","경품","특전"].includes(v))state.mf.acq=[v];
+  if(DEX_CATS.includes(v))state.mf.type=[v];else if(v==="쿠지")state.mf.acq=[v];
   else if(v==="지역 한정")state.mf.limit=["일본 지역 한정"];else if(v==="지역 플레이트")state.mf.coll=["지역 플레이트"];
   else if(/한정$/.test(v))state.mf.limit=[v]}
 if(state.cat!=="all"){applyKind(state.cat)}
@@ -3912,7 +3923,7 @@ const mfToggle=(f,v)=>{if(v==="all"){state.mf[f]=[];return}const a=state.mf[f];s
 document.addEventListener("pointerdown",()=>{document.documentElement.dataset.dogamInput="pointer"},true);
 document.addEventListener("keydown",e=>{if(e.key==="Tab"||e.key.startsWith("Arrow"))document.documentElement.dataset.dogamInput="keyboard"},true);
 // Top category tabs replace the product-type selection; only the filter sheet supports multiple types.
-function selectType(v){if(v!=="all"&&!CATS.includes(v))return;state.cat="all";state.mf.type=v==="all"?[]:[v]}
+function selectType(v){if(v!=="all"&&!DEX_CATS.includes(v))return;state.cat="all";state.mf.type=v==="all"?[]:[v];if(v!=="all"){const modes=v==="경품"?["쿠지","경품"]:v==="가챠"||v==="특전"?[v]:["일반 판매"];if(state.mf.acq.length&&!state.mf.acq.some(a=>modes.includes(a)))state.mf.acq=[]}}
 /* 화면에 보이는 캐릭터 이름 (저장 값은 그대로 '모두 함께') */
 const charLabel=n=>n==="all"?"전체 캐릭터":n==="모두 함께"?"단체 굿즈":n;
 const daysSince=t=>t?Math.max(0,Math.floor((Date.now()-t)/86400000)):0;
@@ -3986,7 +3997,7 @@ function renderQSug(){const el=$("qSug");if(!el)return;const q=(state.q||"").tri
   if(!a.length&&!b.length){el.hidden=true;el.innerHTML="";return}
   el.hidden=false;el.innerHTML=`<span class="qsl">연관</span>`+a.concat(b).join("")}
 const qnorm=t=>{t=t.toLowerCase().replace(/\s+/g,"");SYNS.forEach(([a,b])=>{t=t.split(a).join(b)});return t.replace(/끼/g,"키").replace(/쥬/g,"주").replace(/츄/g,"추").replace(/쮸/g,"추").replace(/[·・\-_()（）\[\]]/g,"")};
-const hayOf=i=>{let h=HAY.get(i);if(h===undefined||h.n!==i.name){h={n:i.name,v:[i.name,i.nameJa,i.nameZh,seriesOf(i),typeOf(i),acqOf(i),regionOf(i),limitOf(i),i.memo,(i.colors||[]).join(""),i.character,i.shop,i.mkq].filter(Boolean).join(" ")};h.v=qnorm(h.v);HAY.set(i,h)}return h.v};
+const hayOf=i=>{let h=HAY.get(i);if(h===undefined||h.n!==i.name){h={n:i.name,v:[i.name,i.nameJa,i.nameZh,seriesOf(i),dexTypeOf(i),typeOf(i),acqOf(i),regionOf(i),limitOf(i),i.memo,(i.colors||[]).join(""),i.character,i.shop,i.mkq].filter(Boolean).join(" ")};h.v=qnorm(h.v);HAY.set(i,h)}return h.v};
 function queryMatch(i,toks){const h=hayOf(i);return toks.every(alts=>alts.some(t=>{const m=t.match(/^(홍콩|대만|중국|한국|일본)(한정)?$/);return m?(m[2]?limitOf(i)===m[1]+" 한정"||(m[1]==="일본"&&limitOf(i)==="일본 지역 한정"):regionOf(i)===m[1]):h.includes(t)}))}
 function match(i,skip){
   if(state.status==="all"&&dropSet(i))return false;
@@ -4106,7 +4117,7 @@ function releasePreviews(date){const rows=window.DOGAM_RELEASE_PREVIEWS||[];retu
 function searchPreviews(){if(state.status!=="all"||state.freshOnly||state.marketOnly||!state.q.trim()||state.own!=="all"||state.series!=="all"||state.shop!=="all"||state.color!=="all")return [];
   if(state.mf.acq.length&&!state.mf.acq.includes("일반 판매")||state.mf.region.length&&!state.mf.region.includes("일본")||state.mf.limit.length||state.mf.coll.length)return [];
   const toks=state.q.trim().split(/\s+/).map(qnorm).filter(Boolean).map(qexp);
-  return releasePreviews().filter(p=>{if(state.mf.type.length&&!state.mf.type.includes(p.category))return false;if(state.char!=="all"&&!(p.characters||[]).includes(state.char))return false;const hv=qnorm([p.name,p.nameJa,p.category,"일본 치이포케 치이포켓 포켓 굿즈",...(p.characters||[])].join(" "));return toks.every(al=>al.some(t=>hv.includes(t)))})}
+  return releasePreviews().filter(p=>{if(state.mf.type.length&&!state.mf.type.includes(dexTypeOf({...p,acquisition:"일반 판매"})))return false;if(state.char!=="all"&&!(p.characters||[]).includes(state.char))return false;const hv=qnorm([p.name,p.nameJa,p.category,"일본 치이포케 치이포켓 포켓 굿즈",...(p.characters||[])].join(" "));return toks.every(al=>al.some(t=>hv.includes(t)))})}
 function previewHTML(rows,calendar=false){if(!rows.length)return "";return `<section class="release-preview${calendar?" cal-preview":""}"><div class="rp-heading"><h3>공식 발매 라인업 · ${rows.length}개 품목군</h3><p>개별 상품 등록 전 · 공식 발표 사진과 정가 · 위시·토벌 집계 제외</p></div><div class="rp-grid">${rows.map(p=>`<a class="rp-card" href="${esc(p.source)}" target="_blank" rel="noopener"><div class="rp-img"><img src="${esc(p.img)}" alt="" loading="lazy" onerror="this.hidden=true;this.nextElementSibling.hidden=false"><span hidden>공식 공지에서 사진 확인</span></div><div class="rp-copy"><small>${esc(p.date)} ${esc(p.releaseAt||"")} 발매 · ${esc(p.category)}</small><b>${esc(p.name)}</b><span>${p.box?"랜덤 1개 ":p.variants>1?"각 ":""}¥${fmt(p.price)}${p.box?" / BOX ¥"+fmt(p.box):""}${p.variants>1?" · 전 "+p.variants+"종":""}</span></div></a>`).join("")}</div></section>`}
 const calNoticeCard=({e,idx})=>`<button type="button" class="calnotice" data-cal-event="${idx}">${e.img?`<img src="${esc(e.img)}" alt="" loading="lazy">`:""}<span class="calnt"><small>${/재입고|판매 재개/.test(e.title)?"재입고":"발매"}</small><b>${esc(e.title)}</b></span></button>`;
 function calHTML(){const today=daysAgo(0);const by=calData(),ann=calAnnouncements();
@@ -4311,8 +4322,8 @@ function renderFChips(){const el=$("fChips");if(!el)return;const L=[];
 function clearFilters(){state.mf=mfClean({});Object.assign(state,{cat:"all",series:"all",color:"all",shop:"all",char:"all",own:"all",freshOnly:false,marketOnly:false})}
 function renderFilters(){applyAccent();
   const BASE={};const cnt=(key,fn)=>{const base=BASE[key]||(BASE[key]=state.items.filter(i=>match(i,key)));const memo=new Map();return v=>{if(v==="all")return base.length;if(!memo.has(v))memo.set(v,base.reduce((n,i)=>n+(fn(i,v)?1:0),0));return memo.get(v)}};
-  const cc=cnt("mf:type",(i,v)=>typeOf(i)===v);
-  const cats=["all",...CATS]; // 유형 탭을 숨기지 않아 다른 유형으로 바로 이동할 수 있게
+  const cc=cnt("mf:type",(i,v)=>dexTypeOf(i)===v);
+  const cats=["all",...DEX_CATS]; // 유형 탭을 숨기지 않아 다른 유형으로 바로 이동할 수 있게
   const tOn=v=>v==="all"?!state.mf.type.length:state.mf.type.length===1&&state.mf.type[0]===v;
   {$("ownSeg").hidden=true;state.own="all"}
   $("kindRow").innerHTML=cats.map(v=>`<button type="button" class="kchip" data-v="${esc(v)}" aria-pressed="${tOn(v)}">${v==="all"?"전체":esc(v)}<span class="n">${cc(v)}</span></button>`).join("");
@@ -4373,7 +4384,7 @@ function card(i,k){
   const meta=releaseBadge(i),trade=PX(i)?.latest,showTrade=trade&&!trade.undated;
   return `<article class="card ${i.status==="pass"?"dim":""} ${i.status==="bought"?"own":""}" data-id="${esc(i.id)}" tabindex="0" role="button" aria-label="${esc(i.name)} 자세히 보기">
     <div class="ph"><span class="mono">${esc((i.character||"?").slice(0,1))}</span>${img}</div>
-    <div class="cardbar"><span class="cardtags"><span class="cardkind">${charTag(i)}${esc(typeOf(i))}</span>${meta}</span><span class="cardactions">${heartBtn(i)||'<span class="card-action-empty"></span>'}${ownBtn(i)||'<span class="card-action-empty"></span>'}</span></div>
+    <div class="cardbar"><span class="cardtags"><span class="cardkind">${charTag(i)}${esc(dexTypeOf(i))}</span>${meta}</span><span class="cardactions">${heartBtn(i)||'<span class="card-action-empty"></span>'}${ownBtn(i)||'<span class="card-action-empty"></span>'}</span></div>
     <div class="cb"><span class="cn">${esc(i.name)}</span>${showTrade?`<div class="cardtrade"><small>최근 거래</small><b>${saleWon({latest:trade})}</b><small>${saleText({latest:trade})}</small></div>${priceKnown(i)?`<span class="cp retail-small"><span>정가</span> ${priceHtml(i)}</span>`:""}`:`<span class="cp">${priceHtml(i)}</span>`}${dealTag(i)}</div></article>`;
 }
 
@@ -5313,7 +5324,7 @@ let qt;$("q").addEventListener("input",e=>{clearTimeout(qt);qt=setTimeout(()=>{s
 $("qSug").addEventListener("click",e=>{const b=e.target.closest("[data-qs]");if(!b)return;const t=b.dataset.qs,v=b.dataset.v;
   if(t==="q"){$("q").value=v;state.q=v}else{state[t]=v;state.q="";$("q").value=""}state.limit=120;saveUi();render();renderQSug()});
 let pickSec=null;
-function openPick(sec){pickSec=sec&&sec!=="all"?sec:null;$("fOverlay").querySelectorAll(".sbody > [data-sec]").forEach(g=>g.hidden=!!pickSec&&!g.dataset.sec.split(" ").includes(pickSec));$("fTitle").textContent=pickSec?{type:"상품 유형",acq:"획득 방식",place:"판매 지역 · 한정",series:"시리즈",color:"색",shop:"판매처",coll:"컬렉션"}[pickSec]:"필터";$("fOverlay").classList.toggle("one",!!pickSec);$("fOverlay").hidden=false}
+function openPick(sec){pickSec=sec&&sec!=="all"?sec:null;$("fOverlay").querySelectorAll(".sbody > [data-sec]").forEach(g=>g.hidden=!!pickSec&&!g.dataset.sec.split(" ").includes(pickSec));$("fTitle").textContent=pickSec?{type:"도감 분류",acq:"획득 방식",place:"판매 지역 · 한정",series:"시리즈",color:"색",shop:"판매처",coll:"컬렉션"}[pickSec]:"필터";$("fOverlay").classList.toggle("one",!!pickSec);$("fOverlay").hidden=false}
 $("filterBtn").onclick=()=>openPick(null);
 $("fbar").addEventListener("click",e=>{if(e.target.closest("[data-market]")){state.marketOnly=!state.marketOnly;saveUi();render();return}const x=e.target.closest("[data-clr]");if(x){const k=x.dataset.clr;if(k==="all")clearFilters();else state[k]="all";saveUi();render();return}const b=e.target.closest("[data-sec]");if(b)openPick(b.dataset.sec)});
 $("fOverlay").querySelector(".sbody").addEventListener("click",e=>{if(pickSec&&e.target.closest("[data-v]"))setTimeout(()=>{$("fOverlay").hidden=true},140)});
@@ -5466,7 +5477,7 @@ function openForm(it){
   $("fName").value=it?.name||"";
   $("fPrice").value=it?.price??"";
   $("fCur").value=it?.currency||"KRW";
-  $("fCat").value=it?typeOf(it):(state.mf.type.length===1?state.mf.type[0]:"마스코트");
+  $("fCat").value=it?typeOf(it):(state.mf.type.length===1&&CATS.includes(state.mf.type[0])?state.mf.type[0]:"마스코트");
   $("fChar").value=it?.character||"치이카와";
   $("fLink").value=it?.link||"";
   $("fMemo").value=it?.memo||"";
@@ -5487,7 +5498,7 @@ function openForm(it){
   try{renderPx(it)}catch(err){console.error(err)}
   try{calcInit(it)}catch(_){}
   {const H=$("fHead");if(!it){H.innerHTML="";}else{const so=soldOut(it);
-    const meta=[...new Set([it.character&&it.character!=="모두 함께"?it.character:"",typeOf(it),acqOf(it)!=="일반 판매"?acqOf(it):"",limitOf(it),relLabel(it),(()=>{const rs=restocksOf(it);return rs.length?`재입고 ${rs[rs.length-1]}${rs.length>1?` 외 ${rs.length-1}회`:""}`:""})(),(it.shop0||it.shop||"")===kindOf(it)?"":(it.shop0||it.shop||"")])].filter(Boolean);
+    const meta=[...new Set([it.character&&it.character!=="모두 함께"?it.character:"",dexTypeOf(it),typeOf(it),acqOf(it)!=="일반 판매"?acqOf(it):"",limitOf(it),relLabel(it),(()=>{const rs=restocksOf(it);return rs.length?`재입고 ${rs[rs.length-1]}${rs.length>1?` 외 ${rs.length-1}회`:""}`:""})(),(it.shop0||it.shop||"")===kindOf(it)?"":(it.shop0||it.shop||"")])].filter(Boolean);
     H.innerHTML=`<h3 class="dn2">${esc(it.name)}</h3>${it.nameJa?`<p class="dja">${esc(it.nameJa)}</p>`:""}<div class="dmeta">${meta.map(x=>`<span>${esc(x)}</span>`).join("")}${so?`<span class="so">품절</span>`:""}</div>${acqOf(it)==="쿠지"&&+it.drawPrice>0?`<div class="dprice"><b>${fmt(+it.drawPrice*RATES.JPY)}원</b><span class="unit">1회</span><small>¥${(+it.drawPrice).toLocaleString("en-US",{maximumFractionDigits:2})}</small></div>`:acqOf(it)==="특전"||it.noPrice?`<div class="dprice"><small class="dnp">${acqOf(it)==="특전"||acqOf(it)==="경품"?"정가 없음":"가격 정보 없음"}</small></div>`:it.price?`<div class="dprice"><b>${fmt(krw(it))}원</b>${it.priceEst?`<span class="dest">${it.estKind==="sib"?"시리즈 정가":it.estKind==="avg"?"추정가":"시세"}</span>`:""}${isBlind(it)?`<span class="unit">랜덤 1개 가격</span>`:""}${it.currency&&it.currency!=="KRW"&&!/한국|대원/.test(it.shop||"")?`<small>${it.currency==="JPY"?"¥":it.currency==="TWD"?"NT$":"CN¥"}${fmt(it.price)}</small>`:""}</div>`:""}${it.bonusCondition?`<p class="dja">${esc(it.bonusCondition)}</p>`:""}${it.imageCrop?`<p class="dja">공식 샘플 사진 · 개별 디자인 영역</p>`:""}`}}
   if(it)$("fHead").insertAdjacentHTML("beforeend",fqaHtml(it));
   {const L=$("fLinks");L.removeAttribute("style");const lh2=it?.link&&safeUrl(it.link);L.innerHTML=(lh2?`<a class="dbtn main" href="${esc(lh2)}" target="_blank" rel="noopener">${acqOf(it)==="특전"?"공식 특전 공지":"공식 판매 페이지"} ${ic("go","i sm")}</a>`:"");
