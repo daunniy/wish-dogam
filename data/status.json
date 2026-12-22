@@ -1,6 +1,16 @@
 {
  "next_run": "2026-12-23T10:00",
- "pending": [],
+ "pending": [
+  {
+   "id": "2135341180565229569",
+   "a": "chiikawa_xmas",
+   "at": "2026-12-22T20:46",
+   "text": "◼️グッズ\n・ちいかわクリスマスマーケット ふわふわソックス（ちいかわ）",
+   "url": "https://x.com/chiikawa_xmas/status/2135341180565229569",
+   "kind": "official",
+   "media": 0
+  }
+ ],
  "skipped": [
   {
    "id": "2135024457865625990",
@@ -890,24 +900,8 @@
    ]
   }
  ],
- "last_run": "2026-12-22T19:26",
+ "last_run": "2026-12-23T02:18",
  "runs": [
-  {
-   "at": "2026-12-17T04:43",
-   "new_inbox": [
-    "2133158988187619724",
-    "2133181921995940350",
-    "2133181087505629194",
-    "2133176276014051553",
-    "2133174555082625187",
-    "2133173252877087183"
-   ],
-   "new_manga": [],
-   "trans": [],
-   "dup": 88,
-   "fail": [],
-   "checked": 24
-  },
   {
    "at": "2026-12-17T10:25",
    "new_inbox": [
@@ -1725,6 +1719,46 @@
    "dup": 81,
    "fail": [],
    "checked": 24
+  },
+  {
+   "at": "2026-12-23T02:18",
+   "new_inbox": [
+    "2135341180565229569"
+   ],
+   "new_manga": [],
+   "trans": [],
+   "dup": 49,
+   "fail": [
+    {
+     "a": "FURYU_prize",
+     "why": "타임라인 못 읽음 (HTTP Error 500: Internal Server Error)"
+    },
+    {
+     "a": "chiikawa_land",
+     "why": "타임라인 못 읽음 (HTTP Error 404: Not Found)"
+    },
+    {
+     "a": "ngngoods_kouhou",
+     "why": "타임라인 못 읽음 (HTTP Error 404: Not Found)"
+    },
+    {
+     "a": "withEverland",
+     "why": "타임라인 못 읽음 (HTTP Error 404: Not Found)"
+    },
+    {
+     "a": "photogray_kr",
+     "why": "타임라인 못 읽음 (HTTP Error 404: Not Found)"
+    },
+    {
+     "a": "rakkodoidoi",
+     "why": "타임라인 못 읽음 (HTTP Error 404: Not Found)"
+    },
+    {
+     "a": "GoMa_ww",
+     "why": "타임라인 못 읽음 (HTTP Error 404: Not Found)"
+    }
+   ],
+   "checked": 17
   }
  ],
  "hide": []
