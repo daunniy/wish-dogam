@@ -24394,7 +24394,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 당일 입장 안내"
   },
   {
    "id": "2134974718365384936",
@@ -24408,7 +24409,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 품절 공지"
   },
   {
    "id": "2134966155261641053",
@@ -24422,7 +24424,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 당일 입장 안내"
   },
   {
    "id": "2134963732535296248",
@@ -24436,7 +24439,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 당일 입장 안내"
   },
   {
    "id": "2134963430243328150",
@@ -24450,7 +24454,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 당일 입장 안내"
   },
   {
    "id": "2134963142128279851",
@@ -24464,7 +24469,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 품절 공지"
   },
   {
    "id": "2134962058865381649",
@@ -24478,7 +24484,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 품절 공지"
   },
   {
    "id": "2134960444750389740",
@@ -24492,7 +24499,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 당일 입장 안내"
   },
   {
    "id": "2135024457865625990",
@@ -24506,7 +24514,8 @@
    "reply": false,
    "kind": "info",
    "src": "rakkodoidoi",
-   "status": "new"
+   "status": "skip",
+   "note": "굿즈·공지 아님 (블루스카이 그림 안내)"
   },
   {
    "id": "2134893306266153032",
@@ -24524,7 +24533,8 @@
    "reply": false,
    "kind": "info",
    "src": "rakkodoidoi",
-   "status": "new"
+   "status": "skip",
+   "note": "개인 구매 인증"
   },
   {
    "id": "2134940703344177491",
@@ -24540,7 +24550,193 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "skip",
+   "note": "애니 재방송 안내"
+  },
+  {
+   "id": "2135170957874450911",
+   "a": "chiikawa_parkjp",
+   "n": "ちいかわパーク【公式】",
+   "url": "https://x.com/chiikawa_parkjp/status/2135170957874450911",
+   "at": "2026-12-22T09:30",
+   "text": "【グッズ品切れのお知らせ】\n\n・ちいかわパーク 小物チャーム（おさかなポシェット）\n・ちいかわパーク ぱっちんバンド（くりまんじゅう）\n・ちいかわパーク カブトムシヘアクリップ\n・ちいかわパーク ちびおかおメラミンプレート（ゴブリン）\n・ちいかわパーク キャップ ロゴ ピンク ONE\n\n上記の商品が欠品しております。\n再入荷の際は、改めてお知らせいたします。\n\n#ちいかわ #ちいかわパーク #Chiikawapark",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_parkjp",
+   "status": "skip",
+   "note": "당일 품절 공지"
+  },
+  {
+   "id": "2135182381690859940",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2135182381690859940",
+   "at": "2026-12-22T10:15",
+   "text": "#ちいかわらんど広島パルコ店\n\n💖新商品入荷のお知らせ💖\n\n・はさんであがるヒートカーラー\n\n入荷致しました‼️\n\nご来店の際は是非チェックしてみてね👀",
+   "media": [
+    "https://pbs.twimg.com/media/HaGxDhVakAALGYI.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "히트 컬러 소식에 연결"
+  },
+  {
+   "id": "2135182003318522142",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2135182003318522142",
+   "at": "2026-12-22T10:13",
+   "text": "#ちいかわらんどTOKYO_Station\n\n🌟新商品入荷のお知らせ🌟 \n\n・フロッキーマグネットラバーフック(全3種)  \n\nが入荷いたしました‼️\n\nご来店の際には是非チェックしてみてくださいね🎶\n\n＃ちいかわ",
+   "media": [
+    "https://pbs.twimg.com/media/HaGwtxOaAAA-WqJ.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "플로키 마그넷 러버 후크 소식에 연결"
+  },
+  {
+   "id": "2135181813513625689",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2135181813513625689",
+   "at": "2026-12-22T10:13",
+   "text": "#ちいかわらんどTOKYO_Station\n\n【お品切れのお知らせ】\n\n・クリスマスの精マスコット（ちいかわ）\n・クリスマスの精マスコット（うさぎ）\n\nは大好評につきお品切れいたしました。\n次回入荷は未定となります。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "당일 품절 공지"
+  },
+  {
+   "id": "2135181587797127544",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2135181587797127544",
+   "at": "2026-12-22T10:12",
+   "text": "#ちいかわらんど名古屋パルコ店\n\n【ノベルティ終了のお知らせ】\n\n12月18日（金）よりちいかわ商品をお買い上げでプレゼントしておりました「クリスマスカード(2026)」の配布は大好評につき終了いたしました。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "끝난 노벨티 종료 안내"
+  },
+  {
+   "id": "2135179886411284786",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2135179886411284786",
+   "at": "2026-12-22T10:05",
+   "text": "#ちいかわらんど名古屋パルコ店 \n\n🌈新商品のお知らせ🌈\n\n・フロッキーマグネットラバーフック（全3種）\n\nが入荷しました。\nぜひチェックしてくださいね👀✨",
+   "media": [
+    "https://pbs.twimg.com/media/HaGuybsaMAAwGIu.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "플로키 마그넷 러버 후크 소식에 연결"
+  },
+  {
+   "id": "2135179786205249934",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2135179786205249934",
+   "at": "2026-12-22T10:05",
+   "text": "#ちいかわらんど大阪梅田店　\n\n＼✨新商品入荷のお知らせ✨／\n\n『フロッキーマグネットラバーフック』\nが入荷致しました❗️\n\nぜひチェックしてくださいね👀",
+   "media": [
+    "https://pbs.twimg.com/media/HaGusrLbkAAKAYS.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "플로키 마그넷 러버 후크 소식에 연결"
+  },
+  {
+   "id": "2135178765089321241",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2135178765089321241",
+   "at": "2026-12-22T10:01",
+   "text": "#ちいかわらんど札幌パルコ店\n\n🍈新商品入荷のお知らせ🍈\n\n🧤軍手\n🍱レジャーシート\n\nが入荷いたしました‼️🎀\n\nご来店の際は是非チェックしてくださいね👀🌟",
+   "media": [
+    "https://pbs.twimg.com/media/HaGtw5Hb0AABOeM.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "목장갑·레저 시트 소식에 연결"
+  },
+  {
+   "id": "2135178650135957904",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2135178650135957904",
+   "at": "2026-12-22T10:00",
+   "text": "#ちいかわらんど仙台パルコ店\n\n💊ちいかわクリニック💊\n\n仙台PARCO1/5F PARCO FACTORY SENDAIにて販売しておりました『ちいかわクリニック』の商品は、本日よりちいかわらんど仙台パルコ店にてお取り扱いいたします。\n\nご来店の際はぜひチェックしてください✨",
+   "media": [
+    "https://pbs.twimg.com/media/HaGtqHsbAAE0GZa.jpg",
+    "https://pbs.twimg.com/media/HaGtqIxbgAA4QVv.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "신규 등록"
+  },
+  {
+   "id": "2135178595538772126",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2135178595538772126",
+   "at": "2026-12-22T10:00",
+   "text": "#ちいかわらんど札幌パルコ店\n\n🍈新商品入荷のお知らせ🍈\n\n🧲フロッキーマグネットラバーフック\n\nが入荷いたしました‼️\n\nご来店の際はぜひチェックしてくださいね👀🌟",
+   "media": [
+    "https://pbs.twimg.com/media/HaGtnImagAAsFrV.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "플로키 마그넷 러버 후크 소식에 연결"
+  },
+  {
+   "id": "2135179308696260701",
+   "a": "rakkodoidoi",
+   "n": "도이",
+   "url": "https://x.com/rakkodoidoi/status/2135179308696260701",
+   "at": "2026-12-22T10:03",
+   "text": "치이카와 참 달린 마스코트 등장 !\n🗓️12월 25일부터 순차 발매 예정 / 퍼레이드\n크기: 약 8cm",
+   "media": [
+    "https://pbs.twimg.com/media/HaGt0ggbcAA63h_.jpg",
+    "https://pbs.twimg.com/media/HaGt3mMbcAANBnu.jpg",
+    "https://pbs.twimg.com/media/HaGt5wMbMAAdYJv.jpg",
+    "https://pbs.twimg.com/media/HaGt7AxbAAAWSMZ.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "info",
+   "src": "rakkodoidoi",
+   "status": "done",
+   "note": "참 달린 마스코트 경품 소식에 연결"
   }
  ],
  "seen": []
