@@ -1,6 +1,6 @@
 /* 치이카와 팝업·예약 일정 (직접 찾아서 정리 · 2026.12.05 기준)
    r: kr 한국 / jp 일본 / tw 대만·중국   t: 종류   s~e: 운영 기간   bk: 예약·판매 오픈 */
-window.DOGAM_EVENTS={updated:"2026-12-22",items:[
+window.DOGAM_EVENTS={updated:"2026-12-23",items:[
 {r:"jp",t:"이벤트",title:"영화 치이카와 입장자 특전 13탄~17탄 배포",via:"일본 상영관 입장자 특전",img:"https://pbs.twimg.com/media/HaHoIaobUAAqGdI.jpg?name=small",place:"일본 『영화 치이카와 인어 섬의 비밀』 상영관",s:"2027-01-01",e:"2027-02-27",bk:[],note:"13탄 코마 필름 1/1부터 · 14탄 레이어 아크릴 스탠드(랜덤 2종) 1/23부터 · 15탄 참 미니 피규어(왠지 따르는 「새」) 2/6부터 · 16탄 참 미니 피규어(미공개·랜덤 3종) 2/13부터 · 17탄(피날레) 참 미니 피규어(미공개·랜덤 3종) 2/27부터 · 극장별 수량 한정",link:"https://x.com/chiikawa_movie/status/2135243337280208921"},
 {r:"jp",t:"이벤트",title:"'치이카와와 숨바꼭질!' 이온몰 이바라키",via:"상세는 시설 홈페이지 확인",img:"https://pbs.twimg.com/media/HaHgQj3bMAAc0ny.jpg?name=small",place:"이온몰 이바라키 (오사카)",s:"2026-12-29",e:"2026-12-30",bk:[],note:"10:00~21:00 · 마지막 날 18:00까지 · 예고 없이 변경·중지 가능",link:"https://x.com/chiikawa_kouhou/status/2135238908128395715"},
 {r:"jp",t:"예약",title:"토킹 ODM 우사기 생일 아트 아이템 주문",via:"토킹 ODM 온라인 숍 (온디맨드 제작)",img:"https://pbs.twimg.com/media/HaG0N9ZawAAoa9E.jpg?name=small",place:"토킹 ODM 숍 (온라인)",s:"2026-12-23",e:"2027-01-24",bk:[],note:"빅 아크릴 스탠드 · 머그컵 등",link:"https://x.com/talkingheads_0/status/2135208730870333898"},
