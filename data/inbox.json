@@ -26247,7 +26247,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_xmas",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 품절 공지(타래)"
   },
   {
    "id": "2135696696101466554",
@@ -26261,7 +26262,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 입장 종료 안내"
   },
   {
    "id": "2135691889949192349",
@@ -26275,7 +26277,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 입장 종료 안내"
   },
   {
    "id": "2135687029078069654",
@@ -26289,7 +26292,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 입장 종료 안내"
   },
   {
    "id": "2135685344645599610",
@@ -26303,7 +26307,105 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "특전 배포 종료 안내"
+  },
+  {
+   "id": "2135895732255330382",
+   "a": "chiikawa_parkjp",
+   "n": "ちいかわパーク【公式】",
+   "url": "https://x.com/chiikawa_parkjp/status/2135895732255330382",
+   "at": "2026-12-24T09:30",
+   "text": "【グッズ品切れのお知らせ】\n\n・ちいかわパーク ストライプ ミニハンカチタオル ピンク\n・ちいかわパーク ストライプ バスタオル \n イエロー\n・ちいかわパーク ミニマスコットキーリング\n（ラッコ）\n\n上記の商品が欠品しております。\n再入荷の際は、改めてお知らせいたします。\n\n#ちいかわ #ちいかわパーク #Chiikawapark",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_parkjp",
+   "status": "skip",
+   "note": "품절 공지"
+  },
+  {
+   "id": "2135906054269780357",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2135906054269780357",
+   "at": "2026-12-24T10:11",
+   "text": "#ちいかわらんど仙台パルコ店\n\nただいまより、混雑緩和のため店頭にて入店整理券を配布いたします。\nご入店には1グループ様1枚の整理券が必要となります。 整理券に記載された時間の5分前に店頭までお越しください。\n指定時間に遅れた場合、ご入店できません。 \n予めご了承ください。  \n\n※ご入場は店頭の入場待機列にお並びいただいた順となります。\n※整理券は商品のご購入をお約束するものではございません。\n※お会計終了後はそのままご退店となります。再入場はできませんのでご注意ください。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "정리권 안내"
+  },
+  {
+   "id": "2135903551012659372",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2135903551012659372",
+   "at": "2026-12-24T10:01",
+   "text": "＃ちいかわらんど福岡パルコ店\n\n🍓新商品のお知らせ🍓\n\n・オーガニック小物ギフトセット \n・オーガニックブルマスーツギフトセット \n・オーガニックベビーギフト3点セット \n・オーガニック出産準備4点セット  \n\nが入荷いたしました。\nぜひチェックしてくださいね✨\n※少量入荷のためお品切れの場合はご容赦ください。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "베이비 기프트 박스 소식에 연결"
+  },
+  {
+   "id": "2135903490799218956",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2135903490799218956",
+   "at": "2026-12-24T10:00",
+   "text": "#ちいかわらんど仙台パルコ店 \n\n🍼新商品入荷のお知らせ🍼\n\n『オーガニック小物ギフトセット』\n『オーガニックブルマスーツギフトセット』\n『オーガニックベビーギフト3点セット』\n『オーガニック出産準備4点セット』が入荷いたしました❕\n\nご来店の際はぜひチェックしてくださいね👀🍀",
+   "media": [
+    "https://pbs.twimg.com/media/HaRA5oLbgAAWUeX.jpg",
+    "https://pbs.twimg.com/media/HaRA5nNbAAAngHQ.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "베이비 기프트 박스 소식에 연결"
+  },
+  {
+   "id": "2135756690134016094",
+   "a": "goodymatsu",
+   "n": "MATSU",
+   "url": "https://x.com/goodymatsu/status/2135756690134016094",
+   "at": "2026-12-24T00:17",
+   "text": "うさぎさん、何が何でも歌わせないのね",
+   "media": [
+    "https://pbs.twimg.com/amplify_video_thumb/2135756414194950144/img/sZtBnOoU9bJHUAKX.jpg"
+   ],
+   "via": "rakkodoidoi",
+   "reply": false,
+   "kind": "info",
+   "src": "rakkodoidoi",
+   "status": "skip",
+   "note": "개인 감상·애니 관련"
+  },
+  {
+   "id": "2135858235823554653",
+   "a": "grayparkasevice",
+   "n": "グレイ・パーカー・サービス公式",
+   "url": "https://x.com/grayparkasevice/status/2135858235823554653",
+   "at": "2026-12-24T07:01",
+   "text": "🍃‥∵‥‥∵‥‥∵‥‥∵‥🍃\n⠀⠀⠀なんか小さくてかわいい\n⠀⠀⠀プラキット『#ちいプラ』\n⠀⠀⠀⠀⠀⠀⠀⠀新CM公開\n🍃‥∵‥‥∵‥‥∵‥‥∵‥🍃\n\nつくってひろがる、ちいかわの世界✨\n新CM「自転車」篇を公開しました🚲💨\n\n■詳細はこちら\nhttps://info.grayparkaservice.com/chiipla?utm_source=x&utm_medium=social&utm_campaign=always_on\n\n#ちいかわ #GrayParkaService",
+   "media": [
+    "https://pbs.twimg.com/amplify_video_thumb/2135721730744479744/img/PahWWaRWqK24uVkC.jpg"
+   ],
+   "via": "chiikawa_kouhou",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_kouhou",
+   "status": "done",
+   "note": "치이프라 자전거 소식에 연결"
   }
  ],
  "seen": []
