@@ -26421,7 +26421,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2135933530161262770",
@@ -26437,7 +26438,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "꼬리 슈슈 소식에 연결 (공식 글로 교체)"
   },
   {
    "id": "2135935715938816074",
@@ -26453,7 +26455,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "치이포케 POP UP STORE 5탄 소식에 연결"
   },
   {
    "id": "2135936185549955177",
@@ -26469,7 +26472,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "치이포케 POP UP STORE 5탄 소식에 연결"
   },
   {
    "id": "2135918383652827350",
@@ -26485,7 +26489,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "치이포케 굿즈 5탄 소식에 연결"
   },
   {
    "id": "2135926380110168167",
@@ -26499,7 +26504,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_xmas",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 품절 공지"
   },
   {
    "id": "2135986579135254648",
@@ -26513,7 +26519,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_xmas",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 품절 공지"
   },
   {
    "id": "2135990496569004365",
@@ -26527,7 +26534,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_xmas",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 품절 공지"
   },
   {
    "id": "2135675633309229064",
@@ -26541,7 +26549,382 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_xmas",
-   "status": "new"
+   "status": "done",
+   "note": "크리스마스 마켓 수주판매 소식에 연결"
+  },
+  {
+   "id": "2136039197094171114",
+   "a": "chiikawa_pt_jp",
+   "n": "ちいかわぽけっと公式",
+   "url": "https://x.com/chiikawa_pt_jp/status/2136039197094171114",
+   "at": "2026-12-24T19:00",
+   "text": "╭━━━━━━━━━━━╮\n🎄クリスマス2026衣装🎄\n　　　　  シーサー\n╰━━━━━━━━━━━╯\n\nシーサーのクリスマス2026衣装をご紹介✨\nトナカイ帽子ともこもこマフラーで寒空の下も大丈夫🎁\n\n#ちいぽけ\n#ちいかわぽけっと\n#ちいぽけクリスマス2026",
+   "media": [
+    "https://pbs.twimg.com/media/HaS8Urjb0AARC9K.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_pt_jp",
+   "status": "done",
+   "note": "치이포케 크리스마스 2026 소식에 연결"
+  },
+  {
+   "id": "2136016532039979249",
+   "a": "chiikawa_pt_jp",
+   "n": "ちいかわぽけっと公式",
+   "url": "https://x.com/chiikawa_pt_jp/status/2136016532039979249",
+   "at": "2026-12-24T17:30",
+   "text": "／\n「#2027さっぽろ雪まつり」\n公式サイト情報掲載！\n＼\n\n2027さっぽろ雪まつり公式サイトに\n#ちいぽけ の情報が掲載されました！\nhttps://www.snowfes.com/sites/odori/\n\n#ちいかわぽけっと　#ちいぽけ雪まつり",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_pt_jp",
+   "status": "done",
+   "note": "치이포케 삿포로 눈축제 소식에 연결"
+  },
+  {
+   "id": "2136009009807397011",
+   "a": "chiikawa_pt_jp",
+   "n": "ちいかわぽけっと公式",
+   "url": "https://x.com/chiikawa_pt_jp/status/2136009009807397011",
+   "at": "2026-12-24T17:00",
+   "text": "／\nクリスマス\nアドベントカレンダー\nログインボーナス🎁\n＼\n\n今日のログインボーナスは…\n\nﾟ･:.｡..｡.:･’ * * ‘･:.｡. .｡.:･ﾟ\n  [スノークリスマス]\n  ガチャチケット×20\nﾟ･:.｡..｡.:･’ * * ‘･:.｡. .｡.:･ﾟ\n\n#ちいぽけ\n#ちいかわぽけっと\n#ちいぽけクリスマス2026",
+   "media": [
+    "https://pbs.twimg.com/media/HaSg3JQaAAAOdhX.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_pt_jp",
+   "status": "done",
+   "note": "어드벤트 캘린더 로그인 보너스 소식에 연결"
+  },
+  {
+   "id": "2136035995346973052",
+   "a": "chiikawa_xmas",
+   "n": "ちいかわクリスマスマーケット【公式】",
+   "url": "https://x.com/chiikawa_xmas/status/2136035995346973052",
+   "at": "2026-12-24T18:47",
+   "text": "◼️グッズ\n・ちいかわクリスマスマーケット サンタさんなマスコット（シーサー）\n\n◼️鎧さんマーケットパーツ\n・ちいかわクリスマスマーケット 【鎧さんマーケット】カスタムキーチャーム アクリルパーツ（ハチワレ）\n・ちいかわクリスマスマーケット 【鎧さんマーケット】カスタムキーチャーム アクリルパーツ（うさぎ）\n・ちいかわクリスマスマーケット 【鎧さんマーケット】カスタムキーチャーム リボンパーツ（ハチワレ）\n・ちいかわクリスマスマーケット 【鎧さんマーケット】カスタムキーチャーム リボンパーツ（古本屋）",
+   "media": [],
+   "via": "",
+   "reply": true,
+   "kind": "official",
+   "src": "chiikawa_xmas",
+   "status": "skip",
+   "note": "당일 품절 공지"
+  },
+  {
+   "id": "2136039418020700413",
+   "a": "chiikawa_xmas",
+   "n": "ちいかわクリスマスマーケット【公式】",
+   "url": "https://x.com/chiikawa_xmas/status/2136039418020700413",
+   "at": "2026-12-24T19:00",
+   "text": "◼️鎧さんマーケットパーツ\n・ちいかわクリスマスマーケット 【鎧さんマーケット】カスタムキーチャーム ラバーパーツ（古本屋）",
+   "media": [],
+   "via": "",
+   "reply": true,
+   "kind": "official",
+   "src": "chiikawa_xmas",
+   "status": "skip",
+   "note": "당일 품절 공지"
+  },
+  {
+   "id": "2136034045926809659",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2136034045926809659",
+   "at": "2026-12-24T18:39",
+   "text": "#ちいかわらんど金沢フォーラス店\n\n🎀新商品入荷のお知らせ🎀\n\n『ボンボンドロップ　とうめいシールバインダー(全4種)』\n\nが入荷いたしました❣️\n\nご来店の際はぜひチェックしてみてください🫶",
+   "media": [
+    "https://pbs.twimg.com/media/HaS3opabQAAGCJx.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "봉봉드롭 씰 바인더 소식에 연결"
+  },
+  {
+   "id": "2136032290308514148",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2136032290308514148",
+   "at": "2026-12-24T18:32",
+   "text": "#ちいかわらんど仙台パルコ店   \n\n【入場整理券配布終了のお知らせ】  \n\n混雑緩和のため店頭にて配布しておりました入場整理券の配布は終了いたしました。   \n本日フリー入場のご案内はございません。  \n予めご了承ください。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장 당일 정리권 안내"
+  },
+  {
+   "id": "2136031194575950022",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2136031194575950022",
+   "at": "2026-12-24T18:28",
+   "text": "#ちいかわらんど越谷レイクタウン店   \n\n【12月25日（金）のご入店について】    \n\n12月25日（金）にお越しのお客様は、下図★印の場所よりお並びをお願いいたします。\n       \n※早朝、深夜からのお並び及び座り込みはご遠慮ください。      \n※開店より前に3階P3入口にお越しの際はP2立体駐車場エレベーターをご利用ください。     \n※グループでお越しの際は、全員が揃ってからお並びください。     \n※混雑状況により入場整理券を配布させていただく場合がございます。     \n※状況により運営方法を変更する場合がございます。",
+   "media": [
+    "https://pbs.twimg.com/media/HaS1AqPa4AAf0O9.png"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장별 당일 입장 안내"
+  },
+  {
+   "id": "2136022028625084440",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2136022028625084440",
+   "at": "2026-12-24T17:51",
+   "text": "#ちいかわらんど名古屋パルコ店 \n\n【年末年始営業時間のお知らせ📢】\n\nちいかわらんど名古屋パルコ店は以下期間中、営業時間を変更させていただきます。\n\n12/30(水)　10:00～20:00\n12/31(木)、1/1(金)　休館日\n1/2(土)　9:00～20:00\n1/3(日)　10:00～20:00(通常営業)\n　\n皆様のご来店をお待ちしております✨",
+   "media": [
+    "https://pbs.twimg.com/media/HaSstnhaUAAZuAM.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장 연말연시 영업시간 안내"
+  },
+  {
+   "id": "2136012107833577796",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2136012107833577796",
+   "at": "2026-12-24T17:12",
+   "text": "#ちいかわらんど横浜店\n\n🌟新商品入荷のお知らせ🌟\n\n『ボンボンドロップ　とうめいシールバインダー(全4種)』\n\nが入荷いたしました🫧💫\n\nご来店の際はぜひチェックしてみてください🍀💞",
+   "media": [
+    "https://pbs.twimg.com/media/HaSjsELbYAAHhqY.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "봉봉드롭 씰 바인더 소식에 연결"
+  },
+  {
+   "id": "2136011181571907840",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2136011181571907840",
+   "at": "2026-12-24T17:08",
+   "text": "🎪#ちいかわらんど\n\n＼🚲新商品のお知らせ🚲／\n\n12月25日(金)より\n『ちいプラ ちいかわと自転車』\n『ちいプラ ハチワレと自転車』\nが、ちいかわらんどに登場します🌱\n\n『ハチワレと自転車』には二輪自転車も付いています✌️\n\n※1会計各1点まで\n\nぜひチェックしてください💨",
+   "media": [
+    "https://pbs.twimg.com/media/HaSi2OIbMAA001x.jpg",
+    "https://pbs.twimg.com/media/HaSi2ONbEAADj4f.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "자전거 치이프라 소식에 연결"
+  },
+  {
+   "id": "2136007064380166395",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2136007064380166395",
+   "at": "2026-12-24T16:52",
+   "text": "#ちいかわらんど仙台パルコ店\n\n⭐️新商品入荷のお知らせ⭐️\n\n『ボンボンドロップ とうめいシールバインダー（全4種）』\n\nが入荷致しました🍀\n\nご来店の際はぜひチェックしてみてくださいね👀",
+   "media": [
+    "https://pbs.twimg.com/media/HaSfGZaboAAmziq.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "봉봉드롭 씰 바인더 소식에 연결"
+  },
+  {
+   "id": "2135993002657194067",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2135993002657194067",
+   "at": "2026-12-24T15:56",
+   "text": "#ちいかわらんど広島パルコ店\n\n💛新商品入荷のお知らせ💛\n\n・ボンボンドロップ とうめいシールバインダー（全4種）\n\n入荷致しました‼️\n\nご来店の際は是非チェックしてみてね👀💛",
+   "media": [
+    "https://pbs.twimg.com/media/HaSST9fbcAAz0sF.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "봉봉드롭 씰 바인더 소식에 연결"
+  },
+  {
+   "id": "2135992917403811914",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2135992917403811914",
+   "at": "2026-12-24T15:56",
+   "text": "＃ちいかわらんど福岡パルコ店\n\n🍓新商品のお知らせ🍓\n\n・フロッキーマグネットラバーフック（全3種） \n\n が入荷しました。 \nぜひチェックしてくださいね✨",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "플로키 마그넷 러버 후크 소식에 연결"
+  },
+  {
+   "id": "2135992555011809753",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2135992555011809753",
+   "at": "2026-12-24T15:54",
+   "text": "＃ちいかわらんど福岡パルコ店\n\n🍓新商品のお知らせ🍓\n\n・アニメちいかわ クリアシール\n・NEW！SPよくできましたシールセット\n\nが入荷いたしました。\nぜひチェックしてくださいね✨",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "애니 치이카와 씰 소식에 연결"
+  },
+  {
+   "id": "2135989264647360650",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2135989264647360650",
+   "at": "2026-12-24T15:41",
+   "text": "#ちいかわらんど金沢フォーラス店\n\n🍀新商品入荷のお知らせ🍀\n\n『アニメちいかわ クリアシール』\n『アニメちいかわ NEW！SPよくできましたシールセット』\n\nが入荷いたしました❣️\nご来店の際はぜひチェックしてみてくださいね🌈",
+   "media": [
+    "https://pbs.twimg.com/media/HaSO6W4bQAEddO9.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "애니 치이카와 씰 소식에 연결"
+  },
+  {
+   "id": "2135959079084552615",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2135959079084552615",
+   "at": "2026-12-24T13:41",
+   "text": "#ちいかわらんど心斎橋パルコ店\n\n【ノベルティ終了のお知らせ】\n\n12月18日（金）よりちいかわ商品をお買い上げでプレゼントしておりました「クリスマスカード(2026)」の配布は大好評につき終了いたしました。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "끝난 노벨티 종료 안내"
+  },
+  {
+   "id": "2135945575678005365",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2135945575678005365",
+   "at": "2026-12-24T12:48",
+   "text": "#ちいかわらんど名古屋パルコ店\n\n【ノベルティ終了のお知らせ】     \n\nちいかわクリニックを含めたちいかわ関連商品税込8800円以上でプレゼントしておりましたおかおバッジ（全8種）の配布は大好評につき終了いたしました。",
+   "media": [
+    "https://pbs.twimg.com/media/HaRnLYKaAAAh1Wy.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "끝난 노벨티 종료 안내"
+  },
+  {
+   "id": "2135933508011131324",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2135933508011131324",
+   "at": "2026-12-24T12:00",
+   "text": "#ちいかわらんど福岡パルコ店\n\n🍓新商品のお知らせ🍓\n\n・はさんであげるヒートカーラー \n\nが入荷いたしました。\nぜひチェックしてくださいね✨",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "쇼비도 히트 컬러 소식에 연결"
+  },
+  {
+   "id": "2135947270541762949",
+   "a": "kuku_00009",
+   "n": "동동",
+   "url": "https://x.com/kuku_00009/status/2135947270541762949",
+   "at": "2026-12-24T12:54",
+   "text": "상하이 치이카와 베이커리 생긴다고 국적통 온다는 여러분 걱정마십시오 저기서 파는 빵 한 개 먹어보면 부러움이 분노로 바뀝니다",
+   "media": [],
+   "via": "rakkodoidoi",
+   "reply": false,
+   "kind": "info",
+   "src": "rakkodoidoi",
+   "status": "skip",
+   "note": "개인 감상"
+  },
+  {
+   "id": "2135933496220954932",
+   "a": "rakkodoidoi",
+   "n": "도이",
+   "url": "https://x.com/rakkodoidoi/status/2135933496220954932",
+   "at": "2026-12-24T12:00",
+   "text": "여러분 \n중국 최초 상하이 치이카와 베이커리\n내부 사진 떴는데 너무너무 부러움 국적통 와 \n\n🗓️12/24일 오픈 !!\n🔗공지 링크: https://m.weibo.cn/detail/5379598355537345",
+   "media": [
+    "https://pbs.twimg.com/media/HaRbvfjagAA2n4d.jpg",
+    "https://pbs.twimg.com/media/HaRbwTMawAAPy-G.jpg",
+    "https://pbs.twimg.com/media/HaRbxD1a8AAK1nV.jpg",
+    "https://pbs.twimg.com/media/HaRbxtJbwAAuHcD.jpg",
+    "https://pbs.twimg.com/media/HaRbygjbUAAVKWR.jpg",
+    "https://pbs.twimg.com/media/HaRbzLdagAARxBF.jpg",
+    "https://pbs.twimg.com/media/HaRbz5qbcAAbK2d.jpg",
+    "https://pbs.twimg.com/media/HaRb0stbMAA9AiM.jpg",
+    "https://pbs.twimg.com/media/HaRb1hnb0AAVVEK.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "info",
+   "src": "rakkodoidoi",
+   "status": "done",
+   "note": "상하이 치이카와 베이커리 소식에 연결"
+  },
+  {
+   "id": "2135930712037691540",
+   "a": "GoMa_ww",
+   "n": "흙고마",
+   "url": "https://x.com/GoMa_ww/status/2135930712037691540",
+   "at": "2026-12-24T11:49",
+   "text": "중국가는 트친들 꼭 참고혀!!\n상하이에서도 치이카와 베이커리 열렸대요\n\n➰ https://xhslink.com/o/41prIA6TU47",
+   "media": [
+    "https://pbs.twimg.com/media/HaRZqJgaAAAFviY.jpg",
+    "https://pbs.twimg.com/media/HaRZqJPbAAA8tDg.jpg",
+    "https://pbs.twimg.com/media/HaRZqJTaoAAI4w5.jpg",
+    "https://pbs.twimg.com/media/HaRZqJQa0AAUXUi.jpg",
+    "https://pbs.twimg.com/media/HaRZqJVaUAAMQGb.jpg",
+    "https://pbs.twimg.com/media/HaRZqJVbkAEO6dq.jpg",
+    "https://pbs.twimg.com/media/HaRZqJoa8AAIhH6.jpg",
+    "https://pbs.twimg.com/media/HaRZqJiacAAt3Pl.jpg",
+    "https://pbs.twimg.com/media/HaRZqJbb0AAEF-X.jpg",
+    "https://pbs.twimg.com/media/HaRZqJXbwAAN9rx.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "info",
+   "src": "GoMa_ww",
+   "status": "done",
+   "note": "상하이 치이카와 베이커리 소식에 연결"
   }
  ],
  "seen": []
