@@ -4592,7 +4592,7 @@ function newsEntries(){
   const out=[],G=new Map();
   // 반다이 가샤폰: 가샤폰 공식 사이트 상품 (사진도 가샤폰 공식 사진), 상품 하나로 묶어서
   for(const i of state.items){if(!/^gp-/.test(i.id)||!i.link)continue;const r=rd(i.released);if(!r)continue;const diff=(r.d-now)/DAY;if(!(r.full?diff>=-7:diff>=-31))continue;
-    if(!G.has(i.link)&&!nwDup(i.nameJa))G.set(i.link,{c:"gacha",tg:["gacha"],d:r.d,full:r.full,gp:{t:(i.name||i.nameJa||"").replace(/[（(][^）)]*[）)]\s*$/,""),u:i.link,img:i.img,n:0}});G.get(i.link).gp.n++}
+    if(!G.has(i.link)){if(nwDup(i.nameJa))continue;G.set(i.link,{c:"gacha",tg:["gacha"],d:r.d,full:r.full,gp:{t:(i.name||i.nameJa||"").replace(/[（(][^）)]*[）)]\s*$/,""),u:i.link,img:i.img,n:0}})}G.get(i.link).gp.n++}
   G.forEach(g=>out.push(g));
   const F=(window.DOGAM_DATA||{}).feed||{};
   (F.kuji||[]).forEach(k=>{const r=rd(k.rel);if(nwDup(k.t))return;if(r&&(r.d-now)/DAY>=(r.full?-7:-31))out.push({c:"kuji",tg:["kuji"],d:r.d,full:r.full,kuji:k})});
