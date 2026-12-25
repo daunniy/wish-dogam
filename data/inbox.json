@@ -27322,7 +27322,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_parkjp",
-   "status": "new"
+   "status": "skip",
+   "note": "이벤트 종료 안내(크리스마스 의상 마지막 날)"
   },
   {
    "id": "2136363736902533605",
@@ -27338,7 +27339,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 휴관일 안내"
   },
   {
    "id": "2136349124861780278",
@@ -27354,7 +27356,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2136343978496905428",
@@ -27370,7 +27373,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "봉봉드롭 투명 씰 바인더 소식에 연결"
   },
   {
    "id": "2136337942402802009",
@@ -27384,7 +27388,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "특전 배포 종료 안내"
   },
   {
    "id": "2136313911637098828",
@@ -27400,7 +27405,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "봉봉드롭 투명 씰 바인더 소식에 연결"
   },
   {
    "id": "2136283504929628567",
@@ -27416,7 +27422,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "치이프라 자전거 소식에 연결"
   },
   {
    "id": "2136282747006247337",
@@ -27432,7 +27439,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "노벨티 배포 종료 안내"
   },
   {
    "id": "2136282216003198995",
@@ -27448,7 +27456,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "봉봉드롭 투명 씰 바인더 소식에 연결"
   },
   {
    "id": "2136276079509975399",
@@ -27462,7 +27471,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 당일 입장 안내"
   },
   {
    "id": "2136326611947692120",
@@ -27478,7 +27488,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2136326323757089257",
@@ -27494,7 +27505,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2136296011672740058",
@@ -27511,7 +27523,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "모구모구 혼포 가마쿠라점 소식에 연결"
   },
   {
    "id": "2136311723673911725",
@@ -27527,7 +27540,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2136311471936295216",
@@ -27543,7 +27557,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2136311220806267238",
@@ -27559,7 +27574,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2136311220236095716",
@@ -27575,7 +27591,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2136310973837246868",
@@ -27591,7 +27608,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2136332085304627563",
@@ -27607,7 +27625,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_market",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2136292163256533410",
@@ -27625,7 +27644,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "치이포케 POP UP STORE 5탄 소식에 연결"
   },
   {
    "id": "2136344504752079288",
@@ -27639,7 +27659,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 결품 공지"
   },
   {
    "id": "2136341187661529113",
@@ -27655,7 +27676,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2136295937144455308",
@@ -27671,7 +27693,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 마감 SNS 추첨 캠페인"
   },
   {
    "id": "2136296380197171364",
@@ -27687,7 +27710,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "skip",
+   "note": "SNS 캠페인 주의사항"
   },
   {
    "id": "2136293455840391677",
@@ -27703,7 +27727,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "치이포케 POP UP STORE 5탄 소식에 연결"
   },
   {
    "id": "2136293957965619464",
@@ -27719,7 +27744,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "치이포케 POP UP STORE 5탄 소식에 연결"
   },
   {
    "id": "2136284916430324172",
@@ -27733,7 +27759,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_xmas",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 품절 공지"
   },
   {
    "id": "2136352854084620799",
@@ -27747,7 +27774,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_xmas",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 품절 공지"
   },
   {
    "id": "2136360648540041593",
@@ -27761,7 +27789,139 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_xmas",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 품절 공지"
+  },
+  {
+   "id": "2136401585790165222",
+   "a": "chiikawa_pt_jp",
+   "n": "ちいかわぽけっと公式",
+   "url": "https://x.com/chiikawa_pt_jp/status/2136401585790165222",
+   "at": "2026-12-25T19:00",
+   "text": "୨୧‥∵‥‥∵‥‥∵‥‥∵‥୨୧\n MERRY CHRISTMAS\n୨୧‥∵‥‥∵‥‥∵‥‥∵‥୨୧\n\n素敵な1日になりますように🎄\n\n#ちいぽけ\n#ちいかわぽけっと\n#ちいぽけクリスマス2026\n#MerryChristmas",
+   "media": [
+    "https://pbs.twimg.com/media/HaTYyLWbcAAscsZ.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_pt_jp",
+   "status": "skip",
+   "note": "인사 글"
+  },
+  {
+   "id": "2136371384268079540",
+   "a": "chiikawa_pt_jp",
+   "n": "ちいかわぽけっと公式",
+   "url": "https://x.com/chiikawa_pt_jp/status/2136371384268079540",
+   "at": "2026-12-25T17:00",
+   "text": "／\nクリスマスの\nコーディネートガチャ開催中🎄✨\n＼\n\nクリスマスを彩る家具と部屋着を獲得できる\n2つのコーディネートガチャが開催中！\n\n#ちいぽけ と一緒にクリスマスを楽しもう❄️\n\n#ちいぽけクリスマス2026",
+   "media": [
+    "https://pbs.twimg.com/media/HaXTOJ_a8AAiTSo.jpg",
+    "https://pbs.twimg.com/media/HaXTOItbEAAD7Z5.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_pt_jp",
+   "status": "done",
+   "note": "스노 크리스마스 코디네이트 소식에 연결"
+  },
+  {
+   "id": "2136397967737356654",
+   "a": "chiikawa_xmas",
+   "n": "ちいかわクリスマスマーケット【公式】",
+   "url": "https://x.com/chiikawa_xmas/status/2136397967737356654",
+   "at": "2026-12-25T18:45",
+   "text": "◼️鎧さんマーケットパーツ\n・ちいかわクリスマスマーケット 【鎧さんマーケット】カスタムキーチャーム アクリルパーツ（ちいかわ）",
+   "media": [],
+   "via": "",
+   "reply": true,
+   "kind": "official",
+   "src": "chiikawa_xmas",
+   "status": "skip",
+   "note": "당일 품절 공지"
+  },
+  {
+   "id": "2136405547679416709",
+   "a": "chiikawa_xmas",
+   "n": "ちいかわクリスマスマーケット【公式】",
+   "url": "https://x.com/chiikawa_xmas/status/2136405547679416709",
+   "at": "2026-12-25T19:15",
+   "text": "◼️鎧さんマーケットパーツ\n・ちいかわクリスマスマーケット 【鎧さんマーケット】カスタムキーチャーム ラバーパーツ（くりまんじゅう）",
+   "media": [],
+   "via": "",
+   "reply": true,
+   "kind": "official",
+   "src": "chiikawa_xmas",
+   "status": "skip",
+   "note": "당일 품절 공지"
+  },
+  {
+   "id": "2136376426454720829",
+   "a": "Gashapon_Bandai",
+   "n": "【公式】バンダイ ガシャポン",
+   "url": "https://x.com/Gashapon_Bandai/status/2136376426454720829",
+   "at": "2026-12-25T17:20",
+   "text": "【商品情報】\nちいかわ マカロンミラーチャーム\n(税込400円)\n\n#ガシャポン\n\n一部取り扱い店舗の状況はこちら👇\nhttps://gashapon.jp/products/detail.php?jan_code=4582770055139000\n\n※本商品は、初回発売後、複数回の出荷を予定しております。\n※多数のご要望をいただいた場合､準備数を調整して再度販売することがあります。",
+   "media": [
+    "https://pbs.twimg.com/media/HaXeNH0bgAEMsYs.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "Gashapon_Bandai",
+   "status": "done",
+   "note": "신규 등록"
+  },
+  {
+   "id": "2136409170706616538",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2136409170706616538",
+   "at": "2026-12-25T19:30",
+   "text": "#ちいかわらんど心斎橋パルコ店\n\n【本日のご入店に関して】\n\n本日もたくさんのお客様にご来店いただき誠にありがとうございます。\n混雑緩和と安全対策の為、只今をもちまして本日のご入店を終了させていただきます。\nまたのご来店をお待ちしております。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장 당일 입장 종료 안내"
+  },
+  {
+   "id": "2136369007670473126",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2136369007670473126",
+   "at": "2026-12-25T16:50",
+   "text": "#ちいかわらんど越谷レイクタウン店     \n\n【12月26日（土）のご入店について】      \n\n12月26日（土）にお越しのお客様は、下図★印の場所よりお並びをお願いいたします。\n         \n※早朝、深夜からのお並び及び座り込みはご遠慮ください。       \n※開店より前に3階P3入口にお越しの際はP2立体駐車場エレベーターをご利用ください。      \n※グループでお越しの際は、全員が揃ってからお並びください。      \n※混雑状況により入場整理券を配布させていただく場合がございます。      \n※状況により運営方法を変更する場合がございます。",
+   "media": [
+    "https://pbs.twimg.com/media/HaXoMKCbgAARrI5.png"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장 대기열 안내"
+  },
+  {
+   "id": "2136365663690330468",
+   "a": "ngnchiikawa",
+   "n": "ちいかわ💫アニメ火金",
+   "url": "https://x.com/ngnchiikawa/status/2136365663690330468",
+   "at": "2026-12-25T16:37",
+   "text": "Chiikawa Babyの着せかえが2種リリースされました💫\n\n🍼Chiikawa Baby おねんねピンク\nhttps://line.me/S/shop/theme/detail?id=de103a0f-1fb8-4438-8abe-4846f029ad3a\n\n🧸Chiikawa Baby おくるみイエロー\nhttps://line.me/S/shop/theme/detail?id=601cd8c8-d449-462f-b915-35190feb1f7d",
+   "media": [
+    "https://pbs.twimg.com/media/HaXlP0pbMAADgE6.jpg"
+   ],
+   "via": "rakkodoidoi",
+   "reply": false,
+   "kind": "manga",
+   "src": "rakkodoidoi",
+   "status": "done",
+   "note": "신규 등록"
   }
  ],
  "seen": []
