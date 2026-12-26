@@ -1721,9 +1721,9 @@
     "series": "치이카와 클리닉"
   },
   "jp-4571609412861~p4": {
-    "character": "카니",
+    "character": "후루혼야",
     "chars": [
-      "카니"
+      "후루혼야"
     ],
     "released": "2027.01.08",
     "officialRelease": "2027.01.08",
@@ -1825,9 +1825,9 @@
     "series": ""
   },
   "jp-4571609403708~p8": {
-    "character": "카니",
+    "character": "후루혼야",
     "chars": [
-      "카니"
+      "후루혼야"
     ],
     "released": "2027.01.08",
     "officialRelease": "2027.01.08",
@@ -1836,5 +1836,1182 @@
     "noPrice": false,
     "priceEst": false,
     "series": ""
+  },
+  "pr-parade-charm-mascot-202612~p1": {
+    "character": "치이카와",
+    "chars": [
+      "치이카와"
+    ],
+    "released": "2026.12.25",
+    "officialRelease": "2026.12.25",
+    "price": 0,
+    "currency": "JPY",
+    "noPrice": true,
+    "priceEst": false,
+    "series": "참 달린 마스코트"
+  },
+  "pr-parade-charm-mascot-202612~p2": {
+    "character": "하치와레",
+    "chars": [
+      "하치와레"
+    ],
+    "released": "2026.12.25",
+    "officialRelease": "2026.12.25",
+    "price": 0,
+    "currency": "JPY",
+    "noPrice": true,
+    "priceEst": false,
+    "series": "참 달린 마스코트"
+  },
+  "pr-parade-charm-mascot-202612~p3": {
+    "character": "우사기",
+    "chars": [
+      "우사기"
+    ],
+    "released": "2026.12.25",
+    "officialRelease": "2026.12.25",
+    "price": 0,
+    "currency": "JPY",
+    "noPrice": true,
+    "priceEst": false,
+    "series": "참 달린 마스코트"
+  },
+  "pr-parade-charm-mascot-202612~p4": {
+    "character": "모몽가",
+    "chars": [
+      "모몽가"
+    ],
+    "released": "2026.12.25",
+    "officialRelease": "2026.12.25",
+    "price": 0,
+    "currency": "JPY",
+    "noPrice": true,
+    "priceEst": false,
+    "series": "참 달린 마스코트"
+  },
+  "pr-parade-charm-mascot-202612~p5": {
+    "character": "쿠리만쥬",
+    "chars": [
+      "쿠리만쥬"
+    ],
+    "released": "2026.12.25",
+    "officialRelease": "2026.12.25",
+    "price": 0,
+    "currency": "JPY",
+    "noPrice": true,
+    "priceEst": false,
+    "series": "참 달린 마스코트"
+  },
+  "pr-parade-charm-mascot-202612~p6": {
+    "character": "랏코",
+    "chars": [
+      "랏코"
+    ],
+    "released": "2026.12.25",
+    "officialRelease": "2026.12.25",
+    "price": 0,
+    "currency": "JPY",
+    "noPrice": true,
+    "priceEst": false,
+    "series": "참 달린 마스코트"
+  },
+  "pr-parade-charm-mascot-202612~p7": {
+    "character": "시사",
+    "chars": [
+      "시사"
+    ],
+    "released": "2026.12.25",
+    "officialRelease": "2026.12.25",
+    "price": 0,
+    "currency": "JPY",
+    "noPrice": true,
+    "priceEst": false,
+    "series": "참 달린 마스코트"
+  },
+  "pr-parade-charm-mascot-202612~p8": {
+    "character": "후루혼야",
+    "chars": [
+      "후루혼야"
+    ],
+    "released": "2026.12.25",
+    "officialRelease": "2026.12.25",
+    "price": 0,
+    "currency": "JPY",
+    "noPrice": true,
+    "priceEst": false,
+    "series": "참 달린 마스코트"
+  },
+  "jp-4970381920005~p1": {
+    "character": "치이카와",
+    "chars": [
+      "치이카와"
+    ],
+    "released": "2026.12.04",
+    "officialRelease": "2026.12.04",
+    "price": 550,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4970381920005~p2": {
+    "character": "하치와레",
+    "chars": [
+      "하치와레"
+    ],
+    "released": "2026.12.04",
+    "officialRelease": "2026.12.04",
+    "price": 550,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4970381920005~p3": {
+    "character": "우사기",
+    "chars": [
+      "우사기"
+    ],
+    "released": "2026.12.04",
+    "officialRelease": "2026.12.04",
+    "price": 550,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4970381920005~p4": {
+    "character": "모몽가",
+    "chars": [
+      "모몽가"
+    ],
+    "released": "2026.12.04",
+    "officialRelease": "2026.12.04",
+    "price": 550,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4970381920005~p5": {
+    "character": "쿠리만쥬",
+    "chars": [
+      "쿠리만쥬"
+    ],
+    "released": "2026.12.04",
+    "officialRelease": "2026.12.04",
+    "price": 550,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4970381920005~p6": {
+    "character": "랏코",
+    "chars": [
+      "랏코"
+    ],
+    "released": "2026.12.04",
+    "officialRelease": "2026.12.04",
+    "price": 550,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4970381920005~p7": {
+    "character": "시사",
+    "chars": [
+      "시사"
+    ],
+    "released": "2026.12.04",
+    "officialRelease": "2026.12.04",
+    "price": 550,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4970381920005~p8": {
+    "character": "후루혼야",
+    "chars": [
+      "후루혼야"
+    ],
+    "released": "2026.12.04",
+    "officialRelease": "2026.12.04",
+    "price": 550,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4970381919962~p1": {
+    "character": "모두 함께",
+    "chars": [],
+    "released": "2026.12.04",
+    "officialRelease": "2026.12.04",
+    "price": 550,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4970381919962~p2": {
+    "character": "모두 함께",
+    "chars": [],
+    "released": "2026.12.04",
+    "officialRelease": "2026.12.04",
+    "price": 550,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4970381919962~p3": {
+    "character": "모두 함께",
+    "chars": [],
+    "released": "2026.12.04",
+    "officialRelease": "2026.12.04",
+    "price": 550,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4970381919962~p4": {
+    "character": "모두 함께",
+    "chars": [],
+    "released": "2026.12.04",
+    "officialRelease": "2026.12.04",
+    "price": 550,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4970381919962~p5": {
+    "character": "모두 함께",
+    "chars": [],
+    "released": "2026.12.04",
+    "officialRelease": "2026.12.04",
+    "price": 550,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4970381919962~p6": {
+    "character": "모두 함께",
+    "chars": [],
+    "released": "2026.12.04",
+    "officialRelease": "2026.12.04",
+    "price": 550,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4970381919962~p7": {
+    "character": "모두 함께",
+    "chars": [],
+    "released": "2026.12.04",
+    "officialRelease": "2026.12.04",
+    "price": 550,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4970381919962~p8": {
+    "character": "모두 함께",
+    "chars": [],
+    "released": "2026.12.04",
+    "officialRelease": "2026.12.04",
+    "price": 550,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4970381919948~p1": {
+    "character": "모두 함께",
+    "chars": [],
+    "released": "2026.12.11",
+    "officialRelease": "2026.12.11",
+    "price": 550,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4970381919948~p2": {
+    "character": "모두 함께",
+    "chars": [],
+    "released": "2026.12.11",
+    "officialRelease": "2026.12.11",
+    "price": 550,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4970381919948~p3": {
+    "character": "모두 함께",
+    "chars": [],
+    "released": "2026.12.11",
+    "officialRelease": "2026.12.11",
+    "price": 550,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4970381919948~p4": {
+    "character": "모두 함께",
+    "chars": [],
+    "released": "2026.12.11",
+    "officialRelease": "2026.12.11",
+    "price": 550,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4970381919948~p5": {
+    "character": "모두 함께",
+    "chars": [],
+    "released": "2026.12.11",
+    "officialRelease": "2026.12.11",
+    "price": 550,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4970381919948~p6": {
+    "character": "모두 함께",
+    "chars": [],
+    "released": "2026.12.11",
+    "officialRelease": "2026.12.11",
+    "price": 550,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4970381919948~p7": {
+    "character": "모두 함께",
+    "chars": [],
+    "released": "2026.12.11",
+    "officialRelease": "2026.12.11",
+    "price": 550,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4970381919948~p8": {
+    "character": "모두 함께",
+    "chars": [],
+    "released": "2026.12.11",
+    "officialRelease": "2026.12.11",
+    "price": 550,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4970381919948~p9": {
+    "character": "모두 함께",
+    "chars": [],
+    "released": "2026.12.11",
+    "officialRelease": "2026.12.11",
+    "price": 550,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4970381919948~p10": {
+    "character": "모두 함께",
+    "chars": [],
+    "released": "2026.12.11",
+    "officialRelease": "2026.12.11",
+    "price": 550,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4970381919948~p11": {
+    "character": "모두 함께",
+    "chars": [],
+    "released": "2026.12.11",
+    "officialRelease": "2026.12.11",
+    "price": 550,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4970381919948~p12": {
+    "character": "모두 함께",
+    "chars": [],
+    "released": "2026.12.11",
+    "officialRelease": "2026.12.11",
+    "price": 550,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4970381919986~p1": {
+    "character": "모두 함께",
+    "chars": [],
+    "released": "2026.12.18",
+    "officialRelease": "2026.12.18",
+    "price": 550,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4970381919986~p2": {
+    "character": "모두 함께",
+    "chars": [],
+    "released": "2026.12.18",
+    "officialRelease": "2026.12.18",
+    "price": 550,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4970381919986~p3": {
+    "character": "모두 함께",
+    "chars": [],
+    "released": "2026.12.18",
+    "officialRelease": "2026.12.18",
+    "price": 550,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4970381919986~p4": {
+    "character": "모두 함께",
+    "chars": [],
+    "released": "2026.12.18",
+    "officialRelease": "2026.12.18",
+    "price": 550,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4970381919986~p5": {
+    "character": "모두 함께",
+    "chars": [],
+    "released": "2026.12.18",
+    "officialRelease": "2026.12.18",
+    "price": 550,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4970381919986~p6": {
+    "character": "모두 함께",
+    "chars": [],
+    "released": "2026.12.18",
+    "officialRelease": "2026.12.18",
+    "price": 550,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4970381919986~p7": {
+    "character": "모두 함께",
+    "chars": [],
+    "released": "2026.12.18",
+    "officialRelease": "2026.12.18",
+    "price": 550,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4970381919986~p8": {
+    "character": "모두 함께",
+    "chars": [],
+    "released": "2026.12.18",
+    "officialRelease": "2026.12.18",
+    "price": 550,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "pk-46bfb9a9d6f3f55d5c5ed008b7391cc8~p1": {
+    "character": "치이카와",
+    "chars": [
+      "치이카와"
+    ],
+    "released": "2026.12.19",
+    "officialRelease": "2026.12.19",
+    "price": 385,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "치이카와 포켓 백설공주"
+  },
+  "pk-46bfb9a9d6f3f55d5c5ed008b7391cc8~p2": {
+    "character": "하치와레",
+    "chars": [
+      "하치와레"
+    ],
+    "released": "2026.12.19",
+    "officialRelease": "2026.12.19",
+    "price": 385,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "치이카와 포켓 백설공주"
+  },
+  "pk-46bfb9a9d6f3f55d5c5ed008b7391cc8~p3": {
+    "character": "우사기",
+    "chars": [
+      "우사기"
+    ],
+    "released": "2026.12.19",
+    "officialRelease": "2026.12.19",
+    "price": 385,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "치이카와 포켓 백설공주"
+  },
+  "pk-46bfb9a9d6f3f55d5c5ed008b7391cc8~p4": {
+    "character": "모몽가",
+    "chars": [
+      "모몽가"
+    ],
+    "released": "2026.12.19",
+    "officialRelease": "2026.12.19",
+    "price": 385,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "치이카와 포켓 백설공주"
+  },
+  "pk-46bfb9a9d6f3f55d5c5ed008b7391cc8~p5": {
+    "character": "쿠리만쥬",
+    "chars": [
+      "쿠리만쥬"
+    ],
+    "released": "2026.12.19",
+    "officialRelease": "2026.12.19",
+    "price": 385,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "치이카와 포켓 백설공주"
+  },
+  "pk-46bfb9a9d6f3f55d5c5ed008b7391cc8~p6": {
+    "character": "랏코",
+    "chars": [
+      "랏코"
+    ],
+    "released": "2026.12.19",
+    "officialRelease": "2026.12.19",
+    "price": 385,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "치이카와 포켓 백설공주"
+  },
+  "pk-46bfb9a9d6f3f55d5c5ed008b7391cc8~p7": {
+    "character": "시사",
+    "chars": [
+      "시사"
+    ],
+    "released": "2026.12.19",
+    "officialRelease": "2026.12.19",
+    "price": 385,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "치이카와 포켓 백설공주"
+  },
+  "pk-c570b7d2a1965b87fd8e8967dc599f83~p1": {
+    "character": "치이카와",
+    "chars": [
+      "치이카와"
+    ],
+    "released": "2026.12.19",
+    "officialRelease": "2026.12.19",
+    "price": 495,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "치이카와 포켓 서커스"
+  },
+  "pk-c570b7d2a1965b87fd8e8967dc599f83~p2": {
+    "character": "하치와레",
+    "chars": [
+      "하치와레"
+    ],
+    "released": "2026.12.19",
+    "officialRelease": "2026.12.19",
+    "price": 495,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "치이카와 포켓 서커스"
+  },
+  "pk-c570b7d2a1965b87fd8e8967dc599f83~p3": {
+    "character": "우사기",
+    "chars": [
+      "우사기"
+    ],
+    "released": "2026.12.19",
+    "officialRelease": "2026.12.19",
+    "price": 495,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "치이카와 포켓 서커스"
+  },
+  "pk-c570b7d2a1965b87fd8e8967dc599f83~p4": {
+    "character": "모몽가",
+    "chars": [
+      "모몽가"
+    ],
+    "released": "2026.12.19",
+    "officialRelease": "2026.12.19",
+    "price": 495,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "치이카와 포켓 서커스"
+  },
+  "pk-c570b7d2a1965b87fd8e8967dc599f83~p5": {
+    "character": "쿠리만쥬",
+    "chars": [
+      "쿠리만쥬"
+    ],
+    "released": "2026.12.19",
+    "officialRelease": "2026.12.19",
+    "price": 495,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "치이카와 포켓 서커스"
+  },
+  "pk-c570b7d2a1965b87fd8e8967dc599f83~p6": {
+    "character": "랏코",
+    "chars": [
+      "랏코"
+    ],
+    "released": "2026.12.19",
+    "officialRelease": "2026.12.19",
+    "price": 495,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "치이카와 포켓 서커스"
+  },
+  "pk-c570b7d2a1965b87fd8e8967dc599f83~p7": {
+    "character": "시사",
+    "chars": [
+      "시사"
+    ],
+    "released": "2026.12.19",
+    "officialRelease": "2026.12.19",
+    "price": 495,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "치이카와 포켓 서커스"
+  },
+  "mg-chgs-0388~p1": {
+    "character": "하치와레",
+    "chars": [
+      "하치와레"
+    ],
+    "released": "2026.12.21",
+    "officialRelease": "2026.12.21",
+    "price": 385,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "모구모구 혼포 가마쿠라"
+  },
+  "mg-chgs-0388~p2": {
+    "character": "치이카와",
+    "chars": [
+      "치이카와"
+    ],
+    "released": "2026.12.21",
+    "officialRelease": "2026.12.21",
+    "price": 385,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "모구모구 혼포 가마쿠라"
+  },
+  "mg-chgs-0388~p3": {
+    "character": "우사기",
+    "chars": [
+      "우사기"
+    ],
+    "released": "2026.12.21",
+    "officialRelease": "2026.12.21",
+    "price": 385,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "모구모구 혼포 가마쿠라"
+  },
+  "mg-chgs-0388~p4": {
+    "character": "모몽가",
+    "chars": [
+      "모몽가"
+    ],
+    "released": "2026.12.21",
+    "officialRelease": "2026.12.21",
+    "price": 385,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "모구모구 혼포 가마쿠라"
+  },
+  "mg-chgs-0388~p5": {
+    "character": "쿠리만쥬",
+    "chars": [
+      "쿠리만쥬"
+    ],
+    "released": "2026.12.21",
+    "officialRelease": "2026.12.21",
+    "price": 385,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "모구모구 혼포 가마쿠라"
+  },
+  "mg-chgs-0388~p6": {
+    "character": "시사",
+    "chars": [
+      "시사"
+    ],
+    "released": "2026.12.21",
+    "officialRelease": "2026.12.21",
+    "price": 385,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "모구모구 혼포 가마쿠라"
+  },
+  "mg-chgs-0388~p7": {
+    "character": "랏코",
+    "chars": [
+      "랏코"
+    ],
+    "released": "2026.12.21",
+    "officialRelease": "2026.12.21",
+    "price": 385,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "모구모구 혼포 가마쿠라"
+  },
+  "mg-chgs-0388~p8": {
+    "character": "후루혼야",
+    "chars": [
+      "후루혼야"
+    ],
+    "released": "2026.12.21",
+    "officialRelease": "2026.12.21",
+    "price": 385,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "모구모구 혼포 가마쿠라"
+  },
+  "mg-chgs-0387~p1": {
+    "character": "우사기",
+    "chars": [
+      "우사기"
+    ],
+    "released": "2026.12.21",
+    "officialRelease": "2026.12.21",
+    "price": 605,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "모구모구 혼포 가마쿠라"
+  },
+  "mg-chgs-0387~p2": {
+    "character": "치이카와",
+    "chars": [
+      "치이카와"
+    ],
+    "released": "2026.12.21",
+    "officialRelease": "2026.12.21",
+    "price": 605,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "모구모구 혼포 가마쿠라"
+  },
+  "mg-chgs-0387~p3": {
+    "character": "하치와레",
+    "chars": [
+      "하치와레"
+    ],
+    "released": "2026.12.21",
+    "officialRelease": "2026.12.21",
+    "price": 605,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "모구모구 혼포 가마쿠라"
+  },
+  "mg-chgs-0387~p4": {
+    "character": "모몽가",
+    "chars": [
+      "모몽가"
+    ],
+    "released": "2026.12.21",
+    "officialRelease": "2026.12.21",
+    "price": 605,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "모구모구 혼포 가마쿠라"
+  },
+  "mg-chgs-0387~p5": {
+    "character": "쿠리만쥬",
+    "chars": [
+      "쿠리만쥬"
+    ],
+    "released": "2026.12.21",
+    "officialRelease": "2026.12.21",
+    "price": 605,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "모구모구 혼포 가마쿠라"
+  },
+  "mg-chgs-0387~p6": {
+    "character": "시사",
+    "chars": [
+      "시사"
+    ],
+    "released": "2026.12.21",
+    "officialRelease": "2026.12.21",
+    "price": 605,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "모구모구 혼포 가마쿠라"
+  },
+  "mg-chgs-0387~p7": {
+    "character": "랏코",
+    "chars": [
+      "랏코"
+    ],
+    "released": "2026.12.21",
+    "officialRelease": "2026.12.21",
+    "price": 605,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "모구모구 혼포 가마쿠라"
+  },
+  "mg-chgs-0387~p8": {
+    "character": "후루혼야",
+    "chars": [
+      "후루혼야"
+    ],
+    "released": "2026.12.21",
+    "officialRelease": "2026.12.21",
+    "price": 605,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "모구모구 혼포 가마쿠라"
+  },
+  "mg-chgs-0386~p1": {
+    "character": "치이카와",
+    "chars": [
+      "치이카와"
+    ],
+    "released": "2026.12.21",
+    "officialRelease": "2026.12.21",
+    "price": 660,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "모구모구 혼포 가마쿠라"
+  },
+  "mg-chgs-0386~p2": {
+    "character": "하치와레",
+    "chars": [
+      "하치와레"
+    ],
+    "released": "2026.12.21",
+    "officialRelease": "2026.12.21",
+    "price": 660,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "모구모구 혼포 가마쿠라"
+  },
+  "mg-chgs-0386~p3": {
+    "character": "우사기",
+    "chars": [
+      "우사기"
+    ],
+    "released": "2026.12.21",
+    "officialRelease": "2026.12.21",
+    "price": 660,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "모구모구 혼포 가마쿠라"
+  },
+  "mg-chgs-0386~p4": {
+    "character": "모몽가",
+    "chars": [
+      "모몽가"
+    ],
+    "released": "2026.12.21",
+    "officialRelease": "2026.12.21",
+    "price": 660,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "모구모구 혼포 가마쿠라"
+  },
+  "mg-chgs-0386~p5": {
+    "character": "쿠리만쥬",
+    "chars": [
+      "쿠리만쥬"
+    ],
+    "released": "2026.12.21",
+    "officialRelease": "2026.12.21",
+    "price": 660,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "모구모구 혼포 가마쿠라"
+  },
+  "mg-chgs-0386~p6": {
+    "character": "시사",
+    "chars": [
+      "시사"
+    ],
+    "released": "2026.12.21",
+    "officialRelease": "2026.12.21",
+    "price": 660,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "모구모구 혼포 가마쿠라"
+  },
+  "mg-chgs-0386~p7": {
+    "character": "랏코",
+    "chars": [
+      "랏코"
+    ],
+    "released": "2026.12.21",
+    "officialRelease": "2026.12.21",
+    "price": 660,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "모구모구 혼포 가마쿠라"
+  },
+  "mg-chgs-0386~p8": {
+    "character": "후루혼야",
+    "chars": [
+      "후루혼야"
+    ],
+    "released": "2026.12.21",
+    "officialRelease": "2026.12.21",
+    "price": 660,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "모구모구 혼포 가마쿠라"
+  },
+  "bonus-kamakura-acrylic-card~p1": {
+    "character": "하치와레",
+    "chars": [
+      "하치와레"
+    ],
+    "released": "2026.12.21",
+    "officialRelease": "2026.12.21",
+    "price": 0,
+    "currency": "JPY",
+    "noPrice": true,
+    "priceEst": false,
+    "series": "모구모구 혼포 가마쿠라"
+  },
+  "bonus-kamakura-acrylic-card~p2": {
+    "character": "치이카와",
+    "chars": [
+      "치이카와"
+    ],
+    "released": "2026.12.21",
+    "officialRelease": "2026.12.21",
+    "price": 0,
+    "currency": "JPY",
+    "noPrice": true,
+    "priceEst": false,
+    "series": "모구모구 혼포 가마쿠라"
+  },
+  "bonus-kamakura-acrylic-card~p3": {
+    "character": "모몽가",
+    "chars": [
+      "모몽가"
+    ],
+    "released": "2026.12.21",
+    "officialRelease": "2026.12.21",
+    "price": 0,
+    "currency": "JPY",
+    "noPrice": true,
+    "priceEst": false,
+    "series": "모구모구 혼포 가마쿠라"
+  },
+  "bd-4570117927775000-single~p1": {
+    "character": "치이카와",
+    "chars": [
+      "치이카와"
+    ],
+    "released": "2027.02.15",
+    "officialRelease": "2027.02.15",
+    "price": 385,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "치이카와 베이커리 카페추어 참 비스킷 포함"
+  },
+  "bd-4570117927775000-single~p2": {
+    "character": "하치와레",
+    "chars": [
+      "하치와레"
+    ],
+    "released": "2027.02.15",
+    "officialRelease": "2027.02.15",
+    "price": 385,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "치이카와 베이커리 카페추어 참 비스킷 포함"
+  },
+  "bd-4570117927775000-single~p3": {
+    "character": "우사기",
+    "chars": [
+      "우사기"
+    ],
+    "released": "2027.02.15",
+    "officialRelease": "2027.02.15",
+    "price": 385,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "치이카와 베이커리 카페추어 참 비스킷 포함"
+  },
+  "bd-4570117927775000-single~p4": {
+    "character": "쿠리만쥬",
+    "chars": [
+      "쿠리만쥬"
+    ],
+    "released": "2027.02.15",
+    "officialRelease": "2027.02.15",
+    "price": 385,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "치이카와 베이커리 카페추어 참 비스킷 포함"
+  },
+  "bd-4570117927775000-single~p5": {
+    "character": "모몽가",
+    "chars": [
+      "모몽가"
+    ],
+    "released": "2027.02.15",
+    "officialRelease": "2027.02.15",
+    "price": 385,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "치이카와 베이커리 카페추어 참 비스킷 포함"
+  },
+  "bd-4570117927775000-single~p6": {
+    "character": "후루혼야",
+    "chars": [
+      "후루혼야"
+    ],
+    "released": "2027.02.15",
+    "officialRelease": "2027.02.15",
+    "price": 385,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "치이카와 베이커리 카페추어 참 비스킷 포함"
+  },
+  "bd-4570117927775000-single~p7": {
+    "character": "장수풍뎅이",
+    "chars": [
+      "장수풍뎅이"
+    ],
+    "released": "2027.02.15",
+    "officialRelease": "2027.02.15",
+    "price": 385,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "치이카와 베이커리 카페추어 참 비스킷 포함"
+  },
+  "bd-4570117927775000-single~p8": {
+    "character": "모두 함께",
+    "chars": [],
+    "released": "2027.02.15",
+    "officialRelease": "2027.02.15",
+    "price": 385,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "치이카와 베이커리 카페추어 참 비스킷 포함"
+  },
+  "bd-4570117927775000-single~p9": {
+    "character": "랏코",
+    "chars": [
+      "랏코"
+    ],
+    "released": "2027.02.15",
+    "officialRelease": "2027.02.15",
+    "price": 385,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "치이카와 베이커리 카페추어 참 비스킷 포함"
+  },
+  "bd-4570117927775000-single~p10": {
+    "character": "치이카와",
+    "chars": [
+      "치이카와"
+    ],
+    "released": "2027.02.15",
+    "officialRelease": "2027.02.15",
+    "price": 385,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "치이카와 베이커리 카페추어 참 비스킷 포함"
   }
 }
