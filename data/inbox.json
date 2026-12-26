@@ -27935,7 +27935,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "skip",
+   "note": "끝난 이벤트 종료 안내"
   },
   {
    "id": "2136416909554020567",
@@ -27949,7 +27950,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_xmas",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 품절 공지"
   },
   {
    "id": "2136428264445124920",
@@ -27963,7 +27965,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_xmas",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 품절 공지"
   },
   {
    "id": "2136428781267218497",
@@ -27977,7 +27980,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 당일 입장 종료 안내"
   },
   {
    "id": "2136426075404304427",
@@ -27991,7 +27995,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "노벨티 배포 종료 안내"
   },
   {
    "id": "2136420739180028209",
@@ -28005,7 +28010,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 당일 입장 종료 안내"
   },
   {
    "id": "2136420609102061934",
@@ -28019,7 +28025,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 당일 입장 종료 안내"
   },
   {
    "id": "2136411682532659583",
@@ -28033,7 +28040,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 당일 입장 종료 안내"
   },
   {
    "id": "2136411647732494457",
@@ -28047,7 +28055,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 당일 입장 종료 안내"
   },
   {
    "id": "2136409469454328207",
@@ -28061,7 +28070,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 당일 입장 종료 안내"
   },
   {
    "id": "2136432092577923134",
@@ -28077,7 +28087,8 @@
    "reply": false,
    "kind": "info",
    "src": "rakkodoidoi",
-   "status": "new"
+   "status": "done",
+   "note": "나가노 마켓 POP UP SHOP 서울 AK PLAZA 홍대 소식에 연결"
   },
   {
    "id": "2136388175056851024",
@@ -28093,7 +28104,8 @@
    "reply": false,
    "kind": "info",
    "src": "rakkodoidoi",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2136415233237500393",
@@ -28109,7 +28121,8 @@
    "reply": false,
    "kind": "info",
    "src": "rakkodoidoi",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2136420937771995422",
@@ -28126,7 +28139,90 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "9090 × 치이카와 갸루 콜라보 소식에 연결"
+  },
+  {
+   "id": "2136620759678111992",
+   "a": "chiikawa_parkjp",
+   "n": "ちいかわパーク【公式】",
+   "url": "https://x.com/chiikawa_parkjp/status/2136620759678111992",
+   "at": "2026-12-26T09:31",
+   "text": "／\n#ちいかわパーク\nグッズ再入荷のお知らせ🛍️\n＼\n\n・ちいかわパーク カスタムキーホルダー\n（モモンガ）\n・ちいかわパーク 刺繍チャーム\n（ちいかわ, ハチワレ,くりまんじゅう, シーサー）\n・ちいかわパーク ミニキャラチャーム（ハチワレ）\n・ちいかわパーク ミニセリフチャーム\n（なんとかなれーーッ, ヤハ, イーヤーサーサッ）\n・ちいかわパーク ミニ小物チャーム\n（どんぐり, 本, ハイビスカス, 星）\n・ちいかわパーク 小物チャーム（おさかなポシェット,草むしり検定証5級,草むしり検定証3級,郎）\n・ちいかわパーク 半立体メタルパーツ\n（ラッコ, シーサー）\n・ちいかわパーク カスタムバッグチャーム\n（ピンク, パープル, グリーン, グレー）\n\n上記の商品が再入荷いたしました✨\n#ちいかわ #ちいかわパーク #Chiikawapark",
+   "media": [
+    "https://pbs.twimg.com/media/HabMKOZbQAAZGu0.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_parkjp",
+   "status": "done",
+   "note": "신규 등록"
+  },
+  {
+   "id": "2136620508900655121",
+   "a": "chiikawa_parkjp",
+   "n": "ちいかわパーク【公式】",
+   "url": "https://x.com/chiikawa_parkjp/status/2136620508900655121",
+   "at": "2026-12-26T09:30",
+   "text": "【グッズ品切れのお知らせ】\n\n・ちいかわパーク Tシャツ プリズン ボーダー L\n・ちいかわパーク Tシャツ ビッグキャラクター ハチワレ グレー S\n・ちいかわパーク ぷわころマスコット（シーサー）\n・ちいかわパーク おかお巾着（フグ）\n\n上記の商品が欠品しております。\n再入荷の際は、改めてお知らせいたします。\n\n#ちいかわ #ちいかわパーク #Chiikawapark",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_parkjp",
+   "status": "skip",
+   "note": "품절 공지"
+  },
+  {
+   "id": "2136632993766953213",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2136632993766953213",
+   "at": "2026-12-26T10:19",
+   "text": "#ちいかわらんど越谷レイクタウン店                   \n\nちいかわらんど越谷レイクタウン店は、現在フリー入場で営業中です。          \n混雑状況によっては運営方法を変更する場合もございますので、ご了承ください。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장 당일 운영 안내"
+  },
+  {
+   "id": "2136630118030426565",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2136630118030426565",
+   "at": "2026-12-26T10:08",
+   "text": "#ちいかわらんど仙台パルコ店\n\nただいまより、混雑緩和のため店頭にて入店整理券を配布いたします。\nご入店には1グループ様1枚の整理券が必要となります。 整理券に記載された時間の5分前に店頭までお越しください。\n指定時間に遅れた場合、ご入店できません。 \n予めご了承ください。  \n\n※ご入場は店頭の入場待機列にお並びいただいた順となります。\n※整理券は商品のご購入をお約束するものではございません。\n※お会計終了後はそのままご退店となります。再入場はできませんのでご注意ください。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장 정리권 안내"
+  },
+  {
+   "id": "2136628057616060544",
+   "a": "chiikawa_xmas",
+   "n": "ちいかわクリスマスマーケット【公式】",
+   "url": "https://x.com/chiikawa_xmas/status/2136628057616060544",
+   "at": "2026-12-26T10:00",
+   "text": "『ちいかわクリスマスマーケット』\n本日11:00より、グッズ受注販売の受付を開始いたします。\n\n▼受付期間\n2026/12/26(土)11:00 〜 2027/1/10(日)23:59まで\n※会場へのご来場の有無にかかわらず、どなたでもご注文いただけます。\n\n▼販売サイト\nちいかわぽけっとグッズストア：https://abe.ma/4fm02P4\n※アクセスが集中する場合がございます。\n\n対象商品は画像をご確認ください。\n\n#ちいかわ\n#ちいかわクリスマスマーケット",
+   "media": [
+    "https://pbs.twimg.com/media/HaXhGgSbgAAQetb.jpg",
+    "https://pbs.twimg.com/media/HaXhGgUaoAA7ZrQ.jpg",
+    "https://pbs.twimg.com/media/HaXhGgjaEAAIwo7.jpg",
+    "https://pbs.twimg.com/media/HaXhGgWb0AAqYK8.jpg"
+   ],
+   "via": "rakkodoidoi",
+   "reply": false,
+   "kind": "official",
+   "src": "rakkodoidoi",
+   "status": "done",
+   "note": "크리스마스 마켓 굿즈 수주판매 소식에 연결"
   }
  ],
  "seen": []
