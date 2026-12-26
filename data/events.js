@@ -1,6 +1,7 @@
 /* 치이카와 팝업·예약 일정 (직접 찾아서 정리 · 2026.12.05 기준)
    r: kr 한국 / jp 일본 / tw 대만·중국   t: 종류   s~e: 운영 기간   bk: 예약·판매 오픈 */
 window.DOGAM_EVENTS={updated:"2026-12-26",items:[
+{r:"tw",t:"발매",title:"중국 미니소 × 치이카와 전통 의상 마스코트 발매",via:"중국 미니소 매장",img:"https://pbs.twimg.com/media/HadGXs_bUAAFlLK.jpg?name=small",place:"미니소 (중국)",s:"2026-12-30",e:"2026-12-30",bk:[],note:"전통 의상 차림 마스코트 키홀더 등 · 중국 미니소 공식 샤오훙수 공지",link:"https://www.rednote.com/discovery/item/6b2f5f0b000000000401881c"},
 {r:"kr",t:"팝업",title:"나가노 마켓 POP UP SHOP 서울 AK PLAZA 홍대",via:"입장 방법은 공식 페이지 확인",img:"https://pbs.twimg.com/media/HaX5uGlbAAEmWow.jpg?name=small",place:"AK PLAZA 홍대 2F POP IN AK (서울 마포구)",s:"2027-01-15",e:"2027-01-28",bk:[],note:"",link:"https://nagano-info.jp/popupshop/akplaza_h/"},
 {r:"jp",t:"이벤트",title:"치이카와·하치와레·우사기 이온 나가하마점 그리팅",via:"정리권 등은 시설 홈페이지 확인",img:"https://pbs.twimg.com/media/HaXBuRGbAAA84YG.jpg?name=small",place:"이온 나가하마점 (시가)",s:"2027-01-01",e:"2027-01-01",bk:[],note:"11:00 · 13:00 · 15:00 3회 · 무차 포토 파티 · 예고 없이 변경·중지 가능",link:"https://x.com/chiikawa_kouhou/status/2136326611947692120"},
 {r:"jp",t:"이벤트",title:"치이카와·하치와레·우사기 후지그랑 마쓰야마 그리팅",via:"정리권 등은 시설 홈페이지 확인",img:"https://pbs.twimg.com/media/HaXBOQJbwAACXBI.jpg?name=small",place:"후지그랑 마쓰야마 (에히메)",s:"2027-01-03",e:"2027-01-03",bk:[],note:"11:00 · 13:00 · 15:00 3회 · 무차 포토 파티 · 예고 없이 변경·중지 가능",link:"https://x.com/chiikawa_kouhou/status/2136326323757089257"},

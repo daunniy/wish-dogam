@@ -28238,7 +28238,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "영화 특전 11·12탄 소식에 연결"
   },
   {
    "id": "2136703557185232986",
@@ -28254,7 +28255,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "치이카와 파크 그리팅 신캐릭터 소식에 연결"
   },
   {
    "id": "2136643168665755740",
@@ -28270,7 +28272,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "치이카와 파크 그리팅 신캐릭터 소식에 연결"
   },
   {
    "id": "2136703565616083398",
@@ -28286,7 +28289,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2136659049651527775",
@@ -28304,7 +28308,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "치이카와 포켓 POP UP STORE 5탄 소식에 연결"
   },
   {
    "id": "2136643159765704923",
@@ -28320,7 +28325,111 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "치이카와 포켓 굿즈 5탄 소식에 연결"
+  },
+  {
+   "id": "2136753761498661250",
+   "a": "chiikawa_pt_jp",
+   "n": "ちいかわぽけっと公式",
+   "url": "https://x.com/chiikawa_pt_jp/status/2136753761498661250",
+   "at": "2026-12-26T18:19",
+   "text": "【 #ちいぽけポップアップストア💌】\n\n『ちいかわぽけっと　POP UP STORE』第5弾\n⭐️大阪会場⭐️\n\n🙇🏻欠品のお知らせ🙇🏻\n\n✖️白雪姫なりんごのマグカップ(ちいかわ・ハチワレ・うさぎ)\n✖️白雪姫なりんごのティーポット\n\n再入荷は未定となっております。\n\n#ちいぽけ\n#ちいかわぽけっと\n#ちいぽけグッズ\n#ちいぽけPOPUPSTORE",
+   "media": [],
+   "via": "",
+   "reply": true,
+   "kind": "official",
+   "src": "chiikawa_pt_jp",
+   "status": "skip",
+   "note": "팝업 매장 결품 안내"
+  },
+  {
+   "id": "2136769856364335257",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2136769856364335257",
+   "at": "2026-12-26T19:23",
+   "text": "#ちいかわらんど越谷レイクタウン店   \n\n    【12月27日（日）のご入店について】 \n       \n12月27日（日）にお越しのお客様は、下図★印の場所よりお並びをお願いいたします。\n  \n  ※早朝、深夜からのお並び及び座り込みはご遠慮ください。       \n ※開店より前に3階P3入口にお越しの際はP2立体駐車場エレベーターをご利用ください。      \n ※グループでお越しの際は、全員が揃ってからお並びください。       \n※混雑状況により入場整理券を配布させていただく場合がございます。       \n※状況により運営方法を変更する場合がございます。",
+   "media": [
+    "https://pbs.twimg.com/media/HadUrZPa0AE9K28.png"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장별 당일 줄서기 안내"
+  },
+  {
+   "id": "2136742926642487412",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2136742926642487412",
+   "at": "2026-12-26T17:36",
+   "text": "#ちいかわらんど大阪梅田店\n\n【ノベルティ終了のお知らせ】  \n\n12月18日(金)より、ちいかわ商品をお買い上げのお客様にプレゼントしておりました「クリスマスカード(2026)」の配布は大好評につき終了致しました。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "노벨티 배포 종료 안내"
+  },
+  {
+   "id": "2136721702503764197",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2136721702503764197",
+   "at": "2026-12-26T16:12",
+   "text": "#ちいかわらんど仙台パルコ店   \n\n【入場整理券配布終了のお知らせ】  \n\n混雑緩和のため店頭にて配布しておりました入場整理券の配布は終了いたしました。   \n本日フリー入場のご案内はございません。  \n予めご了承ください。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장 정리권 배포 종료 안내"
+  },
+  {
+   "id": "2136754198553469118",
+   "a": "rakkodoidoi",
+   "n": "도이",
+   "url": "https://x.com/rakkodoidoi/status/2136754198553469118",
+   "at": "2026-12-26T18:21",
+   "text": "중국 미니소 X 치이카와 신상 공식 공지 떴어요!!\n\n🗓️12/30일부터 판매 예정 \n\n🔗공지 링크: https://www.rednote.com/discovery/item/6b2f5f0b000000000401881c?xsec_token=ABnewLLTzwK3BMnicn1qRYMb-66g_8jSySITlsrhjXsTU%3D&xsec_source=pc_user",
+   "media": [
+    "https://pbs.twimg.com/media/HadGXs_bUAAFlLK.jpg",
+    "https://pbs.twimg.com/media/HadGYZGaAAAFsmF.jpg",
+    "https://pbs.twimg.com/media/HadGZlAaIAEYpQq.jpg",
+    "https://pbs.twimg.com/media/HadGaMlbwAAuIjs.jpg",
+    "https://pbs.twimg.com/media/HadGa0saEAAEFOc.jpg",
+    "https://pbs.twimg.com/media/HadGbeVbwAAXCfn.jpg",
+    "https://pbs.twimg.com/media/HadGcTmboAA18X4.jpg",
+    "https://pbs.twimg.com/media/HadGc3oa8AAGZkM.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "info",
+   "src": "rakkodoidoi",
+   "status": "done",
+   "note": "신규 등록"
+  },
+  {
+   "id": "2136700577862373612",
+   "a": "onotakashi",
+   "n": "おのたかし（めっぽうきさく）",
+   "url": "https://x.com/onotakashi/status/2136700577862373612",
+   "at": "2026-12-26T14:48",
+   "text": "ナガノさん、ラインスタンプ完成しそう！\nおつかれさまです！m(_ _)m\n\n（ブルースカイにスタンプ案のお礼ポストされてました）\n\nhttps://bsky.app/profile/ngntrtr.bsky.social/post/3n5kf2537p22u",
+   "media": [
+    "https://pbs.twimg.com/media/HacV2fRakAA_MMN.jpg"
+   ],
+   "via": "rakkodoidoi",
+   "reply": false,
+   "kind": "info",
+   "src": "rakkodoidoi",
+   "status": "skip",
+   "note": "개인 감상·미확정 소식 (LINE 스탬프 제작 중)"
   }
  ],
  "seen": []
