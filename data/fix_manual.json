@@ -1680,5 +1680,161 @@
     "shop": "경품(프라이즈)",
     "acquisition": "경품",
     "mkq": "ちいかわ お正月マスコット オデ"
+  },
+  "jp-4571609412861~p1": {
+    "character": "우사기",
+    "chars": [
+      "우사기"
+    ],
+    "released": "2027.01.08",
+    "officialRelease": "2027.01.08",
+    "price": 1650,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "치이카와 클리닉"
+  },
+  "jp-4571609412861~p2": {
+    "character": "모몽가",
+    "chars": [
+      "모몽가"
+    ],
+    "released": "2027.01.08",
+    "officialRelease": "2027.01.08",
+    "price": 1650,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "치이카와 클리닉"
+  },
+  "jp-4571609412861~p3": {
+    "character": "랏코",
+    "chars": [
+      "랏코"
+    ],
+    "released": "2027.01.08",
+    "officialRelease": "2027.01.08",
+    "price": 1650,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "치이카와 클리닉"
+  },
+  "jp-4571609412861~p4": {
+    "character": "카니",
+    "chars": [
+      "카니"
+    ],
+    "released": "2027.01.08",
+    "officialRelease": "2027.01.08",
+    "price": 1650,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": "치이카와 클리닉"
+  },
+  "jp-4571609403708~p1": {
+    "character": "치이카와",
+    "chars": [
+      "치이카와"
+    ],
+    "released": "2027.01.08",
+    "officialRelease": "2027.01.08",
+    "price": 990,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4571609403708~p2": {
+    "character": "하치와레",
+    "chars": [
+      "하치와레"
+    ],
+    "released": "2027.01.08",
+    "officialRelease": "2027.01.08",
+    "price": 990,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4571609403708~p3": {
+    "character": "우사기",
+    "chars": [
+      "우사기"
+    ],
+    "released": "2027.01.08",
+    "officialRelease": "2027.01.08",
+    "price": 990,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4571609403708~p4": {
+    "character": "모몽가",
+    "chars": [
+      "모몽가"
+    ],
+    "released": "2027.01.08",
+    "officialRelease": "2027.01.08",
+    "price": 990,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4571609403708~p5": {
+    "character": "쿠리만쥬",
+    "chars": [
+      "쿠리만쥬"
+    ],
+    "released": "2027.01.08",
+    "officialRelease": "2027.01.08",
+    "price": 990,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4571609403708~p6": {
+    "character": "시사",
+    "chars": [
+      "시사"
+    ],
+    "released": "2027.01.08",
+    "officialRelease": "2027.01.08",
+    "price": 990,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4571609403708~p7": {
+    "character": "랏코",
+    "chars": [
+      "랏코"
+    ],
+    "released": "2027.01.08",
+    "officialRelease": "2027.01.08",
+    "price": 990,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
+  },
+  "jp-4571609403708~p8": {
+    "character": "카니",
+    "chars": [
+      "카니"
+    ],
+    "released": "2027.01.08",
+    "officialRelease": "2027.01.08",
+    "price": 990,
+    "currency": "JPY",
+    "noPrice": false,
+    "priceEst": false,
+    "series": ""
   }
 }
