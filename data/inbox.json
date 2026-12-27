@@ -28665,7 +28665,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 품절 공지"
   },
   {
    "id": "2137058701517509026",
@@ -28679,7 +28680,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "노벨티·정리권 배포 종료 안내"
   },
   {
    "id": "2137026704413733021",
@@ -28693,7 +28695,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 품절 공지"
   },
   {
    "id": "2137002483700605354",
@@ -28707,7 +28710,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 품절 공지"
   },
   {
    "id": "2137005548545745217",
@@ -28723,7 +28727,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "치이카와 파크 그리팅 신캐릭터 소식에 연결"
   },
   {
    "id": "2137027664682868818",
@@ -28737,7 +28742,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 품절 공지"
   },
   {
    "id": "2137005557353762829",
@@ -28753,7 +28759,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "치이카와 포켓 백설공주·서커스 긴팔 티 소식에 연결"
   },
   {
    "id": "2137065947173392636",
@@ -28769,7 +28776,70 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_parkjp",
-   "status": "new"
+   "status": "done",
+   "note": "치이카와 파크 그리팅 신캐릭터 소식에 연결"
+  },
+  {
+   "id": "2137125359061791181",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2137125359061791181",
+   "at": "2026-12-27T18:56",
+   "text": "#ちいかわらんど越谷レイクタウン店         \n\n【12月28日（月）のご入店について】          \n\n12月28日（月）にお越しのお客様は、下図★印の場所よりお並びをお願いいたします。\n      \n※早朝、深夜からのお並び及び座り込みはご遠慮ください。         \n※開店より前に3階P3入口にお越しの際はP2立体駐車場エレベーターをご利用ください。        \n※グループでお越しの際は、全員が揃ってからお並びください。        \n※混雑状況により入場整理券を配布させていただく場合がございます。        \n※状況により運営方法を変更する場合がございます。",
+   "media": [
+    "https://pbs.twimg.com/media/HaiYKv6bYAEBGX5.png"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장별 입장 안내"
+  },
+  {
+   "id": "2137119962909344208",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2137119962909344208",
+   "at": "2026-12-27T18:34",
+   "text": "#ちいかわらんど横浜店 \n\n【お品切れのお知らせ】  \n\n『ちいプラ ハチワレと自転車』\n  \nは大好評につきお品切れいたしました。 \n次回入荷は未定となります。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장별 품절 공지"
+  },
+  {
+   "id": "2137118026726248851",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2137118026726248851",
+   "at": "2026-12-27T18:26",
+   "text": "#ちいかわらんど仙台パルコ店   \n\n【入場整理券配布終了のお知らせ】  \n\n混雑緩和のため店頭にて配布しておりました入場整理券の配布は終了いたしました。   \n本日フリー入場のご案内はございません。  \n予めご了承ください。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "노벨티·정리권 배포 종료 안내"
+  },
+  {
+   "id": "2137083137905901588",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2137083137905901588",
+   "at": "2026-12-27T16:08",
+   "text": "#ちいかわらんど東京スカイツリータウン・ソラマチ店 \n\n【ノベルティ終了のお知らせ】     \n\n11月27日（金）よりちいかわクリニックを含めたちいかわ関連商品税込8800円以上でプレゼントしておりましたおかおバッジ（全8種）の配布は大好評につき終了いたしました。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "노벨티·정리권 배포 종료 안내"
   }
  ],
  "seen": []
