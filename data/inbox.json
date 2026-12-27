@@ -28443,7 +28443,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 입장·정리권 안내"
   },
   {
    "id": "2136779139738935423",
@@ -28457,7 +28458,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 입장·정리권 안내"
   },
   {
    "id": "2136776637387862126",
@@ -28471,7 +28473,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 입장·정리권 안내"
   },
   {
    "id": "2136774046310379525",
@@ -28485,7 +28488,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 입장·정리권 안내"
   },
   {
    "id": "2136772381360443556",
@@ -28499,7 +28503,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 입장·정리권 안내"
   },
   {
    "id": "2136796245259956325",
@@ -28513,7 +28518,8 @@
    "reply": false,
    "kind": "info",
    "src": "rakkodoidoi",
-   "status": "new"
+   "status": "skip",
+   "note": "개인 감상"
   },
   {
    "id": "2136779317996818556",
@@ -28548,7 +28554,104 @@
    "reply": false,
    "kind": "info",
    "src": "rakkodoidoi",
-   "status": "new"
+   "status": "skip",
+   "note": "팬아트"
+  },
+  {
+   "id": "2136990464263995553",
+   "a": "chiikawa_pt_jp",
+   "n": "ちいかわぽけっと公式",
+   "url": "https://x.com/chiikawa_pt_jp/status/2136990464263995553",
+   "at": "2026-12-27T10:00",
+   "text": "#ちいぽけ\n月末プレゼント\n\n3/27はちいぽけのリリース日！\n毎月27日はプレゼントがもらえる🎁\n\n「🍭大きいアメ」×20\n「🍬小さいアメ」×100\n「🎟️良いガチャチケット」×350\n\nログインしてゲット✨\n\n⏰12/27(日) 23:59まで\n\n#ちいかわぽけっと",
+   "media": [
+    "https://pbs.twimg.com/media/Habv-UfbQAAEiG7.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_pt_jp",
+   "status": "done",
+   "note": "신규 등록"
+  },
+  {
+   "id": "2136983147698941997",
+   "a": "chiikawa_parkjp",
+   "n": "ちいかわパーク【公式】",
+   "url": "https://x.com/chiikawa_parkjp/status/2136983147698941997",
+   "at": "2026-12-27T09:31",
+   "text": "／\n#ちいかわパーク\nグッズ再入荷のお知らせ🛍️\n＼\n\n・ちいかわパーク カブトムシヘアクリップ\n・ちいかわパーク キャンディポーチ\n　(ちいかわ, ハチワレ, うさぎ, モモンガ,\n　くりまんじゅう, ラッコ, 古本屋, カブトムシ）\n上記の商品が再入荷いたしました✨\n\n#ちいかわ #ちいかわパーク #Chiikawapark",
+   "media": [
+    "https://pbs.twimg.com/media/HagSENFaQAENGIL.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_parkjp",
+   "status": "done",
+   "note": "신규 등록"
+  },
+  {
+   "id": "2136982896821125581",
+   "a": "chiikawa_parkjp",
+   "n": "ちいかわパーク【公式】",
+   "url": "https://x.com/chiikawa_parkjp/status/2136982896821125581",
+   "at": "2026-12-27T09:30",
+   "text": "【グッズ品切れのお知らせ】\n\n・ちいかわパーク キッズTシャツ\n　ビッグキャラクター うさぎ イエロー 130\n・ちいかわパーク 大きいおみやげバッグ（夜の森）\n\n上記の商品が欠品しております。\n再入荷の際は、改めてお知らせいたします。\n\n#ちいかわ #ちいかわパーク #Chiikawapark",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_parkjp",
+   "status": "skip",
+   "note": "당일 품절 공지"
+  },
+  {
+   "id": "2136992261615518005",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2136992261615518005",
+   "at": "2026-12-27T10:07",
+   "text": "#ちいかわらんど越谷レイクタウン店                   \n\nちいかわらんど越谷レイクタウン店は、現在フリー入場で営業中です。          \n混雑状況によっては運営方法を変更する場合もございますので、ご了承ください。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장별 당일 입장·정리권 안내"
+  },
+  {
+   "id": "2136991691521569045",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2136991691521569045",
+   "at": "2026-12-27T10:04",
+   "text": "#ちいかわらんど仙台パルコ店\n\nただいまより、混雑緩和のため店頭にて入店整理券を配布いたします。\nご入店には1グループ様1枚の整理券が必要となります。 整理券に記載された時間の5分前に店頭までお越しください。\n指定時間に遅れた場合、ご入店できません。 \n予めご了承ください。  \n\n※ご入場は店頭の入場待機列にお並びいただいた順となります。\n※整理券は商品のご購入をお約束するものではございません。\n※お会計終了後はそのままご退店となります。再入場はできませんのでご注意ください。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장별 당일 입장·정리권 안내"
+  },
+  {
+   "id": "2136991052750037222",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2136991052750037222",
+   "at": "2026-12-27T10:02",
+   "text": "#ちいかわらんど札幌パルコ店\n\n🍈新商品入荷のお知らせ🍈\n\n💝ボンボンドロップ とうめいシールバインダー（全4種）\n\n入荷致しました🌟\n\nご来店の際は是非チェックしてみてくださいね👀✨",
+   "media": [
+    "https://pbs.twimg.com/media/HageB_LbMAENfQr.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "봉봉드롭 투명 씰 바인더 소식에 연결"
   }
  ],
  "seen": []
