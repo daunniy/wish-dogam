@@ -28853,7 +28853,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 입장 안내"
   },
   {
    "id": "2137143966940413966",
@@ -28867,7 +28868,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 입장 안내"
   },
   {
    "id": "2137137862164488527",
@@ -28881,7 +28883,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 입장 안내"
   },
   {
    "id": "2137137440813129819",
@@ -28895,7 +28898,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 입장 안내"
   },
   {
    "id": "2137134831368909188",
@@ -28909,7 +28913,70 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 입장 안내"
+  },
+  {
+   "id": "2137345285533880735",
+   "a": "chiikawa_parkjp",
+   "n": "ちいかわパーク【公式】",
+   "url": "https://x.com/chiikawa_parkjp/status/2137345285533880735",
+   "at": "2026-12-28T09:30",
+   "text": "【グッズ品切れのお知らせ】\n\n・ちいかわパーク 半立体メタルパーツ（くりまんじゅう）\n・ちいかわパーク マスコットサイズな着ぐるみ（星）\n\n上記の商品が欠品しております。\n再入荷の際は、改めてお知らせいたします。\n\n#ちいかわ #ちいかわパーク #Chiikawapark",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_parkjp",
+   "status": "skip",
+   "note": "매장 품절 공지"
+  },
+  {
+   "id": "2137355293868888224",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2137355293868888224",
+   "at": "2026-12-28T10:09",
+   "text": "#ちいかわらんど越谷レイクタウン店                   \n\nちいかわらんど越谷レイクタウン店は、現在フリー入場で営業中です。          \n混雑状況によっては運営方法を変更する場合もございますので、ご了承ください。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장별 당일 입장 안내"
+  },
+  {
+   "id": "2137355106610000055",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2137355106610000055",
+   "at": "2026-12-28T10:09",
+   "text": "#ちいかわらんど仙台パルコ店\n\nただいまより、混雑緩和のため店頭にて入店整理券を配布いたします。\nご入店には1グループ様1枚の整理券が必要となります。 整理券に記載された時間の5分前に店頭までお越しください。\n指定時間に遅れた場合、ご入店できません。 \n予めご了承ください。  \n\n※ご入場は店頭の入場待機列にお並びいただいた順となります。\n※整理券は商品のご購入をお約束するものではございません。\n※お会計終了後はそのままご退店となります。再入場はできませんのでご注意ください。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장별 정리권 안내"
+  },
+  {
+   "id": "2137353173572681770",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2137353173572681770",
+   "at": "2026-12-28T10:01",
+   "text": "#ちいかわらんど広島パルコ店\n\n💖新商品入荷のお知らせ💖\n\n・マスコット付きしっぽシュシュ\n\n入荷致しました🎶\nこちらの商品はBOXタイプとカプセルトイタイプがございます✨\n\nご来店の際は是非チェックしてみてね👀✨",
+   "media": [
+    "https://pbs.twimg.com/media/HalnYQTa0AAUbQu.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "마스코트 달린 꼬리 슈슈 소식에 연결"
   }
  ],
  "seen": []
