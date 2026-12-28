@@ -28992,7 +28992,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "치이카와 파크 그리팅 신캐릭터 소식에 연결"
   },
   {
    "id": "2137417850797388051",
@@ -29008,7 +29009,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "치이카와 파크 스토어 소식에 연결"
   },
   {
    "id": "2137383035121131998",
@@ -29024,7 +29026,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2137367943109542347",
@@ -29040,7 +29043,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "치이포케 굿즈 5탄 소식에 연결"
   },
   {
    "id": "2137452793552318955",
@@ -29054,7 +29058,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "노벨티 배포 종료 안내"
   },
   {
    "id": "2137431544721703088",
@@ -29071,7 +29076,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "마스코트 달린 꼬리 슈슈 소식에 연결"
   },
   {
    "id": "2137363478730158445",
@@ -29087,7 +29093,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "마스코트 달린 꼬리 슈슈 소식에 연결"
   },
   {
    "id": "2137418630560374811",
@@ -29101,7 +29108,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 품절 공지"
   },
   {
    "id": "2137416441230160149",
@@ -29115,7 +29123,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "당일 품절 공지"
   },
   {
    "id": "2137410824587395376",
@@ -29131,7 +29140,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "마스코트 달린 꼬리 슈슈 소식에 연결"
   },
   {
    "id": "2137405188365500479",
@@ -29147,7 +29157,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "마스코트 달린 꼬리 슈슈 소식에 연결"
   },
   {
    "id": "2137397232362254697",
@@ -29163,7 +29174,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "마스코트 달린 꼬리 슈슈 소식에 연결"
   },
   {
    "id": "2137379084254789782",
@@ -29179,7 +29191,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "마스코트 달린 꼬리 슈슈 소식에 연결"
   },
   {
    "id": "2137367333429793131",
@@ -29195,7 +29208,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "마스코트 달린 꼬리 슈슈 소식에 연결"
   },
   {
    "id": "2137355390165860463",
@@ -29220,7 +29234,139 @@
    "reply": false,
    "kind": "info",
    "src": "rakkodoidoi",
-   "status": "new"
+   "status": "skip",
+   "note": "매체 계정 기사 · 공식 자료로 재판매 확인 못함"
+  },
+  {
+   "id": "2137492046176981185",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2137492046176981185",
+   "at": "2026-12-28T19:13",
+   "text": "#ちいかわらんど心斎橋パルコ店\n\n【お品切れのお知らせ】    \n\n・マスコット付きしっぽシュシュ\n\nは大好評につきお品切れいたしました。  \n次回入荷は未定となります。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "당일 품절 공지"
+  },
+  {
+   "id": "2137487346409054283",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2137487346409054283",
+   "at": "2026-12-28T18:54",
+   "text": "#ちいかわらんど仙台パルコ店   \n\n【入場整理券配布終了のお知らせ】  \n\n混雑緩和のため店頭にて配布しておりました入場整理券の配布は終了いたしました。   \n本日フリー入場のご案内はございません。  \n予めご了承ください。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장 당일 정리권 안내"
+  },
+  {
+   "id": "2137485074220371996",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2137485074220371996",
+   "at": "2026-12-28T18:45",
+   "text": "＃ちいかわらんど金沢フォーラス店\n\n【お品切れのお知らせ】\n\n・マスコット付きしっぽシュシュ\n\nは大好評につきお品切れいたしました。\n次回入荷は未定となります。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "당일 품절 공지"
+  },
+  {
+   "id": "2137469562983772292",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2137469562983772292",
+   "at": "2026-12-28T17:43",
+   "text": "#ちいかわらんど広島パルコ店  \n\n【お品切れのお知らせ】    \n\n『マスコット付きしっぽシュシュ』    \n\nは大好評につきお品切れいたしました。  \n次回入荷は未定となります。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "당일 품절 공지"
+  },
+  {
+   "id": "2137275138034770005",
+   "a": "Chikawa_fans",
+   "n": "CHIKAWA",
+   "url": "https://x.com/Chikawa_fans/status/2137275138034770005",
+   "at": "2026-12-28T04:51",
+   "text": "The Hong Kong MTR subway gate sounds are ALL saying Chiikawa, and it’s hilarious! 😂\n\n＼CHIIKAWA／＼CHIIKAWA／＼CHIIKAWA／＼CHIIKAWA／＼CHIIKAWA／＼CHIIKAWA／❤️",
+   "media": [
+    "https://pbs.twimg.com/amplify_video_thumb/2137275112793554945/img/Xkz6Y9qW4t82gq0c.jpg"
+   ],
+   "via": "rakkodoidoi",
+   "reply": false,
+   "kind": "info",
+   "src": "rakkodoidoi",
+   "status": "skip",
+   "note": "굿즈·행사와 무관한 팬 글"
+  },
+  {
+   "id": "2137459034412253551",
+   "a": "chiikawa_kouhou",
+   "n": "ちいかわグッズ公式",
+   "url": "https://x.com/chiikawa_kouhou/status/2137459034412253551",
+   "at": "2026-12-28T17:02",
+   "text": "＼新商品／\n\n『「おモチ」なオデマスコット』\n\n1月8日(金)より\nちいかわらんど、ちいかわマーケット ほかにて順次発売🙌\n\n発売日の詳細、お取り扱いは下記ページをご確認ください。\nhttps://chiikawa-info.jp/ck_land.html\n\n#ちいかわ",
+   "media": [
+    "https://pbs.twimg.com/media/Halr0cra4AA4Fn_.jpg",
+    "https://pbs.twimg.com/media/Halr0c2aUAEqogS.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_kouhou",
+   "status": "done",
+   "note": "치이카와 마켓 1/8 신상 소식에 연결"
+  },
+  {
+   "id": "2137458781906952532",
+   "a": "chiikawa_kouhou",
+   "n": "ちいかわグッズ公式",
+   "url": "https://x.com/chiikawa_kouhou/status/2137458781906952532",
+   "at": "2026-12-28T17:01",
+   "text": "＼新商品／\n\n『トレーディング おかおポーチ(ともだちたくさん！編)』\n（全8種ランダム)\n\n1月8日(金)より\nちいかわらんど、ちいかわマーケット ほかにて順次発売🙌\n\n発売日の詳細、お取り扱いは下記ページをご確認ください。\nhttps://chiikawa-info.jp/ck_land.html\n\n#ちいかわ",
+   "media": [
+    "https://pbs.twimg.com/media/Halsdr-aIAA4Hco.jpg",
+    "https://pbs.twimg.com/media/HalsdsJaIAAqd76.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_kouhou",
+   "status": "done",
+   "note": "치이카와 마켓 1/8 신상 소식에 연결"
+  },
+  {
+   "id": "2137458541908668663",
+   "a": "chiikawa_kouhou",
+   "n": "ちいかわグッズ公式",
+   "url": "https://x.com/chiikawa_kouhou/status/2137458541908668663",
+   "at": "2026-12-28T17:00",
+   "text": "＼新商品／\n\n『ふわふわヘアバンド』\n（ちいかわ、ハチワレ、うさぎ、モモンガ）\n\n1月8日(金)より\nちいかわらんど、ちいかわマーケット ほかにて順次発売🙌\n\n発売日の詳細、お取り扱いは下記ページをご確認ください。\nhttps://chiikawa-info.jp/ck_land.html\n\n#ちいかわ",
+   "media": [
+    "https://pbs.twimg.com/media/HalsFj1bQAAwJFH.jpg",
+    "https://pbs.twimg.com/media/HalsFj1bwAATw7v.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_kouhou",
+   "status": "done",
+   "note": "치이카와 마켓 1/8 신상 소식에 연결"
   }
  ],
  "seen": []
