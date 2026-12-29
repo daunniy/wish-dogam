@@ -29604,7 +29604,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "꼬리 슈슈 캡슐토이 소식에 연결"
   },
   {
    "id": "2137805436489506912",
@@ -29618,7 +29619,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 품절 공지"
   },
   {
    "id": "2137801002162266176",
@@ -29634,7 +29636,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "트윈 GT·GK 캡리스 소식에 연결"
   },
   {
    "id": "2137792759578890256",
@@ -29650,7 +29653,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "꼬리 슈슈 캡슐토이 소식에 연결"
   },
   {
    "id": "2137783504998138007",
@@ -29664,7 +29668,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 정리권·입장 안내"
   },
   {
    "id": "2137751106688315599",
@@ -29678,7 +29683,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 품절 공지"
   },
   {
    "id": "2137749067849724102",
@@ -29692,7 +29698,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 품절 공지"
   },
   {
    "id": "2137736610385170862",
@@ -29706,7 +29713,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 정리권·입장 안내"
   },
   {
    "id": "2137732566618923471",
@@ -29720,7 +29728,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 품절 공지"
   },
   {
    "id": "2137790722485182607",
@@ -29739,7 +29748,8 @@
    "reply": false,
    "kind": "official",
    "src": "withEverland",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2137798473508675932",
@@ -29756,7 +29766,8 @@
    "reply": false,
    "kind": "info",
    "src": "rakkodoidoi",
-   "status": "new"
+   "status": "skip",
+   "note": "개인 감상"
   },
   {
    "id": "2137794451447906508",
@@ -29774,7 +29785,8 @@
    "reply": false,
    "kind": "info",
    "src": "rakkodoidoi",
-   "status": "new"
+   "status": "done",
+   "note": "에버랜드·캐리비안 베이 × 먼작귀 겨울축제 소식에 연결"
   },
   {
    "id": "2137745440192020986",
@@ -29791,7 +29803,8 @@
    "reply": false,
    "kind": "info",
    "src": "rakkodoidoi",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2137741799024456094",
@@ -29809,7 +29822,8 @@
    "reply": false,
    "kind": "manga",
    "src": "rakkodoidoi",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2137715229652136001",
@@ -29828,7 +29842,8 @@
    "reply": false,
    "kind": "info",
    "src": "rakkodoidoi",
-   "status": "new"
+   "status": "done",
+   "note": "세븐일레븐 LINE 스탬프 랠리 소식에 연결"
   },
   {
    "id": "2137745420734615898",
@@ -29844,7 +29859,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2137745439277412532",
@@ -29860,7 +29876,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2137759138948288890",
@@ -29874,7 +29891,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "skip",
+   "note": "팝업 품절(결품) 공지"
   },
   {
    "id": "2137763901127393566",
@@ -29888,7 +29906,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "skip",
+   "note": "팝업 품절(결품) 공지"
   },
   {
    "id": "2137745458483368440",
@@ -29902,7 +29921,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "치이카와 포켓 POP UP STORE 5탄 소식에 연결"
   },
   {
    "id": "2137730329674969436",
@@ -29918,7 +29938,88 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "치이포케 굿즈 5탄 소식에 연결"
+  },
+  {
+   "id": "2137836025997361300",
+   "a": "chiikawa_pt_jp",
+   "n": "ちいかわぽけっと公式",
+   "url": "https://x.com/chiikawa_pt_jp/status/2137836025997361300",
+   "at": "2026-12-29T18:00",
+   "text": "📣「シーズンパス18」は12/31(木) 23:59まで！\n\nシーズンパスが終了する前に、\n報酬を忘れずに獲得しよう！\n\n#ちいぽけ　#ちいかわぽけっと",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_pt_jp",
+   "status": "done",
+   "note": "치이포케 시즌 패스 18 소식에 연결"
+  },
+  {
+   "id": "2137842759746850828",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2137842759746850828",
+   "at": "2026-12-29T18:26",
+   "text": "#ちいかわらんど越谷レイクタウン店           \n\n【12月30日（水）のご入店について】            \n\n12月30日（水）にお越しのお客様は、下図★印の場所よりお並びをお願いいたします。        \n\n※早朝、深夜からのお並び及び座り込みはご遠慮ください。          \n※開店より前に3階P3入口にお越しの際はP2立体駐車場エレベーターをご利用ください。         \n※グループでお越しの際は、全員が揃ってからお並びください。         \n※混雑状況により入場整理券を配布させていただく場合がございます。         \n※状況により運営方法を変更する場合がございます。",
+   "media": [
+    "https://pbs.twimg.com/media/HasknKFacAAK0aQ.png"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장별 입장·대기열 안내"
+  },
+  {
+   "id": "2137831847329673423",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2137831847329673423",
+   "at": "2026-12-29T17:43",
+   "text": "#ちいかわらんど仙台パルコ店   \n\n【入場整理券配布終了のお知らせ】  \n\n混雑緩和のため店頭にて配布しておりました入場整理券の配布は終了いたしました。   \n本日フリー入場のご案内はございません。  \n予めご了承ください。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장별 정리권·입장 안내"
+  },
+  {
+   "id": "2137823907881300229",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2137823907881300229",
+   "at": "2026-12-29T17:11",
+   "text": "#ちいかわらんど広島パルコ店\n\n【お品切れのお知らせ】\n\n『ちいプラ ちいかわと自転車』\n『ちいプラ ハチワレと自転車』\n\nは大好評につきお品切れいたしました。\n次回入荷は未定となります。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장별 당일 품절 공지"
+  },
+  {
+   "id": "2137836042375848399",
+   "a": "parade_prize",
+   "n": "パレード プライズ【公式】",
+   "url": "https://x.com/parade_prize/status/2137836042375848399",
+   "at": "2026-12-29T18:00",
+   "text": "／\n📢27年1月プライズ新情報\n＼\n\n#ナガノキャラクターズ より\n超BIGマイヤーブランケット②が登場🌙🛁\n\n詳細は後日お知らせになります！\n\n#プライズ",
+   "media": [
+    "https://pbs.twimg.com/media/HaXUGYEa4AAjefT.jpg",
+    "https://pbs.twimg.com/media/HaXUHEzboAEtgD1.jpg"
+   ],
+   "via": "ngngoods_kouhou",
+   "reply": false,
+   "kind": "official",
+   "src": "ngngoods_kouhou",
+   "status": "done",
+   "note": "신규 등록"
   }
  ],
  "seen": []
