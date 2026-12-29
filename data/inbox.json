@@ -29380,7 +29380,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 입장 종료 안내"
   },
   {
    "id": "2137509207964545043",
@@ -29394,7 +29395,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 입장 종료 안내"
   },
   {
    "id": "2137498834981011681",
@@ -29408,7 +29410,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 입장 종료 안내"
   },
   {
    "id": "2137497651973349585",
@@ -29424,7 +29427,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2137497653902770644",
@@ -29438,7 +29442,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "랜드 새해 노벨티 소식에 연결"
   },
   {
    "id": "2137498022779175350",
@@ -29452,7 +29457,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "랜드 새해 노벨티 소식에 연결"
   },
   {
    "id": "2137497566879326587",
@@ -29466,7 +29472,125 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 당일 입장 종료 안내"
+  },
+  {
+   "id": "2137707673105694956",
+   "a": "chiikawa_parkjp",
+   "n": "ちいかわパーク【公式】",
+   "url": "https://x.com/chiikawa_parkjp/status/2137707673105694956",
+   "at": "2026-12-29T09:30",
+   "text": "【グッズ品切れのお知らせ】\n\n・ちいかわパーク ミニセリフチャーム（見ろッ）\n・ちいかわパーク ミニマスコットキーリング（ゴブリン）\n・ちいかわパーク Tシャツ 集合 ホワイト S\n\n上記の商品が欠品しております。\n再入荷の際は、改めてお知らせいたします。\n\n#ちいかわ #ちいかわパーク #Chiikawapark",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_parkjp",
+   "status": "skip",
+   "note": "당일 품절 공지"
+  },
+  {
+   "id": "2137720378533490747",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2137720378533490747",
+   "at": "2026-12-29T10:20",
+   "text": "#ちいかわらんどTOKYO_Station\n\n🎀新商品入荷のお知らせ🎀\n\n・マスコット付きしっぽシュシュ  \n\nが入荷いたしました‼️\n※こちらの商品は1会計1BOX（6個）までとなります。  \n\nご来店の際は、ぜひチェックしてみてくださいね👀✨\n\n＃ちいかわ",
+   "media": [
+    "https://pbs.twimg.com/media/Haq1PNZaQAASd_n.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "꼬리 슈슈 캡슐토이 소식에 연결"
+  },
+  {
+   "id": "2137716988793512218",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2137716988793512218",
+   "at": "2026-12-29T10:07",
+   "text": "#ちいかわらんど名古屋パルコ店\n\nただいまより、混雑緩和のため店頭にて入店整理券を配布いたします。\nご入店にはお一人様1枚の整理券が必要となります。 整理券に記載された時間の5分前に店頭までお越しください。\n指定時間に遅れた場合、ご入店できません。 \n予めご了承ください。  \n\n※ご入場は整理券番号順にお並びいただきます。\n※整理券は商品のご購入をお約束するものではございません。\n※お会計終了後はそのままご退店となります。再入場はできませんのでご注意ください。\n※無くなり次第、配布終了となります",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장별 정리권 안내"
+  },
+  {
+   "id": "2137715466860904510",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2137715466860904510",
+   "at": "2026-12-29T10:00",
+   "text": "#ちいかわらんど札幌パルコ店\n\n🍈新商品入荷のお知らせ🍈\n\n・マスコット付きしっぽシュシュ\n\n入荷いたしました🌟\n※こちらの商品は1会計1BOX（6個）までとなります。\n\nご来店の際は、ぜひチェックしてみてくださいね❣️",
+   "media": [
+    "https://pbs.twimg.com/media/Haqw4ndbQAAoCQi.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "꼬리 슈슈 캡슐토이 소식에 연결"
+  },
+  {
+   "id": "2137715237310906702",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2137715237310906702",
+   "at": "2026-12-29T10:00",
+   "text": "#ちいかわらんど越谷レイクタウン店\n\n🎀新商品入荷のお知らせ🎀\n\n・マスコット付きしっぽシュシュ\n\nが入荷いたしました✨\nご来店の際は、ぜひチェックしてみてくださいね🎶",
+   "media": [
+    "https://pbs.twimg.com/media/HaqwrLlaIAA9UIj.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "꼬리 슈슈 캡슐토이 소식에 연결"
+  },
+  {
+   "id": "2137721017808359442",
+   "a": "rakkodoidoi",
+   "n": "도이",
+   "url": "https://x.com/rakkodoidoi/status/2137721017808359442",
+   "at": "2026-12-29T10:23",
+   "text": "호주 K마트 치이카와 발렌타인 신상 떴는데 귀엽다",
+   "media": [
+    "https://pbs.twimg.com/media/Haq1sfDbkAA7Ipb.jpg",
+    "https://pbs.twimg.com/media/Haq1uRNbAAAM4XO.jpg",
+    "https://pbs.twimg.com/media/Haq1z0ta8AAHvWw.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "info",
+   "src": "rakkodoidoi",
+   "status": "skip",
+   "note": "개인 감상 · 공식 근거 없음 (호주 Kmart)"
+  },
+  {
+   "id": "2137721075438100846",
+   "a": "GoMa_ww",
+   "n": "흙고마",
+   "url": "https://x.com/GoMa_ww/status/2137721075438100846",
+   "at": "2026-12-29T10:23",
+   "text": "호주 Kmart 발렌타인 치이카와 인형????",
+   "media": [
+    "https://pbs.twimg.com/media/Haq1_QPboAAQtWy.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "info",
+   "src": "GoMa_ww",
+   "status": "skip",
+   "note": "개인 감상 · 공식 근거 없음 (호주 Kmart)"
   }
  ],
  "seen": []
