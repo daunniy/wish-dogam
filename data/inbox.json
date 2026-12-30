@@ -30217,7 +30217,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 당일 품절 공지"
   },
   {
    "id": "2138130338845225347",
@@ -30231,7 +30232,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 정리권 배포 종료 안내"
   },
   {
    "id": "2138093035674353955",
@@ -30245,7 +30247,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 당일 품절 공지"
   },
   {
    "id": "2138107809010974888",
@@ -30275,7 +30278,8 @@
    "reply": false,
    "kind": "official",
    "src": "withEverland",
-   "status": "new"
+   "status": "done",
+   "note": "에버랜드 먼작귀 겨울축제 소식에 연결"
   },
   {
    "id": "2138107824219808143",
@@ -30292,7 +30296,8 @@
    "reply": false,
    "kind": "info",
    "src": "rakkodoidoi",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2138111583108698137",
@@ -30308,7 +30313,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "영화 치이카와 입장자 특전 13탄~17탄 소식에 연결"
   },
   {
    "id": "2138092711357911170",
@@ -30324,7 +30330,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "skip",
+   "note": "상영 포맷 안내(굿즈·특전 무관)"
   },
   {
    "id": "2138179547057274936",
@@ -30338,7 +30345,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "skip",
+   "note": "팝업 품절 공지"
   },
   {
    "id": "2138179130676179180",
@@ -30352,7 +30360,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "skip",
+   "note": "팝업 품절 공지"
   },
   {
    "id": "2138178572770779256",
@@ -30366,7 +30375,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "skip",
+   "note": "팝업 품절 공지"
   },
   {
    "id": "2138092708556410933",
@@ -30382,7 +30392,70 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_parkjp",
-   "status": "new"
+   "status": "done",
+   "note": "치이카와 파크 그리팅 신캐릭터 소식에 연결"
+  },
+  {
+   "id": "2138198420158603502",
+   "a": "chiikawa_pt_jp",
+   "n": "ちいかわぽけっと公式",
+   "url": "https://x.com/chiikawa_pt_jp/status/2138198420158603502",
+   "at": "2026-12-30T18:00",
+   "text": "📣「クリスマス2026イベント」は1/3(日) 14:59まで！\n\nイベントが終了する前に、\nイベント交換券とアイテムを忘れずに交換しよう！\n\n#ちいぽけ\n#ちいかわぽけっと\n#ちいぽけクリスマス2026",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_pt_jp",
+   "status": "done",
+   "note": "치이포케 크리스마스 2026 이벤트 소식에 연결"
+  },
+  {
+   "id": "2138200548021346525",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2138200548021346525",
+   "at": "2026-12-30T18:08",
+   "text": "#ちいかわらんど仙台パルコ店   \n\n【入場整理券配布終了のお知らせ】  \n\n混雑緩和のため店頭にて配布しておりました入場整理券の配布は終了いたしました。   \n本日フリー入場のご案内はございません。  \n予めご了承ください。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장 정리권 배포 종료 안내"
+  },
+  {
+   "id": "2138188572608147507",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2138188572608147507",
+   "at": "2026-12-30T17:20",
+   "text": "#ちいかわらんど越谷レイクタウン店\n\n【12月31日（木）のご入店について】\n\n12月31日（木）にお越しのお客様は、下図★印の場所よりお並びをお願いいたします。\n\n※早朝、深夜からのお並び及び座り込みはご遠慮ください。\n※開店より前に3階P3入口にお越しの際はP2立体駐車場エレベーターをご利用ください。\n※グループでお越しの際は、全員が揃ってからお並びください。\n※混雑状況により入場整理券を配布させていただく場合がございます。\n※状況により運営方法を変更する場合がございます。",
+   "media": [
+    "https://pbs.twimg.com/media/HaxfLGKa8AAKdN0.png"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장별 입장 대기 안내"
+  },
+  {
+   "id": "2138183557487202561",
+   "a": "withEverland",
+   "n": "에버랜드",
+   "url": "https://x.com/withEverland/status/2138183557487202561",
+   "at": "2026-12-30T17:01",
+   "text": "이번 주말 어디갈지 고민중?\n치이카와와 친구들이 있는 에버랜드로 ㄱㄱ\n\n이 귀여움 절대 놓치지 말기♥️\nhttps://youtube.com/shorts/yzebJcw-FKw",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "withEverland",
+   "status": "skip",
+   "note": "홍보 영상(새 정보 없음)"
   }
  ],
  "seen": []
