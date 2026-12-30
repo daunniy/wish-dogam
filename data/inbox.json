@@ -30033,7 +30033,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 품절 공지"
   },
   {
    "id": "2137869452033294538",
@@ -30047,7 +30048,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 당일 입장 안내"
   },
   {
    "id": "2137865371621486798",
@@ -30061,7 +30063,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 당일 입장 안내"
   },
   {
    "id": "2137859514066153966",
@@ -30075,7 +30078,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 당일 입장 안내"
   },
   {
    "id": "2137892560844857825",
@@ -30089,7 +30093,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "skip",
+   "note": "팝업 결품 공지"
   },
   {
    "id": "2137891709128430022",
@@ -30103,7 +30108,102 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "skip",
+   "note": "팝업 결품 공지"
+  },
+  {
+   "id": "2138070064154705977",
+   "a": "chiikawa_parkjp",
+   "n": "ちいかわパーク【公式】",
+   "url": "https://x.com/chiikawa_parkjp/status/2138070064154705977",
+   "at": "2026-12-30T09:30",
+   "text": "【グッズ品切れのお知らせ】\n\n・ちいかわパーク いっぱい入る ちいかわのくまさんポシェット\n・ちいかわパーク ぷわころマスコット（ラッコ）\n・ちいかわパーク マスコットサイズな着ぐるみ（あのこ）\n・ちいかわパーク ミニ文字チャーム（H）\n\n上記の商品が欠品しております。\n再入荷の際は、改めてお知らせいたします。\n\n#ちいかわ #ちいかわパーク #Chiikawapark",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_parkjp",
+   "status": "skip",
+   "note": "품절 공지"
+  },
+  {
+   "id": "2138084287199195375",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2138084287199195375",
+   "at": "2026-12-30T10:26",
+   "text": "#ちいかわらんど越谷レイクタウン店                   \n\nちいかわらんど越谷レイクタウン店は、現在フリー入場で営業中です。          \n混雑状況によっては運営方法を変更する場合もございますので、ご了承ください。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장 당일 입장 안내"
+  },
+  {
+   "id": "2138079008978018727",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2138079008978018727",
+   "at": "2026-12-30T10:05",
+   "text": "#ちいかわらんど仙台パルコ店\n\nただいまより、混雑緩和のため店頭にて入店整理券を配布いたします。\nご入店には1グループ様1枚の整理券が必要となります。 整理券に記載された時間の5分前に店頭までお越しください。\n指定時間に遅れた場合、ご入店できません。 \n予めご了承ください。  \n\n※ご入場は店頭の入場待機列にお並びいただいた順となります。\n※整理券は商品のご購入をお約束するものではございません。\n※お会計終了後はそのままご退店となります。再入場はできませんのでご注意ください。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "정리권 안내"
+  },
+  {
+   "id": "2138078947833520289",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2138078947833520289",
+   "at": "2026-12-30T10:05",
+   "text": "#ちいかわらんど名古屋パルコ店\n\nただいまより、混雑緩和のため店頭にて入店整理券を配布いたします。\nご入店にはお一人様1枚の整理券が必要となります。 整理券に記載された時間の5分前に店頭までお越しください。\n指定時間に遅れた場合、ご入店できません。 \n予めご了承ください。  \n\n※ご入場は整理券番号順にお並びいただきます。\n※整理券は商品のご購入をお約束するものではございません。\n※お会計終了後はそのままご退店となります。再入場はできませんのでご注意ください。\n※無くなり次第、配布終了となります",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "정리권 안내"
+  },
+  {
+   "id": "2138077627458134414",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2138077627458134414",
+   "at": "2026-12-30T10:00",
+   "text": "#ちいかわらんど名古屋パルコ店\n\n【新商品入荷のお知らせ】\n\n『マスコット付きしっぽシュシュ』のBOXタイプが入荷致しました！\n\nご来店の際はぜひチェックしてくださいね✨\n\n※こちらの商品は、1会計につき1BOXまでの購入制限がございます。\n※カプセルトイタイプの入荷は未定です。",
+   "media": [
+    "https://pbs.twimg.com/media/Hav6RQMbYAAiC89.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "done",
+   "note": "마스코트 달린 꼬리 슈슈 소식에 연결"
+  },
+  {
+   "id": "2138047422291120398",
+   "a": "DaewonMovie",
+   "n": "대원무비",
+   "url": "https://x.com/DaewonMovie/status/2138047422291120398",
+   "at": "2026-12-30T08:00",
+   "text": "14주차 주말 현장 증정 이벤트 특전 공개!\n\n<극장판 치이카와: 인어 섬의 비밀>\n🍿예매하러 가기 https://litt.ly/daewonmedia_movie\n\n※예매는 순차적으로 열릴 예정입니다.\n※ 자세한 내용은 극장 홈페이지 및 APP을 참고 부탁드립니다.\n\n#치이카와 #먼작귀\n#극장판치이카와 #인어섬의비밀 #절찬상영중",
+   "media": [
+    "https://pbs.twimg.com/media/HarWyfsbwAEvxsW.jpg"
+   ],
+   "via": "rakkodoidoi",
+   "reply": false,
+   "kind": "info",
+   "src": "rakkodoidoi",
+   "status": "done",
+   "note": "신규 등록"
   }
  ],
  "seen": []
