@@ -30471,7 +30471,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장별 입장 제한(추첨 당첨자) 안내"
   },
   {
    "id": "2138234915141697880",
@@ -30485,7 +30486,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 당일 입장 종료 안내"
   },
   {
    "id": "2138224861487169652",
@@ -30499,7 +30501,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 당일 입장 종료 안내"
   },
   {
    "id": "2138213510291062926",
@@ -30513,7 +30516,53 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "skip",
+   "note": "방송(홍백가합전) 출연 안내"
+  },
+  {
+   "id": "2138432451433169070",
+   "a": "chiikawa_parkjp",
+   "n": "ちいかわパーク【公式】",
+   "url": "https://x.com/chiikawa_parkjp/status/2138432451433169070",
+   "at": "2026-12-31T09:30",
+   "text": "【グッズ品切れのお知らせ】\n\n・ちいかわパーク キッズTシャツ ビッグキャラクター ちいかわ ピンク 110\n・ちいかわパーク フラッグヘアターバン ピンク\n・ちいかわパーク カスタムキーホルダー（ハチワレ）\n\n上記の商品が欠品しております。\n再入荷の際は、改めてお知らせいたします。\n\n#ちいかわ #ちいかわパーク #Chiikawapark",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_parkjp",
+   "status": "skip",
+   "note": "파크 굿즈 품절 공지"
+  },
+  {
+   "id": "2138446111153234302",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2138446111153234302",
+   "at": "2026-12-31T10:24",
+   "text": "#ちいかわらんど越谷レイクタウン店                   \n\nちいかわらんど越谷レイクタウン店は、現在フリー入場で営業中です。          \n混雑状況によっては運営方法を変更する場合もございますので、ご了承ください。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장 당일 프리 입장 안내"
+  },
+  {
+   "id": "2138442083040109039",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2138442083040109039",
+   "at": "2026-12-31T10:08",
+   "text": "#ちいかわらんど仙台パルコ店\n\nただいまより、混雑緩和のため店頭にて入店整理券を配布いたします。\nご入店には1グループ様1枚の整理券が必要となります。 整理券に記載された時間の5分前に店頭までお越しください。\n指定時間に遅れた場合、ご入店できません。 \n予めご了承ください。  \n\n※ご入場は店頭の入場待機列にお並びいただいた順となります。\n※整理券は商品のご購入をお約束するものではございません。\n※お会計終了後はそのままご退店となります。再入場はできませんのでご注意ください。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장 당일 정리권 안내"
   }
  ],
  "seen": []

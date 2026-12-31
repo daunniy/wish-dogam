@@ -1,6 +1,6 @@
 /* 치이카와 팝업·예약 일정 (직접 찾아서 정리 · 2026.12.05 기준)
    r: kr 한국 / jp 일본 / tw 대만·중국   t: 종류   s~e: 운영 기간   bk: 예약·판매 오픈 */
-window.DOGAM_EVENTS={updated:"2026-12-30",items:[
+window.DOGAM_EVENTS={updated:"2026-12-31",items:[
 {r:"jp",t:"이벤트",title:"치이포케 크리스마스 2026 이벤트",via:"치이카와 포켓 앱",img:"https://pbs.twimg.com/media/HYV2-gha0AAz9SR.jpg?name=small",place:"치이카와 포켓 (게임)",s:"2026-12-01",e:"2027-01-03",bk:[],note:"1/3(일) 14:59 종료 · 종료 전 이벤트 교환권으로 아이템 교환",link:"https://x.com/chiikawa_pt_jp/status/2138198420158603502"},
 {r:"kr",t:"이벤트",title:"극장판 치이카와 14주차 주말 현장 증정 '코마 필름'",via:"CGV·메가박스·롯데시네마·씨네Q 현장 증정",img:"https://pbs.twimg.com/media/HarWyfsbwAEvxsW.jpg?name=small",place:"<극장판 치이카와: 인어 섬의 비밀> 상영관",s:"2027-01-02",e:"2027-01-08",bk:[],note:"코마 필름 랜덤 1종 · CGV·메가박스 1/2~1/5 · 롯데시네마 1/2~1/8 · 씨네Q 1/2~소진 시",link:"https://x.com/DaewonMovie/status/2138047422291120398"},
 {r:"kr",t:"이벤트",title:"에버랜드 먼작귀 캐릭터 포토타임 추가 운영",via:"에버랜드 입장권",img:"https://pbs.twimg.com/media/HarsvDXbgAAmso-.jpg?name=small",place:"용인 에버랜드 먼작귀 트리 앞",s:"2027-01-01",e:"2027-01-10",bk:[],note:"치이카와와 친구들 포토타임 추가 운영 · 콜라보 굿즈 1/1 출시",link:"https://x.com/withEverland/status/2137790722485182607"},
