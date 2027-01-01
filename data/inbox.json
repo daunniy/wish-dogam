@@ -31022,7 +31022,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "치이카와 랜드 첫 판매 입점 예약 소식에 연결"
   },
   {
    "id": "2138587699464516049",
@@ -31038,7 +31039,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "done",
+   "note": "치이카와 랜드 첫 판매 입점 예약 소식에 연결"
   },
   {
    "id": "2138604163659620539",
@@ -31054,7 +31056,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "skip",
+   "note": "홍백 방송 퍼포먼스 영상 안내"
   },
   {
    "id": "2138600912994377786",
@@ -31070,7 +31073,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "skip",
+   "note": "홍백 방송 퍼포먼스 영상 안내"
   },
   {
    "id": "2138598544500039806",
@@ -31086,7 +31090,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "skip",
+   "note": "영화 연말 인사"
   },
   {
    "id": "2138683077710983472",
@@ -31100,7 +31105,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "skip",
+   "note": "게임 일시 불량 공지 (당일 수정 완료)"
   },
   {
    "id": "2138655166568235132",
@@ -31116,7 +31122,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2138655423188344847",
@@ -31134,7 +31141,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "치이포케 오미쿠지 2027 소식에 연결"
   },
   {
    "id": "2138655671604396530",
@@ -31151,7 +31159,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "치이포케 오미쿠지 2027 소식에 연결"
   },
   {
    "id": "2138653915365462115",
@@ -31168,7 +31177,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "치이포케 ★7 오타스케 가챠 소식에 연결"
   },
   {
    "id": "2138653407355478050",
@@ -31184,7 +31194,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2138652651181203556",
@@ -31200,7 +31211,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2138651436976398715",
@@ -31216,7 +31228,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "skip",
+   "note": "새해 인사"
   },
   {
    "id": "2138602536869433681",
@@ -31230,7 +31243,108 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "skip",
+   "note": "팝업 당일 품절 공지"
+  },
+  {
+   "id": "2138809938030010724",
+   "a": "chiikawa_pt_jp",
+   "n": "ちいかわぽけっと公式",
+   "url": "https://x.com/chiikawa_pt_jp/status/2138809938030010724",
+   "at": "2027-01-01T10:30",
+   "text": "【運営チームからのお知らせ公開】\n\nいつも #ちいぽけ をお楽しみいただき、誠にありがとうございます。\n「運営チームからのお知らせ」を公開いたしました。\n\n2周年を迎える2027/3/27に、ふれあいへの「ハチワレ」「うさぎ」の追加が決定したことなどをご案内しております。\n\nぜひご一読ください。",
+   "media": [
+    "https://pbs.twimg.com/media/HaYYXtkbUAAnjXS.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_pt_jp",
+   "status": "done",
+   "note": "신규 등록"
+  },
+  {
+   "id": "2138804904424837295",
+   "a": "chiikawa_pt_jp",
+   "n": "ちいかわぽけっと公式",
+   "url": "https://x.com/chiikawa_pt_jp/status/2138804904424837295",
+   "at": "2027-01-01T10:10",
+   "text": "🎍新春特別パック🎍\n\n「👚衣装交換券」や「🎫ホームアイテム交換券」が手に入る\n日がわりパック登場！\n\n1パックにつき2枚、それぞれ最大10枚ゲットできる✨\n10枚集めて衣装やホームアイテムと交換しよう！\n\n「[新春2027]ガチャチケット」などが入ったパックにも注目🌟\n\n#ちいぽけ　#新春ちいぽけ2027",
+   "media": [
+    "https://pbs.twimg.com/media/HaPDUCcaoAA0mdD.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_pt_jp",
+   "status": "done",
+   "note": "치이포케 와쿠와쿠 교환소 소식에 연결"
+  },
+  {
+   "id": "2138804150398013582",
+   "a": "chiikawa_pt_jp",
+   "n": "ちいかわぽけっと公式",
+   "url": "https://x.com/chiikawa_pt_jp/status/2138804150398013582",
+   "at": "2027-01-01T10:07",
+   "text": "⋱ 🎍 新春記念 🎍 ⋰\n ★8ぶき&どうぐうんだめし\n\n「黒の剣」や「黒のケシゴム」など、\nこれまで登場した★8ぶき&どうぐをお得にゲットするチャンス🌟\n\n三が日は毎日15:00に回数制限がリセット！\n\n1/4(月) 14:59まで開催中！\nこの機会をお見逃しなく✨\n\n#ちいぽけ　#新春ちいぽけ2027",
+   "media": [
+    "https://pbs.twimg.com/media/HaSFjXkawAAjoNK.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_pt_jp",
+   "status": "done",
+   "note": "신규 등록"
+  },
+  {
+   "id": "2138803141076570275",
+   "a": "chiikawa_pt_jp",
+   "n": "ちいかわぽけっと公式",
+   "url": "https://x.com/chiikawa_pt_jp/status/2138803141076570275",
+   "at": "2027-01-01T10:03",
+   "text": "/／\n🌅お正月限定！\n　「わくわく交換所」の衣装ラインナップ拡大✨\n\\＼\n\n15テーマの過去衣装が、\n期間限定で「わくわく交換所」に勢ぞろい！\n\n「衣装交換券」を10枚集めて、\nまだ持っていない衣装から好きな1着と交換しよう👚\n\n⏰1/4(月) 14:59まで！\n\n#ちいぽけ　#新春ちいぽけ2027",
+   "media": [
+    "https://pbs.twimg.com/media/Ha1gQsFa8AAAUgs.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_pt_jp",
+   "status": "done",
+   "note": "신규 등록"
+  },
+  {
+   "id": "2138802409862492332",
+   "a": "chiikawa_pt_jp",
+   "n": "ちいかわぽけっと公式",
+   "url": "https://x.com/chiikawa_pt_jp/status/2138802409862492332",
+   "at": "2027-01-01T10:00",
+   "text": "━━・ちいぽけ・━━\n🎁お年玉プレゼント\n\n期間中にログインしたお客様へ、以下のアイテムをプレゼント✨\n\n・「[新春2027]良いおかいもの券」×3\n・「[新春2027]ガチャチケット」×27\n・「宝石（無償）」×27,000\n・「小さいアメ」×270\n・「大きいアメ」×27\n\n#ちいぽけ　#新春ちいぽけ2027",
+   "media": [
+    "https://pbs.twimg.com/media/Ha1gQX-asAAWfKO.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_pt_jp",
+   "status": "done",
+   "note": "신규 등록"
+  },
+  {
+   "id": "2138699275182002295",
+   "a": "chiikawa_pt_jp",
+   "n": "ちいかわぽけっと公式",
+   "url": "https://x.com/chiikawa_pt_jp/status/2138699275182002295",
+   "at": "2027-01-01T03:10",
+   "text": "【不具合のお知らせ②】\n\n本不具合の修正が完了いたしました。\n詳細はアプリ内お知らせよりご確認ください。\n\nこの度はご迷惑をおかけし、誠に申し訳ございません。\n今後とも『ちいかわぽけっと』をよろしくお願いいたします。\n\n#ちいぽけ",
+   "media": [],
+   "via": "",
+   "reply": true,
+   "kind": "official",
+   "src": "chiikawa_pt_jp",
+   "status": "skip",
+   "note": "게임 불량 수정 완료 공지"
   }
  ],
  "seen": []
