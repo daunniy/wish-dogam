@@ -31358,7 +31358,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 품절 공지"
   },
   {
    "id": "2138832595085345172",
@@ -31374,7 +31375,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "skip",
+   "note": "신년 인사"
   },
   {
    "id": "2138832602895413634",
@@ -31390,7 +31392,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "skip",
+   "note": "영화 엔딩 영상 공개(굿즈 무관)"
   },
   {
    "id": "2138833088818159803",
@@ -31406,7 +31409,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "skip",
+   "note": "영화 음악 인터뷰(굿즈 무관)"
   },
   {
    "id": "2138772213465776245",
@@ -31422,7 +31426,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "skip",
+   "note": "신년 인사"
   },
   {
    "id": "2138789905186558000",
@@ -31438,7 +31443,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "skip",
+   "note": "신년 인사"
   },
   {
    "id": "2138772219589210412",
@@ -31454,7 +31460,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "skip",
+   "note": "신년 인사"
   },
   {
    "id": "2138908093249683870",
@@ -31470,7 +31477,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2138893489341681793",
@@ -31486,7 +31494,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "1월 캘린더 배경화면 소식에 연결"
   },
   {
    "id": "2138892997995745787",
@@ -31502,7 +31511,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2138881659063935212",
@@ -31518,7 +31528,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2138878642734477717",
@@ -31534,7 +31545,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "신춘 의상 팩 소식에 연결"
   },
   {
    "id": "2138840162583117846",
@@ -31550,7 +31562,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "오미쿠지 2027 소식에 연결"
   },
   {
    "id": "2138833844791074949",
@@ -31566,7 +31579,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "신춘 코디네이트 가챠 소식에 연결"
   },
   {
    "id": "2138833341462065411",
@@ -31582,7 +31596,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "신춘 코디네이트 가챠 소식에 연결"
   },
   {
    "id": "2138832642317652269",
@@ -31598,7 +31613,89 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
+  },
+  {
+   "id": "2138939541268603307",
+   "a": "chiikawa_pt_jp",
+   "n": "ちいかわぽけっと公式",
+   "url": "https://x.com/chiikawa_pt_jp/status/2138939541268603307",
+   "at": "2027-01-01T19:05",
+   "text": "＼★7おたすけ新登場ガチャ開催中／\n\n討伐で頼りになる2体のおたすけにご注目！\n\n🍊[新春2027]オデ\n圧倒的なパワーで敵単体をこうげき！\n\n🔴[新春2027]けん玉おじさん\n敵単体をこうげきしたあと、味方全体のボスへのダメージをアップ！\nおたすけ初の「ボスダメージアップ」効果✨\n\n#ちいぽけ",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_pt_jp",
+   "status": "done",
+   "note": "★7 오타스케 가챠 소식에 연결"
+  },
+  {
+   "id": "2138938287477981569",
+   "a": "chiikawa_pt_jp",
+   "n": "ちいかわぽけっと公式",
+   "url": "https://x.com/chiikawa_pt_jp/status/2138938287477981569",
+   "at": "2027-01-01T19:00",
+   "text": "🍊━━━━━━━━━━━\n　　　★7おたすけの\n　キーホルダー新登場ガチャ\n　━━━━━━━━━━━🔴\n\n「[新春2027]オデ」と\n「[新春2027]けん玉おじさん」の\nキーホルダーをピックアップ中✨\n\n2体のキーホルダーを装備して、\n討伐でさらに力を引き出そう！\n\n#ちいぽけ　#新春ちいぽけ2027",
+   "media": [
+    "https://pbs.twimg.com/media/HaSJHEibUAAFlpz.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_pt_jp",
+   "status": "done",
+   "note": "★7 오타스케 가챠 소식에 연결"
+  },
+  {
+   "id": "2138909342342730239",
+   "a": "chiikawa_pt_jp",
+   "n": "ちいかわぽけっと公式",
+   "url": "https://x.com/chiikawa_pt_jp/status/2138909342342730239",
+   "at": "2027-01-01T17:05",
+   "text": "＼応援イベント開催中／\n「むちゃうまフェス」を全力で応援🚩\n\n料理を研究してミッションを達成すると「🍴料理コイン」がもらえる！\n\nミッションを達成するほど\n獲得できる「🍴料理コイン」の量がどんどん増える✨\n\nイベント期間中に料理をたくさん研究しよう🍳\n\n#ちいぽけ　#ちいかわぽけっと",
+   "media": [
+    "https://pbs.twimg.com/media/Ha3Nnwla0AAvtNo.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_pt_jp",
+   "status": "done",
+   "note": "시즌 패스 19 소식에 연결"
+  },
+  {
+   "id": "2138908840423047312",
+   "a": "chiikawa_pt_jp",
+   "n": "ちいかわぽけっと公式",
+   "url": "https://x.com/chiikawa_pt_jp/status/2138908840423047312",
+   "at": "2027-01-01T17:03",
+   "text": "🌟週末スペシャルミッション開催🌟\n\n週末だけの特別なミッションが登場！\n\nミッションを達成すると、週替わりの報酬を大量にGETできる！\nアプリ内のお知らせにて今月の開催スケジュールをチェック📅\n\n#ちいぽけ　#ちいかわぽけっと",
+   "media": [
+    "https://pbs.twimg.com/media/Ha3AAVMbAAA05Jm.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_pt_jp",
+   "status": "done",
+   "note": "시즌 패스 19 소식에 연결"
+  },
+  {
+   "id": "2138927765403697466",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2138927765403697466",
+   "at": "2027-01-01T18:18",
+   "text": "#ちいかわらんど金沢フォーラス店\n\n【お品切れのお知らせ】\n\n『ちいかわハッピーバッグ2027(未年)』\n\nは大好評につきお品切れいたしました。\n次回入荷は未定となります。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장 품절 공지"
   }
  ],
  "seen": []
