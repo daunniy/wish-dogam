@@ -31696,6 +31696,22 @@
    "src": "chiikawa_land",
    "status": "skip",
    "note": "매장 품절 공지"
+  },
+  {
+   "id": "2138923203364032643",
+   "a": "chiikawa_movie",
+   "n": "『映画ちいかわ 人魚の島のひみつ』公式",
+   "url": "https://x.com/chiikawa_movie/status/2138923203364032643",
+   "at": "2027-01-01T18:00",
+   "text": "🏝️.˚⊹⁺‧\n📺#紅白歌合戦\nちいかわ、ハチワレ、うさぎの1枚📷\n\n特別企画\n\"ちいかわ紅白SPステージ\"\nありがとうございました✨\n\n#映画ちいかわ 大ヒット上映中🎬",
+   "media": [
+    "https://pbs.twimg.com/media/Ha7xh0jbcAAMjoG.jpg"
+   ],
+   "via": "chiikawa_kouhou",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_kouhou",
+   "status": "new"
   }
  ],
  "seen": []
