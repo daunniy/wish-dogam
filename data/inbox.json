@@ -31794,7 +31794,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "영화 입장자 특전 13탄 소식에 연결"
   },
   {
    "id": "2139245599769940172",
@@ -31808,7 +31809,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "skip",
+   "note": "팝업 결품 안내(당일 재고)"
   },
   {
    "id": "2139245292423913927",
@@ -31822,7 +31824,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "skip",
+   "note": "팝업 결품 안내(당일 재고)"
   },
   {
    "id": "2139245081689555237",
@@ -31836,7 +31839,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "skip",
+   "note": "팝업 결품 안내(당일 재고)"
   },
   {
    "id": "2139241530649104502",
@@ -31852,7 +31856,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2139241026397311137",
@@ -31868,7 +31873,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "치이포케 WEB 스토어 소식에 연결"
   },
   {
    "id": "2139240273859531191",
@@ -31882,7 +31888,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "★8 운다메시 소식에 연결"
   },
   {
    "id": "2139197492885692528",
@@ -31898,7 +31905,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "오데카케 이벤트 소식에 연결"
   },
   {
    "id": "2139197743826714831",
@@ -31914,7 +31922,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "오데카케 이벤트 소식에 연결"
   },
   {
    "id": "2139194974596202934",
@@ -31930,7 +31939,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
   },
   {
    "id": "2139195730573332707",
@@ -31946,7 +31956,8 @@
    "reply": true,
    "kind": "official",
    "src": "chiikawa_pt_jp",
-   "status": "new"
+   "status": "done",
+   "note": "오데카케 이벤트 소식에 연결"
   },
   {
    "id": "2139247802555465922",
@@ -31960,7 +31971,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 품절 공지"
   },
   {
    "id": "2139199674821284039",
@@ -31974,7 +31986,8 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_land",
-   "status": "new"
+   "status": "skip",
+   "note": "매장 품절 공지"
   },
   {
    "id": "2139178491845423501",
@@ -31990,7 +32003,134 @@
    "reply": false,
    "kind": "official",
    "src": "ngngoods_kouhou",
-   "status": "new"
+   "status": "done",
+   "note": "신규 등록"
+  },
+  {
+   "id": "2139300689562202519",
+   "a": "chiikawa_pt_jp",
+   "n": "ちいかわぽけっと公式",
+   "url": "https://x.com/chiikawa_pt_jp/status/2139300689562202519",
+   "at": "2027-01-02T19:00",
+   "text": "╭━━━━━━━━━╮\n  🎍新春2027衣装🎍\n　　　  シーサー\n╰━━━━━━━━━╯\n\nシーサーの新春2027衣装をご紹介✨\n\nイベントを進めた方全員がゲットできる！\n一緒に討伐に出かけよう🌟\n\n#ちいぽけ\n#ちいかわぽけっと\n#新春ちいぽけ2027",
+   "media": [
+    "https://pbs.twimg.com/media/HbBSoc9aAAEEtt5.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_pt_jp",
+   "status": "done",
+   "note": "신춘 2027 이벤트 소식에 연결"
+  },
+  {
+   "id": "2139271228078882865",
+   "a": "chiikawa_pt_jp",
+   "n": "ちいかわぽけっと公式",
+   "url": "https://x.com/chiikawa_pt_jp/status/2139271228078882865",
+   "at": "2027-01-02T17:03",
+   "text": "🍴むちゃうまフェス🍴\n　応援イベントパック\n\n応援イベントに合わせて、料理の研究に役立つ「🍴料理コイン」と「🍭料理の大きいアメ」が入ったパックが販売中！\n\n料理Lvをどんどん上げよう🌟\n\n#ちいぽけ　#ちいかわぽけっと",
+   "media": [
+    "https://pbs.twimg.com/media/HaS3KhKagAAbbW3.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_pt_jp",
+   "status": "done",
+   "note": "시즌 패스 19·무챠우마 페스 소식에 연결"
+  },
+  {
+   "id": "2139270473599037821",
+   "a": "chiikawa_pt_jp",
+   "n": "ちいかわぽけっと公式",
+   "url": "https://x.com/chiikawa_pt_jp/status/2139270473599037821",
+   "at": "2027-01-02T17:00",
+   "text": "＼🗓️月がわり強化お得パック／\n\n衣装やホームアイテムを強化🌱\n\n「🏡ふしぎな枝」\n「🍭大きいアメ」\n「🍬小さいアメ」\nをお得にゲットしよう！\n\n#ちいぽけ　#ちいかわぽけっと",
+   "media": [
+    "https://pbs.twimg.com/media/HaS28YQaMAAX56w.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_pt_jp",
+   "status": "done",
+   "note": "시즌 패스 19·무챠우마 페스 소식에 연결"
+  },
+  {
+   "id": "2139300437467758882",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2139300437467758882",
+   "at": "2027-01-02T18:59",
+   "text": "#ちいかわらんど原宿店 \n\n【お品切れのお知らせ】 \n\n 『ちいかわハッピーバッグ2027(未年)』 \n\n は大好評につきお品切れいたしました。\n\n 次回入荷は未定となります。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장 품절 공지"
+  },
+  {
+   "id": "2139293747984896441",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2139293747984896441",
+   "at": "2027-01-02T18:32",
+   "text": "#ちいかわらんど京都四条河原町店\n\n【お品切れのお知らせ】\n\n『ちいかわハッピーバッグ2027(未年)』\n\nは大好評につきお品切れいたしました。\n次回入荷は未定となります。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장 품절 공지"
+  },
+  {
+   "id": "2139289626376651006",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2139289626376651006",
+   "at": "2027-01-02T18:16",
+   "text": "#ちいかわらんど仙台パルコ店\n\n【お品切れのお知らせ】\n\n『ちいかわハッピーバッグ2027(未年)』\n\nは大好評につきお品切れいたしました。\n次回入荷は未定となります。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장 품절 공지"
+  },
+  {
+   "id": "2139279909025710260",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2139279909025710260",
+   "at": "2027-01-02T17:37",
+   "text": "#ちいかわらんど原宿店 \n\n【ノベルティ終了のお知らせ】         \n11月27日（金）よりちいかわクリニックを含めたちいかわ関連商品税込3300円以上でプレゼントしておりましたプラスチックカード配布は大好評につき終了いたしました。\n\nq",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "노벨티 배포 종료 안내"
+  },
+  {
+   "id": "2139271159799779345",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2139271159799779345",
+   "at": "2027-01-02T17:02",
+   "text": "#ちいかわらんど広島パルコ店\n\n【お品切れのお知らせ】\n\n『ちいかわハッピーバッグ2027(未年)』\n\nは大好評につきお品切れいたしました。\n次回入荷は未定となります。",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장 품절 공지"
   }
  ],
  "seen": []

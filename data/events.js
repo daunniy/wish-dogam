@@ -1,6 +1,7 @@
 /* 치이카와 팝업·예약 일정 (직접 찾아서 정리 · 2026.12.05 기준)
    r: kr 한국 / jp 일본 / tw 대만·중국   t: 종류   s~e: 운영 기간   bk: 예약·판매 오픈 */
 window.DOGAM_EVENTS={updated:"2027-01-02",items:[
+{r:"jp",t:"이벤트",title:"치이포케 오데카케 이벤트 · 오데카케 빙고 캠페인",via:"치이카와 포켓 앱 · X 캠페인",img:"https://pbs.twimg.com/media/HaNUjkzbQAA74q_.jpg?name=small",place:"치이카와 포켓 (게임)",s:"2027-01-02",e:"2027-01-06",bk:[],note:"빙고 캠페인 1/6(수) 23:59까지 · 추첨 50명 선물 박스풍 아크릴 수납 박스 · 오데카케 이벤트 '좋아요'로 포인트·가구 박스 획득",link:"https://x.com/chiikawa_pt_jp/status/2139197492885692528"},
 {r:"jp",t:"이벤트",title:"치이포케 오미쿠지 2027 · 에마 선물 캠페인",via:"치이카와 포켓 앱 · X 투고 응모",img:"https://pbs.twimg.com/media/HaIqvjNaQAA5guJ.jpg?name=small",place:"치이카와 포켓 (게임)",s:"2027-01-01",e:"2027-01-05",bk:[],note:"1/5(화) 23:59까지 · 대길 보석×10,000 등 · 결과를 #ちいぽけみくじ2027 로 X 투고 시 에마 2027 총 70명 추첨",link:"https://x.com/chiikawa_pt_jp/status/2138655166568235132"},
 {r:"jp",t:"이벤트",title:"치이포케 와쿠와쿠 교환소 과거 의상 라인업 확대",via:"치이카와 포켓 앱",img:"https://pbs.twimg.com/media/Ha1gQsFa8AAAUgs.jpg?name=small",place:"치이카와 포켓 (게임)",s:"2027-01-01",e:"2027-01-04",bk:[],note:"1/4(월) 14:59까지 · 과거 의상 15테마 · 의상 교환권 10장으로 1벌 교환",link:"https://x.com/chiikawa_pt_jp/status/2138803141076570275"},
 {r:"jp",t:"이벤트",title:"치이포케 신춘 기념 ★8 무기·도구 운다메시",via:"치이카와 포켓 앱",img:"https://pbs.twimg.com/media/HaSFjXkawAAjoNK.jpg?name=small",place:"치이카와 포켓 (게임)",s:"2027-01-01",e:"2027-01-04",bk:[],note:"1/4(월) 14:59까지 · 1/1~1/3 매일 15:00 횟수 제한 리셋",link:"https://x.com/chiikawa_pt_jp/status/2138804150398013582"},
