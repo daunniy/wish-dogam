@@ -31711,7 +31711,74 @@
    "reply": false,
    "kind": "official",
    "src": "chiikawa_kouhou",
-   "status": "new"
+   "status": "skip",
+   "note": "홍백가합전 방송 출연 감사 인사"
+  },
+  {
+   "id": "2139157474913690095",
+   "a": "chiikawa_parkjp",
+   "n": "ちいかわパーク【公式】",
+   "url": "https://x.com/chiikawa_parkjp/status/2139157474913690095",
+   "at": "2027-01-02T09:31",
+   "text": "／\n#ちいかわパーク\nグッズ再入荷のお知らせ🛍️\n＼\n\n・ちいかわパーク ぷわころマスコット（ラッコ）\n\n上記の商品が再入荷いたしました✨\n\n#ちいかわ #ちいかわパーク #Chiikawapark",
+   "media": [
+    "https://pbs.twimg.com/media/Ha71Wa_b0AAi4qA.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_parkjp",
+   "status": "done",
+   "note": "신규 등록"
+  },
+  {
+   "id": "2139157227512480146",
+   "a": "chiikawa_parkjp",
+   "n": "ちいかわパーク【公式】",
+   "url": "https://x.com/chiikawa_parkjp/status/2139157227512480146",
+   "at": "2027-01-02T09:30",
+   "text": "【グッズ品切れのお知らせ】\n\n・ちいかわパーク フェイスタオル\n・ちいかわパーク フラッグヘアターバン ブルー\n・ちいかわパーク ぷわころぬいぐるみS\n（シーサー）\n・ちいかわパーク 湧いたッ湧いたッー！\nミニメロンパンクッキー（集合）\n\n上記の商品が欠品しております。\n再入荷の際は、改めてお知らせいたします。\n\n#ちいかわ #ちいかわパーク #Chiikawapark",
+   "media": [],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_parkjp",
+   "status": "skip",
+   "note": "파크 굿즈 품절 공지"
+  },
+  {
+   "id": "2139149683008176495",
+   "a": "chiikawa_parkjp",
+   "n": "ちいかわパーク【公式】",
+   "url": "https://x.com/chiikawa_parkjp/status/2139149683008176495",
+   "at": "2027-01-02T09:00",
+   "text": "🎍あけましておめでとうございます🎍\n\n新しい一年が始まりました✨\n2027年も、ちいかわパークで皆さまに楽しい\n時間をお届けします🎵\n\nちいかわたちも、皆さまにお会いできることを\n楽しみにお待ちしています❗️ \nぜひ会いにきてくださいね📸\n\n本年もどうぞよろしくお願いいたします🐑\n\n#ちいかわ #ちいかわパーク #Chiikawapark",
+   "media": [
+    "https://pbs.twimg.com/amplify_video_thumb/2138915103986843648/img/QjtkUHc0nm7qgYMb.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_parkjp",
+   "status": "skip",
+   "note": "새해 인사"
+  },
+  {
+   "id": "2139168273208074497",
+   "a": "chiikawa_land",
+   "n": "ちいかわらんど【公式】",
+   "url": "https://x.com/chiikawa_land/status/2139168273208074497",
+   "at": "2027-01-02T10:13",
+   "text": "#ちいかわらんど京都四条河原町店\n\n【1月2日(土)～1月5日（火）のご来店について】      \n\nちいかわらんど京都四条河原町店では、1月1日(金)～1月5日(火)までの期間、ちいかわらんど店内全体を入場制限いたします。 \nモギリー事前予約の方のみのご入場となります。 \nご予約のお客様は、画像の集合時間をご確認のうえご来店ください。  \n\n※集合時間に遅れた場合はご入場いただけない場合がございます。 \n※入店チケットは商品のご購入をお約束するものではございません。 \n※退場後の再入場はできませんので予めご了承ください。\n※代理及びチケット当選者以外の方はご入場いただけません。",
+   "media": [
+    "https://pbs.twimg.com/media/Ha_aNFPbwAAi2Zh.jpg"
+   ],
+   "via": "",
+   "reply": false,
+   "kind": "official",
+   "src": "chiikawa_land",
+   "status": "skip",
+   "note": "매장별 입장·집합시간 안내"
   }
  ],
  "seen": []
